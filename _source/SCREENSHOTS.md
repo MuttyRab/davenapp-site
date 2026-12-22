@@ -15,7 +15,7 @@ What we added around them: the phone itself, the light falling on it, and the iP
 | `fri-late` | Today, dark theme, eight minutes to candle lighting | Fri 18 Dec 2026, 4:04 PM | Home, first picture |
 | `fri-gate` | Shabbos rest screen | Fri 18 Dec 2026, 4:20 PM | Home, first and last pictures |
 | `tue`, `chan`, `purim`, `av`, `teshuva`, `hoshana` | Today on six different days | The Hebrew and civil date is printed beside each one | Home, "Turn to any day"; `chan` also on the Chanukah guide |
-| `reader` | Start of Shacharis, Hebrew only (free) | 8:05 AM | Home, iPhone guide, Hebrew page |
+| `reader` | Start of Shacharis, Hebrew only (free) | 8:05 AM | Home, iPhone guide, Hebrew page, Share |
 | `flat` | Start of Shacharis, English beside the Hebrew (Premium) | 8:06 AM | Home, Premium benefits |
 | `zlist`, `zlist-dark` | Zmanim list, light and dark | Fri 11 Dec 2026, 8:50 AM | Zmanim guide, iPhone guide |
 | `cal` | Calendar, December 2026 | Fri 11 Dec 2026 | iPhone guide |
@@ -27,9 +27,11 @@ What we added around them: the phone itself, the light falling on it, and the iP
 
 ## Everything else
 
-The candlesticks, menorah, leather volumes, gold Hebrew letters, skies, rooms, iPhone and Watch bodies are 3D scenes made for this site. The volumes stand for the texts in the app; they are not products and not pictures of published editions. No stock photographs and no image generators were used.
+The App Store badges are Apple's own artwork, English and Hebrew, used unaltered.
+
+The candlesticks, menorah, leather volumes, gold Hebrew letters, skies, rooms, iPhone and Watch bodies are 3D scenes made for this site. The candle flames are drawn over the pictures so that they can move. The volumes stand for the texts in the app; they are not products and not pictures of published editions. No stock photographs and no image generators were used.
 
 Calendar text on the site comes from the app's own calendar and zmanim code:
 
 - `luach-data.js` covers 1 December 2026 to 31 December 2031. After that the pages still show the Hebrew date but list nothing for the day.
-- `ny-zmanim.js` covers New York from 20 December 2026 to 2 January 2032. After that the live countdown is not shown.
+- `ny-zmanim.js` covers New York from 20 December 2026 to 2 January 2032. After that date the section keeps its printed example times, labelled with their own date, and the live countdown stops.

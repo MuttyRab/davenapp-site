@@ -60,3 +60,9 @@ Safari, a physical iPhone, a screen reader, and real delivery of the contact for
 ## Pictures of this state
 
 `shots/`: `phone-hero`, `desktop-hero`, `desktop-free`, `desktop-premium`. Masters of the 3D scenes: `masters/`. App screens as captured: `screens/`. Provenance: `SCREENSHOTS.md`.
+
+## Release rule, 22 December 2026, 18:40 Israel
+
+Each coherent, better candidate that passes the functional, accessibility and performance checks is deployed to davenapp.com as an interim version, by pull request into `main`, without `_source/`. Two independent 10/10 reviews of the same build are still needed before the work is called final. Rollback point before the first interim release: `8c3cb7249af45e9ae87c2313658d5625583e8e5f`.
+
+Scenes marked done with `70` in their `state` file are at 70% size. Render them again at 100 when there is time: in `render.py` change `26 70 4` to `26 100 4` and `32 70 4` to `32 100 4`, and delete their markers.

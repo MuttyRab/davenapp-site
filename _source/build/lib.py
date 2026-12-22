@@ -153,8 +153,8 @@ def horizon(id='zmanim',top='',tag='h2',cls='',link=' <a href="zmanim-guide.html
   <div class="wrap horizon__grid">
     <div class="next">
       {top}<{tag}><span data-next="name">Next zman</span> <span class="next__by" data-next="by">in New York</span></{tag}>
-      <p class="next__left" data-next="left" role="timer" aria-live="off">4:28 PM</p>
-      <p class="next__at" data-next="at">Shkiah on Friday, 11 December 2026</p>{badge() if top else ''}
+      <p class="next__at" data-next="at">Shkiah on Friday, 11 December 2026</p>
+      <p class="next__left" data-next="left" role="timer" aria-live="off">4:28 PM</p>{badge() if top else ''}
     </div>
     <div class="times">
       <p class="times__title"><span data-next="title">New York, Friday 11 December 2026</span> <span class="times__tip" data-next="tip" hidden>Choose a time to see its sky</span> <button type="button" data-next="now" hidden>Back to the next zman</button></p>

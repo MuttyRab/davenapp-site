@@ -98,13 +98,26 @@ if what=='stills':
         if base=='lie':
             m=np.asarray(Image.open(p).convert('RGB').resize((a.shape[1],a.shape[0]),Image.LANCZOS),np.float32)[:,::-1]/255;c=[[1-j['c'][z][0],j['c'][z][1]] for z in(1,0,3,2)];m=np.clip(m**.94*np.array([.96,1,1.06],np.float32),0,1);m=onto(m,screen('zlist'),c,b=.93);print('lie2',save(m,A+f'art/lie2-{f}.avif',58))
             if f=='desk':save(m,A+'art/lie2-desk.jpg',jpg=True)
+def SUN(k,a):
+    # low winter sun: glare round the disc, warm air under it, gilt on what stands near it
+    P={'day':(.755,.10,1.0),'morning':(.111,.344,1.0),'late':(.803,.645,.55)}.get(k)
+    if not P:return a
+    x0,y0,g=P;H,W=a.shape[:2];y,x=np.mgrid[0:H,0:W].astype(np.float32);r=np.hypot(x/W-x0,(y/H-y0)*H/W)
+    wide=np.exp(-(r/(.21 if k!='late' else .30))**1.2)[...,None];near=np.exp(-(r/.085)**1.05)[...,None];core=np.exp(-(r/.013)**2)[...,None];low=np.clip(((y/H)-.30)/.46,0,1)[...,None]**1.6*np.where(y/H<.785,1,.55)[...,None]
+    l=a.mean(2,keepdims=True);warm=np.array([1.26,.99,.66],np.float32);a=a*(1-.62*wide*g)+l*warm*.62*wide*g
+    a=a*(1-.42*low*g)+np.clip(l*1.10,0,1)*np.array([1.22,.98,.70],np.float32)*.42*low*g
+    add=near*np.array([.62,.42,.20],np.float32)*g+np.exp(-(r/.040)**1.5)[...,None]*np.array([2.4,1.9,1.25],np.float32)*(g>.9)+wide*np.array([.10,.055,.012],np.float32)*g+core*1.2*g
+    if k=='late':add*=np.where(y/H<.785,1,.25)[...,None]
+    if k!='late':  # and its road across the water
+        v=np.clip((y/H-.79)/.21,0,1);road=np.exp(-((x/W-x0)/(.035+.07*v))**2)*(y/H>.79)*(1-.55*v);add+=road[...,None]*(l/max(float(l[int(H*.82):].mean()),1e-3))**2.2*np.array([.50,.36,.19],np.float32)
+    return 1-(1-np.clip(a,0,1))*np.exp(-add)
 if what=='sky':
     # exponent (depth), saturation, how far the upper sky is brought down so the figures read
-    G={'day':(1.75,1.42,.80),'morning':(1.7,1.40,.80),'late':(1.7,1.40,.80),'netz':(1.35,1.22,.84),'shkiah':(1.35,1.25,.84),'dawn':(1.15,1.15,.88),'dusk':(1.12,1.0,.92),'night':(1.0,1.05,1)}
+    G={'day':(2.0,1.6,.70),'morning':(1.9,1.5,.72),'late':(1.95,1.40,.76),'netz':(1.5,1.22,.80),'shkiah':(1.35,1.25,.84),'dawn':(1.15,1.15,.88),'dusk':(1.12,1.0,.92),'night':(1.0,1.05,1)}
     for k,(e,st,d) in G.items():
         p=S+f'look/sky2-{k}.png'
         if not (os.path.exists(p) and ready('sky2-'+k)):print('wait',k);continue
-        a=load(p);a=a**e;y=np.linspace(0,1,a.shape[0],dtype=np.float32)[:,None,None];w=np.clip((.74-y)/.30,0,1);w=w*w*(3-2*w);a=a*(1-(1-d)*w);l=a.mean(2,keepdims=True);a=np.clip(l+(a-l)*st,0,1);print(k,save(a,A+f'art/sky-{k}.avif',58))
+        a=load(p);a=a**e;y=np.linspace(0,1,a.shape[0],dtype=np.float32)[:,None,None];w=np.clip((.74-y)/.30,0,1);w=w*w*(3-2*w);a=a*(1-(1-d)*w);l=a.mean(2,keepdims=True);a=np.clip(l+(a-l)*st,0,1);a=SUN(k,a);print(k,save(a,A+f'art/sky-{k}.avif',58))
 if what=='num':
     t=0
     for n in range(1,31):
@@ -137,9 +150,9 @@ def crop(a,w,h,cx=.5,cy=.5,z=1):
     i=Image.fromarray((np.clip(a,0,1)*255+.5).astype(np.uint8));W,H=i.size;k=min(W/w,H/h)/z;cw,ch=w*k,h*k;x=min(max(cx*W-cw/2,0),W-cw);y=min(max(cy*H-ch/2,0),H-ch);return np.asarray(i.crop((round(x),round(y),round(x+cw),round(y+ch))).resize((w,h),Image.LANCZOS),np.float32)/255
 if what=='tiles':
     J=lambda n:json.load(open(S+f'exr/{n}.json'))
-    def still(n):
-        j=J('st-'+n+'-port');a=load(S+f'look/st-{n}-port.png');return onto(a,screen(SCR[n]),j['c'],b=.93)
-    T={'iphone':lambda:crop(still('lean'),560,760,.5,.72,1.2),'zmanim':lambda:crop(load(S+'look/sky2-shkiah.png'),560,760,.57,1,1.25),
+    def still(n,scr=None):
+        j=J('st-'+n+'-port');a=load(S+f'look/st-{n}-port.png');return onto(a,screen(scr or SCR[n]),j['c'],b=.93)
+    T={'iphone':lambda:crop(still('lean','fri-am'),560,760,.5,.72,1.2),'zmanim':lambda:crop(load(S+'look/sky2-shkiah.png'),560,760,.57,1,1.25),
        'tehillim':lambda:crop(load(S+'num2/1.png'),560,760,.46,.5),
        'watch':lambda:crop(wonto(np.clip(load(S+'look/watch2-port.png')**1.42*np.array([.94,.82,.66],np.float32),0,1),'now',J('watch2-port')['c']),560,760,.5,.72,1.1),
        'chanukah':lambda:crop(bakeflames(np.clip(film(bloom(compose(exr(S+'exr/menorah-port-fill.exr'),exr(S+'exr/menorah-port-glow.exr'),None,1.0))),0,1),J('menorah-port')['f']),560,760,.5,.6)}

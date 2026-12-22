@@ -114,7 +114,7 @@ elif name=='contact':
     c=cam((10,-300,250),(0,4,0),58,sx=-.25,sy=0) if D else cam((0,-420,350),(0,-6,0),70,sy=.15)
 elif name=='share':  # two phones, face to face at one table
     room('#a1855c','#866c46','#664b2d','#4c361f');SC=stand(-54,-40,16);SC2=stand(62,-52,-16);world((.78,.80,1),.16);sun(-48,30,(0,110,90),300,300,9,(1,.80,.54));light('AREA','soft',6,(1,.85,.65),(0,-560,260),size=240,look=(0,0,70))
-    c=cam((4,-720,120),(4,0,78),60,sx=-.2) if D else cam((4,-820,130),(4,0,78),86,sy=.15)
+    c=cam((4,-720,120),(4,0,78),60,sx=-.2,sy=.03) if D else cam((4,-820,130),(4,0,78),86,sy=.15)
 elif name=='privacy': # a closed siddur, and the key
     room('#7c6446','#645035','#4a3522','#382717');G=gilt();b=book('סידור',48,214,150,leather('green','#0a2a1a','#071d12'),G,pages(),'סידור');b.rotation_euler=(0,0,math.radians(62));b.location=(-20*M,40*M,0)
     q=key(antique('#b98a3c',.26));place(q,44,-60,0,-16);world((.7,.72,.95),.10);sun(-54,24,(0,100,80),280,280,9,(1,.72,.44));light('AREA','soft',8,(1,.8,.6),(-60,-600,240),size=240,look=(0,0,70));windowcard((-300,-700,420),(0,0,0),400,460,1.6)

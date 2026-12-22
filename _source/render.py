@@ -22,12 +22,12 @@ J+=[('menorah-desk','menorah.py desk 24 100 4','exr/menorah-desk-candles.exr','a
 ST=['day-tue','day-chan','day-purim','day-av','day-teshuva','day-hoshana','lean','kos','lie','stack','teh','nun','faq','support','contact','share','privacy','404']
 J+=[(f'glow-{n}',f'{a}.py {f} glow {x}',f'exr/{"hi-" if a=="dayhi" else ""}{f}-glow.exr','') for n,a,f,x in(('desk','day','desk','32 100 4'),('port','day','port','32 100 4'),('hi-desk','dayhi','desk','20 150 4'),('hi-port','dayhi','port','20 133 4'))]
 J+=[(f'glow-menorah-{f}',f'menorah.py {f} 32 100 4 glow',f'exr/menorah-{f}-glow.exr','') for f in('desk','port')]
-J+=[(f'st-{n}-{f}',f'still.py {n} {f} 26 100 4',f'look/st-{n}-{f}.png','stills') for n in ST for f in('desk','port')]
-J+=[(f'watchB-{f}',f'watch.py {f} 40 100 4',f'look/watch-{f}.png','art') for f in('desk','port')]+[(f'watch2B-{f}',f'watch2.py {f} 32 100 4',f'look/watch2-{f}.png','covers') for f in('desk','port')]
-J+=[(f'sky2-{k}',f'sky2.py 26 100 4 {k}',f'look/sky2-{k}.png','sky') for k in('day','late','shkiah','dusk','night','dawn','netz','morning')]
+J+=[(f'st-{n}-{f}',f'still.py {n} {f} 26 70 4',f'look/st-{n}-{f}.png','stills') for n in ST for f in('desk','port')]
+J+=[(f'watchB-{f}',f'watch.py {f} 40 100 4',f'look/watch-{f}.png','art') for f in('desk','port')]+[(f'watch2B-{f}',f'watch2.py {f} 32 70 4',f'look/watch2-{f}.png','covers') for f in('desk','port')]
+J+=[(f'sky2-{k}',f'sky2.py 26 70 4 {k}',f'look/sky2-{k}.png','sky') for k in('day','late','shkiah','dusk','night','dawn','netz','morning')]
 J+=[(f'num2-{a}',f'num2.py 22 100 4 {",".join(map(str,range(a,a+5)))}',f'num2/{a+4}.png','num') for a in range(1,30,5)]
-J+=[(f'slateB-{w}',f'slate.py {w} desk 36 100 4',f'stone/d-{w}-desk.png','slate') for w in('ash','sef','blank')]+[('panelB','panel.py 128 100 4','look/panel.png','board')]
-FIRST=['slateB','panelB','watchB','st-day','st-lean','st-lie','sky2','st-nun','watch2B','st-stack','st-teh','st-kos','num2']
+J+=[(f'slateB-{w}',f'slate.py {w} desk 36 100 4',f'stone/d-{w}-desk.png','slate') for w in('ash','sef','blank')]+[('panelC','panel.py 128 100 4','look/panel.png','board')]
+FIRST=['slateB','panelC','watchB','st-day','sky2','num2-1','st-lean','watch2B','st-lie','st-nun','st-stack','st-teh','st-kos','st-support','st-faq','st-contact','st-share','st-404','st-privacy','num2']
 J.sort(key=lambda j:next((i for i,p in enumerate(FIRST) if j[0].startswith(p)),99))
 done=lambda n:os.path.exists(S+f'state/{n}.done')
 if sys.argv[1:]==['status']:
