@@ -98,6 +98,8 @@ def heb(n):
     return l+'׳' if len(l)==1 else l[0]+'״'+l[1]
 TODAY='<div class="portion" data-tehillim-today><img data-portion="number" src="assets/num/1.avif" width="1000" height="800" alt="" /><p data-portion="date">On the first of the month</p><a href="#day-1">Psalms 1–9</a></div>'
 rows=''.join(f'<li id="day-{i}"><a href="https://www.sefaria.org/Psalms.{t.replace(":",".").replace("–","-")}"><img src="assets/num/small/{i}.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day {i}<span class="vh">,</span> <span lang="he" dir="rtl">{heb(i)}</span></b> <span>{"Psalm" if t.startswith("119") else "Psalms"} {t}</span></a></li>' for i,t in enumerate(T,1))
+import re as _re
+rows=_re.sub(r'(Psalms? )([\d:–-]+)(</span>)',r'\1<i>\2</i>\3',rows)
 MONTH=f'''<section class="month" aria-labelledby="monthly-tehillim"><div class="wrap">
 <h2 class="big" id="monthly-tehillim">Monthly Tehillim schedule</h2>
 <p class="lead">Each day opens its text on Sefaria. You can also <a href="https://www.hebcal.com/learning/psalms">look up today’s portion on Hebcal</a>.</p>

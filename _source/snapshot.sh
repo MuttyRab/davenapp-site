@@ -5,7 +5,7 @@ set -e
 S=/tmp/claude-0/s/286183541315/scratchpad; R=/home/user/davenapp-site; D=$R/_source
 cd $R; [ "$(git branch --show-current)" = claude/tender-cannon-8tlfxx ] || { echo wrong branch; exit 1; }
 mkdir -p $D/{build,b3d,tools,corners,masters,screens,state,shots}
-cp $S/build/{home,lib,pages,og}.py $D/build/
+cp $S/build/{home,lib,pages}.py $D/build/
 cp $S/b3d/*.py $D/b3d/; cp $S/tools/*.{py,cjs,sh} $D/tools/; rm -f $D/tools/img2.py; cp $S/render.py $S/snapshot.sh $S/restore.sh $D/; cp $S/frank500.ttf $D/
 cp $S/exr/*.json $D/corners/; rm -f $D/state/*; cp $S/state/*.done $D/state/ 2>/dev/null || true
 cp $S/docs/*.md $D/; mkdir -p $D/stone-masks; cp $S/stone/{ash,sef}-desk.png $S/stone/{ash,sef}-port2.png $D/stone-masks/

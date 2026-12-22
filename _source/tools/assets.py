@@ -185,7 +185,7 @@ if what=='slate':
         for f,(W,H) in(('desk',(1920,1180)),('port',(1000,1940))):
             p=S+f'stone/d-{w}-{f}.png'
             if not os.path.exists(p):print('no',p);continue
-            i=Image.open(p).convert('RGB').resize((W,H),Image.LANCZOS);save(i,A+f'art/{w}-{f}.avif',52);print(w,f,os.path.getsize(A+f'art/{w}-{f}.avif')//1024)
+            i=np.asarray(Image.open(p).convert('RGB').resize((W,H),Image.LANCZOS),np.float32)/255;g=np.clip((i[...,0]-i[...,2]-.16)/.16,0,1)[...,None];i=i*g*np.array([1.04,1,.94],np.float32)+(1-g)*i**1.16*np.array([1.06,.88,.70],np.float32);save(np.clip(i,0,1),A+f'art/{w}-{f}.avif',52);print(w,f,os.path.getsize(A+f'art/{w}-{f}.avif')//1024)
             if f=='desk':save(i,A+f'art/{w}-desk.jpg',jpg=True)
 if what=='small':
     os.makedirs(A+'num/small',exist_ok=True);tot=0
