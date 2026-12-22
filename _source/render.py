@@ -27,7 +27,9 @@ J+=[(f'watchB-{f}',f'watch.py {f} 40 100 4',f'look/watch-{f}.png','art') for f i
 J+=[(f'sky2-{k}',f'sky2.py 26 70 4 {k}',f'look/sky2-{k}.png','sky') for k in('day','late','shkiah','dusk','night','dawn','netz','morning')]
 J+=[(f'num2-{a}',f'num2.py 22 100 4 {",".join(map(str,range(a,a+5)))}',f'num2/{a+4}.png','num') for a in range(1,30,5)]
 J+=[(f'slateB-{w}',f'slate.py {w} desk 36 100 4',f'stone/d-{w}-desk.png','slate') for w in('ash','sef','blank')]+[('panelC','panel.py 128 100 4','look/panel.png','board')]
-FIRST=['slateB','panelC','watchB','st-day','sky2','num2-1','st-lean','watch2B','st-lie','st-nun','st-stack','st-teh','st-kos','st-support','st-faq','st-contact','st-share','st-404','st-privacy','num2']
+# second pass: everything that went out at 70% again at full size, into the same files
+J+=[(f'hq-{n}-{f}',f'still.py {n} {f} 26 100 4',f'look/st-{n}-{f}.png','stills') for n in ST if not n.startswith('day-') for f in('desk','port')]+[(f'hq-sky-{k}',f'sky2.py 26 100 4 {k}',f'look/sky2-{k}.png','sky') for k in('day','late','shkiah','dusk','night','dawn','netz','morning')]+[(f'hq-watch2-{f}',f'watch2.py {f} 32 100 4',f'look/watch2-{f}.png','covers') for f in('desk','port')]
+FIRST=['slateB','panelC','watchB','st-day','sky2','num2-1','st-lean','watch2B','st-lie','st-nun','st-stack','st-teh','st-kos','st-support','st-faq','st-contact','st-share','st-404','st-privacy','num2','hq-sky','hq-']
 J.sort(key=lambda j:next((i for i,p in enumerate(FIRST) if j[0].startswith(p)),99))
 done=lambda n:os.path.exists(S+f'state/{n}.done')
 if sys.argv[1:]==['status']:
