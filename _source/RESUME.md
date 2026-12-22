@@ -39,7 +39,7 @@ Finished jobs have a marker in `state/` and are never rendered twice. Final web 
 
 Only then: pull request, merge, live check, and roll back if anything serious breaks. The builder never scores the work and never coaches a reviewer. Verdicts go in `REVIEW-LOG.md`.
 
-**State, 22 December 2026, 14:45 UTC:** the build in commit `4d84546` is with the first blind reviewer. No score yet for this direction. If this session ended before a verdict was logged in `REVIEW-LOG.md`, start a fresh reviewer; do not reuse a partial opinion.
+**State, 22 December 2026:** the first blind reviewer rejected build `4d84546` with 8.5 (see `REVIEW-LOG.md`). A substantial revision is in progress: new staged scenes (`b3d/things.py`, `b3d/still.py`), gilt numbers in a room (`num2.py`), a new skyline (`sky2.py`), a repaired watch strap, live flames, a wide Kedusha line. `render.py` holds the queue; `tools/assets2.py` encodes the new scenes (`flame glass film night stills sky num watch leather tiles`). The page code is being rebuilt to use them.
 
 ## Done
 

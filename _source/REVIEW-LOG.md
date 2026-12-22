@@ -23,3 +23,4 @@ New rule for release: a new creative director, told nothing about earlier rounds
 
 | Round | Reviewer | Score | Verdict | Main reasons | What changed next |
 |---|---|---|---|---|---|
+| 1 | Creative director A (new, no earlier context) | 8.5 | Rejected | Watch page strap does not join; screen edges step on the 3D phones; the hero ends on morning instead of the lit candles; inner pages thinner than the homepage; leather tile looks like mud; banding in the dark renders; menu lost over the light; plain App Store button; gold letters look like plastic; the zmanim sky is only a gradient; the same scenes reused too often | In progress: see commits after `d73df95` |

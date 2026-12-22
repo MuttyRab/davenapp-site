@@ -6,7 +6,7 @@ S=/tmp/claude-0/s/286183541315/scratchpad; R=/home/user/davenapp-site; D=$R/_sou
 cd $R; [ "$(git branch --show-current)" = claude/tender-cannon-8tlfxx ] || { echo wrong branch; exit 1; }
 mkdir -p $D/{build,b3d,tools,corners,masters,screens,state,shots}
 cp $S/build/{home,lib,pages}.py $D/build/
-cp $S/b3d/*.py $D/b3d/; cp $S/tools/*.{py,cjs,sh} $D/tools/; rm -f $D/tools/img2.py; cp $S/render.py $S/snapshot.sh $S/restore.sh $D/; cp $S/frank500.ttf $D/
+cp $S/b3d/*.py $D/b3d/; cp $S/tools/*.{py,cjs,sh} $D/tools/; rm -f $D/tools/img2.py; cp -r $S/badge $D/; cp $S/render.py $S/snapshot.sh $S/restore.sh $D/; cp $S/frank500.ttf $D/
 cp $S/exr/*.json $D/corners/; rm -f $D/state/*; cp $S/state/*.done $D/state/ 2>/dev/null || true
 cp $S/docs/*.md $D/; mkdir -p $D/stone-masks; cp $S/stone/{ash,sef}-desk.png $S/stone/{ash,sef}-port2.png $D/stone-masks/
 $S/bl/bin/python - <<'P'
@@ -18,6 +18,11 @@ def put(src,dst,q):
     if os.path.exists(src) and (not os.path.exists(dst) or os.path.getmtime(src)>os.path.getmtime(dst)):Image.open(src).save(dst,quality=q,method=6)
 for n in('set-desk','set-port','free-desk','free-port','desk-desk','desk-port','panel','watch2-desk','watch2-port','wall-desk','wall-port'):
     if os.path.exists(S+f'state/{n}.done') or n.startswith('w'):put(S+f'look/{n}.png',D+f'masters/{n}.webp',96)
+for p in glob.glob(S+'look/st-*.png')+glob.glob(S+'look/sky2-*.png')+glob.glob(S+'look/watch-*.png'):
+    n=os.path.basename(p)[:-4]
+    j=n.replace('watch-','watchB-') if n.startswith('watch-') else n
+    if os.path.exists(S+f'state/{j}.done'):put(p,D+f'masters/{n}.webp',94)
+for p in glob.glob(S+'num2/*.png'):put(p,D+f'masters/num2-{os.path.basename(p)[:-4]}.webp',92)
 for w in('ash','sef'):
     for f in('desk','port'):
         if os.path.exists(S+f'state/slate-{w}-{f}.done'):put(S+f'stone/d-{w}-{f}.png',D+f'masters/slate-{w}-{f}.webp',96)

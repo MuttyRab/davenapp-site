@@ -29,10 +29,10 @@ for q in passes:
         # the room's own light comes mostly from the window side and from above
         ex.append(light('AREA','sky',22,(1,1,1),(-420,-520,420),size=320,look=(60,0,80)))
         bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value=.16
-    elif q=='candles':
+    elif q in('candles','glow'):
         world((0,0,0),0)
         for x,y,z in tops:
-            f=flamemesh(z+1.5,23,4.0,9);f.location.x=x*M;f.location.y=y*M;ex.append(f)
+            f=flamemesh(z+1.5,23,4.0,9);f.location.x=x*M;f.location.y=y*M;f.visible_camera=q=='candles';ex.append(f)
             ex.append(light('POINT','c',1.0,(1,1,1),(x,y,z+13),size=4.5))
     else:
         i,n=map(int,q[1:].split('/'));u=i/(n-1);world((0,0,0),0)

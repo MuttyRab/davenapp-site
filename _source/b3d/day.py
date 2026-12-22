@@ -21,6 +21,11 @@ fl=[]
 for x,y,z in tops:
     v=w2c(s,s.camera,Vector((x*M,y*M,(z+14)*M)));fl.append([v.x,1-v.y])
 json.dump({'c':corners(sc),'flames':fl},open(S+f'exr/{fmt}.json','w'))
+F2=[]
+for x,y,z in tops:
+    a,b=w2c(s,s.camera,Vector((x*M,y*M,(z+1)*M))),w2c(s,s.camera,Vector((x*M,y*M,(z+26)*M)));F2.append([round(a.x,5),round(1-a.y,5),round(b.y-a.y,5)])
+json.dump({'f':F2},open(S+f'exr/fl-{fmt}.json','w'))
+if passes==['none']:sys.exit()
 import time
 for q in passes:
     ex=[];t0=time.time()
@@ -29,10 +34,10 @@ for q in passes:
         # the room's own light comes mostly from the window side and from above
         ex.append(light('AREA','sky',22,(1,1,1),(-420,-520,420),size=320,look=(60,0,80)))
         bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value=.16
-    elif q=='candles':
+    elif q in('candles','glow'):
         world((0,0,0),0)
         for x,y,z in tops:
-            f=flamemesh(z+1.5,23,4.0,9);f.location.x=x*M;f.location.y=y*M;ex.append(f)
+            f=flamemesh(z+1.5,23,4.0,9);f.location.x=x*M;f.location.y=y*M;f.visible_camera=q=='candles';ex.append(f)
             ex.append(light('POINT','c',1.0,(1,1,1),(x,y,z+13),size=4.5))
     else:
         i,n=map(int,q[1:].split('/'));u=i/(n-1);world((0,0,0),0)

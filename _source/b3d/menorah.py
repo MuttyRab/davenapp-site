@@ -22,13 +22,18 @@ for i in range(9):
 X=70 if D else -6;yaw=math.radians(-27 if D else -34);R.location=(X*M,-10*M,0);R.rotation_euler=(0,0,yaw)
 c=cam((X+(-30 if D else -10),-560,104 if D else 112),(X,0,60 if D else 58),59 if D else 74,sx=-.155 if D else 0,sy=.035 if D else .10)
 P=lambda x:((X+x*math.cos(yaw)),(-10+x*math.sin(yaw)))
-for q in('fill','candles'):
+from bpy_extras.object_utils import world_to_camera_view as w2c
+bpy.context.view_layer.update();FL=[]
+for x,z in tops:
+    px,py=P(x);a=w2c(s,s.camera,Vector((px*M,py*M,(z+1)*M)));b=w2c(s,s.camera,Vector((px*M,py*M,(z+22)*M)));FL.append([round(a.x,5),round(1-a.y,5),round(b.y-a.y,5)])
+json.dump({'f':FL},open(S+f'exr/menorah-{fmt}.json','w'))
+for q in(sys.argv[5].split(',') if len(sys.argv)>5 else('fill','candles')):
     ex=[]
     if q=='fill':
         world((1,1,1),.16);ex.append(light('AREA','sky',22,(1,1,1),(-420,-520,420),size=320,look=(X,0,80)))
     else:
         world((0,0,0),0)
         for x,z in tops:
-            px,py=P(x);f=flamemesh(z+1.2,21,3.7,9);f.location.x=px*M;f.location.y=py*M;ex.append(f);ex.append(light('POINT','c',.34,(1,1,1),(px,py,z+12),size=4))
+            px,py=P(x);f=flamemesh(z+1.2,21,3.7,9);f.location.x=px*M;f.location.y=py*M;f.visible_camera=q=='candles';ex.append(f);ex.append(light('POINT','c',.34,(1,1,1),(px,py,z+12),size=4))
     render(S+f'exr/menorah-{fmt}-{q}.exr',True)
     for o in ex:bpy.data.objects.remove(o,do_unlink=True)
