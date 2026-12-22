@@ -21,7 +21,7 @@ for n in('set-desk','set-port','free-desk','free-port','desk-desk','desk-port','
 for w in('ash','sef'):
     for f in('desk','port'):
         if os.path.exists(S+f'state/slate-{w}-{f}.done'):put(S+f'stone/d-{w}-{f}.png',D+f'masters/slate-{w}-{f}.webp',96)
-for p in glob.glob(S+'cap3/*.png'):put(p,D+'screens/'+os.path.basename(p)[:-4]+'.webp',95)
+for p in [q for q in glob.glob(S+'cap3/*.png') if not q.endswith(('pesach.png','omer.png'))]:put(p,D+'screens/'+os.path.basename(p)[:-4]+'.webp',95)
 P
 cp $S/keep/*.png $D/shots/ 2>/dev/null || true
 if grep -rnIE "eyJ[A-Za-z0-9_-]{30}|ghp_|AKIA[0-9A-Z]{12}|PRIVATE KEY|service_role|sk_live" $D --exclude=snapshot.sh; then echo "possible secret, stopped"; exit 1; fi

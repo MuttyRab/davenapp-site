@@ -475,6 +475,7 @@
   .ways a { min-height: 0; }
   .ways span { padding-top: 10px; }
 }
+@media (max-width: 340px) { .hours ol { gap: 0 6px; } .hours ol button { font-size: 0.9375rem; letter-spacing: -0.01em; } .hours b { letter-spacing: -0.02em; } }
 @media (max-width: 385px) { .set, .hero { --lines: 3; } .hero__get .btn { font-size: 1.0625rem; padding-inline: 16px; } }
 @media print { .stage, .stage .set, .cover__art, .hours { height: auto; position: static; } .set, .cover__art, .hours { display: none; } .hero, .cover__say, .gift__say, .library__say, .stone__say, .wrist__say, .last__say { position: static; } }
 @media (min-width: 561px) and (max-width: 860px) {
