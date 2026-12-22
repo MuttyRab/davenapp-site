@@ -40,14 +40,16 @@ if DAY:
     room(**P)
     g=antique('#93836a' if k=='av' else '#d09a3e',.32 if k=='av' else .23);light('AREA','rimR',9 if k not in('av','chan') else 2.5,(1,.86,.68),((300,-120,150) if D else (210,-120,150)),size=14,size_y=260,look=(100,-40,70))
     long=len(he(N))>2
-    if D:place(letters(N,118 if not long else 104,g,22,200 if not long else 186),-58 if not long else -51,-34,0,7);SC=stand(108,-46,-12);c=cam((26,-740,112),(26,0,82),61,sx=.055,sy=.03)
+    if k=='chan' and D:SC=stand(116,-46,-12);c=cam((26,-740,112),(26,0,82),61,sx=.055,sy=.03)
+    elif k=='chan':SC=stand(52,-60,-11);c=cam((0,-760,120),(0,0,86),92,sy=.0)
+    elif D:place(letters(N,118 if not long else 104,g,22,200 if not long else 186),-58 if not long else -51,-34,0,7);SC=stand(108,-46,-12);c=cam((26,-740,112),(26,0,82),61,sx=.055,sy=.03)
     else:place(letters(N,96 if not long else 84,g,20,140),-56,20,0,6);SC=stand(46,-60,-11);c=cam((0,-760,120),(0,0,86),92,sy=.0)
     X=26 if D else 0
     wc=lambda st,col:windowcard((-520,-700,330),(0,0,60),420,560,st,col)
     if k=='tue':
         world((.72,.82,1),.30);sun(-46,34,(X-10,120,70),230,300,5.5,(1,.93,.82));wc(3.2,(.95,.97,1))
     if k=='chan':
-        world((.55,.5,.75),.035);R=bpy.data.objects.new('row',None);bpy.context.collection.objects.link(R);sil=silver();lo=lightsrow(9,R,sil,waxm(),23,True,7);yaw=math.radians(-4);rx,ry=(26,70) if D else (4,96);R.location=(rx*M,ry*M,0);R.rotation_euler=(0,0,yaw)
+        world((.55,.5,.75),.035);R=bpy.data.objects.new('row',None);bpy.context.collection.objects.link(R);sil=silver();lo=lightsrow(9,R,sil,waxm(),23,True,7);yaw=math.radians(-4);rx,ry,q=(-42,-2,1.0) if D else (-54,-40,.56);R.location=(rx*M,ry*M,0);R.rotation_euler=(0,0,yaw);R.scale=(q,q,q);lo=[(x*q,z*q) for x,z in lo]
         FL=flames([(rx+x*math.cos(yaw),ry+x*math.sin(yaw),z) for x,z in lo],1.0);wc(2.6,(1,.62,.30));light('AREA','warm',70,(1,.60,.30),(-160,-420,260),size=220,look=(X,0,60))
     if k=='purim':
         world((1,.90,.70),.30);sun(-40,42,(X-4,120,74),290,330,9,(1,.86,.58));wc(4.2,(1,.90,.66));mg=megillah();place(mg,58 if D else 8,56 if D else 90,0,20)
