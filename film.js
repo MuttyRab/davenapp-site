@@ -66,7 +66,7 @@
           if (canvas.width !== one.width) { canvas.width = one.width; canvas.height = one.height; }
           context.globalAlpha = 1; context.drawImage(one, 0, 0);
           if (two && slide) {
-            const far = slide[i] * one.width; const over = ease(clamp((mix - 0.3) / 0.4));
+            const far = slide[i] * one.width; const over = ease(clamp((mix - 0.38) / 0.24));
             context.drawImage(one, -mix * far, 0);
             context.drawImage(two, (1 - mix) * far, 0, one.width, one.height);
             context.globalAlpha = 1 - over; context.drawImage(one, -mix * far, 0);
@@ -169,7 +169,7 @@
   (function gold() {
     const root = document.querySelector('[data-gold]'); if (!root) return;
     const box = root.querySelector('[data-words]'); const sheets = [...box.querySelectorAll('canvas')]; const shuls = [...root.querySelectorAll('[data-shul]')];
-    const LAST = 8; const PASS = 4200; const REST = 2600;
+    const LAST = 8; const PASS = 3600; const REST = 4600;
     const films = ['ash', 'sef'].map((name, i) => reel(sheets[i], LAST + 1, (n) => 'assets/film/gold/' + name + '-' + cut() + '-' + Number(n) + '.avif', null, true));
     if (saver) return;
     const plays = () => root.classList.toggle('plays', !calm.matches); plays(); calm.addEventListener('change', plays);
@@ -181,10 +181,12 @@
     live(root, (dt) => {
       if (!films.every((film) => film.ready(LAST + 1))) return;
       spent += dt;
-      const u = clamp(spent / PASS); const at = u * LAST + clamp((spent - PASS - REST + 1100) / 1100); // while the words rest, the light goes back to where it starts
+      // it crosses, comes back to rest on the finished line, then leaves for the next one
+      const u = clamp(spent / PASS); const back = ease(clamp((spent - PASS) / 1700)); const off = ease(clamp((spent - PASS - REST + 1100) / 1100));
+      const at = u * 7.6 - back * 3 + off * 4.4;
       films[now].draw(at); if (!first) films[1 - now].draw(at);
       // how much of the line the light has crossed, from the right
-      sheets[now].style.setProperty('--seam', first ? '-12%' : (112 - 124 * u).toFixed(2) + '%');
+      sheets[now].style.setProperty('--seam', first ? '-12%' : (110 - 122 * u).toFixed(2) + '%');
       if (u > 0.5) say(now);
       if (spent > PASS + REST) { now = 1 - now; spent = 0; first = false; sheets[now].style.zIndex = 1; sheets[1 - now].style.zIndex = 0; sheets[now].style.setProperty('--seam', '112%'); sheets[1 - now].style.setProperty('--seam', '-12%'); }
     });
@@ -263,7 +265,7 @@
     near(root, '1200px', () => { film.load(); wake(); });
     addEventListener('scroll', () => { scrolled = performance.now(); wake(); }, { passive: true }); addEventListener('resize', wake);
   }
-  carried(document.querySelector('[data-watch]'), 28, 'watch', (root, box) => { const r = box.getBoundingClientRect(); return clamp((innerHeight * 0.72 - r.top) / (innerHeight * 0.42 + r.height * 0.26)); });
+  carried(document.querySelector('[data-watch]'), 28, 'watch', (root, box) => { const r = box.getBoundingClientRect(); const from = innerHeight * 0.9 - r.height * 0.35; const to = innerHeight * 0.48 - r.height * 0.5; return clamp((from - r.top) / (from - to)); });
   carried(document.querySelector('[data-shelf]'), 40, 'shelf', (root, box) => {
     const r = root.getBoundingClientRect();
     if (!tall.matches) return clamp(-r.top / (r.height - innerHeight));

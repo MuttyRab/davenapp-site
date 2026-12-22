@@ -49,7 +49,7 @@ def one(k,i):
     if k=='gold':
         a=np.clip(a,0,1)
         if 'port' in i:a=a[-round(a.shape[1]*1000/800):]
-        g=np.clip((a[...,0]-a[...,2]-.12)/.16,0,1)[...,None];a=np.clip(a*g*1.08+(1-g)*(a**1.42)*np.array([.80,1.0,.84],np.float32)*1.02,0,1)
+        g=np.clip((a[...,0]-a[...,2]-.12)/.16,0,1)[...,None];l=a**1.42;l=l*np.array([.98,.97,.80],np.float32);y=l.mean(2,keepdims=True);l=y+(l-y)*.92;a=np.clip(a*g*1.08+(1-g)*l,0,1)
     if k.startswith('window') and 9<=i<=27:                                             # daylight a little warmer and clearer than the raw sky
         d=min(1,(i-8)/4,(28-i)/4);l=a.mean(2,keepdims=True);a=l+(a-l)*(1+.28*d);a=a*(1+np.array([.05,.012,-.055],np.float32)*d);a=np.clip(a,0,1);a=a*a*(3-2*a)*.22*d+a*(1-.22*d)
     if k.startswith('window'):a=lens(np.clip(a,0,1),k)
