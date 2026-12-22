@@ -70,7 +70,7 @@ page('siddur-for-apple-watch.html','Offline Siddur and Zmanim for Apple Watch �
 {acts(B('Share on WhatsApp',wa('A siddur for Apple Watch that works offline, with the day’s prayers and local zmanim.','siddur-for-apple-watch.html'),True))}</div></section>'''+related('siddur-for-apple-watch.html')+'</div>',head=keep('siddur-for-apple-watch.html'),scripts=SCENES)
 
 # Zmanim guide
-page('zmanim-guide.html','Local Zmanim and Jewish Prayer Times for iPhone — Daven',D['zmanim-guide.html'],'<div class="guide-page">'+horizon('now','<h1>How to read your local zmanim</h1><p class="lead">Zmanim are the times that govern davening and much else in Jewish life. They change with your location, the date and the method of calculation.</p>','h2',' horizon--page','')+f'''<section class="meaning"><div class="wrap">
+page('zmanim-guide.html','Local Zmanim and Jewish Prayer Times for iPhone — Daven',D['zmanim-guide.html'],'<div class="guide-page">'+window('<h1>How to read your local zmanim</h1>'+ZMAN+'<p>Zmanim are the times that govern davening and much else in Jewish life. They change with your location, the date and the method of calculation.</p><div class="get">'+badge()+'</div>','now','header',False)+times()+f'''<section class="meaning"><div class="wrap">
 <h2 class="big">What the names mean</h2>
 <dl class="names names--he">
 <div><dt>Latest Shema <span lang="he" dir="rtl">סוף זמן קריאת שמע</span></dt><dd>The morning deadline for saying Shema. Check whether the time shown follows the Gra or a Magen Avraham calculation.</dd></div>
@@ -88,7 +88,7 @@ page('zmanim-guide.html','Local Zmanim and Jewish Prayer Times for iPhone — Da
 <li>When you travel, check that the location shown is where you are.</li>
 </ol>
 <p>Core zmanim work offline. Premium shows six opinions side by side.</p>
-'''+acts(B(),B('Share on WhatsApp',wa('A quick guide to Jewish prayer times: latest Shema, chatzos, Mincha Gedolah, sunset and nightfall.','zmanim-guide.html'),True)),'Daven’s Zmanim screen for New York on Friday, 1 Teves: a list of the day’s times, each naming the opinion behind it.','scene--right',x=0)+related('zmanim-guide.html')+'</div>',head=keep('zmanim-guide.html'),scripts=SCENES)
+'''+acts(B(),B('Share on WhatsApp',wa('A quick guide to Jewish prayer times: latest Shema, chatzos, Mincha Gedolah, sunset and nightfall.','zmanim-guide.html'),True)),'Daven’s Zmanim screen for New York on Friday, 1 Teves: a list of the day’s times, each naming the opinion behind it.','scene--right',x=0)+related('zmanim-guide.html')+'</div>',head=FILMCSS+keep('zmanim-guide.html'),scripts=SCENES+FILM)
 
 # Tehillim
 T=['1–9','10–17','18–22','23–28','29–34','35–38','39–43','44–48','49–54','55–59','60–65','66–68','69–71','72–76','77–78','79–82','83–87','88–89','90–96','97–103','104–105','106–107','108–112','113–118','119:1–96','119:97–176','120–134','135–139','140–144','145–150']
@@ -195,7 +195,7 @@ page('share.html','Share Daven — A Free Siddur for iPhone',D['share.html'],hea
 <p id="video-transcript">A quieter place to daven. The daily siddur, free on iPhone. Four nusachim, ready offline: Ashkenaz, Sefard, Edot Mizrach and Chabad. No account needed to start. Daven: a free siddur for iPhone. Daily prayers. All 150 Tehillim. Download on the App Store at davenapp.com. Optional in-app purchases.</p></details>
 <div class="actions"><a class="btn btn--quiet" href="assets/daven-introduction.mp4" download="Daven-introduction.mp4">Download video (MP4)</a></div>
 </div>
-<aside class="side" id="scan"><div class="board board--qr"><div class="qr"><img src="assets/daven-app-store-qr.png" width="820" height="820" alt="QR code for Daven on the App Store" /></div></div><p class="cap">Scan with an iPhone camera to open Daven on the App Store.</p><div class="actions">{B('Get Daven free')}<a href="assets/daven-app-store-qr.png" download="Daven-App-Store-QR.png">Download QR code</a></div><p class="cap">Premium is optional. <a href="siddur-for-iphone.html">What’s free and how to start</a></p></aside></div>''',head=keep('share.html'),scripts=SCENES)
+<aside class="side" id="scan"><div class="board board--qr"><div class="qr"><img src="assets/daven-app-store-qr.png" width="820" height="820" alt="QR code for Daven on the App Store" /></div></div><p class="cap">Scan with an iPhone camera to open Daven on the App Store.</p><div class="actions">{B('Get Daven free')}<a class="tap" href="assets/daven-app-store-qr.png" download="Daven-App-Store-QR.png">Download QR code</a></div><p class="cap">Premium is optional. <a href="siddur-for-iphone.html">What’s free and how to start</a></p></aside></div>''',head=keep('share.html'),scripts=SCENES)
 
 # Legal: wording unchanged
 for n,t in(('privacy.html','Privacy policy — Daven'),('terms.html','Terms of use — Daven')):

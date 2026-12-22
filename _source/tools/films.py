@@ -9,6 +9,8 @@ def one(k,i):
     if not os.path.exists(p) or (os.path.exists(o) and os.path.getmtime(o)>os.path.getmtime(p)):return 0
     im=Image.open(p).convert('RGB');im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS) if im.width!=w else im
     a=np.asarray(im,np.float32)/255;a=a**.93;a=a+.03*np.sin((a-.5)*np.pi)*.8          # open the shadows a touch, keep the snap
+    if k.startswith('window') and 9<=i<=27:                                             # daylight a little warmer and clearer than the raw sky
+        d=min(1,(i-8)/4,(28-i)/4);l=a.mean(2,keepdims=True);a=l+(a-l)*(1+.28*d);a=a*(1+np.array([.05,.012,-.055],np.float32)*d);a=np.clip(a,0,1);a=a*a*(3-2*a)*.22*d+a*(1-.22*d)
     a+=np.random.default_rng(i).normal(0,.0045,a.shape[:2])[...,None]                  # a breath of grain against banding
     os.makedirs(A+k,exist_ok=True);Image.fromarray((np.clip(a,0,1)*255+.5).astype(np.uint8)).save(o,quality=q,speed=5);return os.path.getsize(o)
 for k in F:

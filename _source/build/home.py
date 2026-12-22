@@ -1,10 +1,11 @@
 from lib import *
 TALL='(max-width: 40em), (max-aspect-ratio: 1/1)'
+def hero():
+    return f'<picture class="set__still"><source media="{TALL}" srcset="assets/art/day-port.avif 1000w, assets/art/day-port-fine.avif 1197w" sizes="max(100vw, 67vh)" type="image/avif" width="900" height="1350" /><source srcset="assets/art/day-desk.avif 1600w, assets/art/day-desk-fine.avif 2400w" sizes="min(103vw, 178vh)" type="image/avif" /><img src="assets/art/day-desk.jpg" width="1600" height="900" alt="Daven on an iPhone, standing between two silver candlesticks in morning light. The screen shows Shacharis, ready." fetchpriority="high" /></picture>'
 def pic2(n,alt,w,p,lazy=True,cls='',port=True,x=''):
     a=f'<picture class="{cls}">'
     if port:a+=f'<source media="{TALL}" srcset="assets/art/{n}-port.avif" type="image/avif" width="{p[0]}" height="{p[1]}" />'
     return a+f'<source srcset="assets/art/{n}-desk.avif" type="image/avif" /><img src="assets/art/{n}-desk.jpg" width="{w[0]}" height="{w[1]}" alt="{alt}"'+(' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"')+f'{x} /></picture>'
-def still(n,alt,cls=''):   # a film's own resting frame, for when nothing moves
     return f'<img class="reel__still" src="assets/film/{n}.avif" alt="{alt}" loading="lazy" decoding="async" />'
 HUSH='<button class="hush" type="button" data-hush hidden aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="hush__pause" d="M8 5v14M16 5v14" /><path class="hush__play" d="M8 5l11 7-11 7z" /></svg><span class="vh">Pause motion</span></button>'
 HJ=J('desk'),J('port')
@@ -18,7 +19,7 @@ faq=[('Does it work offline?','Yes. The prayers, the calendar, your bookmarks an
 ('Why is my shul’s zman different?','Methods and locations differ. Check the city and the Israel or Diaspora setting, then follow your community and your own halachic authority.')]
 def room(k,t,h,line,what,first):
     s=shot('day-'+k,f'Daven’s Today screen on {t}, beside {what}.',True,'room',(1920,1080),(1000,1240),.62,.7)
-    s=s.replace('(max-width: 860px), (max-aspect-ratio: 1/1)',TALL)
+    s=s.replace('(max-width: 53.75em), (max-aspect-ratio: 1/1)',TALL)
     return s.replace('class="shot room"',f'class="shot room{" is-on" if first else ""}" data-room="{k}"')
 body=f'''
 <section class="act act--open" id="friday" data-friday aria-label="Daven for iPhone and Apple Watch">
@@ -29,7 +30,7 @@ body=f'''
   </div>
   <div class="act__see">
     <div class="set">
-      {pic2('day','Daven on an iPhone, standing between two silver candlesticks in morning light. The screen shows Shacharis, ready.',(1600,900),(900,1350),False,'set__still')}
+      {hero()}
       <canvas class="set__film" aria-hidden="true"></canvas>
       {flames('night',lambda f:'fl-'+f)}
       <div class="glass" data-desk="{pts(HJ[0]['c'])}" data-port="{pts(HJ[1]['c'])}" aria-hidden="true">{''.join(f'<img data-src="assets/screens/{n}.avif" width="408" height="880" alt="" />' for n in SCREENS)}<span class="sheen"></span></div>
@@ -52,7 +53,7 @@ body=f'''
   <div class="act__see">
     {''.join(room(*d,i==0) for i,d in enumerate(DAYS))}
   </div>
-  <div class="act__foot">{HUSH}</div>
+  <div class="act__foot"><p class="hour hour--today" data-luach-today hidden><b></b> <span></span></p>{HUSH}</div>
 </section>
 
 <section class="act act--gold" data-gold>
@@ -67,18 +68,7 @@ body=f'''
   </div>
 </section>
 
-<section class="act act--window" id="zmanim" data-window>
-  <div class="act__say">
-    <h2>The next zman, wherever you are</h2>
-    <p class="zman" data-zman hidden><span data-z="name"></span> <b data-z="at"></b> <span data-z="left"></span></p>
-    <p>Daven works out the times on your phone, offline, and names the opinion behind each one.</p>
-    <p><a href="zmanim-guide.html">See today’s zmanim</a></p>
-  </div>
-  <div class="act__see reel" data-reel="window" data-frames="37" data-rest="28">
-    <picture><source media="{TALL}" srcset="assets/film/window-port/28.avif" /><img class="reel__still" src="assets/film/window-desk/28.avif" width="1382" height="806" alt="An arched window in a plaster wall, looking out over New York rooftops and water towers in late sun. A siddur stands on the sill." loading="lazy" decoding="async" /></picture>
-    <canvas aria-hidden="true"></canvas>
-  </div>
-</section>
+{window('<h2>The next zman, wherever you are</h2>'+ZMAN+'<p>Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p><a href="zmanim-guide.html">See today’s zmanim</a></p>')}
 
 <section class="act act--watch" id="watch" data-watch>
   <div class="act__say">
@@ -141,10 +131,12 @@ body=f'''
     <div class="get">{badge()} <span>Free for iPhone<br />and Apple Watch</span></div>
     <div class="scan"><img src="assets/daven-app-store-qr.png" width="116" height="116" alt="QR code for Daven on the App Store" loading="lazy" /> <span>Or scan with<br />your iPhone</span></div>
   </div>
-  <div class="act__see">{shot('night','Two Shabbos candles burning on either side of an iPhone that shows Good Shabbos.',True,'',(1600,900),(900,1350),.5,.62,'',lambda f:'fl-'+f).replace('(max-width: 860px), (max-aspect-ratio: 1/1)',TALL)}</div>
+  <div class="act__see">{shot('night','Two Shabbos candles burning on either side of an iPhone that shows Good Shabbos.',True,'',(1600,900),(900,1350),.5,.62,'',lambda f:'fl-'+f).replace('(max-width: 53.75em), (max-aspect-ratio: 1/1)',TALL)}</div>
 </section>
 <script src="scenes.js?v={V}" defer></script>
 <script src="film.js?v={V}" defer></script>
+<script src="luach-data.js?v={V}" defer></script>
+<script src="luach.js?v={V}" defer></script>
 '''
 head=f'''  <link rel="stylesheet" href="film.css?v={V}" />
   <script type="application/ld+json">{{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Daven: Siddur & Zmanim", "operatingSystem": "iOS 16.4 or later", "applicationCategory": "ReferenceApplication", "url": "https://davenapp.com/", "downloadUrl": "https://apps.apple.com/app/id6791022012", "offers": {{"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download with optional in-app purchases"}}, "image": "https://davenapp.com/assets/icon-512.png"}}</script>

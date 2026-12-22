@@ -40,13 +40,13 @@ if what=='flame':
         t=2*np.pi*i/N;hh=1+.045*np.sin(t+.6)+.03*np.sin(2*t+2.1);u=v/hh;c=np.clip(u,0,1.2)
         dx=c**1.8*(.050*np.sin(t-1.6*c)+.034*np.sin(2*t+1.3-2.6*c)+.014*np.sin(3*t+.4-5*c))
         r=.150*np.clip(u+.05,0,None)**.40*np.clip(1.0-u,0,None)**.98*1.86*(1+.035*np.sin(2*t+c*4));r=np.where((u<-.05)|(u>1.02),0,r)
-        d=(r-np.abs(x-dx))*w;soft=3.0+11*np.clip(c-.35,0,1)+2.5*(1-np.clip(c*5,0,1));m=np.clip(d/soft+.32,0,1)*(r>.004);m=m*m*(3-2*m);edge=np.clip(d/(w*.075),0,1)
-        # body: blue skirt, dim cone at the wick, bright yellow-white above, orange rim
-        body=np.clip((c-.02)/.26,0,1);body=body*body*(3-2*body);cone=np.exp(-((x-dx)/.045)**2-((c-.10)/.13)**2)
-        lum=m*(.16+.84*body)*(1-.62*cone)*(.62+.38*edge)*(1-.35*np.clip((c-.78)/.24,0,1))
-        col=np.stack([lum*1.35,lum*(.40+.50*edge)*(.88+.12*(1-c)),lum*(.07+.66*edge**1.4*np.clip(1.2-c,0,1))],2)
-        sk=np.exp(-((c-.03)/.07)**2)*m;col+=sk[...,None]*np.array([.05,.08,.20],np.float32)
-        halo=cv2.GaussianBlur(col,(0,0),w*.10)*.42*np.array([1,.55,.22],np.float32);st[:,i*w:(i+1)*w]=np.clip(col,0,1)+halo
+        # how deep a point sits inside the flame decides how much light it gives; the colour follows from that alone, as in a photograph
+        q=np.clip(1-np.abs(x-dx)/np.maximum(r,1e-4),0,1)*(r>.004);fade=np.clip((1.02-c)/.55,0,1)
+        body=np.clip((c-.03)/.24,0,1);body=body*body*(3-2*body);cone=np.exp(-((x-dx)/.040)**2-((c-.09)/.12)**2)
+        I=(1-np.exp(-(q/.30)**1.35))*(.10+2.9*body)*(1-.55*cone)*(.42+.58*fade)
+        col=1-np.exp(-I[...,None]*np.array([2.5,1.42,.74],np.float32));col=cv2.GaussianBlur(col,(0,0),w*.006)
+        sk=np.exp(-((c-.035)/.055)**2)*np.clip(q*1.6,0,1);col+=sk[...,None]*np.array([.03,.05,.13],np.float32)
+        halo=cv2.GaussianBlur(col,(0,0),w*.11)*.34*np.array([1,.60,.27],np.float32);st[:,i*w:(i+1)*w]=np.clip(col,0,1)+halo
     # nothing may touch the frame's own edge
     f=np.minimum(np.clip(np.minimum(xx,w-1-xx)/(w*.16),0,1),np.clip(np.minimum(yy,h-1-yy)/(h*.07),0,1));f=f*f*(3-2*f);st*=np.tile(f,(1,N))[...,None]
     o=cv2.resize(np.clip(st,0,1),(N*W,H),interpolation=cv2.INTER_AREA);np.save(S+'flame.npy',o[:, :W]);al=np.clip(o.max(2,keepdims=True)*1.02,0,1);al=np.where(al<.006,0,al);c=np.where(al>0,o/np.maximum(al,1e-3),0);print('flame',save(Image.fromarray((np.clip(np.concatenate([c,al],2),0,1)*255+.5).astype(np.uint8)),A+'art/flame.avif',66))
@@ -152,7 +152,7 @@ if what=='tiles':
     J=lambda n:json.load(open(S+f'exr/{n}.json'))
     def still(n,scr=None):
         j=J('st-'+n+'-port');a=load(S+f'look/st-{n}-port.png');return onto(a,screen(scr or SCR[n]),j['c'],b=.93)
-    T={'iphone':lambda:crop(still('lean','fri-am'),560,760,.5,.72,1.2),'zmanim':lambda:crop(load(S+'look/sky2-shkiah.png'),560,760,.57,1,1.25),
+    T={'iphone':lambda:crop(still('lean','fri-am'),560,760,.5,.72,1.2),'zmanim':lambda:crop(load(S+'win/port-30.png'),560,760,.5,.62,1.12),
        'tehillim':lambda:crop(load(S+'num2/1.png'),560,760,.46,.5),
        'watch':lambda:crop(wonto(np.clip(load(S+'look/watch2-port.png')**1.42*np.array([.94,.82,.66],np.float32),0,1),'now',J('watch2-port')['c']),560,760,.5,.72,1.1),
        'chanukah':lambda:crop(bakeflames(np.clip(film(bloom(compose(exr(S+'exr/menorah-port-fill.exr'),exr(S+'exr/menorah-port-glow.exr'),None,1.0))),0,1),J('menorah-port')['f']),560,760,.5,.6)}
@@ -164,3 +164,10 @@ if what=='books':
     for f in('desk','port'):
         a=load(S+f'look/free-{f}.png');a=onto(a,screen('reader'),json.load(open(S+f'exr/free-{f}.json'))['c'],b=.87,fall=.2);print('free',save(a,A+f'art/free-{f}.avif',60))
         if f=='desk':save(a,A+'art/free-desk.jpg',jpg=True)
+if what=='candle':
+    # one candle for counting with: ivory wax lit from its own flame, and the same flame as everywhere else
+    W,H=300,438;y=np.clip(film(exr(S+'exr/candle.exr')*np.array([3.0,1.95,1.02],np.float32)),0,1);h0=round(y.shape[1]*H/W);print(y.shape)
+    y=cv2.resize(y[:h0],(W,H),interpolation=cv2.INTER_AREA);l=y.max(2);top=int(150*H/438);y[:top]=0;v=np.clip((np.arange(H)-top)/(H-top),0,1)[:,None,None];y=y*(1.25-.75*v**.7)
+    y=np.clip(y,0,1);a=np.clip(l*1.6-.02,0,1);a[:top]=0;base=np.zeros((H,W,3),np.float32);f=bakeflames(base,[(.4985,(top-1)/H,.335)]);yy,xx=np.mgrid[0:H,0:W];g=np.exp(-(((xx-W/2)/62)**2+((yy-top+45)/80)**2)*1.2)[...,None]*np.array([.42,.22,.07],np.float32)
+    e=np.minimum(np.clip(np.minimum(xx,W-1-xx)/40,0,1),np.clip(yy/30,0,1))[...,None];o=1-(1-y)*(1-f)*(1-g*e*(1-a[...,None]*.6));A2=np.clip(np.maximum(a,o.max(2)),0,1);A2=np.where(A2<.01,0,A2)
+    Image.fromarray((np.dstack([np.clip(o/np.maximum(A2,.02)[...,None],0,1),A2])*255+.5).astype(np.uint8)).save(A+'art/candle.avif',quality=62)
