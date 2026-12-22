@@ -21,8 +21,9 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preload" href="assets/fonts/frank-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/assistant-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=71" />
-  <link rel="stylesheet" href="scenes.css?v=71" />
+  <link rel="stylesheet" href="styles.css?v=80" />
+  <link rel="stylesheet" href="scenes.css?v=80" />
+  <link rel="stylesheet" href="film.css?v=80" />
 </head>
 <body class="over">
 <a class="skip" href="#main">Skip to content</a>
@@ -52,21 +53,19 @@
 </header>
 
 <main id="main" tabindex="-1">
-<div class="guide-page"><section class="horizon horizon--page" id="now" data-sky="shkiah">
-  <div class="horizon__views" aria-hidden="true"><img src="assets/art/sky-night.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="night" /><img src="assets/art/sky-dawn.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="dawn" /><img src="assets/art/sky-netz.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="netz" /><img src="assets/art/sky-morning.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="morning" /><img src="assets/art/sky-day.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="day" /><img src="assets/art/sky-late.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="late" /><img src="assets/art/sky-shkiah.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="shkiah" /><img src="assets/art/sky-dusk.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="dusk" /></div>
-  <div class="wrap horizon__grid">
-    <div class="next">
-      <h1>How to read your local zmanim</h1><p class="lead">Zmanim are the times that govern davening and much else in Jewish life. They change with your location, the date and the method of calculation.</p><h2><span data-next="name">Next zman</span> <span class="next__by" data-next="by">in New York</span></h2>
-      <p class="next__at" data-next="at">Shkiah on Friday, 11 December 2026</p>
-      <p class="next__left" data-next="left" role="timer" aria-live="off">4:28 PM</p><a class="badge" href="https://apps.apple.com/app/id6791022012"><img src="assets/badge/app-store.svg" width="180" height="60" alt="Download on the App Store" /></a>
-    </div>
-    <div class="times">
-      <p class="times__title"><span data-next="title">New York, Friday 11 December 2026</span> <span class="times__tip" data-next="tip" hidden>Choose a time to see its sky</span> <button type="button" data-next="now" hidden>Back to the next zman</button></p>
-      <ol class="times__list" data-times><li data-zman="alos"><button type="button" disabled><b>5:41 AM</b><span>Alos</span><i lang="he" dir="rtl">עלות השחר</i></button></li><li data-zman="misheyakir"><button type="button" disabled><b>6:04 AM</b><span>Earliest tallis and tefillin</span><i lang="he" dir="rtl">משיכיר</i></button></li><li data-zman="sunrise"><button type="button" disabled><b>7:09 AM</b><span>Netz</span><i lang="he" dir="rtl">הנץ החמה</i></button></li><li data-zman="shemaMga"><button type="button" disabled><b>8:45 AM</b><span>Latest Shema<small>Magen Avraham</small></span><i lang="he" dir="rtl">סוף זמן ק״ש מג״א</i></button></li><li data-zman="shemaGra"><button type="button" disabled><b>9:29 AM</b><span>Latest Shema<small>Vilna Gaon (Gra)</small></span><i lang="he" dir="rtl">סוף זמן ק״ש גר״א</i></button></li><li data-zman="shacharis"><button type="button" disabled><b>10:16 AM</b><span>Latest Shacharis<small>Vilna Gaon (Gra)</small></span><i lang="he" dir="rtl">סוף זמן תפילה</i></button></li><li data-zman="chatzos"><button type="button" disabled><b>11:49 AM</b><span>Chatzos</span><i lang="he" dir="rtl">חצות</i></button></li><li data-zman="minchaGedolah"><button type="button" disabled><b>12:19 PM</b><span>Mincha Gedolah<small>Vilna Gaon (Gra)</small></span><i lang="he" dir="rtl">מנחה גדולה</i></button></li><li data-zman="minchaKetanah"><button type="button" disabled><b>2:32 PM</b><span>Mincha Ketanah<small>Vilna Gaon (Gra)</small></span><i lang="he" dir="rtl">מנחה קטנה</i></button></li><li data-zman="plag"><button type="button" disabled><b>3:30 PM</b><span>Plag HaMincha<small>Vilna Gaon (Gra)</small></span><i lang="he" dir="rtl">פלג המנחה</i></button></li><li data-zman="candleLighting"><button type="button" disabled><b>4:10 PM</b><span>Candle lighting</span><i lang="he" dir="rtl">הדלקת נרות</i></button></li><li data-zman="sunset"><button type="button" disabled><b>4:28 PM</b><span>Shkiah</span><i lang="he" dir="rtl">שקיעה</i></button></li><li data-zman="tzeis"><button type="button" disabled><b>5:13 PM</b><span>Tzeis</span><i lang="he" dir="rtl">צאת הכוכבים</i></button></li></ol>
-      <p class="horizon__note">These are Daven’s own times for New York. In the app they follow you, offline, and each one names the opinion behind it.</p>
-    </div>
+<div class="guide-page"><header class="act act--window" id="now" data-window>
+  <div class="act__say">
+    <h1>How to read your local zmanim</h1><p class="zman" data-zman hidden><span data-z="name"></span> <b data-z="at"></b> <span data-z="left"></span></p><p>Zmanim are the times that govern davening and much else in Jewish life. They change with your location, the date and the method of calculation.</p><div class="get"><a class="badge" href="https://apps.apple.com/app/id6791022012"><img src="assets/badge/app-store.svg" width="180" height="60" alt="Download on the App Store" /></a></div>
   </div>
-</section><section class="meaning"><div class="wrap">
+  <div class="act__see reel">
+    <picture><source media="(max-width: 40em), (max-aspect-ratio: 1/1)" srcset="assets/film/window-port/28.avif" width="800" height="944" /><img class="reel__still" src="assets/film/window-desk/28.avif" width="1382" height="806" alt="An arched window in a plaster wall, looking out over New York rooftops and water towers in late sun. A siddur stands on the sill." fetchpriority="high" /></picture>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+</header><section class="times" aria-labelledby="times-title"><div class="wrap">
+  <h2 id="times-title">Zmanim in New York <span data-z-date>Friday, 11 December 2026</span></h2>
+  <ol data-times><li><b>5:41 AM</b> <span>Alos</span> <i lang="he" dir="rtl">עלות השחר</i></li><li><b>6:04 AM</b> <span>Earliest tallis and tefillin</span> <i lang="he" dir="rtl">משיכיר</i></li><li><b>7:09 AM</b> <span>Netz</span> <i lang="he" dir="rtl">הנץ החמה</i></li><li><b>8:45 AM</b> <span>Latest Shema <small>Magen Avraham</small></span> <i lang="he" dir="rtl">סוף זמן ק״ש מג״א</i></li><li><b>9:29 AM</b> <span>Latest Shema <small>Vilna Gaon (Gra)</small></span> <i lang="he" dir="rtl">סוף זמן ק״ש גר״א</i></li><li><b>10:16 AM</b> <span>Latest Shacharis <small>Vilna Gaon (Gra)</small></span> <i lang="he" dir="rtl">סוף זמן תפילה</i></li><li><b>11:49 AM</b> <span>Chatzos</span> <i lang="he" dir="rtl">חצות</i></li><li><b>12:19 PM</b> <span>Mincha Gedolah <small>Vilna Gaon (Gra)</small></span> <i lang="he" dir="rtl">מנחה גדולה</i></li><li><b>2:32 PM</b> <span>Mincha Ketanah <small>Vilna Gaon (Gra)</small></span> <i lang="he" dir="rtl">מנחה קטנה</i></li><li><b>3:30 PM</b> <span>Plag HaMincha <small>Vilna Gaon (Gra)</small></span> <i lang="he" dir="rtl">פלג המנחה</i></li><li><b>4:10 PM</b> <span>Candle lighting</span> <i lang="he" dir="rtl">הדלקת נרות</i></li><li><b>4:28 PM</b> <span>Shkiah</span> <i lang="he" dir="rtl">שקיעה</i></li><li><b>5:13 PM</b> <span>Tzeis</span> <i lang="he" dir="rtl">צאת הכוכבים</i></li></ol>
+  <p>These are Daven’s own times. In the app they follow you, offline, and each one names the opinion behind it.</p>
+</div></section><section class="meaning"><div class="wrap">
 <h2 class="big">What the names mean</h2>
 <dl class="names names--he">
 <div><dt>Latest Shema <span lang="he" dir="rtl">סוף זמן קריאת שמע</span></dt><dd>The morning deadline for saying Shema. Check whether the time shown follows the Gra or a Magen Avraham calculation.</dd></div>
@@ -76,7 +75,7 @@
 </dl>
 <div class="why"><h2>Why two calendars show different times</h2>
 <p>First check the location, date and time zone. Then check the method. The Gra counts the hours of the day from sunrise to sunset, for example, while Magen Avraham calculations use a longer day. <a href="https://hebcal.github.io/api/core/classes/Zmanim.html">Hebcal explains the calculation definitions</a>. Follow the times and customs of your community.</p></div>
-</div></section><section class="scene scene--right"><div class="shot scene__shot" style="--rd:1.77778;--rp:0.84746;--px:0;--py:0.5"><div class="shot__in"><picture class="shot__art"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/lie2-port.avif" type="image/avif" width="1000" height="1180" /><source srcset="assets/art/lie2-desk.avif" type="image/avif" /><img src="assets/art/lie2-desk.jpg" width="1920" height="1080" alt="Daven’s Zmanim screen for New York on Friday, 1 Teves: a list of the day’s times, each naming the opinion behind it." loading="lazy" decoding="async" /></picture><div class="glass" data-glass data-desk="0.05492 0.21373 0.29955 0.05702 0.66599 0.76390 0.37472 1.03156" data-port="0.22829 0.24776 0.53067 0.18284 0.83555 0.63307 0.47039 0.73389" aria-hidden="true"><img data-src="assets/screens/zlist.avif" width="408" height="880" alt="" /></div></div></div><div class="wrap scene__say">
+</div></section><section class="scene scene--right"><div class="shot scene__shot" style="--rd:1.77778;--rp:0.84746;--px:0;--py:0.5"><div class="shot__in"><picture class="shot__art"><source media="(max-width: 53.75em), (max-aspect-ratio: 1/1)" srcset="assets/art/lie2-port.avif" type="image/avif" width="1000" height="1180" /><source srcset="assets/art/lie2-desk.avif" type="image/avif" /><img src="assets/art/lie2-desk.jpg" width="1920" height="1080" alt="Daven’s Zmanim screen for New York on Friday, 1 Teves: a list of the day’s times, each naming the opinion behind it." loading="lazy" decoding="async" /></picture><div class="glass" data-glass data-desk="0.05492 0.21373 0.29955 0.05702 0.66599 0.76390 0.37472 1.03156" data-port="0.22829 0.24776 0.53067 0.18284 0.83555 0.63307 0.47039 0.73389" aria-hidden="true"><img data-src="assets/screens/zlist.avif" width="408" height="880" alt="" /></div></div></div><div class="wrap scene__say">
 <h2 class="big">Find your zmanim in Daven</h2>
 <ol class="do">
 <li>Open Daven on iPhone and set your location, or choose a city.</li>
@@ -98,7 +97,8 @@
   </div>
 </footer>
 
-<script src="scenes.js?v=71" defer></script>
-<script src="site.js?v=71" defer></script>
+<script src="scenes.js?v=80" defer></script>
+<script src="film.js?v=80" defer></script>
+<script src="site.js?v=80" defer></script>
 </body>
 </html>
