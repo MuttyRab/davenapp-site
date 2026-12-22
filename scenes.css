@@ -59,7 +59,7 @@
 /* One picture, one thing to say */
 .scene { --focus: var(--glow); margin-top: calc(var(--gap) * -0.3); }
 .scene__shot { height: clamp(600px, 55vw, 1040px); }
-.scene::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.8) 8%, rgb(13 10 6 / 0.55) 34%, transparent 56%), linear-gradient(180deg, var(--night), transparent 17%), linear-gradient(0deg, var(--night), transparent 17%); }
+.scene::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.93) 12%, rgb(13 10 6 / 0.76) 32%, transparent 52%), linear-gradient(180deg, var(--night), transparent 17%), linear-gradient(0deg, var(--night), transparent 17%); }
 .scene--right::after { background: linear-gradient(-90deg, rgb(13 10 6 / 0.8) 8%, rgb(13 10 6 / 0.55) 34%, transparent 56%), linear-gradient(180deg, var(--night), transparent 17%), linear-gradient(0deg, var(--night), transparent 17%); }
 .scene--right .scene__say { align-items: flex-end; }
 .scene--right .scene__say > * { width: min(34vw, 41rem); }
@@ -144,7 +144,8 @@
 /* One Friday, in one picture. The box keeps the renders' proportions, and the live screen is laid on its glass. */
 .friday { position: relative; color: var(--ivory); --focus: var(--ivory); background: var(--night); }
 .stage { position: relative; --H: clamp(480px, calc(100svh - 104px), 900px); overflow: hidden; overflow: clip; container-type: inline-size; touch-action: pan-y pinch-zoom; }
-.set { position: absolute; --w: max(100cqw, calc(var(--H) * 1.77778)); width: var(--w); aspect-ratio: 16 / 9; left: 0; bottom: calc((var(--H) - var(--w) * 0.5625) * 0.28); }
+.set { position: absolute; --w: max(100cqw, calc(var(--H) * 1.77778)); width: var(--w); aspect-ratio: 16 / 9; left: 0; bottom: calc((var(--H) - var(--w) * 0.5625) * 0.92); }
+@media (min-width: 861px) and (min-aspect-ratio: 1/1) { .stage .hero { z-index: 2; } .stage::before { z-index: 1; content: ""; position: absolute; inset: 0 0 auto; height: 170px; pointer-events: none; background: linear-gradient(rgb(13 10 6 / 0.86), rgb(13 10 6 / 0.5) 45%, transparent); } }
 .set__still, .set__still img, .set__film { position: absolute; inset: 0; width: 100%; height: 100%; }
 .set__film { opacity: 0; transition: opacity 0.9s; }
 .set__film.is-on { opacity: 1; transition-duration: 0.12s; }
@@ -191,20 +192,22 @@
 
 /* The shutters open once, on arrival. */
 @media (prefers-reduced-motion: no-preference) {
-  .stage::after { z-index: 2; content: ""; position: absolute; inset: 0; background: #0b0805; pointer-events: none; animation: open 1.5s 0.1s cubic-bezier(0.3, 0, 0.2, 1) both; }
+  .stage::after { z-index: 3; content: ""; position: absolute; inset: 0; background: #0b0805; pointer-events: none; animation: open 1.5s 0.1s cubic-bezier(0.3, 0, 0.2, 1) both; }
   @keyframes open { from { opacity: 0.86; } to { opacity: 0; visibility: hidden; } }
 }
 
 /* Turn to any day: the same room, on six mornings */
 .turn { position: relative; color: var(--ivory); --focus: var(--glow); overflow: hidden; overflow: clip; background: var(--night); }
 .turn__shot { height: clamp(640px, 58vw, 1100px); }
+@media (min-width: 861px) and (max-width: 1240px) and (min-aspect-ratio: 1/1) { .turn__shot { height: 56.25vw; } }
+@media (min-width: 861px) and (max-width: 1240px) and (min-aspect-ratio: 1/1) { .set { left: calc((100cqw - var(--w)) * 0.3); } }
 .room { opacity: 1; transition: opacity 0.9s; }
 .room[hidden] { display: none; }
 .room.is-out { opacity: 0; }
 .turn__shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, var(--night), rgb(15 12 8 / 0.72) 12%, transparent 32%), linear-gradient(0deg, var(--night) 1%, transparent 22%), linear-gradient(-90deg, rgb(15 12 8 / 0.8) 8%, rgb(15 12 8 / 0.5) 18%, transparent 27%); }
 .turn__say { position: absolute; inset: 0 0 auto; margin-inline: auto; height: clamp(640px, 58vw, 1100px); pointer-events: none; }
 .turn .big { max-width: none; padding-top: clamp(38px, 4vw, 84px); font-size: clamp(2.3rem, 4.3vw, 5rem); }
-.turn__adds { position: absolute; left: max(77.6%, calc(100% - var(--m) - 23rem)); right: var(--m); top: 24%; transition: opacity 0.25s; }
+.turn__adds { position: absolute; left: calc(50% + 28vw); right: calc(50% - 45vw); top: 24%; transition: opacity 0.25s; }
 .is-turning .turn__adds { opacity: 0; }
 .leafing__page { position: absolute; left: 0; top: 0; width: 402px; height: 874px; transform-origin: 0 0; }
 .leafing__page img { transform-origin: 405px 50%; -webkit-backface-visibility: hidden; backface-visibility: hidden; left: -3px; top: -3px; }
@@ -225,6 +228,7 @@
 .turn__adds li { padding-block: 7px 9px; border-top: 1px solid var(--rule); }
 .turn__adds li b { display: block; font: 500 clamp(1.4rem, 1.75vw, 1.95rem)/1.3 var(--serif); }
 .turn__adds li span { display: block; line-height: 1.3; color: #e2d7c2; }
+@media (min-width: 861px) and (max-width: 1240px) and (min-aspect-ratio: 1/1) { .turn__adds { top: 17%; } .turn__adds ul { margin-top: 10px; } .turn__adds li { padding-block: 4px 6px; } .turn__adds li b { font-size: 1.2rem; } }
 .turn__note { margin-top: 6px; color: var(--ivory); line-height: 1.4; }
 .turn__fine { margin-top: 12px; color: var(--ivory-2); font-size: 1rem; }
 
@@ -428,6 +432,7 @@
 .scan { display: flex; align-items: center; gap: 18px; color: #eadfca; line-height: 1.4; }
 .scan img { width: 108px; height: 108px; border-radius: 10px; }
 
+@media (min-width: 861px) { .scene--right .scene__say > *, [dir="rtl"] .cover__say .lead { max-width: min(29.5vw, 36rem); } }
 @media (max-width: 1100px) {
   .turn__days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .today { grid-template-columns: minmax(0, 1fr); row-gap: 34px; }
