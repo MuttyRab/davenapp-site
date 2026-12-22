@@ -8,114 +8,74 @@
   <link rel="canonical" href="https://davenapp.com/share.html" />
   <meta name="apple-itunes-app" content="app-id=6791022012" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Daven" />
   <meta property="og:url" content="https://davenapp.com/share.html" />
   <meta property="og:title" content="Share Daven — A Free Siddur for iPhone" />
   <meta property="og:description" content="Share Daven with a friend or your community: free daily prayers, all 150 Tehillim, four nusachim and offline use." />
-  <meta property="og:image" content="https://davenapp.com/assets/icon-512.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://davenapp.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#fbf8f1" />
   <link rel="icon" href="assets/icon-64.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
-  <link rel="stylesheet" href="assets/share-video.css?v=1" />
+  <link rel="preload" href="assets/fonts/frank-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/assistant-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=57" />
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap nav__inner">
-    <a class="nav__brand" href="/"><img class="nav__mark" src="assets/icon-64.png" alt="" width="30" height="30" />Daven</a>
-      <button class="nav__menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-sheet">
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
+    <a class="nav__brand" href="/"><img src="assets/icon-64.png" alt="" width="34" height="34" />Daven</a>
     <nav class="nav__links" aria-label="Site">
-      <a href="/#features">Features</a>
-      <a href="faq.html">FAQ</a>
-      <a href="contact.html">Contact</a>
-      <a class="nav__cta" href="https://apps.apple.com/app/id6791022012">Get the app</a>
+        <a href="/#features">Features</a>
+        <a href="/#guides">Guides</a>
+        <a href="/#premium">Premium</a>
+        <a href="faq.html">FAQ</a>
+        <a href="support.html">Support</a>
+        <a class="nav__cta" href="https://apps.apple.com/app/id6791022012">Get the app</a>
     </nav>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet">Menu</button>
   </div>
-    <nav class="nav__sheet" id="nav-sheet" hidden aria-label="Menu">
-      <a href="/#features">Features</a>
-      <a href="/#premium">Premium</a>
-      <a href="faq.html">FAQ</a>
-      <a href="support.html">Support</a>
-      <a href="contact.html">Contact</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="https://apps.apple.com/app/id6791022012">Get the app</a>
-    </nav>
+  <nav class="nav__sheet" id="nav-sheet" hidden aria-label="Menu">
+        <a href="/#features">Features</a>
+        <a href="/#guides">Guides</a>
+        <a href="/#premium">Premium</a>
+        <a href="faq.html">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://apps.apple.com/app/id6791022012">Get the app</a>
+  </nav>
 </header>
 
-<main class="section share-page">
-  <div class="wrap wrap--narrow">
-    <div class="section__head">
-      <p class="mark mark--center" lang="he" dir="rtl">תְּפִלָּה</p>
-      <h1>A siddur to pass along.</h1>
-      <p>Someone you know could use a quieter place to daven. Send them Daven: the daily siddur and all 150 Tehillim are free.</p>
-    </div>
-    <section class="share-card share-download" aria-labelledby="share-download-title">
-      <div class="share-download__details">
-        <img class="share-icon" src="assets/icon-512.png" width="72" height="72" alt="" />
-        <h2 id="share-download-title">Four nusachim. Ready offline.</h2>
-        <p>Ashkenaz, Sefard, Edot Mizrach and Chabad. A daily service that follows the Jewish calendar, with local zmanim. No account needed to start.</p>
-        <a class="btn btn--gold" href="https://apps.apple.com/app/id6791022012">Get Daven free for iPhone</a>
-        <p class="cta-note">Optional Premium features and in-app purchases.</p>
-      </div>
-      <figure class="share-download__scan" id="scan">
-        <img src="assets/daven-app-store-qr.png" width="164" height="164" alt="QR code for Daven on the App Store" />
-        <figcaption>Scan with your iPhone camera</figcaption>
-        <a href="assets/daven-app-store-qr.png" download="Daven-App-Store-QR.png">Download QR code</a>
-      </figure>
-    </section>
-    <div class="share-actions">
-      <h2>Make someone’s next tefillah easier</h2>
-      <p>Send a personal message, or share in a community that welcomes app recommendations.</p>
-      <label for="share-message">A message you can copy</label>
-      <textarea id="share-message" readonly rows="5">Daven is a free offline siddur for iPhone: four nusachim, daily prayers, all 150 Tehillim and local zmanim. No account needed. https://davenapp.com/?utm_source=friend&amp;utm_medium=share&amp;utm_campaign=free_siddur</textarea>
-      <div class="cta-row">
-        <button class="btn btn--gold" type="button" data-share hidden>Share Daven</button>
-        <button class="btn btn--ghost" type="button" data-copy-share hidden>Copy message</button>
-        <a class="btn btn--ghost" href="https://wa.me/?text=Daven%20is%20a%20free%20offline%20siddur%20for%20iPhone%20with%20four%20nusachim%2C%20all%20150%20Tehillim%2C%20and%20local%20zmanim.%20No%20account%20needed.%0Ahttps%3A%2F%2Fdavenapp.com%2F%3Futm_source%3Dwhatsapp%26utm_medium%3Dshare%26utm_campaign%3Dfree_siddur">Share on WhatsApp</a>
-      </div>
-      <p id="share-status" role="status" aria-live="polite"></p>
-      <noscript><p>Select and copy the message above to share it.</p></noscript>
-    </div>
-    <section class="share-video" aria-labelledby="share-video-title">
-      <h2 id="share-video-title">A short introduction to share</h2>
-      <p>Prefer a video? Download this 19-second introduction to send to a friend or a community that welcomes app recommendations.</p>
-      <video controls playsinline preload="none" width="1080" height="1920" poster="assets/daven-introduction-poster.jpg" aria-label="Daven introduction, 19 seconds" aria-describedby="video-transcript">
-        <source src="assets/daven-introduction.mp4" type="video/mp4" />
-        <a href="assets/daven-introduction.mp4">Download the Daven introduction video.</a>
-      </video>
-      <div class="cta-row">
-        <a class="btn btn--gold" href="assets/daven-introduction.mp4" download="Daven-introduction.mp4">Download video (MP4)</a>
-      </div>
-      <details>
-        <summary>Read the video text</summary>
-        <p id="video-transcript">A quieter place to daven. The daily siddur, free on iPhone. Four nusachim, ready offline: Ashkenaz, Sefard, Edot Mizrach and Chabad. No account needed to start. Daven: a free siddur for iPhone. Daily prayers. All 150 Tehillim. Download on the App Store at davenapp.com. Optional in-app purchases.</p>
-      </details>
-    </section>
-    <p class="share-guide">New to Daven? <a href="siddur-for-iphone.html">See what’s free and how to get started.</a></p>
-  </div>
+<main id="main" tabindex="-1">
+<header class="head"><div class="wrap"><h1>A siddur to pass along</h1><p class="lead">Know someone who’d use it? The daily siddur and all 150 Tehillim are free, and there’s no account to set up.</p></div></header><div class="wrap sheet share-page"><div class="copy">
+<h2><label for="share-message">Send a message</label></h2>
+<textarea class="share-text" id="share-message" readonly rows="5">Daven is a free offline siddur for iPhone: four nusachim, daily prayers, all 150 Tehillim and local zmanim. No account needed. https://davenapp.com/?utm_source=friend&amp;utm_medium=share&amp;utm_campaign=free_siddur</textarea>
+<div class="actions"><button class="btn" type="button" data-share hidden>Share Daven</button><button class="btn" type="button" data-copy-share hidden>Copy message</button><a class="btn btn--quiet" href="https://wa.me/?text=Daven%20is%20a%20free%20offline%20siddur%20for%20iPhone%20with%20four%20nusachim%2C%20all%20150%20Tehillim%2C%20and%20local%20zmanim.%20No%20account%20needed.%0Ahttps%3A%2F%2Fdavenapp.com%2F%3Futm_source%3Dwhatsapp%26utm_medium%3Dshare%26utm_campaign%3Dfree_siddur">Share on WhatsApp</a></div>
+<p id="share-status" role="status" aria-live="polite"></p>
+<noscript><p>Select and copy the message above to share it.</p></noscript>
+<h2 id="share-video-title">Or send a short video</h2>
+<p>A 19-second introduction, for a friend or a community that welcomes app recommendations.</p>
+<details class="film"><summary>Watch the introduction</summary><video controls playsinline preload="none" width="1080" height="1920" poster="assets/daven-introduction-poster.jpg" aria-label="Daven introduction, 19 seconds" aria-describedby="video-transcript"><source src="assets/daven-introduction.mp4" type="video/mp4" /><a href="assets/daven-introduction.mp4">Download the Daven introduction video.</a></video>
+<p id="video-transcript">A quieter place to daven. The daily siddur, free on iPhone. Four nusachim, ready offline: Ashkenaz, Sefard, Edot Mizrach and Chabad. No account needed to start. Daven: a free siddur for iPhone. Daily prayers. All 150 Tehillim. Download on the App Store at davenapp.com. Optional in-app purchases.</p></details>
+<div class="actions"><a class="btn btn--quiet" href="assets/daven-introduction.mp4" download="Daven-introduction.mp4">Download video (MP4)</a></div>
+</div>
+<aside class="side" id="scan"><div class="qr"><img src="assets/daven-app-store-qr.png" width="820" height="820" alt="QR code for Daven on the App Store" /></div><p class="cap">Scan with an iPhone camera to open Daven on the App Store.</p><div class="actions"><a class="btn" href="https://apps.apple.com/app/id6791022012">Get Daven free</a><a href="assets/daven-app-store-qr.png" download="Daven-App-Store-QR.png">Download QR code</a></div><p class="cap">Premium is optional. <a href="siddur-for-iphone.html">What’s free and how to start</a></p></aside></div>
 </main>
 
 <footer class="footer">
-  <div class="wrap footer__inner">
-    <div class="footer__brand">Daven<span>A complete, day-aware siddur for iPhone. Free to daven, forever.</span></div>
-    <nav aria-label="Footer">
-      <a href="share.html">Share Daven</a>
-      <a href="faq.html">FAQ</a>
-      <a href="support.html">Support</a>
-      <a href="contact.html">Contact</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-    </nav>
-    <p class="footer__legal">© <span data-year>2026</span> Daven · davenapp.com</p>
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__brand">Daven</p>
+      <nav aria-label="Footer"><a href="share.html">Share Daven</a> <a href="faq.html">FAQ</a> <a href="support.html">Support</a> <a href="contact.html">Contact</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="siddur-he.html"><span lang="he" dir="rtl">עברית</span></a></nav>
+    </div>
+    <p class="footer__legal">© <span data-year>2026</span> Daven. Calendar and zmanim calculations vary by method and community custom. Follow your own halachic authority.</p>
+    <p class="footer__legal footer__marks">Apple, iPhone, Apple Watch and the App Store are trademarks of Apple Inc.</p>
   </div>
 </footer>
 
-<script src="site.js?v=8" defer></script>
+<script src="site.js?v=57" defer></script>
 </body>
 </html>

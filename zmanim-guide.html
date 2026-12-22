@@ -12,78 +12,76 @@
   <meta property="og:url" content="https://davenapp.com/zmanim-guide.html" />
   <meta property="og:title" content="Local Zmanim and Jewish Prayer Times for iPhone — Daven" />
   <meta property="og:description" content="Learn what latest Shema, chatzot, Mincha Gedolah and nightfall mean, why times vary, and how to find local zmanim offline on iPhone with Daven." />
-  <meta property="og:image" content="https://davenapp.com/assets/shot-zmanim.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://davenapp.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#fbf8f1" />
   <link rel="icon" href="assets/icon-64.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&amp;family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="preload" href="assets/fonts/frank-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/assistant-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=57" />
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="reading-nav">
-    <div class="wrap reading-nav__inner">
-      <a class="nav__brand" href="/"><img class="nav__mark" src="assets/icon-64.png" alt="" width="34" height="34" />Daven</a>
-      <nav aria-label="Site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__brand" href="/"><img src="assets/icon-64.png" alt="" width="34" height="34" />Daven</a>
+    <nav class="nav__links" aria-label="Site">
+        <a href="/#features">Features</a>
         <a href="/#guides">Guides</a>
+        <a href="/#premium">Premium</a>
         <a href="faq.html">FAQ</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="section guide-page reading-page" id="main" tabindex="-1">
-    <article class="wrap wrap--narrow">
-      <header class="reading-head">
-        <h1>How to read your local zmanim</h1>
-        <p>Zmanim are the times used for Jewish prayer and observance. They change with your location, the date, and the calculation method.</p>
-      </header>
-
-      <div class="guide-copy">
-        <h2>What the names mean</h2>
-        <dl class="zmanim-list">
-          <div><dt>Latest Shema</dt><dd>The morning deadline for saying Shema. Check whether the time shown follows the Gra or a Magen Avraham calculation.</dd></div>
-          <div><dt>Chatzot</dt><dd>Halachic midday, which can differ from noon on the clock.</dd></div>
-          <div><dt>Mincha Gedolah</dt><dd>The earliest standard time for Mincha. It falls after chatzot.</dd></div>
-          <div><dt>Shkiah and tzeit</dt><dd>Sunset and nightfall. A calendar can show several nightfall times, each based on a different definition.</dd></div>
-        </dl>
-        <h2>Why two calendars show different times</h2>
-        <p>First check the location, date, and time zone. Then check the calculation method. For example, the Gra method counts daytime hours from sunrise to sunset, while Magen Avraham calculations use a longer day. <a href="https://hebcal.github.io/api/core/classes/Zmanim.html">Hebcal explains the calculation definitions</a>. Follow the times and customs used by your community.</p>
-        <h2>Find your zmanim in Daven</h2>
-        <ol>
-          <li>Open Daven on iPhone and set your location or choose a city.</li>
-          <li>Open Zmanim to see the day’s times and the displayed calculation methods.</li>
-          <li>If you travel, check that the displayed location matches where you are.</li>
-        </ol>
-        <p>Core zmanim work offline. Optional Premium shows six opinions side by side.</p>
-        <div class="cta-row">
-          <a class="btn btn--gold" href="https://apps.apple.com/app/id6791022012">Get Daven free for iPhone</a>
-          <a class="btn btn--ghost" href="https://wa.me/?text=A%20quick%20guide%20to%20Jewish%20prayer%20times%3A%20latest%20Shema%2C%20chatzot%2C%20Mincha%20Gedolah%2C%20sunset%20and%20nightfall.%0Ahttps%3A%2F%2Fdavenapp.com%2Fzmanim-guide.html">Share on WhatsApp</a>
-        </div>
-      </div>
-
-      <nav class="reading-related" aria-label="More Daven guides">
-        <h2>More Daven guides</h2>
-        <ul class="guide-links">
-          <li><a href="siddur-for-iphone.html">Getting started on iPhone</a></li>
-          <li><a href="siddur-for-apple-watch.html">Siddur for Apple Watch</a></li>
-          <li><a href="chanukah-davening.html">Chanukah davening</a></li>
-        </ul>
-      </nav>
-    </article>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <div class="footer__brand">Daven<span>A free daily siddur for iPhone.</span></div>
-      <nav aria-label="Footer">
         <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-      </nav>
+        <a class="nav__cta" href="https://apps.apple.com/app/id6791022012">Get the app</a>
+    </nav>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet">Menu</button>
+  </div>
+  <nav class="nav__sheet" id="nav-sheet" hidden aria-label="Menu">
+        <a href="/#features">Features</a>
+        <a href="/#guides">Guides</a>
+        <a href="/#premium">Premium</a>
+        <a href="faq.html">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://apps.apple.com/app/id6791022012">Get the app</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="guide-page"><header class="head"><div class="wrap"><h1>How to read your local zmanim</h1><p class="lead">Zmanim are the times that govern davening and much else in Jewish life. They change with your location, the date and the method of calculation.</p></div></header><figure class="day-arc"><div class="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="sky__path" d="M5.00 94.25 L5.78 94.06 L6.56 93.81 L7.34 93.49 L8.12 93.08 L8.90 92.56 L9.68 91.92 L10.46 91.11 L11.24 90.11 L12.02 88.90 L12.80 87.45 L13.58 85.77 L14.36 83.86 L15.14 81.76 L15.92 79.52 L16.71 77.24 L17.49 74.94 L18.27 72.66 L19.05 70.37 L19.83 68.10 L20.61 65.84 L21.39 63.59 L22.17 61.36 L22.95 59.14 L23.73 56.95 L24.51 54.78 L25.29 52.64 L26.07 50.53 L26.85 48.45 L27.63 46.40 L28.41 44.39 L29.19 42.41 L29.97 40.48 L30.75 38.59 L31.53 36.74 L32.31 34.94 L33.09 33.19 L33.87 31.50 L34.65 29.85 L35.43 28.26 L36.21 26.72 L36.99 25.25 L37.77 23.83 L38.55 22.47 L39.34 21.18 L40.12 19.96 L40.90 18.79 L41.68 17.70 L42.46 16.68 L43.24 15.72 L44.02 14.83 L44.80 14.02 L45.58 13.28 L46.36 12.61 L47.14 12.02 L47.92 11.50 L48.70 11.06 L49.48 10.70 L50.26 10.41 L51.04 10.20 L51.82 10.06 L52.60 10.00 L53.38 10.02 L54.16 10.12 L54.94 10.29 L55.72 10.54 L56.50 10.87 L57.28 11.27 L58.06 11.75 L58.84 12.31 L59.62 12.94 L60.40 13.64 L61.18 14.42 L61.97 15.27 L62.75 16.19 L63.53 17.18 L64.31 18.24 L65.09 19.37 L65.87 20.56 L66.65 21.82 L67.43 23.14 L68.21 24.53 L68.99 25.98 L69.77 27.48 L70.55 29.05 L71.33 30.67 L72.11 32.34 L72.89 34.06 L73.67 35.84 L74.45 37.66 L75.23 39.53 L76.01 41.44 L76.79 43.40 L77.57 45.39 L78.35 47.42 L79.13 49.48 L79.91 51.58 L80.69 53.71 L81.47 55.86 L82.25 58.04 L83.03 60.25 L83.82 62.47 L84.60 64.71 L85.38 66.97 L86.16 69.23 L86.94 71.51 L87.72 73.80 L88.50 76.09 L89.28 78.38 L90.06 80.65 L90.84 82.83 L91.62 84.84 L92.40 86.64 L93.18 88.20 L93.96 89.53 L94.74 90.63 L95.00 90.95"/></svg><i class=down style="--l:5.00%;--t:94.25%"></i><i style="--l:16.45%;--t:78.00%"></i><i style="--l:34.65%;--t:29.85%"></i><i style="--l:52.86%;--t:10.00%"></i><i style="--l:56.76%;--t:11.00%"></i><i style="--l:81.60%;--t:56.23%"></i><i style="--l:89.15%;--t:78.00%"></i><i class=down style="--l:95.00%;--t:90.95%"></i>
+<span class="sky__label sky__label--b" style="--l:5.00%;--t:94.25%">Alos<b>5:41 AM</b></span><span class="sky__label sky__label--n" style="--l:16.45%;--t:78.00%">Netz<b>7:09 AM</b></span><span class="sky__label sky__label--l" style="--l:34.65%;--t:29.85%">Latest Shema (Gra)<b>9:29 AM</b></span><span class="sky__label sky__label--t" style="--l:52.86%;--t:10.00%">Chatzos<b>11:49 AM</b></span><span class="sky__label sky__label--r" style="--l:56.76%;--t:11.00%">Mincha Gedolah<b>12:19 PM</b></span><span class="sky__label sky__label--r" style="--l:81.60%;--t:56.23%">Plag HaMincha<b>3:30 PM</b></span><span class="sky__label sky__label--s" style="--l:89.15%;--t:78.00%">Shkiah<b>4:28 PM</b></span><span class="sky__label sky__label--b" style="--l:95.00%;--t:90.95%">Tzeis<b>5:13 PM</b></span></div>
+<div class="under"><dl class="wrap stations stations--all"><div><dt>Alos</dt><dd>5:41 AM</dd></div><div><dt>Netz</dt><dd>7:09 AM</dd></div><div><dt>Latest Shema (Gra)</dt><dd>9:29 AM</dd></div><div><dt>Chatzos</dt><dd>11:49 AM</dd></div><div><dt>Mincha Gedolah</dt><dd>12:19 PM</dd></div><div><dt>Plag HaMincha</dt><dd>3:30 PM</dd></div><div><dt>Shkiah</dt><dd>4:28 PM</dd></div><div><dt>Tzeis</dt><dd>5:13 PM</dd></div></dl><figcaption class="wrap">The times differ by place and by season. These are for New York on Friday, 11 December 2026.</figcaption></div></figure><div class="wrap sheet"><div class="copy"><h2>What the names mean</h2>
+<dl class="names">
+<div><dt>Latest Shema</dt><dd>The morning deadline for saying Shema. Check whether the time shown follows the Gra or a Magen Avraham calculation.</dd></div>
+<div><dt>Chatzos</dt><dd>Halachic midday, which can differ from noon on the clock.</dd></div>
+<div><dt>Mincha Gedolah</dt><dd>The earliest standard time for Mincha. It falls after chatzos.</dd></div>
+<div><dt>Shkiah and tzeis</dt><dd>Sunset and nightfall. A calendar can show several nightfall times, each based on a different definition.</dd></div>
+</dl>
+<h2>Why two calendars show different times</h2>
+<p>First check the location, date and time zone. Then check the method. The Gra counts the hours of the day from sunrise to sunset, for example, while Magen Avraham calculations use a longer day. <a href="https://hebcal.github.io/api/core/classes/Zmanim.html">Hebcal explains the calculation definitions</a>. Follow the times and customs of your community.</p>
+<h2>Find your zmanim in Daven</h2>
+<ol>
+<li>Open Daven on iPhone and set your location, or choose a city.</li>
+<li>Open Zmanim to see the day’s times and the method behind each one.</li>
+<li>When you travel, check that the location shown is where you are.</li>
+</ol>
+<p>Core zmanim work offline. Premium shows six opinions side by side.</p>
+</div><figure class="side"><div class="screen"><picture><source type="image/avif" srcset="assets/app/zmanim-full-804.avif 804w, assets/app/zmanim-full-1206.avif 1206w" sizes="(max-width: 860px) 90vw, 32vw" /><img src="assets/app/zmanim-full-804.webp" srcset="assets/app/zmanim-full-804.webp 804w, assets/app/zmanim-full-1206.webp 1206w" sizes="(max-width: 860px) 90vw, 32vw" width="402" height="836" alt="Daven’s Zmanim screen for New York on Friday, 1 Teves, with the sun’s path, the four main times of the day and a list of zmanim naming the opinion behind each." loading="lazy" decoding="async" /></picture></div><figcaption>Daven on Friday, 1&nbsp;Teves&nbsp;5787, in New York.</figcaption></figure><div class="actions"><a class="btn" href="https://apps.apple.com/app/id6791022012">Get Daven free for iPhone</a><a class="btn btn--quiet" href="https://wa.me/?text=A%20quick%20guide%20to%20Jewish%20prayer%20times%3A%20latest%20Shema%2C%20chatzos%2C%20Mincha%20Gedolah%2C%20sunset%20and%20nightfall.%0Ahttps%3A%2F%2Fdavenapp.com%2Fzmanim-guide.html">Share on WhatsApp</a></div></div><nav class="related" aria-labelledby="more-guides"><div class="wrap related__grid"><h2 id="more-guides">More guides</h2><ul class="guides"><li><a href="siddur-for-iphone.html">Getting started on iPhone</a></li><li><a href="siddur-for-apple-watch.html">Siddur for Apple Watch</a></li><li><a href="daily-tehillim.html">Daily Tehillim by Hebrew date</a></li><li><a href="chanukah-davening.html">Chanukah dates and davening</a></li></ul></div></nav></div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__brand">Daven</p>
+      <nav aria-label="Footer"><a href="share.html">Share Daven</a> <a href="faq.html">FAQ</a> <a href="support.html">Support</a> <a href="contact.html">Contact</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="siddur-he.html"><span lang="he" dir="rtl">עברית</span></a></nav>
     </div>
-  </footer>
-  <script src="site.js?v=9" defer></script>
+    <p class="footer__legal">© <span data-year>2026</span> Daven. Calendar and zmanim calculations vary by method and community custom. Follow your own halachic authority.</p>
+    <p class="footer__legal footer__marks">Apple, iPhone, Apple Watch and the App Store are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+
+<script src="site.js?v=57" defer></script>
 </body>
 </html>
