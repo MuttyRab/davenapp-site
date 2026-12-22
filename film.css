@@ -51,10 +51,11 @@
 
 /* Days. The next room arrives behind the edge of a moving shadow, never through the last one. */
 .act--days .act__see { left: 31%; container-type: size; mask-image: linear-gradient(90deg, transparent, #000 13%); }
-.act--days .room .shot__in { --w: max(133cqw, 142cqh); left: calc(var(--w) * -0.085); top: auto; bottom: 0; mask-image: linear-gradient(transparent, #000 26%); }
+.act--days .room .shot__in { --w: max(133cqw, 142cqh); left: calc(var(--w) * -0.05); top: auto; bottom: 0; mask-image: linear-gradient(transparent, #000 26%); }
 .act--days .room[data-room="chan"] .shot__in { --w: max(117cqw, 128cqh); left: 7cqw; mask-image: linear-gradient(transparent, #000 26%), linear-gradient(90deg, transparent, #000 5%); mask-composite: intersect; }
 .act--days .act__see::after { background: linear-gradient(0deg, var(--night), transparent 14%); }
 .act--days .act__say { width: min(33vw, 38rem); }
+.act--days .takes p { max-width: 27vw; }
 @property --cut { syntax: "<percentage>"; inherits: true; initial-value: 130%; }
 .act__see .room { position: absolute; inset: 0; width: auto; height: auto; visibility: hidden; }
 .act__see .room.is-on { visibility: visible; }
@@ -91,6 +92,7 @@
 .reel canvas.is-on { opacity: 1; }
 .act--window { background: var(--night); color: var(--ivory); --focus: var(--glow); }
 .act--window .act__say { margin-inline-start: auto; margin-inline-end: var(--edge); width: calc((100% - 2 * var(--edge)) * 0.465); }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--window .act__see { top: 50%; bottom: auto; height: min(100%, 60vw); transform: translateY(-50%); } }
 .act--window .act__see::after { background: linear-gradient(var(--night), transparent 9%, transparent 95%, var(--night)); }
 .act--window .reel > *, .act--window .reel__still { object-position: 0 100%; }
 .zman { padding-top: 4px; }
@@ -164,7 +166,7 @@
   .act--open .act__say, header.act .act__say { padding-top: max(84px, 5.6rem); }
   .act--open .act__see { flex: 1 1 auto; aspect-ratio: auto; min-height: max(360px, 92vw); max-height: none; margin-top: 0; }
   .act--open .act__foot { margin-bottom: 14px; }
-  .act--days .act__say { width: auto; }
+  .act--days .act__say { width: auto; } .act--days .takes p { max-width: none; }
   .act--days .act__see { left: auto; mask-image: none; container-type: normal; }
   .act--days .act__see::after { background: linear-gradient(var(--night), transparent 12%, transparent 90%, var(--night)); }
   .act--days .room .shot__in, .act--days .room[data-room="chan"] .shot__in { --w: max(100cqw, calc(100cqh * var(--r))); left: calc((100cqw - var(--w)) * var(--px)); top: calc((100cqh - var(--w) / var(--r)) * var(--py)); bottom: auto; mask-image: none; }
@@ -194,7 +196,9 @@
   .plans dd b { font-size: min(3rem, 15vw); }
   .ask__two { grid-template-columns: minmax(0, 1fr); }
 }
-@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 3/2) { .shelf-run .act__see { top: calc(50svh - 32vw); height: 64vw; min-height: 0; margin-top: calc(50svh - 32vw); } }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 3/2) {
+  .act--days .act__see { bottom: 5.4rem; } .act--days .room .shot__in { --w: 126cqw; } .act--days .room[data-room="chan"] .shot__in { --w: 112cqw; }
+  .shelf-run .act__see { top: calc(50svh - 32vw); height: 64vw; min-height: 0; margin-top: calc(50svh - 32vw); } }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (max-height: 30em) {
   :is(.reels, .act) h1 { font-size: 2.4rem; }
   :is(.reels, .act) h2 { font-size: 2.1rem; }
