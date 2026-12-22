@@ -163,6 +163,7 @@
       document.querySelector('[id^="day-"][aria-current]')?.removeAttribute('aria-current');
       portion.hidden = !day.codes;
       if (!day.codes) return;
+      portion.querySelector('[data-portion="number"]').src = 'assets/num/' + day.number + '.avif';
       portion.querySelector('[data-portion="date"]').textContent = (evening ? 'Tonight begins ' : 'Today is ') + day.number + ' ' + day.month[1];
       const link = portion.querySelector('a');
       link.textContent = 'Psalm' + (day.tehillim.startsWith('119') ? ' ' : 's ') + day.tehillim;
@@ -187,6 +188,13 @@
     return [/Rosh Hashanah/.test(day.event) ? 'שָׁנָה טוֹבָה' : 'חַג שָׂמֵחַ', wish + over, 'On Yom Tov'];
   }
 
+  // The date is a picture of solid letters, one for each day of the month.
+  function numberTo(n) {
+    const img = parts.number.firstElementChild;
+    img.alt = numeral(n);
+    img.src = 'assets/num/' + n + '.avif';
+  }
+
   function draw(announce) {
     const day = read(shown);
     const isToday = shown === today;
@@ -199,7 +207,7 @@
     parts.items.textContent = '';
     parts.rest.textContent = '';
     if (known) {
-      parts.number.textContent = numeral(day.number);
+      numberTo(day.number);
       parts.month.textContent = day.month[0] + ' ' + day.year;
       parts.latin.textContent = day.number + ' ' + day.month[1] + ' ' + day.yearNumber;
       parts.event.textContent = day.event || (day.parsha ? 'Parshas ' + day.parsha : '');
@@ -218,14 +226,13 @@
     } else {
       // Past the end of the generated data: still show the right date, and claim nothing else.
       const value = (locale, type) => new Intl.DateTimeFormat(locale + '-u-ca-hebrew', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(day.date).find((part) => part.type === type)?.value || '';
-      parts.number.textContent = numeral(Number(value('en', 'day')) || 1);
+      numberTo(Number(value('en', 'day')) || 1);
       parts.month.textContent = value('he', 'month');
       parts.latin.textContent = '';
       parts.event.textContent = '';
       if (!rest) parts.rest.textContent = 'Open Daven to see what today adds.';
     }
     document.documentElement.classList.toggle('resting', Boolean(rest));
-    parts.number.classList.toggle('leaf__number--tall', parts.number.textContent.startsWith('ל'));
     parts.items.hidden = Boolean(rest) || !known;
     parts.rest.hidden = !parts.items.hidden;
     const [hebrew, english, onRest] = rest ? restLine(known || day.weekday !== 6 ? rest : { codes: 'S' }) : [];

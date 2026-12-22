@@ -16,14 +16,15 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#fbf8f1" />
+  <meta name="theme-color" content="#0f0c08" />
   <link rel="icon" href="assets/icon-64.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preload" href="assets/fonts/frank-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/assistant-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=57" />
+  <link rel="stylesheet" href="styles.css?v=61" />
+  <link rel="stylesheet" href="scenes.css?v=61" />
 </head>
-<body>
+<body class="over">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap nav__inner">
@@ -50,7 +51,7 @@
 </header>
 
 <main id="main" tabindex="-1">
-<div class="guide-page"><header class="head head--watch"><div class="wrap"><div><h1>A siddur for Apple Watch</h1><p class="lead">Read today’s tefillah or check the next zman on your wrist. It works offline, even when your iPhone is somewhere else.</p><div class="actions"><a class="btn" href="https://apps.apple.com/app/id6791022012?platform=watch">View Daven on the App Store</a></div></div><figure class="faces"><img src="assets/app/watch-now.webp" width="396" height="484" alt="Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button." decoding="async" /><img src="assets/app/watch-siddur.webp" width="396" height="484" alt="Siddur on the watch: Shacharis, Mincha, marked now, and Maariv." decoding="async" /><figcaption>Captured on an Apple Watch in New York, 22&nbsp;Av&nbsp;5786.</figcaption></figure></div></header><section class="onwatch"><div class="wrap"><h2>What’s on the watch</h2>
+<div class="guide-page"><header class="cover cover--wrist"><picture class="cover__art"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/wrist-port.avif" type="image/avif" width="1000" height="1250" /><source srcset="assets/art/wrist-desk.avif" type="image/avif" /><img src="assets/art/wrist-desk.jpg" width="1920" height="1000" alt="Daven’s siddur on a gold Apple Watch, standing on a stone ledge in window light." fetchpriority="high" /></picture><div class="wrap cover__say"><h1>A siddur for Apple Watch</h1><p class="lead">Read today’s tefillah or check the next zman on your wrist. It works offline, even when your iPhone is somewhere else.</p><div class="actions"><a class="btn btn--light" href="https://apps.apple.com/app/id6791022012?platform=watch">View Daven on the App Store</a></div></div></header><section class="onwatch"><div class="wrap"><h2>What’s on the watch</h2>
 <dl class="names names--big">
 <div><dt>Now</dt><dd>A countdown to the next zman.</dd></div>
 <div><dt>Siddur</dt><dd>The day’s service in Ashkenaz, Sefard, Edot Mizrach or Chabad.</dd></div>
@@ -59,13 +60,13 @@
 <div><dt>Calendar</dt><dd>The Hebrew date and what falls on it.</dd></div>
 <div><dt>Compass</dt><dd>Which way to face.</dd></div>
 <div><dt>Omer</dt><dd>The count, in season.</dd></div>
-</dl></div></section><div class="wrap sheet"><div class="copy"><h2 class="big">How to install it</h2>
+</dl></div></section><div class="wrap sheet sheet--one"><div class="copy"><h2 class="big">How to install it</h2>
 <div class="routes">
 <div><h3>From your watch</h3><p>Open the App Store, search for Daven: Siddur &amp; Zmanim, and tap Get.</p></div>
 <div><h3>From your iPhone</h3><p>If Daven is already installed, open the Watch app, go to My Watch, find Daven under Available Apps and tap Install.</p></div>
 </div>
 <p>Daven needs watchOS 10 or later. Once it’s installed, the watch loads its prayers and works out zmanim on its own. If it doesn’t appear, see <a href="https://support.apple.com/en-us/109023">Apple’s installation instructions</a>.</p>
-</div><figure class="faces faces--one"><img src="assets/app/watch-zmanim.webp" width="396" height="484" alt="Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52." loading="lazy" decoding="async" /><figcaption>The day’s zmanim on the watch.</figcaption></figure><div class="actions"><a class="btn btn--quiet" href="https://wa.me/?text=A%20siddur%20for%20Apple%20Watch%20that%20works%20offline%2C%20with%20the%20day%E2%80%99s%20prayers%20and%20local%20zmanim.%0Ahttps%3A%2F%2Fdavenapp.com%2Fsiddur-for-apple-watch.html">Share on WhatsApp</a></div></div><nav class="related" aria-labelledby="more-guides"><div class="wrap related__grid"><h2 id="more-guides">More guides</h2><ul class="guides"><li><a href="siddur-for-iphone.html">Getting started on iPhone</a></li><li><a href="zmanim-guide.html">How to read your local zmanim</a></li><li><a href="daily-tehillim.html">Daily Tehillim by Hebrew date</a></li><li><a href="chanukah-davening.html">Chanukah dates and davening</a></li></ul></div></nav></div>
+<div class="actions"><a class="btn btn--quiet" href="https://wa.me/?text=A%20siddur%20for%20Apple%20Watch%20that%20works%20offline%2C%20with%20the%20day%E2%80%99s%20prayers%20and%20local%20zmanim.%0Ahttps%3A%2F%2Fdavenapp.com%2Fsiddur-for-apple-watch.html">Share on WhatsApp</a></div></div></div><nav class="shelf shelf--four" id="guides" aria-labelledby="guide-title"><h2 class="vh" id="guide-title">More guides</h2><ul><li><a href="siddur-for-iphone.html"><img src="assets/art/tile-iphone.avif" width="560" height="760" alt="" loading="lazy" decoding="async" /><span>Set up on iPhone</span></a></li><li><a href="zmanim-guide.html"><img src="assets/art/tile-zmanim.avif" width="560" height="760" alt="" loading="lazy" decoding="async" /><span>Read your local zmanim</span></a></li><li><a href="daily-tehillim.html"><img src="assets/art/tile-tehillim.avif" width="560" height="760" alt="" loading="lazy" decoding="async" /><span>Tehillim by Hebrew date</span></a></li><li><a href="chanukah-davening.html"><img src="assets/art/tile-chanukah.avif" width="560" height="760" alt="" loading="lazy" decoding="async" /><span>Chanukah davening</span></a></li></ul></nav></div>
 </main>
 
 <footer class="footer">
@@ -79,6 +80,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=57" defer></script>
+<script src="site.js?v=61" defer></script>
 </body>
 </html>
