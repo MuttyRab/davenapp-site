@@ -1,7 +1,7 @@
 import math,re,json
 OUT='/home/user/davenapp-site/'
 APP='https://apps.apple.com/app/id6791022012'
-V='61'
+V='70'
 WALT={'now':'Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button.','siddur':'Siddur on the watch: Shacharis, Mincha, marked now, and Maariv.','zmanim':'Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52.','brachos':'Brachos on the watch: Birchas Hamazon, blessings before eating and blessings after eating.'}
 def watch(n): return f'<img src="assets/app/watch-{n}.webp" width="396" height="484" alt="{WALT[n]}" loading="lazy" decoding="async" />'
 def pic(n,w,h,alt,lazy=True,sizes='(max-width: 860px) 90vw, 32vw',cls=''):
@@ -26,6 +26,7 @@ def nav(cur='',he=False):
         {b.join(l(*x) for x in links)}
         <a class="nav__cta" href="{appl}">{cta}</a>
     </nav>
+    <a class="nav__cta nav__cta--bar" href="{appl}">{cta}</a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet">{menu}</button>
   </div>
   <nav class="nav__sheet" id="nav-sheet" hidden aria-label="{menu}">
@@ -96,8 +97,45 @@ def page(name,title,desc,body,cur='',he=False,head='',og='assets/og.png',scripts
     if name=='404.html': html=re.sub(r'(href|src|srcset)="(?!https?:|/|#|mailto)',r'\1="/',html)
     open(OUT+name,'w').write(html)
 
+X='/tmp/claude-0/s/286183541315/scratchpad/exr/'
+def J(n):
+    try:return json.load(open(X+n+'.json'))
+    except FileNotFoundError:return {}
+def badge(u=APP,he=False):
+    # Apple's own artwork, unaltered
+    return f'<a class="badge" href="{u}"><img src="assets/badge/app-store{"-he" if he else ""}.svg" width="{182 if he else 180}" height="60" alt="{"הורדה מה-App Store" if he else "Download on the App Store"}" /></a>'
+def hidden(q,c):
+    # a light that stands behind the phone is not drawn over it
+    if not c:return False
+    x=[p[0] for p in c];y=[p[1] for p in c];return min(x)-.012<q[0]<max(x)+.012 and min(y)-.01<q[1]-q[2]*.5<max(y)
+def flames(n,key=None):
+    # live flames laid over the wicks of a render: x, wick, height as a share of the picture
+    o=''
+    for f in('desk','port'):
+        L=(J(key(f)) if key else J(f'st-{n}-{f}')).get('f',[])
+        if not key:L=[q for q in L if not hidden(q,J(f'st-{n}-{f}').get('c'))]
+        if L:o+=f'<div class="flames flames--{f}" aria-hidden="true">'+''.join(f'<i style="--x:{x*100:.3f}%;--y:{y*100:.3f}%;--h:{h/.70*100:.3f}%;--d:-{(i*.37)%1.4:.2f}s;--t:{1.25+(i*7%5)*.09:.2f}s"></i>' for i,(x,y,h) in enumerate(L))+'</div>'
+    return o
+def pts(c): return ' '.join(f'{v:.5f}' for p in c for v in p)
+SCR={'day-tue':'tue','day-chan':'chan','day-purim':'purim','day-av':'av','day-teshuva':'teshuva','day-hoshana':'hoshana','lean':'reader','kos':'reader','lie':'zlist-dark','lie2':'zlist','stack':'cal','teh':'tehillim','nun':'chan','share':'reader'}
+def corners(n,f):
+    if n=='lie2':
+        c=J(f'st-lie-{f}').get('c');return c and [[1-c[k][0],c[k][1]] for k in(1,0,3,2)]
+    return J(f'st-{n}-{f}').get('c')
+def glass(n):
+    # the same screen again at full sharpness, for displays that can show it; the picture underneath already has it
+    a,b=corners(n,'desk'),corners(n,'port')
+    if not a or not b:return ''
+    g=f'<div class="glass" data-glass data-desk="{pts(a)}" data-port="{pts(b)}" aria-hidden="true"><img data-src="assets/screens/{SCR[n]}.avif" width="408" height="880" alt="" /></div>'
+    if n=='share':
+        a,b=J('st-share-desk')['c2'],J('st-share-port')['c2'];g+=f'<div class="glass" data-glass data-desk="{pts(a)}" data-port="{pts(b)}" aria-hidden="true"><img data-src="assets/screens/fri-am.avif" width="408" height="880" alt="" /></div>'
+    return g
+def shot(n,alt='',lazy=True,cls='',w=(1920,1080),p=(1000,1180),x=.5,y=.5,extra='',key=None,v=''):
+    return f'<div class="shot {cls}" style="--rd:{w[0]/w[1]:.5f};--rp:{p[0]/p[1]:.5f};--px:{x};--py:{y}"><div class="shot__in">{art(n,alt,"shot__art",lazy,w,p,v)}{flames(n,key)}{glass(n) if n in SCR else ""}{extra}</div></div>'
+def scene(n,say,alt='',cls='',**k): return f'<section class="scene {cls}">{shot(n,alt,True,"scene__shot",**k)}<div class="wrap scene__say">{say}</div></section>'
+
 def clock(t): h=t//60; return f"{(h-1)%12+1}:{t%60:02d} {'AM' if h<12 else 'PM'}"
-FINE=('day','night','iphone','he')
+FINE=('day','night')
 def art(n,alt,cls='',lazy=True,w=(1920,1080),p=(1000,1200),v=''):
     tall=f'assets/art/{n}-port.avif';wide=f'assets/art/{n}-desk.avif';ts=ws=''
     if n in FINE:
@@ -111,21 +149,21 @@ NY=[('alos','Alos',HE[0],''),('misheyakir','Earliest tallis and tefillin',HE[1],
 FRI=[341,364,429,525,569,616,709,739,872,930,970,988,1033]
 def horizon(id='zmanim',top='',tag='h2',cls='',link=' <a href="zmanim-guide.html">How to read your zmanim</a>'):
     return f'''<section class="horizon{cls}" id="{id}" data-sky="shkiah">
-  <div class="horizon__views" aria-hidden="true">{''.join(f'<img src="assets/art/sky-{k}.avif" width="2000" height="900" alt="" loading="lazy" decoding="async" data-view="{k}" />' for k in ('night','dawn','netz','day','late','shkiah','dusk'))}</div>
+  <div class="horizon__views" aria-hidden="true">{''.join(f'<img src="assets/art/sky-{k}.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="{k}" />' for k in ('night','dawn','netz','morning','day','late','shkiah','dusk'))}</div>
   <div class="wrap horizon__grid">
     <div class="next">
       {top}<{tag}><span data-next="name">Next zman</span> <span class="next__by" data-next="by">in New York</span></{tag}>
       <p class="next__left" data-next="left" role="timer" aria-live="off">4:28 PM</p>
-      <p class="next__at" data-next="at">Shkiah on Friday, 11 December 2026</p>
+      <p class="next__at" data-next="at">Shkiah on Friday, 11 December 2026</p>{badge() if top else ''}
     </div>
     <div class="times">
-      <p class="times__title" data-next="title">New York, Friday 11 December 2026</p>
-      <ol class="times__list" data-times>{''.join(f'<li data-zman="{k}"><b>{clock(FRI[i])}</b><span>{n}{f"<small>{b}</small>" if b else ""}</span><i lang="he" dir="rtl">{h}</i></li>' for i,(k,n,h,b) in enumerate(NY))}</ol>
+      <p class="times__title"><span data-next="title">New York, Friday 11 December 2026</span> <span class="times__tip" data-next="tip" hidden>Choose a time to see its sky</span> <button type="button" data-next="now" hidden>Back to the next zman</button></p>
+      <ol class="times__list" data-times>{''.join(f'<li data-zman="{k}"><button type="button" disabled><b>{clock(FRI[i])}</b><span>{n}{f"<small>{b}</small>" if b else ""}</span><i lang="he" dir="rtl">{h}</i></button></li>' for i,(k,n,h,b) in enumerate(NY))}</ol>
       <p class="horizon__note">These are Daven’s own times for New York. In the app they follow you, offline, and each one names the opinion behind it.{link}</p>
     </div>
   </div>
 </section>'''
 SCENES='<script src="scenes.js?v='+V+'" defer></script>\n'
-def cover(h,lead='',extra='',name='wall',alt='',cls='',w=(1600,900),p=(900,1350)):
-    return f'<header class="cover cover--{name}{cls}">{art(name,alt,"cover__art",False,w,p)}<div class="wrap cover__say"><h1>{h}</h1>'+(f'<p class="lead">{lead}</p>' if lead else '')+extra+'</div></header>'
+def cover(h,lead='',extra='',name='faq',alt='',cls='',w=(1920,1080),p=(1000,1180),x=.5,y=.5,key=None):
+    return f'<header class="cover {cls}">{shot(name,alt,False,"cover__shot",w,p,x,y,"",key)}<div class="wrap cover__say"><h1>{h}</h1>'+(f'<p class="lead">{lead}</p>' if lead else '')+extra+'</div></header>'
 def phone(n,alt,cap=''): return f'<figure class="device"><img src="assets/art/phone-{n}.avif" width="620" height="1000" alt="{alt}" loading="lazy" decoding="async" />'+(f'<figcaption>{cap}</figcaption>' if cap else '')+'</figure>'

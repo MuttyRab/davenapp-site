@@ -22,8 +22,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preload" href="assets/fonts/frank-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/frank-hebrew.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=61" />
-  <link rel="stylesheet" href="scenes.css?v=61" />
+  <link rel="stylesheet" href="styles.css?v=70" />
+  <link rel="stylesheet" href="scenes.css?v=70" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Daven: Siddur & Zmanim", "operatingSystem": "iOS 16.4 or later", "applicationCategory": "ReferenceApplication", "url": "https://davenapp.com/", "downloadUrl": "https://apps.apple.com/app/id6791022012", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download with optional in-app purchases"}, "image": "https://davenapp.com/assets/icon-512.png"}</script>
 </head>
 <body class="over home">
@@ -39,6 +39,7 @@
         <a href="support.html">Support</a>
         <a class="nav__cta" href="https://apps.apple.com/app/id6791022012">Get the app</a>
     </nav>
+    <a class="nav__cta nav__cta--bar" href="https://apps.apple.com/app/id6791022012">Get the app</a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet">Menu</button>
   </div>
   <nav class="nav__sheet" id="nav-sheet" hidden aria-label="Menu">
@@ -58,12 +59,14 @@
     <div class="set">
       <picture class="set__still"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/day-port.avif 900w, assets/art/day-port-fine.avif 1197w" sizes="max(100vw, 67vh)" type="image/avif" width="900" height="1350" /><source srcset="assets/art/day-desk.avif 1600w, assets/art/day-desk-fine.avif 2400w" sizes="max(100vw, 178vh)" type="image/avif" /><img src="assets/art/day-desk.jpg" width="1600" height="900" alt="Daven on an iPhone, standing on a stone ledge between two silver candlesticks. Morning light comes through a window. The screen shows Shacharis, ready." fetchpriority="high" /></picture>
       <canvas class="set__film" aria-hidden="true"></canvas>
-      <div class="glass" data-desk="0.59957 0.26472 0.77315 0.26201 0.76453 0.95553 0.58765 0.94224" data-port="0.31831 0.35360 0.69516 0.35209 0.68110 0.91425 0.29580 0.90745" aria-hidden="true"><img data-src="assets/screens/fri-am-804.avif" width="402" height="874" alt="" /><img data-src="assets/screens/fri-pm-804.avif" width="402" height="874" alt="" /><img data-src="assets/screens/fri-late-804.avif" width="402" height="874" alt="" /><img data-src="assets/screens/fri-gate-804.avif" width="402" height="874" alt="" /></div>
+      <img class="set__rest" data-rest alt="" aria-hidden="true" />
+      <div class="flames flames--desk" aria-hidden="true"><i style="--x:47.856%;--y:19.483%;--h:14.481%;--d:-0.00s;--t:1.25s"></i><i style="--x:86.072%;--y:19.725%;--h:14.293%;--d:-0.37s;--t:1.43s"></i></div><div class="flames flames--port" aria-hidden="true"><i style="--x:25.236%;--y:29.716%;--h:11.824%;--d:-0.00s;--t:1.25s"></i><i style="--x:75.446%;--y:29.906%;--h:11.681%;--d:-0.37s;--t:1.43s"></i></div>
+      <div class="glass" data-desk="0.59957 0.26472 0.77315 0.26201 0.76453 0.95553 0.58765 0.94224" data-port="0.31831 0.35360 0.69516 0.35209 0.68110 0.91425 0.29580 0.90745" aria-hidden="true"><img data-src="assets/screens/fri-am.avif" width="408" height="880" alt="" /><img data-src="assets/screens/fri-pm.avif" width="408" height="880" alt="" /><img data-src="assets/screens/fri-late.avif" width="408" height="880" alt="" /><img data-src="assets/screens/fri-gate.avif" width="408" height="880" alt="" /><span class="sheen"></span></div>
     </div>
     <div class="wrap hero">
       <h1>The siddur that knows what today is</h1>
       <p>Open it and today’s davening is ready in your nusach, with every addition already in its place.</p>
-      <div class="hero__get"><a class="btn btn--light" href="https://apps.apple.com/app/id6791022012">Get it on the App Store</a> <span>Free for iPhone and Apple Watch</span></div>
+      <div class="hero__get"><a class="badge" href="https://apps.apple.com/app/id6791022012"><img src="assets/badge/app-store.svg" width="180" height="60" alt="Download on the App Store" /></a> <span>Free for iPhone<br />and Apple Watch</span></div>
     </div>
   </div>
   <div class="hours"><div class="wrap">
@@ -72,27 +75,31 @@
   </div></div>
 </section>
 
-<section class="facts" aria-label="Free in Daven"><ul class="wrap"><li><b>Four nusachim</b> <span>Ashkenaz, Sefard, Edot Mizrach and Chabad</span></li><li><b>All 150 Tehillim</b> <span>Today’s portion, or any chapter</span></li><li><b>Zmanim where you are</b> <span>Each time names its opinion</span></li><li><b>Works offline</b> <span>No account and no ads</span></li></ul></section>
+<section class="facts" aria-label="What Daven does"><div class="wrap">
+  <p>Ashkenaz, Sefard, Edot Mizrach and Chabad. All 150 Tehillim. Zmanim where you are, each with its opinion named. <b>It works offline, with no account and no ads.</b></p>
+</div></section>
 
-<section class="turn" id="features">
-  <div class="wrap turn__grid">
+<section class="turn" id="features" data-now="chan">
+  <div class="shot turn__shot" style="--rd:1.77778;--rp:.80645;--px:0;--py:.6"><div class="shot__in" data-turn="room">
+    <div class="room" data-room="tue" hidden><picture class="shot__art"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/day-tue-port.avif" type="image/avif" width="1000" height="1240" /><source srcset="assets/art/day-tue-desk.avif" type="image/avif" /><img src="assets/art/day-tue-desk.jpg" width="1920" height="1080" alt="Daven’s Today screen on 5 Teves, An ordinary Tuesday, beside the Hebrew date in gold letters." loading="lazy" decoding="async" /></picture></div><div class="room" data-room="chan"><picture class="shot__art"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/day-chan-port.avif" type="image/avif" width="1000" height="1240" /><source srcset="assets/art/day-chan-desk.avif" type="image/avif" /><img src="assets/art/day-chan-desk.jpg" width="1920" height="1080" alt="Daven’s Today screen on 1 Teves, Rosh Chodesh on Chanukah, beside the Hebrew date in gold letters." loading="lazy" decoding="async" /></picture><div class="flames flames--desk" aria-hidden="true"><i style="--x:30.197%;--y:54.657%;--h:12.143%;--d:-0.00s;--t:1.25s"></i><i style="--x:34.946%;--y:54.679%;--h:12.167%;--d:-0.37s;--t:1.43s"></i><i style="--x:39.713%;--y:54.702%;--h:12.191%;--d:-0.74s;--t:1.61s"></i><i style="--x:44.500%;--y:45.058%;--h:12.247%;--d:-1.11s;--t:1.34s"></i><i style="--x:49.306%;--y:54.748%;--h:12.240%;--d:-0.08s;--t:1.52s"></i><i style="--x:54.130%;--y:54.771%;--h:12.264%;--d:-0.45s;--t:1.25s"></i></div><div class="flames flames--port" aria-hidden="true"><i style="--x:26.158%;--y:50.204%;--h:9.746%;--d:-0.00s;--t:1.25s"></i><i style="--x:34.567%;--y:50.226%;--h:9.764%;--d:-0.37s;--t:1.43s"></i><i style="--x:43.007%;--y:50.248%;--h:9.783%;--d:-0.74s;--t:1.61s"></i><i style="--x:51.481%;--y:42.513%;--h:9.827%;--d:-1.11s;--t:1.34s"></i></div></div><div class="room" data-room="purim" hidden><picture class="shot__art"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/day-purim-port.avif" type="image/avif" width="1000" height="1240" /><source srcset="assets/art/day-purim-desk.avif" type="image/avif" /><img src="assets/art/day-purim-desk.jpg" width="1920" height="1080" alt="Daven’s Today screen on 14 Adar II, Purim, beside the Hebrew date in gold letters." loading="lazy" decoding="async" /></picture></div><div class="room" data-room="av" hidden><picture class="shot__art"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/day-av-port.avif" type="image/avif" width="1000" height="1240" /><source srcset="assets/art/day-av-desk.avif" type="image/avif" /><img src="assets/art/day-av-desk.jpg" width="1920" height="1080" alt="Daven’s Today screen on 9 Av, Tisha B’Av, beside the Hebrew date in black letters." loading="lazy" decoding="async" /></picture><div class="flames flames--desk" aria-hidden="true"><i style="--x:44.500%;--y:83.661%;--h:15.249%;--d:-0.00s;--t:1.25s"></i></div></div><div class="room" data-room="teshuva" hidden><picture class="shot__art"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/day-teshuva-port.avif" type="image/avif" width="1000" height="1240" /><source srcset="assets/art/day-teshuva-desk.avif" type="image/avif" /><img src="assets/art/day-teshuva-desk.jpg" width="1920" height="1080" alt="Daven’s Today screen on 4 Tishrei, The Ten Days, beside the Hebrew date in gold letters." loading="lazy" decoding="async" /></picture></div><div class="room" data-room="hoshana" hidden><picture class="shot__art"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/day-hoshana-port.avif" type="image/avif" width="1000" height="1240" /><source srcset="assets/art/day-hoshana-desk.avif" type="image/avif" /><img src="assets/art/day-hoshana-desk.jpg" width="1920" height="1080" alt="Daven’s Today screen on 21 Tishrei, Hoshana Rabbah, beside the Hebrew date in gold letters." loading="lazy" decoding="async" /></picture></div>
+    <div class="glass leafing" data-turn="page" aria-hidden="true" hidden><div class="leafing__page"><img width="408" height="880" alt="" /></div></div>
+    <div class="glass" data-turn="screen" aria-hidden="true"><img width="408" height="880" alt="" /></div>
+  </div></div>
+  <div class="wrap turn__say">
     <h2 class="big">Turn to any day, and the siddur turns with it</h2>
-    <div class="turn__stage" data-spin="assets/spin/">
-      <p class="turn__number" lang="he" dir="rtl" aria-hidden="true" data-turn="number"><img src="assets/num/1.avif" width="1000" height="800" alt="" loading="lazy" decoding="async" /></p>
-      <div class="turn__phone"><img class="turn__still" src="assets/spin/still.avif" width="620" height="1000" alt="" loading="lazy" decoding="async" /><canvas width="620" height="1000" aria-hidden="true"></canvas>
-      <img class="turn__glass" src="assets/screens/chan-804.avif" width="402" height="874" loading="lazy" decoding="async" alt="Daven’s Today screen on 1 Teves: Shacharit, complete with today’s Hallel, Musaf and Torah reading." data-turn="screen" hidden /></div>
-    </div>
     <div class="turn__adds" aria-live="polite">
       <p class="turn__date"><b data-turn="hebrew">1 Teves</b> <span data-turn="civil">11 December 2026</span></p>
       <ul data-turn="adds"><li><b lang="he" dir="rtl">הַלֵּל</b><span>Hallel</span></li><li><b lang="he" dir="rtl">קְרִיאַת הַתּוֹרָה</b><span>Krias HaTorah</span></li><li><b lang="he" dir="rtl">מוּסָף</b><span>Musaf</span></li><li><b lang="he" dir="rtl">יַעֲלֶה וְיָבֹא</b><span>Ya’aleh V’yavo</span></li><li><b lang="he" dir="rtl">עַל הַנִּסִּים</b><span>Al HaNissim</span></li></ul>
       <p class="turn__note" data-turn="note">No Tachanun. It isn’t there to turn past.</p>
-      <p class="turn__fine">Shacharis, nusach Ashkenaz. Every screen is from the app.</p>
     </div>
+  </div>
+  <div class="wrap turn__foot">
     <div class="turn__days" role="group" aria-label="Choose a day">
       <button type="button" data-day="tue" aria-pressed="false"><b>An ordinary Tuesday</b> <span>5 Teves</span></button><button type="button" data-day="chan" aria-pressed="true"><b>Rosh Chodesh on Chanukah</b> <span>1 Teves</span></button><button type="button" data-day="purim" aria-pressed="false"><b>Purim</b> <span>14 Adar II</span></button><button type="button" data-day="av" aria-pressed="false"><b>Tisha B’Av</b> <span>9 Av</span></button><button type="button" data-day="teshuva" aria-pressed="false"><b>The Ten Days</b> <span>4 Tishrei</span></button><button type="button" data-day="hoshana" aria-pressed="false"><b>Hoshana Rabbah</b> <span>21 Tishrei</span></button>
     </div>
+    <p class="turn__fine">Shacharis, nusach Ashkenaz. Every screen is from the app.</p>
   </div>
-  <script type="application/json" id="turn-data">{"days":{"tue":{"t":"An ordinary Tuesday","n":5,"h":"5 Teves","c":"15 December 2026","a":[["תַּחֲנוּן","Tachanun is said"],["וְתֵן טַל וּמָטָר","V’sein Tal U’Matar"]],"z":"Nothing to skip, and nothing to look up."},"chan":{"t":"Rosh Chodesh on Chanukah","n":1,"h":"1 Teves","c":"11 December 2026","a":[["הַלֵּל","Hallel"],["קְרִיאַת הַתּוֹרָה","Krias HaTorah"],["מוּסָף","Musaf"],["יַעֲלֶה וְיָבֹא","Ya’aleh V’yavo"],["עַל הַנִּסִּים","Al HaNissim"]],"z":"No Tachanun. It isn’t there to turn past."},"purim":{"t":"Purim","n":14,"h":"14 Adar II","c":"23 March 2027","a":[["עַל הַנִּסִּים","Al HaNissim"],["קְרִיאַת הַתּוֹרָה","Krias HaTorah"]],"z":"No Tachanun."},"av":{"t":"Tisha B’Av","n":9,"h":"9 Av","c":"12 August 2027","a":[["קִינוֹת","Kinnos"],["קְרִיאַת הַתּוֹרָה","Krias HaTorah"],["עֲנֵנוּ","Aneinu"],["נַחֵם","Nachem, at Mincha"]],"z":"The end of the fast is on the first screen."},"teshuva":{"t":"The Ten Days","n":4,"h":"4 Tishrei","c":"5 October 2027","a":[["זָכְרֵנוּ לְחַיִּים","Zochreinu"],["לְדָוִד","LeDavid, Psalm 27"]],"z":"The additions of the Ten Days are in their places."},"hoshana":{"t":"Hoshana Rabbah","n":21,"h":"21 Tishrei","c":"22 October 2027","a":[["הַלֵּל","Hallel"],["קְרִיאַת הַתּוֹרָה","Krias HaTorah"],["מוּסָף","Musaf"],["יַעֲלֶה וְיָבֹא","Ya’aleh V’yavo"]],"z":"Candle lighting for Yom Tov counts down below."}},"spin":[[0.1968,0.0788,0.7834,0.0697,0.7816,0.934,0.1987,0.9151,0.927],[0.1838,0.0763,0.8074,0.0721,0.8053,0.929,0.1858,0.9202,0.984],[0.1844,0.0738,0.8173,0.0747,0.8153,0.9238,0.1865,0.9255,0.999],[0.1991,0.0713,0.8134,0.0772,0.8113,0.9185,0.2011,0.9307,0.97],[0.2275,0.069,0.796,0.0796,0.7941,0.9135,0.2293,0.9356,0.898],[0.2687,0.0669,0.7662,0.0818,0.7645,0.9089,0.2702,0.94,0.788],[0.3209,0.0652,0.7256,0.0837,0.7242,0.9049,0.3221,0.9435,0.642],[0.3818,0.064,0.676,0.0852,0.6749,0.9016,0.3826,0.9461,0.469],[0.4485,0.0633,0.6195,0.0864,0.6188,0.8992,0.4489,0.9476,0.275],[0.5178,0.0631,0.5584,0.0871,0.5581,0.8978,0.5177,0.9479,0.07],[0.5862,0.0636,0.4951,0.0873,0.4951,0.8974,0.5857,0.9469,-0.139],[0.6504,0.0646,0.432,0.087,0.4324,0.898,0.6494,0.9449,-0.342],[0.7072,0.066,0.3714,0.0862,0.3722,0.8995,0.7058,0.9418,-0.53],[0.754,0.0679,0.3159,0.085,0.317,0.9021,0.7523,0.9378,-0.694],[0.7887,0.0702,0.2675,0.0834,0.269,0.9054,0.7868,0.9332,-0.829],[0.8102,0.0726,0.2285,0.0815,0.2302,0.9095,0.8081,0.9281,-0.927],[0.8177,0.0751,0.2005,0.0792,0.2025,0.9142,0.8156,0.9228,-0.984],[0.8112,0.0776,0.1851,0.0768,0.1872,0.9193,0.8092,0.9176,-0.999],[0.7915,0.08,0.1833,0.0743,0.1853,0.9246,0.7896,0.9126,-0.97],[0.7596,0.0821,0.1954,0.0718,0.1974,0.9298,0.758,0.9081,-0.898],[0.7173,0.084,0.2214,0.0694,0.2233,0.9348,0.7159,0.9042,-0.788],[0.6663,0.0855,0.2604,0.0673,0.262,0.9392,0.6653,0.9011,-0.642],[0.6088,0.0865,0.3108,0.0655,0.312,0.9429,0.6081,0.8989,-0.469],[0.5472,0.0871,0.3703,0.0642,0.3712,0.9457,0.5469,0.8977,-0.275],[0.4837,0.0872,0.4363,0.0634,0.4367,0.9474,0.4838,0.8974,-0.07],[0.4208,0.0869,0.5053,0.0631,0.5053,0.9479,0.4213,0.8982,0.139],[0.361,0.086,0.5742,0.0635,0.5737,0.9472,0.3619,0.8999,0.342],[0.3066,0.0848,0.6393,0.0643,0.6384,0.9453,0.3078,0.9026,0.53],[0.2598,0.0831,0.6976,0.0657,0.6963,0.9424,0.2613,0.9061,0.694],[0.2226,0.0811,0.7464,0.0676,0.7447,0.9386,0.2244,0.9103,0.829]]}</script>
+  <script type="application/json" id="turn-data">{"tue":{"t":"An ordinary Tuesday","h":"5 Teves","c":"15 December 2026","a":[["תַּחֲנוּן","Tachanun is said"],["וְתֵן טַל וּמָטָר","V’sein Tal U’Matar"]],"z":"Nothing to skip, and nothing to look up.","d":[0.56683,0.28106,0.72903,0.27806,0.72437,0.91342,0.559,0.90376],"p":[0.56448,0.28808,0.86263,0.2863,0.8519,0.82043,0.54823,0.81251]},"chan":{"t":"Rosh Chodesh on Chanukah","h":"1 Teves","c":"11 December 2026","a":[["הַלֵּל","Hallel"],["קְרִיאַת הַתּוֹרָה","Krias HaTorah"],["מוּסָף","Musaf"],["יַעֲלֶה וְיָבֹא","Ya’aleh V’yavo"],["עַל הַנִּסִּים","Al HaNissim"]],"z":"No Tachanun. It isn’t there to turn past.","d":[0.56683,0.28106,0.72903,0.27806,0.72437,0.91342,0.559,0.90376],"p":[0.56448,0.28808,0.86263,0.2863,0.8519,0.82043,0.54823,0.81251]},"purim":{"t":"Purim","h":"14 Adar II","c":"23 March 2027","a":[["עַל הַנִּסִּים","Al HaNissim"],["קְרִיאַת הַתּוֹרָה","Krias HaTorah"]],"z":"No Tachanun.","d":[0.56683,0.28106,0.72903,0.27806,0.72437,0.91342,0.559,0.90376],"p":[0.56448,0.28808,0.86263,0.2863,0.8519,0.82043,0.54823,0.81251]},"av":{"t":"Tisha B’Av","h":"9 Av","c":"12 August 2027","a":[["קִינוֹת","Kinnos"],["קְרִיאַת הַתּוֹרָה","Krias HaTorah"],["עֲנֵנוּ","Aneinu"],["נַחֵם","Nachem, at Mincha"]],"z":"The end of the fast is on the first screen.","d":[0.56683,0.28106,0.72903,0.27806,0.72437,0.91342,0.559,0.90376],"p":[0.56448,0.28808,0.86263,0.2863,0.8519,0.82043,0.54823,0.81251]},"teshuva":{"t":"The Ten Days","h":"4 Tishrei","c":"5 October 2027","a":[["זָכְרֵנוּ לְחַיִּים","Zochreinu"],["לְדָוִד","LeDavid, Psalm 27"]],"z":"The additions of the Ten Days are in their places.","d":[0.56683,0.28106,0.72903,0.27806,0.72437,0.91342,0.559,0.90376],"p":[0.56448,0.28808,0.86263,0.2863,0.8519,0.82043,0.54823,0.81251]},"hoshana":{"t":"Hoshana Rabbah","h":"21 Tishrei","c":"22 October 2027","a":[["הַלֵּל","Hallel"],["קְרִיאַת הַתּוֹרָה","Krias HaTorah"],["מוּסָף","Musaf"],["יַעֲלֶה וְיָבֹא","Ya’aleh V’yavo"]],"z":"Candle lighting for Yom Tov counts down below.","d":[0.62748,0.18332,0.79739,0.17982,0.79244,0.89829,0.61926,0.88705],"p":[0.56448,0.28808,0.86263,0.2863,0.8519,0.82043,0.54823,0.81251]}}</script>
 </section>
 
 <section class="luach" id="luach" aria-label="Today in Daven">
@@ -128,13 +135,14 @@
     </div>
   </div>
 </section>
-<script src="luach-data.js?v=61"></script>
-<script src="luach.js?v=61"></script>
+<script src="luach-data.js?v=70"></script>
+<script src="luach.js?v=70"></script>
 
 <section class="stone" data-stone="ash">
   <div class="stone__cut">
-    <picture class="stone__ash"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/ash-port.avif" type="image/avif" width="1000" height="1940" /><source srcset="assets/art/ash-desk.avif" type="image/avif" /><img src="assets/art/ash-desk.jpg" width="1920" height="1180" alt="" loading="lazy" decoding="async" /></picture>
-    <picture class="stone__sef"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/sef-port.avif" type="image/avif" width="1000" height="1940" /><source srcset="assets/art/sef-desk.avif" type="image/avif" /><img src="assets/art/sef-desk.jpg" width="1920" height="1180" alt="" loading="lazy" decoding="async" /></picture>
+    <picture class="stone__ash"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/ash-port.avif" type="image/avif" width="1000" height="1940" /><source srcset="assets/art/ash-desk.avif" type="image/avif" /><img src="assets/art/ash-desk.jpg" width="1920" height="920" alt="" loading="lazy" decoding="async" /></picture>
+    <picture class="stone__sef"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/sef-port.avif" type="image/avif" width="1000" height="1940" /><source srcset="assets/art/sef-desk.avif" type="image/avif" /><img src="assets/art/sef-desk.jpg" width="1920" height="920" alt="" loading="lazy" decoding="async" /></picture>
+    <div class="stone__dim" aria-hidden="true"></div><div class="stone__glint" aria-hidden="true"></div>
   </div>
   <div class="wrap stone__say">
     <h2 class="big">Kedusha opens the way your shul says it</h2>
@@ -149,7 +157,7 @@
 </section>
 
 <section class="horizon" id="zmanim" data-sky="shkiah">
-  <div class="horizon__views" aria-hidden="true"><img src="assets/art/sky-night.avif" width="2000" height="900" alt="" loading="lazy" decoding="async" data-view="night" /><img src="assets/art/sky-dawn.avif" width="2000" height="900" alt="" loading="lazy" decoding="async" data-view="dawn" /><img src="assets/art/sky-netz.avif" width="2000" height="900" alt="" loading="lazy" decoding="async" data-view="netz" /><img src="assets/art/sky-day.avif" width="2000" height="900" alt="" loading="lazy" decoding="async" data-view="day" /><img src="assets/art/sky-late.avif" width="2000" height="900" alt="" loading="lazy" decoding="async" data-view="late" /><img src="assets/art/sky-shkiah.avif" width="2000" height="900" alt="" loading="lazy" decoding="async" data-view="shkiah" /><img src="assets/art/sky-dusk.avif" width="2000" height="900" alt="" loading="lazy" decoding="async" data-view="dusk" /></div>
+  <div class="horizon__views" aria-hidden="true"><img src="assets/art/sky-night.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="night" /><img src="assets/art/sky-dawn.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="dawn" /><img src="assets/art/sky-netz.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="netz" /><img src="assets/art/sky-morning.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="morning" /><img src="assets/art/sky-day.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="day" /><img src="assets/art/sky-late.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="late" /><img src="assets/art/sky-shkiah.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="shkiah" /><img src="assets/art/sky-dusk.avif" width="2000" height="1000" alt="" loading="lazy" decoding="async" data-view="dusk" /></div>
   <div class="wrap horizon__grid">
     <div class="next">
       <h2><span data-next="name">Next zman</span> <span class="next__by" data-next="by">in New York</span></h2>
@@ -157,8 +165,8 @@
       <p class="next__at" data-next="at">Shkiah on Friday, 11 December 2026</p>
     </div>
     <div class="times">
-      <p class="times__title" data-next="title">New York, Friday 11 December 2026</p>
-      <ol class="times__list" data-times><li data-zman="alos"><b>5:41 AM</b><span>Alos</span><i lang="he" dir="rtl">עלות השחר</i></li><li data-zman="misheyakir"><b>6:04 AM</b><span>Earliest tallis and tefillin</span><i lang="he" dir="rtl">משיכיר</i></li><li data-zman="sunrise"><b>7:09 AM</b><span>Netz</span><i lang="he" dir="rtl">הנץ החמה</i></li><li data-zman="shemaMga"><b>8:45 AM</b><span>Latest Shema<small>Magen Avraham</small></span><i lang="he" dir="rtl">סוף זמן ק״ש מג״א</i></li><li data-zman="shemaGra"><b>9:29 AM</b><span>Latest Shema<small>Vilna Gaon (Gra)</small></span><i lang="he" dir="rtl">סוף זמן ק״ש גר״א</i></li><li data-zman="shacharis"><b>10:16 AM</b><span>Latest Shacharis<small>Vilna Gaon (Gra)</small></span><i lang="he" dir="rtl">סוף זמן תפילה</i></li><li data-zman="chatzos"><b>11:49 AM</b><span>Chatzos</span><i lang="he" dir="rtl">חצות</i></li><li data-zman="minchaGedolah"><b>12:19 PM</b><span>Mincha Gedolah<small>Vilna Gaon (Gra)</small></span><i lang="he" dir="rtl">מנחה גדולה</i></li><li data-zman="minchaKetanah"><b>2:32 PM</b><span>Mincha Ketanah<small>Vilna Gaon (Gra)</small></span><i lang="he" dir="rtl">מנחה קטנה</i></li><li data-zman="plag"><b>3:30 PM</b><span>Plag HaMincha<small>Vilna Gaon (Gra)</small></span><i lang="he" dir="rtl">פלג המנחה</i></li><li data-zman="candleLighting"><b>4:10 PM</b><span>Candle lighting</span><i lang="he" dir="rtl">הדלקת נרות</i></li><li data-zman="sunset"><b>4:28 PM</b><span>Shkiah</span><i lang="he" dir="rtl">שקיעה</i></li><li data-zman="tzeis"><b>5:13 PM</b><span>Tzeis</span><i lang="he" dir="rtl">צאת הכוכבים</i></li></ol>
+      <p class="times__title"><span data-next="title">New York, Friday 11 December 2026</span> <span class="times__tip" data-next="tip" hidden>Choose a time to see its sky</span> <button type="button" data-next="now" hidden>Back to the next zman</button></p>
+      <ol class="times__list" data-times><li data-zman="alos"><button type="button" disabled><b>5:41 AM</b><span>Alos</span><i lang="he" dir="rtl">עלות השחר</i></button></li><li data-zman="misheyakir"><button type="button" disabled><b>6:04 AM</b><span>Earliest tallis and tefillin</span><i lang="he" dir="rtl">משיכיר</i></button></li><li data-zman="sunrise"><button type="button" disabled><b>7:09 AM</b><span>Netz</span><i lang="he" dir="rtl">הנץ החמה</i></button></li><li data-zman="shemaMga"><button type="button" disabled><b>8:45 AM</b><span>Latest Shema<small>Magen Avraham</small></span><i lang="he" dir="rtl">סוף זמן ק״ש מג״א</i></button></li><li data-zman="shemaGra"><button type="button" disabled><b>9:29 AM</b><span>Latest Shema<small>Vilna Gaon (Gra)</small></span><i lang="he" dir="rtl">סוף זמן ק״ש גר״א</i></button></li><li data-zman="shacharis"><button type="button" disabled><b>10:16 AM</b><span>Latest Shacharis<small>Vilna Gaon (Gra)</small></span><i lang="he" dir="rtl">סוף זמן תפילה</i></button></li><li data-zman="chatzos"><button type="button" disabled><b>11:49 AM</b><span>Chatzos</span><i lang="he" dir="rtl">חצות</i></button></li><li data-zman="minchaGedolah"><button type="button" disabled><b>12:19 PM</b><span>Mincha Gedolah<small>Vilna Gaon (Gra)</small></span><i lang="he" dir="rtl">מנחה גדולה</i></button></li><li data-zman="minchaKetanah"><button type="button" disabled><b>2:32 PM</b><span>Mincha Ketanah<small>Vilna Gaon (Gra)</small></span><i lang="he" dir="rtl">מנחה קטנה</i></button></li><li data-zman="plag"><button type="button" disabled><b>3:30 PM</b><span>Plag HaMincha<small>Vilna Gaon (Gra)</small></span><i lang="he" dir="rtl">פלג המנחה</i></button></li><li data-zman="candleLighting"><button type="button" disabled><b>4:10 PM</b><span>Candle lighting</span><i lang="he" dir="rtl">הדלקת נרות</i></button></li><li data-zman="sunset"><button type="button" disabled><b>4:28 PM</b><span>Shkiah</span><i lang="he" dir="rtl">שקיעה</i></button></li><li data-zman="tzeis"><button type="button" disabled><b>5:13 PM</b><span>Tzeis</span><i lang="he" dir="rtl">צאת הכוכבים</i></button></li></ol>
       <p class="horizon__note">These are Daven’s own times for New York. In the app they follow you, offline, and each one names the opinion behind it. <a href="zmanim-guide.html">How to read your zmanim</a></p>
     </div>
   </div>
@@ -167,7 +175,7 @@
 <section class="wrist" id="watch">
   <div class="wrist__set">
     <picture class="wrist__art"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/watch-port.avif" type="image/avif" width="1000" height="1200" /><source srcset="assets/art/watch-desk.avif" type="image/avif" /><img src="assets/art/watch-desk.jpg" width="1920" height="1080" alt="Daven on a gold Apple Watch with a dark band, in low sun on black stone." loading="lazy" decoding="async" /></picture>
-    <div class="wrist__glass" data-desk="0.50211 0.22878 0.71536 0.23114 0.70077 0.74149 0.48673 0.72113" data-port="0.37377 0.46157 0.61222 0.46280 0.59590 0.73030 0.35657 0.71963"><img data-face="now" src="assets/app/watch-now.webp" width="396" height="484" alt="Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button." loading="lazy" decoding="async" /><img data-face="siddur" src="assets/app/watch-siddur.webp" width="396" height="484" alt="Siddur on the watch: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" hidden /><img data-face="brachos" src="assets/app/watch-brachos.webp" width="396" height="484" alt="Brachos on the watch: Birchas Hamazon, blessings before eating and blessings after eating." loading="lazy" decoding="async" hidden /><img data-face="zmanim" src="assets/app/watch-zmanim.webp" width="396" height="484" alt="Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52." loading="lazy" decoding="async" hidden /></div>
+    <div class="wrist__glass" data-desk="0.50206 0.20180 0.71541 0.20318 0.70081 0.71360 0.48667 0.69422" data-port="0.37377 0.46157 0.61222 0.46280 0.59590 0.73030 0.35657 0.71963"><img data-face="now" src="assets/app/watch-now.webp" width="396" height="484" alt="Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button." loading="lazy" decoding="async" /><img data-face="siddur" src="assets/app/watch-siddur.webp" width="396" height="484" alt="Siddur on the watch: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" hidden /><img data-face="brachos" src="assets/app/watch-brachos.webp" width="396" height="484" alt="Brachos on the watch: Birchas Hamazon, blessings before eating and blessings after eating." loading="lazy" decoding="async" hidden /><img data-face="zmanim" src="assets/app/watch-zmanim.webp" width="396" height="484" alt="Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52." loading="lazy" decoding="async" hidden /></div>
   </div>
   <div class="wrap wrist__say">
     <h2 class="big">Your phone can stay in the other room</h2>
@@ -187,7 +195,7 @@
       <li>The calendar and the weekly parsha</li>
       <li>Search, bookmarks and a tefillin mirror</li>
     </ul>
-    <a class="btn btn--light" href="https://apps.apple.com/app/id6791022012">Get Daven free</a>
+    <a class="badge" href="https://apps.apple.com/app/id6791022012"><img src="assets/badge/app-store.svg" width="180" height="60" alt="Download on the App Store" /></a>
   </div>
 </section>
 
@@ -236,17 +244,17 @@
 </section>
 
 <section class="last" id="start">
-  <picture class="last__art"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/night-port.avif 900w, assets/art/night-port-fine.avif 1197w" sizes="max(100vw, 67vh)" type="image/avif" width="900" height="1350" /><source srcset="assets/art/night-desk.avif 1600w, assets/art/night-desk-fine.avif 2400w" sizes="max(100vw, 178vh)" type="image/avif" /><img src="assets/art/night-desk.jpg" width="1600" height="900" alt="Two Shabbos candles burning on either side of an iPhone that shows Good Shabbos." loading="lazy" decoding="async" /></picture>
+  <div class="shot last__shot" style="--rd:1.77778;--rp:0.66667;--px:0.5;--py:0.35"><div class="shot__in"><picture class="shot__art"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/night-port.avif 900w, assets/art/night-port-fine.avif 1197w" sizes="max(100vw, 67vh)" type="image/avif" width="900" height="1350" /><source srcset="assets/art/night-desk.avif 1600w, assets/art/night-desk-fine.avif 2400w" sizes="max(100vw, 178vh)" type="image/avif" /><img src="assets/art/night-desk.jpg" width="1600" height="900" alt="Two Shabbos candles burning on either side of an iPhone that shows Good Shabbos." loading="lazy" decoding="async" /></picture><div class="flames flames--desk" aria-hidden="true"><i style="--x:47.856%;--y:19.483%;--h:14.481%;--d:-0.00s;--t:1.25s"></i><i style="--x:86.072%;--y:19.725%;--h:14.293%;--d:-0.37s;--t:1.43s"></i></div><div class="flames flames--port" aria-hidden="true"><i style="--x:25.236%;--y:29.716%;--h:11.824%;--d:-0.00s;--t:1.25s"></i><i style="--x:75.446%;--y:29.906%;--h:11.681%;--d:-0.37s;--t:1.43s"></i></div></div></div>
   <div class="wrap last__say">
     <h2 class="big">Ready for the next tefillah</h2>
     <p class="lead">Free on iPhone and Apple Watch, with no account to set up.</p>
     <div class="night__get">
-      <a class="btn btn--light" href="https://apps.apple.com/app/id6791022012">Get Daven free</a>
+      <a class="badge" href="https://apps.apple.com/app/id6791022012"><img src="assets/badge/app-store.svg" width="180" height="60" alt="Download on the App Store" /></a>
       <div class="scan"><img src="assets/daven-app-store-qr.png" width="116" height="116" alt="QR code for Daven on the App Store" loading="lazy" /> <span>Or scan with<br />your iPhone</span></div>
     </div>
   </div>
 </section>
-<script src="scenes.js?v=61" defer></script>
+<script src="scenes.js?v=70" defer></script>
 </main>
 
 <footer class="footer">
@@ -260,6 +268,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=61" defer></script>
+<script src="site.js?v=70" defer></script>
 </body>
 </html>

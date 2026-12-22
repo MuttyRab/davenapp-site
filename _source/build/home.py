@@ -10,10 +10,8 @@ faq=[('Does it work offline?','Yes. The prayers, the calendar, your bookmarks an
 def row(k):
     t,n,b=Z[k];return f'<li{" class=past" if t<=530 else " class=next" if k==4 else ""}><b>{clock(t)}</b><span>{n}<small>{b}</small></span><i lang="he" dir="rtl">{HE[k]}</i></li>'
 import os
-J=json.load(open('/tmp/claude-0/s/286183541315/scratchpad/exr/desk.json')),json.load(open('/tmp/claude-0/s/286183541315/scratchpad/exr/port.json'))
-def pts(c): return ' '.join(f'{v:.5f}' for p in c for v in p)
+HJ=J('desk'),J('port')
 SCREENS=[('fri-am','8:02 AM. Good morning. Shacharit, the complete service. Candle lighting 4:12 PM, in 8 hours 10 minutes. Next zman 8:49 AM.'),('fri-pm','1:40 PM. Good afternoon. Minchah, the complete service. Next zman 2:34 PM, Mincha Ketanah.'),('fri-late','4:04 PM. Good afternoon. Candle lighting 4:12 PM, in 8 minutes.'),('fri-gate','4:20 PM. Good Shabbos. Daven rests with you. Returns at nightfall, 5:21 PM.')]
-def scr(n): return f'src="assets/screens/{n}-804.avif"'
 NUM={'tue':5,'chan':1,'purim':14,'av':9,'teshuva':4,'hoshana':21}
 DAYS=[('tue','An ordinary Tuesday','ה׳','5 Teves','15 December 2026',[('תַּחֲנוּן','Tachanun is said'),('וְתֵן טַל וּמָטָר','V’sein Tal U’Matar')],'Nothing to skip, and nothing to look up.'),
 ('chan','Rosh Chodesh on Chanukah','א׳','1 Teves','11 December 2026',[('הַלֵּל','Hallel'),('קְרִיאַת הַתּוֹרָה','Krias HaTorah'),('מוּסָף','Musaf'),('יַעֲלֶה וְיָבֹא','Ya’aleh V’yavo'),('עַל הַנִּסִּים','Al HaNissim')],'No Tachanun. It isn’t there to turn past.'),
@@ -21,24 +19,24 @@ DAYS=[('tue','An ordinary Tuesday','ה׳','5 Teves','15 December 2026',[('תַּ
 ('av','Tisha B’Av','ט׳','9 Av','12 August 2027',[('קִינוֹת','Kinnos'),('קְרִיאַת הַתּוֹרָה','Krias HaTorah'),('עֲנֵנוּ','Aneinu'),('נַחֵם','Nachem, at Mincha')],'The end of the fast is on the first screen.'),
 ('teshuva','The Ten Days','ד׳','4 Tishrei','5 October 2027',[('זָכְרֵנוּ לְחַיִּים','Zochreinu'),('לְדָוִד','LeDavid, Psalm 27')],'The additions of the Ten Days are in their places.'),
 ('hoshana','Hoshana Rabbah','כ״א','21 Tishrei','22 October 2027',[('הַלֵּל','Hallel'),('קְרִיאַת הַתּוֹרָה','Krias HaTorah'),('מוּסָף','Musaf'),('יַעֲלֶה וְיָבֹא','Ya’aleh V’yavo')],'Candle lighting for Yom Tov counts down below.')]
-SPIN=json.load(open('/tmp/claude-0/s/286183541315/scratchpad/exr/spin.json'))
 def adds(L): return ''.join(f'<li><b lang="he" dir="rtl">{h}</b><span>{e}</span></li>' for h,e in L)
 WS=[('now','Now'),('siddur','Siddur'),('brachos','Brachos'),('zmanim','Zmanim')]
-WJ=[json.load(open(f'/tmp/claude-0/s/286183541315/scratchpad/exr/watch-{f}.json'))['c'] for f in('desk','port')]
+WJ=[J(f'watch-{f}')['c'] for f in('desk','port')]
 BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','8 minutes to candles'),('4:20 PM','Resting for Shabbos')]
-FACTS=[('Four nusachim','Ashkenaz, Sefard, Edot Mizrach and Chabad'),('All 150 Tehillim','Today’s portion, or any chapter'),('Zmanim where you are','Each time names its opinion'),('Works offline','No account and no ads')]
 body=f'''
 <section class="friday" id="friday" data-friday aria-label="Daven for iPhone and Apple Watch">
   <div class="stage" data-stage>
     <div class="set">
       {art('day','Daven on an iPhone, standing on a stone ledge between two silver candlesticks. Morning light comes through a window. The screen shows Shacharis, ready.','set__still',False,(1600,900),(900,1350))}
       <canvas class="set__film" aria-hidden="true"></canvas>
-      <div class="glass" data-desk="{pts(J[0]['c'])}" data-port="{pts(J[1]['c'])}" aria-hidden="true">{''.join(f'<img {"" if k else ""}data-src="assets/screens/{n}-804.avif" width="402" height="874" alt="" />' for k,(n,a) in enumerate(SCREENS))}</div>
+      <img class="set__rest" data-rest alt="" aria-hidden="true" />
+      {flames('night',lambda f:'fl-'+f)}
+      <div class="glass" data-desk="{pts(HJ[0]['c'])}" data-port="{pts(HJ[1]['c'])}" aria-hidden="true">{''.join(f'<img data-src="assets/screens/{n}.avif" width="408" height="880" alt="" />' for k,(n,a) in enumerate(SCREENS))}<span class="sheen"></span></div>
     </div>
     <div class="wrap hero">
       <h1>The siddur that knows what today is</h1>
       <p>Open it and today’s davening is ready in your nusach, with every addition already in its place.</p>
-      <div class="hero__get"><a class="btn btn--light" href="{APP}">Get it on the App Store</a> <span>Free for iPhone and Apple Watch</span></div>
+      <div class="hero__get">{badge()} <span>Free for iPhone<br />and Apple Watch</span></div>
     </div>
   </div>
   <div class="hours"><div class="wrap">
@@ -47,27 +45,31 @@ body=f'''
   </div></div>
 </section>
 
-<section class="facts" aria-label="Free in Daven"><ul class="wrap">{''.join(f'<li><b>{t}</b> <span>{d}</span></li>' for t,d in FACTS)}</ul></section>
+<section class="facts" aria-label="What Daven does"><div class="wrap">
+  <p>Ashkenaz, Sefard, Edot Mizrach and Chabad. All 150 Tehillim. Zmanim where you are, each with its opinion named. <b>It works offline, with no account and no ads.</b></p>
+</div></section>
 
-<section class="turn" id="features">
-  <div class="wrap turn__grid">
+<section class="turn" id="features" data-now="chan">
+  <div class="shot turn__shot" style="--rd:1.77778;--rp:.80645;--px:0;--py:.6"><div class="shot__in" data-turn="room">
+    {''.join(f'<div class="room" data-room="{k}"{"" if k=="chan" else " hidden"}>{art("day-"+k,"Daven’s Today screen on "+h+", "+t+(", beside the Hebrew date in gold letters." if k!="av" else ", beside the Hebrew date in black letters."),"shot__art",True,(1920,1080),(1000,1240))}{flames("day-"+k)}</div>' for k,t,n,h,c,a,z in DAYS)}
+    <div class="glass leafing" data-turn="page" aria-hidden="true" hidden><div class="leafing__page"><img width="408" height="880" alt="" /></div></div>
+    <div class="glass" data-turn="screen" aria-hidden="true"><img width="408" height="880" alt="" /></div>
+  </div></div>
+  <div class="wrap turn__say">
     <h2 class="big">Turn to any day, and the siddur turns with it</h2>
-    <div class="turn__stage" data-spin="assets/spin/">
-      <p class="turn__number" lang="he" dir="rtl" aria-hidden="true" data-turn="number"><img src="assets/num/1.avif" width="1000" height="800" alt="" loading="lazy" decoding="async" /></p>
-      <div class="turn__phone"><img class="turn__still" src="assets/spin/still.avif" width="620" height="1000" alt="" loading="lazy" decoding="async" /><canvas width="620" height="1000" aria-hidden="true"></canvas>
-      <img class="turn__glass" src="assets/screens/chan-804.avif" width="402" height="874" loading="lazy" decoding="async" alt="Daven’s Today screen on 1 Teves: Shacharit, complete with today’s Hallel, Musaf and Torah reading." data-turn="screen" hidden /></div>
-    </div>
     <div class="turn__adds" aria-live="polite">
       <p class="turn__date"><b data-turn="hebrew">1 Teves</b> <span data-turn="civil">11 December 2026</span></p>
       <ul data-turn="adds">{adds(DAYS[1][5])}</ul>
       <p class="turn__note" data-turn="note">{DAYS[1][6]}</p>
-      <p class="turn__fine">Shacharis, nusach Ashkenaz. Every screen is from the app.</p>
     </div>
+  </div>
+  <div class="wrap turn__foot">
     <div class="turn__days" role="group" aria-label="Choose a day">
       {''.join(f'<button type="button" data-day="{k}" aria-pressed="{"true" if k=="chan" else "false"}"><b>{t}</b> <span>{h}</span></button>' for k,t,n,h,c,a,z in DAYS)}
     </div>
+    <p class="turn__fine">Shacharis, nusach Ashkenaz. Every screen is from the app.</p>
   </div>
-  <script type="application/json" id="turn-data">{json.dumps({'days':{k:{'t':t,'n':NUM[k],'h':h,'c':c,'a':a,'z':z} for k,t,n,h,c,a,z in DAYS},'spin':[[round(x,4) for p in SPIN[str(i)]['c'] for x in p]+[SPIN[str(i)]['f']] for i in range(30)]},ensure_ascii=False,separators=(',',':'))}</script>
+  <script type="application/json" id="turn-data">{json.dumps({k:{'t':t,'h':h,'c':c,'a':a,'z':z,'d':[round(v,5) for q in corners('day-'+k,'desk') for v in q],'p':[round(v,5) for q in (corners('day-'+k,'port') or corners('day-chan','port')) for v in q]} for k,t,n,h,c,a,z in DAYS},ensure_ascii=False,separators=(',',':'))}</script>
 </section>
 
 <section class="luach" id="luach" aria-label="Today in Daven">
@@ -108,8 +110,9 @@ body=f'''
 
 <section class="stone" data-stone="ash">
   <div class="stone__cut">
-    {art('ash','','stone__ash',True,(1920,1180),(1000,1940))}
-    {art('sef','','stone__sef',True,(1920,1180),(1000,1940))}
+    {art('ash','','stone__ash',True,(1920,920),(1000,1940))}
+    {art('sef','','stone__sef',True,(1920,920),(1000,1940))}
+    <div class="stone__dim" aria-hidden="true"></div><div class="stone__glint" aria-hidden="true"></div>
   </div>
   <div class="wrap stone__say">
     <h2 class="big">Kedusha opens the way your shul says it</h2>
@@ -148,7 +151,7 @@ body=f'''
       <li>The calendar and the weekly parsha</li>
       <li>Search, bookmarks and a tefillin mirror</li>
     </ul>
-    <a class="btn btn--light" href="{APP}">Get Daven free</a>
+    {badge()}
   </div>
 </section>
 
@@ -195,12 +198,12 @@ body=f'''
 </section>
 
 <section class="last" id="start">
-  {art('night','Two Shabbos candles burning on either side of an iPhone that shows Good Shabbos.','last__art',True,(1600,900),(900,1350))}
+  {shot('night','Two Shabbos candles burning on either side of an iPhone that shows Good Shabbos.',True,'last__shot',(1600,900),(900,1350),.5,.35,'',lambda f:'fl-'+f)}
   <div class="wrap last__say">
     <h2 class="big">Ready for the next tefillah</h2>
     <p class="lead">Free on iPhone and Apple Watch, with no account to set up.</p>
     <div class="night__get">
-      <a class="btn btn--light" href="{APP}">Get Daven free</a>
+      {badge()}
       <div class="scan"><img src="assets/daven-app-store-qr.png" width="116" height="116" alt="QR code for Daven on the App Store" loading="lazy" /> <span>Or scan with<br />your iPhone</span></div>
     </div>
   </div>

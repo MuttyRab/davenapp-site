@@ -40,7 +40,7 @@ if DAY:
     room(**P)
     g=antique('#93836a' if k=='av' else '#d09a3e',.32 if k=='av' else .23);light('AREA','rimR',9 if k not in('av','chan') else 2.5,(1,.86,.68),((300,-120,150) if D else (210,-120,150)),size=14,size_y=260,look=(100,-40,70))
     long=len(he(N))>2
-    if D:place(letters(N,118 if not long else 104,g,22,200),-58,-34,0,7);SC=stand(108,-46,-12);c=cam((26,-740,112),(26,0,82),61,sx=.055,sy=.03)
+    if D:place(letters(N,118 if not long else 104,g,22,200 if not long else 186),-58 if not long else -51,-34,0,7);SC=stand(108,-46,-12);c=cam((26,-740,112),(26,0,82),61,sx=.055,sy=.03)
     else:place(letters(N,96 if not long else 84,g,20,140),-56,20,0,6);SC=stand(46,-60,-11);c=cam((0,-760,120),(0,0,86),92,sy=.0)
     X=26 if D else 0
     wc=lambda st,col:windowcard((-520,-700,330),(0,0,60),420,560,st,col)
@@ -68,7 +68,7 @@ elif name=='lean':   # iPhone page: the phone against a stack of seforim, clean 
         b=book(t,T,h,d,leather('L'+str(i),cc),G,Pg);z=sum((46,36,44)[:i]);b.rotation_euler=(0,math.radians(90),0);b.location=(0,0,0);e=bpy.data.objects.new('e',None);bpy.context.collection.objects.link(e);b.parent=e;e.location=(-112*M,30*M,(z+(46,36,44)[i]/2+i*1.2)*M);e.rotation_euler=(0,0,math.radians(yw))
     a=math.radians(20);p,SC=iphone(None);p.rotation_euler=(math.pi/2-a,0,math.radians(-10));p.location=((16 if D else 14)*M,-56*M,(74.8*math.cos(a)+4*math.sin(a)+.2)*M)
     world((.80,.86,1),.22);sun(-50,32,(10,120,96),300,330,9,(1,.86,.62));light('AREA','soft',8,(1,.9,.75),(200,-500,300),size=260,look=(0,0,70))
-    c=cam((20,-640,120),(0,0,80),66,sx=-.19,sy=-.005) if D else cam((8,-680,130),(-14,0,84),82,sy=.10)
+    c=cam((20,-640,120),(0,0,80),66,sx=-.235,sy=-.005) if D else cam((8,-680,130),(-14,0,84),82,sy=.10)
 elif name=='kos':    # Hebrew page: late light, a becher
     room('#a58353','#8a6a3f','#6a4c2c','#50381f');SC=stand(0,-52,12);place(cup(silver(),92),104,-20);windowcard((420,-760,300),(100,0,60),420,560,2.6,(1,.72,.45));
     b=book('סידור',44,214,150,leather('green','#0a2a1a','#071d12'),gilt(),pages());b.rotation_euler=(0,0,math.radians(-20));b.location=(-86*M,46*M,0)
@@ -90,7 +90,7 @@ elif name=='teh':    # the Tehillim, and the phone open to the day's portion
     c=cam((6,-600,120),(-6,0,90),54,sx=-.18) if D else cam((0,-720,120),(-12,0,90),78)
 elif name=='nun':    # Chanukah: the phone by the lights
     room('#9c7a50','#80613b','#5f4527','#47311a');R=bpy.data.objects.new('row',None);bpy.context.collection.objects.link(R);lo=lightsrow(9,R,silver(),waxm(),23,True,7);yaw=math.radians(20);rx,ry=(-70,40) if D else (-24,60);R.location=(rx*M,ry*M,0);R.rotation_euler=(0,0,yaw)
-    SC=stand(66 if D else 40,-52,-13);c=cam((6,-600,116),(-6,0,78),53,sx=-.175) if D else cam((0,-740,120),(0,0,82),82)
+    SC=stand(66 if D else 40,-52,-13);c=cam((6,-600,116),(-6,0,78),46,sx=-.214) if D else cam((0,-740,120),(0,0,82),82)
     world((.5,.5,.85),.05);FL=flames([(rx+x*math.cos(yaw),ry+x*math.sin(yaw),z) for x,z in lo],1.0);windowcard((-420,-700,300),(0,0,50),420,460,1.6,(1,.62,.32));light('AREA','warm',46,(1,.62,.32),(-160,-460,260),size=220,look=(0,0,60))
 elif name=='faq':    # a pile of seforim, being used
     room('#7d6343','#654e32','#4c3722','#392817');G,Pg=gilt(),pages();z=0

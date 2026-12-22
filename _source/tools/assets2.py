@@ -2,7 +2,8 @@
 import sys;sys.path.insert(0,'/tmp/claude-0/s/286183541315/scratchpad/tools')
 from grade import *;import cv2,glob
 from PIL import Image
-A='/home/user/davenapp-site/assets/';what=sys.argv[1];only=sys.argv[2:]
+A='/home/user/davenapp-site/assets/';what=sys.argv[1];only=[x for x in sys.argv[2:] if x!='draft'];DRAFT='draft' in sys.argv
+ready=lambda j:DRAFT or os.path.exists(S+f'state/{j}.done')
 RNG=np.random.default_rng(5)
 def save(a,p,q=56,jpg=False,grain=.0045):
     os.makedirs(os.path.dirname(p),exist_ok=True)
@@ -48,7 +49,7 @@ if what=='flame':
         halo=cv2.GaussianBlur(col,(0,0),w*.10)*.42*np.array([1,.55,.22],np.float32);st[:,i*w:(i+1)*w]=np.clip(col,0,1)+halo
     # nothing may touch the frame's own edge
     f=np.minimum(np.clip(np.minimum(xx,w-1-xx)/(w*.16),0,1),np.clip(np.minimum(yy,h-1-yy)/(h*.07),0,1));f=f*f*(3-2*f);st*=np.tile(f,(1,N))[...,None]
-    o=cv2.resize(np.clip(st,0,1),(N*W,H),interpolation=cv2.INTER_AREA);np.save(S+'flame.npy',o[:, :W]);print('flame',save(o,A+'art/flame.avif',62,grain=0))
+    o=cv2.resize(np.clip(st,0,1),(N*W,H),interpolation=cv2.INTER_AREA);np.save(S+'flame.npy',o[:, :W]);al=np.clip(o.max(2,keepdims=True)*1.02,0,1);al=np.where(al<.006,0,al);c=np.where(al>0,o/np.maximum(al,1e-3),0);print('flame',save(Image.fromarray((np.clip(np.concatenate([c,al],2),0,1)*255+.5).astype(np.uint8)),A+'art/flame.avif',66))
 def bakeflames(img,F):
     f=np.load(S+'flame.npy');H,W=img.shape[:2];o=img.copy()
     for x,y,k in F:
@@ -59,7 +60,7 @@ if what=='glass':
     # live screens: rounded and with a clear margin, so the browser can lay them on the glass without a stepped edge
     for f in glob.glob(S+'cap3/*.png'):
         n=os.path.basename(f)[:-4]
-        if n in('omer','pesach','reader','zlist','zlist-dark','cal','tehillim','flat'):continue
+        if n in('omer','pesach','flat'):continue
         s=cv2.resize(screen(n),(804,1748),interpolation=cv2.INTER_AREA);o=np.zeros((1760,816,4),np.float32);e=s[[0,-1]];o[...,:3]=0;o[6:-6,6:-6,:3]=s;o[:6,6:-6,:3]=s[0];o[-6:,6:-6,:3]=s[-1];o[:,:6,:3]=o[:,6:7,:3];o[:,-6:,:3]=o[:,-7:-6,:3];o[6:-6,6:-6,3]=rmask(1748,804,119)
         print(n,save(Image.fromarray((np.clip(o,0,1)*255+.5).astype(np.uint8)),A+f'screens/{n}.avif',62))
 if what=='film':
@@ -86,23 +87,24 @@ GRADE={'day-chan':(.92,1.10),'day-av':(.92,1.05)}
 if what=='stills':
     for p in sorted(glob.glob(S+'look/st-*.png')):
         n=os.path.basename(p)[3:-4];base,f=n.rsplit('-',1)
-        if (only and base not in only) or not os.path.exists(S+f'state/st-{n}.done'):continue
+        if (only and base not in only) or not ready('st-'+n):continue
         a=load(p);j=json.load(open(S+f'exr/st-{n}.json'));g,m=GRADE.get(base,(1,1));a=np.clip(a**g*m,0,1)
-        if base.startswith('day-'):pass                       # the page lays the live screen on these
-        else:
+        a=np.asarray(Image.fromarray((a*255+.5).astype(np.uint8)).resize(((1920 if f=='desk' else 1000),round((1920 if f=='desk' else 1000)*a.shape[0]/a.shape[1])),Image.LANCZOS),np.float32)/255
+        if 1:
             if 'c' in j:a=onto(a,screen(SCR[base]),j['c'],b=.93)
             if 'c2' in j:a=onto(a,screen('fri-am'),j['c2'],b=.93)
         q=save(a,A+f'art/{base}-{f}.avif',58);print(n,q)
-        if f=='desk':save(bakeflames(a,j.get('f',[])),A+f'art/{base}-desk.jpg',jpg=True)
+        if f=='desk':save(bakeflames(a,[q for q in j.get('f',[]) if 'c' not in j or not min(p[0] for p in j['c'])<q[0]<max(p[0] for p in j['c'])]),A+f'art/{base}-desk.jpg',jpg=True)
         if base=='lie':
-            m=load(p)[:,::-1].copy();c=[[1-j['c'][z][0],j['c'][z][1]] for z in(1,0,3,2)];m=np.clip(m**.94*np.array([.96,1,1.06],np.float32),0,1);m=onto(m,screen('zlist'),c,b=.93);print('lie2',save(m,A+f'art/lie2-{f}.avif',58))
+            m=np.asarray(Image.open(p).convert('RGB').resize((a.shape[1],a.shape[0]),Image.LANCZOS),np.float32)[:,::-1]/255;c=[[1-j['c'][z][0],j['c'][z][1]] for z in(1,0,3,2)];m=np.clip(m**.94*np.array([.96,1,1.06],np.float32),0,1);m=onto(m,screen('zlist'),c,b=.93);print('lie2',save(m,A+f'art/lie2-{f}.avif',58))
             if f=='desk':save(m,A+'art/lie2-desk.jpg',jpg=True)
 if what=='sky':
-    TOP={'day':.60,'morning':.62,'late':.62,'netz':.78,'shkiah':.80,'dawn':.85,'dusk':.92,'night':1}
-    for k in TOP:
+    # exponent (depth), saturation, how far the upper sky is brought down so the figures read
+    G={'day':(1.75,1.42,.80),'morning':(1.7,1.40,.80),'late':(1.7,1.40,.80),'netz':(1.35,1.22,.84),'shkiah':(1.35,1.25,.84),'dawn':(1.15,1.15,.88),'dusk':(1.12,1.0,.92),'night':(1.0,1.05,1)}
+    for k,(e,st,d) in G.items():
         p=S+f'look/sky2-{k}.png'
-        if not os.path.exists(S+f'state/sky2-{k}.done'):print('wait',k);continue
-        a=load(p);y=np.linspace(0,1,a.shape[0],dtype=np.float32)[:,None,None];d=TOP[k];w=np.clip((.74-y)/.30,0,1);w=w*w*(3-2*w);a=a*(1-(1-d)*w);l=a.mean(2,keepdims=True);a=np.clip(l+(a-l)*1.16,0,1);print(k,save(a,A+f'art/sky-{k}.avif',56))
+        if not (os.path.exists(p) and ready('sky2-'+k)):print('wait',k);continue
+        a=load(p);a=a**e;y=np.linspace(0,1,a.shape[0],dtype=np.float32)[:,None,None];w=np.clip((.74-y)/.30,0,1);w=w*w*(3-2*w);a=a*(1-(1-d)*w);l=a.mean(2,keepdims=True);a=np.clip(l+(a-l)*st,0,1);print(k,save(a,A+f'art/sky-{k}.avif',58))
 if what=='num':
     t=0
     for n in range(1,31):
@@ -114,18 +116,23 @@ def wonto(img,name,c):
     return onto(img,load(S+f'{name}') if '/' in name else np.asarray(Image.open(A+f'app/watch-{name}.webp').convert('RGB'),np.float32)/255,c,r=92)
 if what=='watch':
     for f in('desk','port'):
-        if os.path.exists(S+f'state/watchB-{f}.done'):
-            a=load(S+f'look/watch-{f}.png');a=np.clip(a**.90*np.array([1.06,1,.92],np.float32),0,1);print('watch',save(a,A+f'art/watch-{f}.avif',66,grain=.007))
+        if ready('watchB-'+f):
+            a=load(S+f'look/watch-{f}.png');a=np.clip(a**.90*np.array([1.06,1,.92],np.float32),0,1);a=wonto(a,'now',json.load(open(S+f'exr/watch-{f}.json'))['c']);print('watch',save(a,A+f'art/watch-{f}.avif',66,grain=.007))
             if f=='desk':save(a,A+'art/watch-desk.jpg',jpg=True)
-        if os.path.exists(S+f'state/watch2B-{f}.done'):
+        if ready('watch2B-'+f):
             a=load(S+f'look/watch2-{f}.png');a=np.clip(a**1.42*np.array([.94,.82,.66],np.float32),0,1);a=wonto(a,'siddur',json.load(open(S+f'exr/watch2-{f}.json'))['c']);print('wrist',save(a,A+f'art/wrist-{f}.avif',60))
             if f=='desk':save(a,A+'art/wrist-desk.jpg',jpg=True)
+def mask(g,n,W):
+    # where the gilding is, so a light can be passed along it
+    m=(np.clip(g[...,0]*1.15,0,1)*255).astype(np.uint8);h=round(W*m.shape[0]/m.shape[1]);m=cv2.GaussianBlur(cv2.resize(m,(W,h),interpolation=cv2.INTER_AREA),(0,0),.7);a=np.full((h,W,4),255,np.uint8);a[...,3]=m;Image.fromarray(a).save(A+f'art/{n}-mask.webp',quality=1,alpha_quality=60,method=6)
 if what=='leather':
+    for w in('ash','sef'):
+        i=load(S+f'stone/d-{w}-port.png');mask(np.clip((i[...,0]-i[...,2]-.16)/.16,0,1)[...,None],f'{w}-port',750)
     p=S+'stone/d-blank-desk.png'
     if os.path.exists(p):a=load(p);a=np.clip(a**1.25*np.array([1.0,.84,.68],np.float32)*.92,0,1);print('leather',save(a,A+'art/leather.avif',50))
     for w in('ash','sef'):
         if not os.path.exists(S+f'state/slateB-{w}.done'):continue
-        i=load(S+f'stone/d-{w}-desk.png');g=np.clip((i[...,0]-i[...,2]-.16)/.16,0,1)[...,None];i=i*g*np.array([1.04,1,.94],np.float32)+(1-g)*i**1.16*np.array([1.06,.88,.70],np.float32);print(w,save(i,A+f'art/{w}-desk.avif',56),i.shape);save(i,A+f'art/{w}-desk.jpg',jpg=True)
+        i=load(S+f'stone/d-{w}-desk.png');g=np.clip((i[...,0]-i[...,2]-.16)/.16,0,1)[...,None];i=i*g*np.array([1.04,1,.94],np.float32)+(1-g)*i**1.16*np.array([1.06,.88,.70],np.float32);print(w,save(i,A+f'art/{w}-desk.avif',56),i.shape);mask(g,f'{w}-desk',1440);save(i,A+f'art/{w}-desk.jpg',jpg=True)
 def crop(a,w,h,cx=.5,cy=.5,z=1):
     i=Image.fromarray((np.clip(a,0,1)*255+.5).astype(np.uint8));W,H=i.size;k=min(W/w,H/h)/z;cw,ch=w*k,h*k;x=min(max(cx*W-cw/2,0),W-cw);y=min(max(cy*H-ch/2,0),H-ch);return np.asarray(i.crop((round(x),round(y),round(x+cw),round(y+ch))).resize((w,h),Image.LANCZOS),np.float32)/255
 if what=='tiles':
@@ -140,3 +147,7 @@ if what=='tiles':
         if only and k not in only:continue
         try:print(k,save(f(),A+f'art/tile-{k}.avif',58))
         except FileNotFoundError as e:print('wait',k,e.filename)
+if what=='books':
+    for f in('desk','port'):
+        a=load(S+f'look/free-{f}.png');a=onto(a,screen('reader'),json.load(open(S+f'exr/free-{f}.json'))['c'],b=.87,fall=.2);print('free',save(a,A+f'art/free-{f}.avif',60))
+        if f=='desk':save(a,A+'art/free-desk.jpg',jpg=True)

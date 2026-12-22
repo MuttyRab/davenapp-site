@@ -1,4 +1,4 @@
-// Daven · davenapp.com: the homepage scenes. Every scene is complete without this file; this adds the movement.
+// Daven · davenapp.com: the scenes. Every scene is complete without this file; this adds the movement.
 (function scenes() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const tall = matchMedia('(max-width: 860px), (max-aspect-ratio: 1/1)');
@@ -26,6 +26,32 @@
   }
   const scale = (points, w, h) => points.map((v, i) => v * (i % 2 ? h : w));
 
+  // Screens are drawn 3px larger all round, with a clear edge, so the browser smooths them against the bezel.
+  const EDGE = ' translate(-3px, -3px)';
+  const points = (glass) => glass.dataset[tall.matches ? 'port' : 'desk'].split(' ').map(Number);
+
+  // The pictures already hold their screens. Where the display can show more, the same screen is laid on sharper.
+  document.querySelectorAll('[data-glass]').forEach((glass) => {
+    const img = glass.firstElementChild;
+    const art = glass.parentElement.querySelector('img');
+    const place = () => {
+      const w = glass.clientWidth;
+      if (!w || w * devicePixelRatio < (tall.matches ? 1000 : 1920) * 1.15) { glass.hidden = Boolean(w); return; }
+      glass.hidden = false;
+      img.src ||= img.dataset.src;
+      img.style.transform = onto(402, 874, scale(points(glass), w, glass.clientHeight)) + EDGE;
+    };
+    glass.style.opacity = 0;
+    img.addEventListener('load', () => { glass.style.opacity = ''; });
+    near(art, '700px', () => { place(); new ResizeObserver(place).observe(glass.parentElement); });
+  });
+
+  // Flames rest when nobody can see them.
+  if ('IntersectionObserver' in window) {
+    const watch = new IntersectionObserver((entries) => entries.forEach((entry) => entry.target.classList.toggle('is-off', !entry.isIntersecting)));
+    document.querySelectorAll('.shot, .set').forEach((shot) => { if (shot.querySelector('.flames')) watch.observe(shot); });
+  }
+
   // One Friday, inside the opening picture. It plays once by itself; the four times choose a moment. The headline and
   // the App Store link never move, and every moment is written out below whether or not anything plays.
   (function friday() {
@@ -36,7 +62,9 @@
     const canvas = stage.querySelector('.set__film');
     const context = canvas.getContext('2d');
     const glass = stage.querySelector('.glass');
-    const screens = [...glass.children];
+    const screens = [...glass.querySelectorAll('img')];
+    const sheen = glass.querySelector('.sheen');
+    const rest = stage.querySelector('[data-rest]');
     const buttons = [...root.querySelectorAll('.hours [data-beat]')];
     const play = root.querySelector('[data-play]');
     const FRAMES = 44;
@@ -57,14 +85,16 @@
       const next = tall.matches ? 'port' : 'desk';
       const box = set.getBoundingClientRect();
       const matrix = onto(402, 874, scale(glass.dataset[next].split(' ').map(Number), box.width, box.height));
-      screens.forEach((img) => { img.style.transform = matrix; });
+      screens.forEach((img) => { img.style.transform = matrix + EDGE; });
+      sheen.style.transform = matrix;
       if (next === cut) return;
       cut = next;
       blobs = []; bitmaps.forEach((bitmap) => bitmap.close?.()); bitmaps = new Map();
       canvas.width = cut === 'desk' ? 1600 : 900;
       canvas.height = cut === 'desk' ? 900 : 1350;
       canvas.classList.remove('is-on');
-      if (loading) { load(); draw(at); }
+      rest.classList.remove('is-on'); rest.removeAttribute('src');
+      if (loading) { load(); draw(at); if (at === FRAMES - 1) settle(); }
     }
     async function fetchFrame(i, mine) {
       if (blobs[i] || mine !== cut) return;
@@ -84,7 +114,19 @@
       const work = async () => { while (list.length && mine === cut) await fetchFrame(list.shift(), mine); };
       await Promise.all([work(), work(), work(), work()]);
     }
+    // One candle, then the other.
+    const light = (i) => { stage.dataset.lit = i >= 41 ? 2 : i >= 36 ? 1 : 0; };
+    // The evening is where the picture comes to rest, so it gets the finest print of it.
+    async function settle() {
+      if (rest.classList.contains('is-on') || set.clientWidth * devicePixelRatio < canvas.width * 1.1) return;
+      const mine = run; const size = cut;
+      rest.src = 'assets/art/night-' + size + '-fine.avif';
+      try { await rest.decode(); } catch { return; }
+      if (mine === run && size === cut) rest.classList.add('is-on');
+    }
     async function draw(i) {
+      light(i);
+      if (i < FRAMES - 1) rest.classList.remove('is-on');
       if (i <= 0) { canvas.classList.remove('is-on'); return true; }
       const mine = cut;
       let near = i;
@@ -128,12 +170,13 @@
         await fetchFrame(to, cut);
         if (mine !== run) return;
         at = to; show(next); await draw(to);
+        if (next === 3) settle();
         return;
       }
       load();
       // Going back to morning is a new day, so the picture dissolves rather than running the sun backwards.
       if (to < from) { at = to; show(next); await draw(to); return; }
-      const time = 900 + (to - from) * 55;
+      const time = next === 3 ? 3400 : 900 + (to - from) * 55;
       const start = performance.now();
       let shown = false;
       await new Promise((done) => {
@@ -142,13 +185,14 @@
           const u = Math.min(1, (now - start) / time);
           at = Math.round(from + (to - from) * u * u * (3 - 2 * u));
           draw(at);
-          if (!shown && u > 0.62) { shown = true; show(next); }
+          if (!shown && u > (next === 3 ? 0.4 : 0.62)) { shown = true; show(next); }
           if (u < 1) requestAnimationFrame(step); else done();
         };
         requestAnimationFrame(step);
       });
+      if (mine === run && next === 3) settle();
     }
-    const label = () => { play.textContent = playing ? 'Pause' : 'Play the day'; root.classList.toggle('is-playing', playing); };
+    const label = () => { play.textContent = playing ? 'Pause' : beat === 3 ? 'Play the day again' : 'Play the day'; root.classList.toggle('is-playing', playing); };
     async function start() {
       playing = true; label();
       if (beat === 3) await go(0);
@@ -156,9 +200,9 @@
         const mine = run;
         await wait(HOLD, mine);
         if (!playing || mine !== run) return;
-        if (beat === 3) { await wait(1200, mine); if (!playing || mine !== run) return; await go(0); break; }
         await go(beat + 1);
         if (!playing) return;
+        if (beat === 3) break; // candles are lit; the day rests here
       }
       playing = false; label();
     }
@@ -166,7 +210,7 @@
 
     buttons.forEach((button, i) => {
       button.disabled = false;
-      button.addEventListener('click', () => { stop(); go(i); });
+      button.addEventListener('click', () => { stop(); go(i).then(label); });
     });
     play.hidden = calm.matches || saver;
     play.addEventListener('click', () => { if (playing) { stop(); run += 1; } else start(); });
@@ -193,38 +237,26 @@
     if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
   })();
 
-  // Any day. The phone goes round once and comes back open to the day chosen.
+  // Any day. The room changes to that morning, and the screen turns over like a page: hinged on the right, as a siddur is.
   (function turn() {
     const root = document.querySelector('.turn');
     if (!root) return;
-    const { days, spin } = JSON.parse(document.getElementById('turn-data').textContent);
-    const stage = root.querySelector('[data-spin]');
-    const canvas = stage.querySelector('canvas');
-    const context = canvas.getContext('2d');
-    const glass = root.querySelector('[data-turn="screen"]');
-    const buttons = [...root.querySelectorAll('[data-day]')];
+    const days = JSON.parse(document.getElementById('turn-data').textContent);
     const part = (name) => root.querySelector('[data-turn="' + name + '"]');
-    const frames = [];
+    const buttons = [...root.querySelectorAll('[data-day]')];
+    const rooms = Object.fromEntries([...root.querySelectorAll('[data-room]')].map((room) => [room.dataset.room, room]));
+    const box = part('room');
+    const glass = part('screen');
+    const page = part('page');
+    const sharpScreen = glass.firstElementChild;
+    const pageScreen = page.querySelector('img');
+    const at = (key) => onto(402, 874, scale(days[key][tall.matches ? 'p' : 'd'], box.clientWidth, box.clientHeight));
+    const file = (key) => 'assets/screens/' + key + '.avif';
+    let current = 'chan';
     let run = 0;
-    let at = 0;
 
-    const lay = (i) => {
-      const facing = spin[i][8] > 0.06;
-      glass.style.visibility = facing ? 'visible' : 'hidden';
-      if (facing) glass.style.transform = onto(402, 874, scale(spin[i].slice(0, 8), canvas.clientWidth || stage.clientWidth, canvas.clientHeight));
-    };
-    const show = (i) => {
-      if (frames[i]?.complete && frames[i].naturalWidth) {
-        context.clearRect(0, 0, 620, 1000);
-        context.drawImage(frames[i], 0, 0, 620, 1000);
-        canvas.classList.add('is-on');
-        lay(i);
-        at = i;
-      }
-    };
+    const lay = () => { sharpScreen.style.transform = at(current) + EDGE; };
     const words = (day) => {
-      part('number').firstElementChild.src = 'assets/num/' + day.n + '.avif';
-      part('number').classList.toggle('is-long', day.n > 10 && day.n % 10 > 0);
       part('hebrew').textContent = day.h;
       part('civil').textContent = day.c;
       part('note').textContent = day.z;
@@ -240,44 +272,51 @@
     };
     async function open(key, button) {
       const mine = run += 1;
-      const day = days[key];
       press(buttons, button);
+      if (key === current) return;
+      const from = current;
+      const room = rooms[key];
+      room.hidden = false;
+      room.classList.add('is-out');
       const next = new Image();
-      next.src = 'assets/screens/' + key + '-804.avif';
-      await sharp(next);
-      if (mine !== run) return;
-      const swap = () => {
-        glass.src = next.src;
-        glass.alt = 'Daven’s Today screen on ' + day.h + ', ' + day.t + '.';
-        words(day);
-        root.classList.remove('is-turning');
-      };
-      if (calm.matches || frames.filter((f) => f?.complete && f.naturalWidth).length < 30) { swap(); return; }
+      next.src = file(key);
+      await Promise.all([sharp(next), sharp(room.querySelector('.shot__art img'))]);
+      if (mine !== run) { if (current !== key) room.hidden = true; return; }
+      current = key;
+      root.dataset.now = key;
       root.classList.add('is-turning');
-      const from = performance.now();
-      let swapped = false;
-      const step = (now) => {
+      // the old page, on top of the new one
+      page.classList.remove('is-moving');
+      if (!calm.matches && sharpScreen.complete && sharpScreen.naturalWidth) {
+        pageScreen.src = sharpScreen.src;
+        page.firstElementChild.style.transform = at(from);
+        page.hidden = false;
+        void page.offsetWidth;
+        page.classList.add('is-moving');
+      }
+      glass.style.opacity = 0;
+      sharpScreen.src = next.src;
+      lay();
+      box.insertBefore(room, page);
+      void room.offsetWidth;
+      room.classList.remove('is-out');
+      setTimeout(() => {
         if (mine !== run) return;
-        const u = Math.min(1, (now - from) / 1150);
-        const e = u < 0.5 ? 4 * u * u * u : 1 - ((-2 * u + 2) ** 3) / 2;
-        const i = Math.min(29, Math.floor(e * 30)) % 30;
-        if (!swapped && spin[i][8] < 0) { swapped = true; swap(); }
-        if (u < 1) { if (i !== at) show(i); requestAnimationFrame(step); } else { if (!swapped) swap(); show(0); }
-      };
-      requestAnimationFrame(step);
+        words(days[key]);
+        root.classList.remove('is-turning');
+      }, calm.matches ? 0 : 300);
+      setTimeout(() => {
+        if (mine !== run) return;
+        page.hidden = true;
+        glass.style.opacity = '';
+        Object.entries(rooms).forEach(([name, other]) => { if (name !== key) other.hidden = true; });
+      }, calm.matches ? 0 : 950);
     }
     buttons.forEach((button) => button.addEventListener('click', () => open(button.dataset.day, button)));
-    new ResizeObserver(() => lay(at)).observe(canvas);
-    glass.hidden = false;
-    lay(0);
-    near(root, '600px', () => {
-      const wait = calm.matches ? 1 : 30;
-      for (let i = 0; i < wait; i += 1) {
-        const img = new Image();
-        img.src = 'assets/spin/' + String(i).padStart(2, '0') + '.avif';
-        frames[i] = img;
-      }
-      frames[0].decode().then(() => show(0)).catch(() => {});
+    near(root, '500px', () => {
+      sharpScreen.src = file(current);
+      new ResizeObserver(lay).observe(box);
+      lay();
     });
   })();
 
@@ -291,30 +330,61 @@
       root.dataset.stone = button.dataset.nusach;
       root.querySelectorAll('[data-nusach-text]').forEach((text) => { text.hidden = text.dataset.nusachText !== button.dataset.nusach; });
     }));
+    if (calm.matches) return;
+    // The light goes along the line right to left, the way it is read, as the page is scrolled. A mouse can carry it.
+    let x = 95; let y = 40; let toX = x; let toY = y; let moving = 0; let held = 0;
+    const step = () => {
+      x += (toX - x) * 0.09; y += (toY - y) * 0.09;
+      root.style.setProperty('--lx', x.toFixed(2) + '%'); root.style.setProperty('--ly', y.toFixed(2) + '%');
+      moving = Math.abs(toX - x) + Math.abs(toY - y) > 0.1 ? requestAnimationFrame(step) : 0;
+    };
+    const to = (a, b) => { toX = a; toY = b; moving ||= requestAnimationFrame(step); };
+    const follow = () => {
+      if (performance.now() < held) return;
+      const box = root.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > innerHeight) return;
+      const u = Math.min(1, Math.max(0, (innerHeight * 0.6 - box.top) / (innerHeight * 0.6 + box.height * 0.6)));
+      if (tall.matches) to(50 + 22 * Math.cos(u * 9), 42 + 46 * u); else to(100 - 88 * u, 64);
+    };
+    addEventListener('scroll', follow, { passive: true });
+    root.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      held = performance.now() + 900;
+      const box = root.getBoundingClientRect();
+      to(((event.clientX - box.left) / box.width) * 100, ((event.clientY - box.top) / box.height) * 100);
+    });
+    follow();
   })();
 
-  // The watch.
-  (function wrist() {
-    const root = document.querySelector('.wrist');
-    if (!root) return;
+  // The watch, on the homepage and in its own guide, where its screen follows the words.
+  document.querySelectorAll('.wrist, [data-pin]').forEach((root) => {
     const glass = root.querySelector('.wrist__glass');
-    const set = root.querySelector('.wrist__set');
+    const set = glass.parentElement;
     const faces = [...glass.children];
     const buttons = [...root.querySelectorAll('[data-face-pick]')];
     const place = () => {
       const box = set.querySelector('img').getBoundingClientRect();
-      const points = glass.dataset[tall.matches ? 'port' : 'desk'].split(' ').map(Number);
-      const matrix = onto(396, 484, scale(points, box.width, box.height));
+      const matrix = onto(396, 484, scale(points(glass), box.width, box.height));
       faces.forEach((img) => { img.style.transform = matrix; });
       glass.classList.add('is-on');
     };
-    buttons.forEach((button) => button.addEventListener('click', () => {
-      press(buttons, button);
-      faces.forEach((img) => { img.hidden = img.dataset.face !== button.dataset.facePick; });
-    }));
+    const face = (name) => faces.forEach((img) => { img.hidden = img.dataset.face !== name; });
+    buttons.forEach((button) => button.addEventListener('click', () => { press(buttons, button); face(button.dataset.facePick); }));
+    const rows = [...root.querySelectorAll('[data-for]')];
+    if (rows.length) {
+      const follow = () => {
+        const line = tall.matches ? innerHeight * 0.68 : innerHeight * 0.5;
+        const row = rows.findLast((one) => one.getBoundingClientRect().top < line) || rows[0];
+        if (row.classList.contains('is-on')) return;
+        rows.forEach((one) => one.classList.toggle('is-on', one === row));
+        face(row.dataset.for);
+      };
+      addEventListener('scroll', follow, { passive: true });
+      follow();
+    }
     new ResizeObserver(place).observe(set);
     place();
-  })();
+  });
 
   // The next zman in New York, from the app's own times, over the sky that goes with it.
   (function next() {
@@ -326,6 +396,12 @@
     const say = (t) => ((Math.floor(t / 60) + 11) % 12) + 1 + ':' + String(t % 60).padStart(2, '0') + ' ' + (t < 720 ? 'AM' : 'PM');
     const format = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' });
     const clock = () => Object.fromEntries(format.formatToParts(new Date()).map((p) => [p.type, Number(p.value)]));
+    const sky = (t, times, next) => {
+      const [alos, , netz] = times; const shkiah = times[11]; const tzeis = times[12];
+      return next || t < alos || t >= tzeis + 25 ? 'night' : t < netz - 8 ? 'dawn' : t < netz + 40 ? 'netz' : t < netz + 170 ? 'morning' : t < shkiah - 100 ? 'day' : t < shkiah - 12 ? 'late' : t < shkiah + 8 ? 'shkiah' : 'dusk';
+    };
+    let picked = -1;
+    let over = -1;
     const names = rows.map((row) => ({ name: row.querySelector('span').firstChild.textContent, by: row.querySelector('small')?.textContent || '' }));
     let timer;
     function tick() {
@@ -341,30 +417,49 @@
       let shown = civil;
       if (minutes >= Math.max(...times)) { times = day(index + 1); base = 1440; shown += 86400000; }
       const order = rows.map((_, k) => k).filter((k) => times[k]).sort((a, b) => times[a] - times[b]);
-      const chosen = order.find((k) => times[k] + base > minutes);
+      if (!times[picked]) picked = -1;
+      const coming = order.find((k) => times[k] + base > minutes);
+      const chosen = picked < 0 ? coming : picked;
       const left = (times[chosen] + base) * 60 - (minutes * 60 + now.second);
       const h = Math.floor(left / 3600); const m = Math.floor((left % 3600) / 60); const s = left % 60;
-      part('left').textContent = h ? h + 'h ' + String(m).padStart(2, '0') + 'm' : m + 'm ' + String(s).padStart(2, '0') + 's';
+      const past = left <= 0;
+      part('left').textContent = picked >= 0 ? say(times[chosen]) : h ? h + 'h ' + String(m).padStart(2, '0') + 'm' : m + 'm ' + String(s).padStart(2, '0') + 's';
       part('name').textContent = names[chosen].name;
       part('by').textContent = names[chosen].by || 'in New York';
       const date = new Date(shown);
       const long = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(date).replace(' ', ', ').replace(',,', ',');
-      part('at').textContent = say(times[chosen]) + (base ? ' tomorrow' : ' today') + ' in New York';
+      const gap = Math.abs(left); const gh = Math.floor(gap / 3600); const gm = Math.floor((gap % 3600) / 60);
+      const span = (gh ? gh + 'h ' : '') + gm + 'm';
+      part('at').textContent = picked >= 0 ? (past ? span + ' ago in New York' : 'in ' + span + ', in New York') : say(times[chosen]) + (base ? ' tomorrow' : ' today') + ' in New York';
+      part('now').hidden = picked < 0;
+      part('tip').hidden = picked >= 0;
       part('title').textContent = 'New York, ' + long;
       rows.forEach((row, k) => {
         row.hidden = !times[k];
         row.querySelector('b').textContent = say(times[k]);
         row.classList.toggle('is-past', !base && times[k] <= minutes);
-        row.classList.toggle('is-next', k === chosen);
-        if (k === chosen) row.setAttribute('aria-current', 'time'); else row.removeAttribute('aria-current');
+        row.classList.toggle('is-next', k === coming);
+        row.firstElementChild.setAttribute('aria-pressed', String(k === picked));
+        if (k === coming) row.setAttribute('aria-current', 'time'); else row.removeAttribute('aria-current');
       });
-      const [alos, , netz] = times; const shkiah = times[11]; const tzeis = times[12];
-      root.dataset.sky = base || minutes < alos || minutes >= tzeis + 25 ? 'night' : minutes < netz - 8 ? 'dawn' : minutes < netz + 45 ? 'netz' : minutes < shkiah - 100 ? 'day' : minutes < shkiah - 12 ? 'late' : minutes < shkiah + 8 ? 'shkiah' : 'dusk';
+      const look = over >= 0 && times[over] ? over : picked;
+      root.dataset.sky = look >= 0 ? sky(times[look] + 1, times) : sky(minutes, times, base);
     }
     near(root, '900px', () => {
       const script = document.createElement('script');
       script.src = 'ny-zmanim.js?v=1';
-      script.onload = () => { root.classList.add('is-live'); tick(); timer = setInterval(() => { if (!document.hidden) tick(); }, 1000); };
+      script.onload = () => {
+        root.classList.add('is-live');
+        // Any time in the list can be opened, and the sky goes to that hour.
+        rows.forEach((row, k) => {
+          const button = row.firstElementChild;
+          button.disabled = false;
+          button.addEventListener('click', () => { picked = picked === k ? -1 : k; over = -1; tick(); });
+          button.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') { over = k; tick(); } });
+          button.addEventListener('pointerleave', () => { over = -1; tick(); });
+        });
+        part('now').addEventListener('click', () => { picked = -1; tick(); });
+        tick(); timer = setInterval(() => { if (!document.hidden) tick(); }, 1000); };
       document.head.append(script);
     });
     document.addEventListener('visibilitychange', () => { if (!document.hidden && window.DAVEN_NY) tick(); });

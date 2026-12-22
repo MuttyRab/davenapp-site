@@ -10,6 +10,21 @@ const show = (element) => element.scrollIntoView({ block: 'nearest', behavior: '
 document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 
 // Retire dated promotions while keeping the guide available from the guide list.
+// Scrolling back up brings the way to the app along.
+(function follow() {
+  const nav = document.querySelector('.nav');
+  if (!nav) return;
+  let last = scrollY;
+  let turned = scrollY;
+  addEventListener('scroll', () => {
+    const y = Math.max(0, scrollY);
+    if ((y < last) !== (last < turned)) turned = last;
+    if (y < 140 || y - turned > 40) nav.classList.remove('is-stuck');
+    else if (turned - y > 90 && y > innerHeight * 0.9) nav.classList.add('is-stuck');
+    last = y;
+  }, { passive: true });
+})();
+
 document.querySelectorAll('[data-hide-after]').forEach((element) => {
   element.hidden = Date.now() >= Date.parse(element.dataset.hideAfter);
 });
