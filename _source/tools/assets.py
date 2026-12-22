@@ -122,7 +122,7 @@ if what=='covers':
             r=np.asarray(Image.open(S+f'look/watch2-{f}.png').convert('RGB'),np.float32)/255;a=wwarp(r,'/home/user/davenapp-site/assets/app/watch-siddur.webp',json.load(open(S+f'exr/watch2-{f}.json'))['c']);save(a,A+f'art/wrist-{f}.avif',56)
             if f=='desk':save(a,A+'art/wrist-desk.jpg',jpg=True)
         if os.path.exists(S+f'look/wall-{f}.png'):
-            i=Image.open(S+f'look/wall-{f}.png').convert('RGB');save(i,A+f'art/wall-{f}.avif',48)
+            i=np.asarray(Image.open(S+f'look/wall-{f}.png').convert('RGB'),np.float32)/255;i=np.clip(i,0,1)**1.12*np.array([.98,.80,.58],np.float32);save(i,A+f'art/wall-{f}.avif',48)
             if f=='desk':save(i,A+'art/wall-desk.jpg',jpg=True)
     if os.path.exists(S+'exr/candle.exr'):
         y=np.clip(film(bloom(exr(S+'exr/candle.exr')*np.array([2.5,1.36,.56],np.float32))),0,1);a=np.clip(y.max(2)*1.25-.012,0,1);save(Image.fromarray((np.dstack([np.clip(y/np.maximum(a,.02)[...,None],0,1),a])*255).astype(np.uint8)).crop((0,0,600,876)).resize((300,438),Image.LANCZOS),A+'art/candle.avif',60)
@@ -173,16 +173,13 @@ if what=='books':
         if f=='desk':save(z,A+'art/flat-desk.jpg',jpg=True)
 if what=='board':
     i=Image.open(S+'look/panel.png').convert('RGBA');i=i.crop(i.getbbox()).resize((1200,900),Image.LANCZOS);save(i,A+'art/board.avif',62)
-    # the leather between the frames, made to repeat
-    a=np.asarray(i.convert('RGB')).astype(np.float32)/255;t=a[130:130+700,200:200+800]
+    # the same leather as the Kedusha page, made to repeat
     import cv2
-    t=t-cv2.GaussianBlur(t,(0,0),60)+t.mean((0,1));n=600;o=t[:n,:n].copy()
-    for ax,ov in((1,100),(0,100)):
-        r=np.linspace(0,1,ov,dtype=np.float32);r=r*r*(3-2*r)
-        if ax==1:o[:,:ov]=t[:n,:ov]*r[None,:,None]+t[:n,n:n+ov]*(1-r)[None,:,None];src=o.copy()
-        else:
-            b=t[n:n+ov,:n].copy();b[:,:100]=b[:,:100]*(np.linspace(0,1,100)[None,:,None])+t[n:n+ov,n:n+100]*(1-np.linspace(0,1,100))[None,:,None];o[:ov]=o[:ov]*r[:,None,None]+b*(1-r)[:,None,None]
-    g=np.array([23,17,11],np.float32)/255;o=o-o.mean((0,1));o=o*(.011/max(o.std(),1e-5))+g;save(np.clip(o,0,1),A+'art/grain.avif',45);print('board',os.path.getsize(A+'art/board.avif')//1024,'grain',os.path.getsize(A+'art/grain.avif')//1024)
+    a=np.asarray(Image.open(S+'stone/d-ash-desk.png').convert('L').resize((1920,1180),Image.LANCZOS)).astype(np.float32)/255
+    n,ov=300,70;t=a[20:20+n+ov,900:900+n+ov];t=t-cv2.GaussianBlur(t,(0,0),9);w=np.linspace(0,1,ov,dtype=np.float32);w=w*w*(3-2*w);k=np.sqrt(w*w+(1-w)**2)
+    x=t[:,:n].copy();x[:,:ov]=(t[:,:ov]*w+t[:,n:n+ov]*(1-w))/k
+    o=x[:n].copy();o[:ov]=(x[:ov]*w[:,None]+x[n:n+ov]*(1-w)[:,None])/k[:,None]
+    o=o/o.std()*.0095;o=np.array([23,17,11],np.float32)/255+o[...,None]*np.array([1.05,.9,.7],np.float32);save(np.clip(o,0,1),A+'art/grain.avif',60);print('board',os.path.getsize(A+'art/board.avif')//1024,'grain',os.path.getsize(A+'art/grain.avif')//1024)
 if what=='slate':
     for w in('ash','sef'):
         for f,(W,H) in(('desk',(1920,1180)),('port',(1000,1940))):

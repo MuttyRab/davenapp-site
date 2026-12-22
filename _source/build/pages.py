@@ -160,7 +160,7 @@ page('support.html','Support — Daven',D['support.html'],head('How can we help?
 
 # Contact
 mail='mailto:muttyrabb@gmail.com?subject=Daven%20support'
-page('contact.html','Contact — Daven',D['contact.html'],head('Tell us what to fix, or what to build','Every message reaches the developer. Replies go to the email address you enter.')+f'''<div class="wrap sheet"><div>
+page('contact.html','Contact — Daven',D['contact.html'],head('Tell us what to fix, or what to build','Every message reaches the developer. Replies go to the email address you enter.')+f'''<div class="wrap sheet"><div class="board board--form">
 <form class="form" id="contact-form" novalidate>
 <div role="group" aria-labelledby="kind-label"><p class="form__label" id="kind-label">What is it about?</p><div class="chip-row">
 <button type="button" class="chip" data-kind="suggestion" aria-pressed="true">Suggestion</button>
@@ -194,7 +194,7 @@ page('share.html','Share Daven — A Free Siddur for iPhone',D['share.html'],hea
 <p id="video-transcript">A quieter place to daven. The daily siddur, free on iPhone. Four nusachim, ready offline: Ashkenaz, Sefard, Edot Mizrach and Chabad. No account needed to start. Daven: a free siddur for iPhone. Daily prayers. All 150 Tehillim. Download on the App Store at davenapp.com. Optional in-app purchases.</p></details>
 <div class="actions"><a class="btn btn--quiet" href="assets/daven-introduction.mp4" download="Daven-introduction.mp4">Download video (MP4)</a></div>
 </div>
-<aside class="side" id="scan"><div class="qr"><img src="assets/daven-app-store-qr.png" width="820" height="820" alt="QR code for Daven on the App Store" /></div><p class="cap">Scan with an iPhone camera to open Daven on the App Store.</p><div class="actions">{B('Get Daven free')}<a href="assets/daven-app-store-qr.png" download="Daven-App-Store-QR.png">Download QR code</a></div><p class="cap">Premium is optional. <a href="siddur-for-iphone.html">What’s free and how to start</a></p></aside></div>''',head=keep('share.html'))
+<aside class="side" id="scan"><div class="board board--qr"><div class="qr"><img src="assets/daven-app-store-qr.png" width="820" height="820" alt="QR code for Daven on the App Store" /></div></div><p class="cap">Scan with an iPhone camera to open Daven on the App Store.</p><div class="actions">{B('Get Daven free')}<a href="assets/daven-app-store-qr.png" download="Daven-App-Store-QR.png">Download QR code</a></div><p class="cap">Premium is optional. <a href="siddur-for-iphone.html">What’s free and how to start</a></p></aside></div>''',head=keep('share.html'))
 
 # Legal: wording unchanged
 for n,t in(('privacy.html','Privacy policy — Daven'),('terms.html','Terms of use — Daven')):

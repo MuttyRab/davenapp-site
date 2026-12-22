@@ -19,7 +19,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
 /* Added on the first click (site.js). A first visit to a section link must land at once. */
 .glide { scroll-behavior: smooth; }
-body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--page) url(assets/art/grain.avif) 50% 0 / 600px; color: var(--text); font: 400 1.125rem/1.6 var(--sans); overflow-wrap: break-word; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--page) url(assets/art/grain.avif) 50% 0 / 300px; color: var(--text); font: 400 1.125rem/1.6 var(--sans); overflow-wrap: break-word; }
 img, svg, video { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, table, fieldset { margin: 0; padding: 0; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.08; letter-spacing: -0.012em; text-wrap: balance; }
