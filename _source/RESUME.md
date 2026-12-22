@@ -39,22 +39,19 @@ Finished jobs have a marker in `state/` and are never rendered twice. Final web 
 
 Only then: pull request, merge, live check, and roll back if anything serious breaks. The builder never scores the work and never coaches a reviewer. Verdicts go in `REVIEW-LOG.md`.
 
-**State: no reviewer has seen this direction yet.** Neither gate has started.
+**State, 22 December 2026, 14:45 UTC:** the build in commit `4d84546` is with the first blind reviewer. No score yet for this direction. If this session ended before a verdict was logged in `REVIEW-LOG.md`, start a fresh reviewer; do not reuse a partial opinion.
 
 ## Done
 
-- New hero, "what it does" strip, free scene, "Premium benefits", price board, questions, guides, the dark inner pages, 30-day Tehillim calendar: written and building.
-- Day sequence (44 frames, desktop and phone), turning phone (30), Hebrew numerals (30), skies, watch, phones: final, in `assets/`.
-- Calendar tests: 38 dates and places correct. Open-tab test: correct apart from one date after the data ends in 2032.
+- All three design changes of 22 December, on every page. Phone screenshots of this build sent to the owner.
+- Every render except the two sharper hero sets (`hi-desk`, `hi-port`). Until those exist, the `*-fine.avif` files are copies of the normal ones, and the site works with them.
+- Checks passing on this build: `qa` (0 problems), `use` (124 actions), `land` (345 landings), `a11y`, `taps`, `hero` (autoplay, pause, times, keyboard, reduced motion, no JavaScript, 5 sizes), `big` (200% text), `luach-test`, `ink` on every page. First load 412 KB on a phone, 707 KB on a desktop.
 
 ## Left
 
-- Renders marked LEFT by `render.py status`, then encode them.
-- Look at every page at phone, tablet, desktop, short and very wide sizes. Contrast (`tools/ink.cjs`), layout and flows (`tools/qa.cjs`), accessibility (`a11y.cjs`), actions (`use.cjs`), forms, links, print, reduced motion, no JavaScript, data saver, forced colours, page weight and speed.
-- `tools/qa.cjs` still expects the old hero scroll and the old Tehillim table; update it.
-- New social image from the hero (`build/og.py` still draws the old one).
-- Remove unused files in `assets/app` and `assets/share-video.css`; keep `watch-*.webp` and the old public `shot-*.png`.
-- Update `SCREENSHOTS.md` for the new renders. Then the two gates.
+- `hi-desk` and `hi-port`, then `tools/assets.py fine`, rebuild, look at the hero on a sharp screen.
+- Both release gates, revising between reviews. Rerun every check on the final build.
+- At release: copy `REVIEW-LOG.md` and `SCREENSHOTS.md` to `docs/`, delete `_source/`, open the pull request, merge, check the live site and links, take live phone screenshots.
 
 ## Cannot be checked here
 
