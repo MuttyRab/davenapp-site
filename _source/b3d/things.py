@@ -29,16 +29,37 @@ def letters(n,H,m,depth=20,maxw=None):
     me.materials.clear();me.materials.append(m);q=bpy.data.objects.new('letters',me);bpy.context.collection.objects.link(q)
     for f in me.polygons:f.use_smooth=True
     me.set_sharp_from_angle(angle=math.radians(38))
-    bm=bmesh.new();bm.from_mesh(me);seen=set();isl=[]
+    bm=bmesh.new();bm.from_mesh(me);bm.verts.index_update();seen=set();isl=[];idx=[]
     for v in bm.verts:
         if v in seen:continue
-        st=[v];seen.add(v);g=[]
+        st=[v];seen.add(v);g=[];ix=[]
         while st:
-            a=st.pop();g.append(a.co.copy())
+            a=st.pop();g.append(a.co.copy());ix.append(a.index)
             for e in a.link_edges:
                 b=e.other_vert(a)
                 if b not in seen:seen.add(b);st.append(b)
-        isl.append(g)
+        isl.append(g);idx.append(ix)
+    if len(he(n))==3:
+        # join the pieces of one letter (front, back, bevel) into one island
+        J=[]
+        for g,ix in sorted(zip(isl,idx),key=lambda t:min(c.x for c in t[0])):
+            if J and min(c.x for c in g)<max(c.x for c in J[-1][0])-.2*M:J[-1][0].extend(g);J[-1][1].extend(ix)
+            else:J.append((g,ix))
+        isl=[a for a,_ in J];idx=[b for _,b in J];print('ISLANDS',len(isl))
+    if len(he(n))==3 and len(isl)==4:
+        # gershayim are a mark, not two more letters: small, and level with the tops
+        od=sorted(range(4),key=lambda i:min(c.x for c in isl[i]));X=lambda i:(min(c.x for c in isl[i]),max(c.x for c in isl[i]));L0,a_,b_,R0=od;h_=.56;gap=5.5*M
+        x_=X(L0)[1]+gap;mv={L0:0}
+        def shift(i,sc,to):
+            x0=X(i)[0];zt=max(c.z for c in isl[i])
+            for c,j in zip(isl[i],idx[i]):
+                c.x=to+(c.x-x0)*sc;c.z=zt-(zt-c.z)*sc;c.y*=(.82 if sc<1 else 1);me.vertices[j].co=c
+        for i,sc in ((a_,h_),(b_,h_),(R0,1)):shift(i,sc,x_);x_=X(i)[1]+(gap*.55 if i==a_ else gap)
+        xs=[c.x for g in isl for c in g];mid=(min(xs)+max(xs))/2
+        for v in me.vertices:v.co.x-=mid
+        for g in isl:
+            for c in g:c.x-=mid
+        me.update()
     bm.free();rod=mat('rod',hexl('#6b4e22'),.35,1.0);kids=[q];box_=[]
     for g in isl:
         x0,x1,z0,z1=min(c.x for c in g),max(c.x for c in g),min(c.z for c in g),max(c.z for c in g)

@@ -42,8 +42,8 @@ if DAY:
     long=len(he(N))>2
     if k=='chan' and D:SC=stand(116,-46,-12);c=cam((26,-740,112),(26,0,82),61,sx=.055,sy=.03)
     elif k=='chan':SC=stand(52,-60,-11);c=cam((0,-760,120),(0,0,86),92,sy=.0)
-    elif D:place(letters(N,118 if not long else 104,g,22,200 if not long else 186),-58 if not long else -51,-34,0,7);SC=stand(108,-46,-12);c=cam((26,-740,112),(26,0,82),61,sx=.055,sy=.03)
-    else:place(letters(N,96 if not long else 84,g,20,140),-56,20,0,6);SC=stand(46,-60,-11);c=cam((0,-760,120),(0,0,86),92,sy=.0)
+    elif D:place(letters(N,118 if not long else 130,g,22,206),-58 if not long else -51,-34,0,7);SC=stand(108,-46,-12);c=cam((26,-740,112),(26,0,82),61,sx=.055,sy=.03)
+    else:place(letters(N,96 if not long else 93,g,20,140),-56,20,0,6);SC=stand(46,-60,-11);c=cam((0,-760,120),(0,0,86),92,sy=.0)
     X=26 if D else 0
     wc=lambda st,col:windowcard((-520,-700,330),(0,0,60),420,560,st,col)
     if k=='tue':

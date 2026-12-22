@@ -116,11 +116,13 @@
 .shelf-run { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); isolation: isolate; }
 .shelf-run .act__see { position: sticky; top: 0; grid-area: 1 / 1 / 3 / 2; align-self: start; height: 100vh; height: 100svh; min-height: 520px; }
 .shelf-run .act__say { min-height: clamp(520px, 100svh, 1080px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: min(34vw, 40rem); }
-.shelf-run .reel > * { left: 3%; object-position: 100% 50%; }
+.shelf-run .reel > * { left: 3.6%; object-position: 100% 50%; }
+.shelf-run .act__say p { max-width: 24vw; }
+.shelf-run__more h2 { font-size: clamp(2rem, 3.9vw, 4.6rem); }
 .shelf-run__free { grid-area: 1 / 1; margin-bottom: 55vh; }
 .shelf-run__more { grid-area: 2 / 1; }
 .shelf-run .act__see::after { background: linear-gradient(90deg, var(--night) 3%, rgb(13 10 6 / 0.62) 30%, transparent 48%), linear-gradient(var(--night), transparent 15%, transparent 84%, var(--night)); }
-.shelf-run__more ul { max-width: 31vw; }
+.shelf-run__more ul { max-width: 27vw; }
 .shelf-run ul { padding: 0; list-style: none; }
 .shelf-run li { padding-block: 0.5em; font-family: var(--serif); color: var(--ivory); border-bottom: 1px solid var(--rule); }
 
@@ -182,7 +184,7 @@
   .shelf-run .act__see { position: relative; align-self: stretch; width: 100%; height: auto; min-height: 0; aspect-ratio: 1000 / 920; max-height: max(420px, 92svh); margin-top: 20px; }
   .shelf-run .reel > * { left: 0; object-position: 90% 50%; }
   .shelf-run .act__see::after { background: linear-gradient(var(--night), transparent 15%, transparent 84%, var(--night)); }
-  .shelf-run__more ul { max-width: none; }
+  .shelf-run__more ul, .shelf-run .act__say p { max-width: none; }
   .shelf-run .act__say { display: block; }
   .shelf-run__more { padding-top: 10px !important; }
   .times ol { columns: 1; }
@@ -192,6 +194,7 @@
   .plans dd b { font-size: min(3rem, 15vw); }
   .ask__two { grid-template-columns: minmax(0, 1fr); }
 }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 3/2) { .shelf-run .act__see { top: calc(50svh - 32vw); height: 64vw; min-height: 0; margin-top: calc(50svh - 32vw); } }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (max-height: 30em) {
   :is(.reels, .act) h1 { font-size: 2.4rem; }
   :is(.reels, .act) h2 { font-size: 2.1rem; }

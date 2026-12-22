@@ -71,6 +71,7 @@
 .scene .do li + li { margin-top: 12px; }
 .scene .do li::marker { color: var(--glow); }
 .scene .do + p { margin-top: 20px; color: #eadfca; }
+.scene--left .big { max-width: 6em; }
 .guide-page .big { font-size: clamp(2.1rem, 4.2vw, 4.6rem); line-height: 1.04; letter-spacing: -0.02em; }
 
 /* Inner pages: the same room, lit for reading */
@@ -235,3 +236,5 @@
 
 @media print { .shot { height: auto; position: static; } .shot { display: none; } .cover__say, .scene__say { position: static; } }
 
+/* the mezuzah hangs clear of the menu */
+@media (min-width: 53.76em) { main:has(.ways) .cover .shot__in { transform: translateY(-1%) scale(0.8); transform-origin: 100% 100%; -webkit-mask-image: linear-gradient(transparent, #000 20%); mask-image: linear-gradient(transparent, #000 20%); } }

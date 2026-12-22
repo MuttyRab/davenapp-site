@@ -167,10 +167,10 @@ figcaption { text-wrap: balance; }
 .copy label { display: inline; }
 
 /* Contact form */
-.form { display: grid; gap: 26px; }
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
 .form fieldset { border: 0; }
 .form__label, .form label { display: block; font-weight: 600; margin-bottom: 10px; padding: 0; }
-.chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; }
 .chip { min-height: 46px; max-width: 100%; padding: 8px min(18px, 4vw); border: 1px solid var(--field); border-radius: 12px; background: transparent; }
 .chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-ink); }
 @media (forced-colors: active) { .chip[aria-pressed="true"] { outline: 2px solid; } }
