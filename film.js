@@ -210,10 +210,14 @@
       date.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(Date.UTC(now.year, now.month - 1, now.day) + (base ? 86400000 : 0))).replace(/^(\w+),? /, '$1, ');
       rows.forEach((row, i) => { row.hidden = !times[i]; row.firstElementChild.textContent = say(times[i]); row.classList.toggle('is-next', i === k); if (i === k) row.setAttribute('aria-current', 'time'); else row.removeAttribute('aria-current'); });
     }
+    // the times are small: fetch them as soon as the page has settled, so they are never seen arriving
+    const arrived = new Promise((done) => {
+      const get = () => { const script = document.createElement('script'); script.src = 'ny-zmanim.js?v=1'; script.onload = done; document.head.append(script); };
+      if (document.readyState === 'complete') get(); else addEventListener('load', get, { once: true });
+    });
+    arrived.then(() => { tick(); setInterval(() => { if (!document.hidden) tick(); }, 5000); });
     near(root, '1200px', () => {
-      const script = document.createElement('script'); script.src = 'ny-zmanim.js?v=1';
-      script.onload = () => { tick(); setInterval(() => { if (!document.hidden) tick(); }, 5000); if (calm.matches || saver) film.load(Math.round(goal)).then(() => {}); film.draw(calm.matches || saver ? goal : 0); };
-      document.head.append(script);
+      arrived.then(() => { if (calm.matches || saver) film.load(Math.round(goal)); film.draw(calm.matches || saver ? goal : 0); });
       if (!saver) film.load();
     });
     tall.addEventListener('change', () => { film.load(); film.draw(at); });
