@@ -12,108 +12,71 @@
   <meta property="og:url" content="https://davenapp.com/daily-tehillim.html" />
   <meta property="og:title" content="Daily Tehillim by Hebrew Date &amp; Free iPhone App — Daven" />
   <meta property="og:description" content="Find the Tehillim for each day of the Hebrew month, including Psalm 119 and 29-day months. Read all 150 Psalms offline in the free Daven iPhone app." />
-  <meta property="og:image" content="https://davenapp.com/assets/icon-512.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://davenapp.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0f0c08" />
   <link rel="icon" href="assets/icon-64.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&amp;family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="preload" href="assets/fonts/frank-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/assistant-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=71" />
+  <link rel="stylesheet" href="scenes.css?v=71" />
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="reading-nav">
-    <div class="wrap reading-nav__inner">
-      <a class="nav__brand" href="/"><img class="nav__mark" src="assets/icon-64.png" alt="" width="34" height="34" />Daven</a>
-      <nav aria-label="Site">
+<body class="over">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__brand" href="/"><img src="assets/icon-64.png" alt="" width="34" height="34" />Daven</a>
+    <nav class="nav__links" aria-label="Site">
+        <a href="/#features">Features</a>
         <a href="/#guides">Guides</a>
+        <a href="/#premium">Premium</a>
         <a href="faq.html">FAQ</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="section guide-page reading-page" id="main" tabindex="-1">
-    <article class="wrap wrap--narrow">
-      <header class="reading-head">
-        <h1>Daily Tehillim by Hebrew date</h1>
-        <p>Find the day’s Psalms in the monthly schedule below. The free Daven app for iPhone opens today’s portion and lets you read all 150 chapters offline.</p>
-        <div class="cta-row">
-          <a class="btn btn--gold" href="https://apps.apple.com/app/id6791022012">Get Daven free</a>
-          <a class="btn btn--ghost" href="https://wa.me/?text=Daily%20Tehillim%20by%20Hebrew%20date%2C%20with%20links%20to%20read%20each%20portion.%0Ahttps%3A%2F%2Fdavenapp.com%2Fdaily-tehillim.html">Share on WhatsApp</a>
-        </div>
-      </header>
-
-      <div class="guide-copy">
-        <section class="guide-callout" aria-labelledby="monthly-tehillim">
-          <h2 id="monthly-tehillim">Monthly Tehillim schedule</h2>
-          <p>Use the day of the Hebrew month to find your row. Each link opens the text on Sefaria. You can also <a href="https://www.hebcal.com/learning/psalms">look up today’s portion on Hebcal</a>.</p>
-          <table class="calendar-table" aria-labelledby="monthly-tehillim">
-            <thead>
-              <tr><th scope="col">Hebrew day</th><th scope="col">Reading</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">1</th><td><a href="https://www.sefaria.org/Psalms.1-9">Psalms 1–9</a></td></tr>
-              <tr><th scope="row">2</th><td><a href="https://www.sefaria.org/Psalms.10-17">Psalms 10–17</a></td></tr>
-              <tr><th scope="row">3</th><td><a href="https://www.sefaria.org/Psalms.18-22">Psalms 18–22</a></td></tr>
-              <tr><th scope="row">4</th><td><a href="https://www.sefaria.org/Psalms.23-28">Psalms 23–28</a></td></tr>
-              <tr><th scope="row">5</th><td><a href="https://www.sefaria.org/Psalms.29-34">Psalms 29–34</a></td></tr>
-              <tr><th scope="row">6</th><td><a href="https://www.sefaria.org/Psalms.35-38">Psalms 35–38</a></td></tr>
-              <tr><th scope="row">7</th><td><a href="https://www.sefaria.org/Psalms.39-43">Psalms 39–43</a></td></tr>
-              <tr><th scope="row">8</th><td><a href="https://www.sefaria.org/Psalms.44-48">Psalms 44–48</a></td></tr>
-              <tr><th scope="row">9</th><td><a href="https://www.sefaria.org/Psalms.49-54">Psalms 49–54</a></td></tr>
-              <tr><th scope="row">10</th><td><a href="https://www.sefaria.org/Psalms.55-59">Psalms 55–59</a></td></tr>
-              <tr><th scope="row">11</th><td><a href="https://www.sefaria.org/Psalms.60-65">Psalms 60–65</a></td></tr>
-              <tr><th scope="row">12</th><td><a href="https://www.sefaria.org/Psalms.66-68">Psalms 66–68</a></td></tr>
-              <tr><th scope="row">13</th><td><a href="https://www.sefaria.org/Psalms.69-71">Psalms 69–71</a></td></tr>
-              <tr><th scope="row">14</th><td><a href="https://www.sefaria.org/Psalms.72-76">Psalms 72–76</a></td></tr>
-              <tr><th scope="row">15</th><td><a href="https://www.sefaria.org/Psalms.77-78">Psalms 77–78</a></td></tr>
-              <tr><th scope="row">16</th><td><a href="https://www.sefaria.org/Psalms.79-82">Psalms 79–82</a></td></tr>
-              <tr><th scope="row">17</th><td><a href="https://www.sefaria.org/Psalms.83-87">Psalms 83–87</a></td></tr>
-              <tr><th scope="row">18</th><td><a href="https://www.sefaria.org/Psalms.88-89">Psalms 88–89</a></td></tr>
-              <tr><th scope="row">19</th><td><a href="https://www.sefaria.org/Psalms.90-96">Psalms 90–96</a></td></tr>
-              <tr><th scope="row">20</th><td><a href="https://www.sefaria.org/Psalms.97-103">Psalms 97–103</a></td></tr>
-              <tr><th scope="row">21</th><td><a href="https://www.sefaria.org/Psalms.104-105">Psalms 104–105</a></td></tr>
-              <tr><th scope="row">22</th><td><a href="https://www.sefaria.org/Psalms.106-107">Psalms 106–107</a></td></tr>
-              <tr><th scope="row">23</th><td><a href="https://www.sefaria.org/Psalms.108-112">Psalms 108–112</a></td></tr>
-              <tr><th scope="row">24</th><td><a href="https://www.sefaria.org/Psalms.113-118">Psalms 113–118</a></td></tr>
-              <tr><th scope="row">25</th><td><a href="https://www.sefaria.org/Psalms.119.1-96">Psalm 119:1–96</a></td></tr>
-              <tr><th scope="row">26</th><td><a href="https://www.sefaria.org/Psalms.119.97-176">Psalm 119:97–176</a></td></tr>
-              <tr><th scope="row">27</th><td><a href="https://www.sefaria.org/Psalms.120-134">Psalms 120–134</a></td></tr>
-              <tr><th scope="row">28</th><td><a href="https://www.sefaria.org/Psalms.135-139">Psalms 135–139</a></td></tr>
-              <tr><th scope="row">29</th><td><a href="https://www.sefaria.org/Psalms.140-144">Psalms 140–144</a></td></tr>
-              <tr><th scope="row">30</th><td><a href="https://www.sefaria.org/Psalms.145-150">Psalms 145–150</a></td></tr>
-            </tbody>
-          </table>
-          <p>In a 29-day month, read both final portions on day 29, <a href="https://www.sefaria.org/Psalms.140-150">Psalms 140–150</a>.</p>
-        </section>
-
-        <h2>Read Tehillim in Daven</h2>
-        <p>Open Daily Tehillim to find the monthly portion for the current Hebrew date. To read a particular chapter, search by its Psalm number. The full Hebrew text is available offline with no account. Optional Premium adds weekly cycle tracking and chapter checkmarks.</p>
-        <a class="btn btn--gold" href="https://apps.apple.com/app/id6791022012">Get Daven free for iPhone</a>
-      </div>
-
-      <nav class="reading-related" aria-label="More Daven guides">
-        <h2>More Daven guides</h2>
-        <ul class="guide-links">
-          <li><a href="siddur-for-iphone.html">Getting started on iPhone</a></li>
-          <li><a href="siddur-for-apple-watch.html">Siddur for Apple Watch</a></li>
-          <li><a href="zmanim-guide.html">Guide to local zmanim</a></li>
-        </ul>
-      </nav>
-    </article>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <div class="footer__brand">Daven<span>A free daily siddur for iPhone.</span></div>
-      <nav aria-label="Footer">
         <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-      </nav>
+        <a class="nav__cta" href="https://apps.apple.com/app/id6791022012">Get the app</a>
+    </nav>
+    <a class="nav__cta nav__cta--bar" href="https://apps.apple.com/app/id6791022012">Get the app</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet">Menu</button>
+  </div>
+  <nav class="nav__sheet" id="nav-sheet" hidden aria-label="Menu">
+        <a href="/#features">Features</a>
+        <a href="/#guides">Guides</a>
+        <a href="/#premium">Premium</a>
+        <a href="faq.html">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://apps.apple.com/app/id6791022012">Get the app</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="guide-page"><header class="cover cover--num"><div class="wrap cover__say"><div><h1>Daily Tehillim by Hebrew date</h1><p class="lead">Find the day of the Hebrew month in the schedule below. In the free Daven app, today’s portion is already open, and all 150 chapters work offline.</p><div class="actions"><a class="badge" href="https://apps.apple.com/app/id6791022012"><img src="assets/badge/app-store.svg" width="180" height="60" alt="Download on the App Store" /></a><a class="btn btn--quiet" href="https://wa.me/?text=Daily%20Tehillim%20by%20Hebrew%20date%2C%20with%20links%20to%20read%20each%20portion.%0Ahttps%3A%2F%2Fdavenapp.com%2Fdaily-tehillim.html">Share on WhatsApp</a></div></div><div class="portion" data-tehillim-today><img data-portion="number" src="assets/num/1.avif" width="1000" height="800" alt="" /><p data-portion="date">On the first of the month</p><a href="#day-1">Psalms 1–9</a></div></div></header><section class="month" aria-labelledby="monthly-tehillim"><div class="wrap">
+<h2 class="big" id="monthly-tehillim">Monthly Tehillim schedule</h2>
+<p class="lead">Each day opens its text on Sefaria. You can also <a href="https://www.hebcal.com/learning/psalms">look up today’s portion on Hebcal</a>.</p>
+<ol><li id="day-1"><a href="https://www.sefaria.org/Psalms.1-9"><img src="assets/num/small/1.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 1<span class="vh">,</span> <span lang="he" dir="rtl">א׳</span></b> <span>Psalms <i>1–9</i></span></a></li><li id="day-2"><a href="https://www.sefaria.org/Psalms.10-17"><img src="assets/num/small/2.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 2<span class="vh">,</span> <span lang="he" dir="rtl">ב׳</span></b> <span>Psalms <i>10–17</i></span></a></li><li id="day-3"><a href="https://www.sefaria.org/Psalms.18-22"><img src="assets/num/small/3.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 3<span class="vh">,</span> <span lang="he" dir="rtl">ג׳</span></b> <span>Psalms <i>18–22</i></span></a></li><li id="day-4"><a href="https://www.sefaria.org/Psalms.23-28"><img src="assets/num/small/4.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 4<span class="vh">,</span> <span lang="he" dir="rtl">ד׳</span></b> <span>Psalms <i>23–28</i></span></a></li><li id="day-5"><a href="https://www.sefaria.org/Psalms.29-34"><img src="assets/num/small/5.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 5<span class="vh">,</span> <span lang="he" dir="rtl">ה׳</span></b> <span>Psalms <i>29–34</i></span></a></li><li id="day-6"><a href="https://www.sefaria.org/Psalms.35-38"><img src="assets/num/small/6.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 6<span class="vh">,</span> <span lang="he" dir="rtl">ו׳</span></b> <span>Psalms <i>35–38</i></span></a></li><li id="day-7"><a href="https://www.sefaria.org/Psalms.39-43"><img src="assets/num/small/7.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 7<span class="vh">,</span> <span lang="he" dir="rtl">ז׳</span></b> <span>Psalms <i>39–43</i></span></a></li><li id="day-8"><a href="https://www.sefaria.org/Psalms.44-48"><img src="assets/num/small/8.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 8<span class="vh">,</span> <span lang="he" dir="rtl">ח׳</span></b> <span>Psalms <i>44–48</i></span></a></li><li id="day-9"><a href="https://www.sefaria.org/Psalms.49-54"><img src="assets/num/small/9.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 9<span class="vh">,</span> <span lang="he" dir="rtl">ט׳</span></b> <span>Psalms <i>49–54</i></span></a></li><li id="day-10"><a href="https://www.sefaria.org/Psalms.55-59"><img src="assets/num/small/10.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 10<span class="vh">,</span> <span lang="he" dir="rtl">י׳</span></b> <span>Psalms <i>55–59</i></span></a></li><li id="day-11"><a href="https://www.sefaria.org/Psalms.60-65"><img src="assets/num/small/11.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 11<span class="vh">,</span> <span lang="he" dir="rtl">י״א</span></b> <span>Psalms <i>60–65</i></span></a></li><li id="day-12"><a href="https://www.sefaria.org/Psalms.66-68"><img src="assets/num/small/12.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 12<span class="vh">,</span> <span lang="he" dir="rtl">י״ב</span></b> <span>Psalms <i>66–68</i></span></a></li><li id="day-13"><a href="https://www.sefaria.org/Psalms.69-71"><img src="assets/num/small/13.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 13<span class="vh">,</span> <span lang="he" dir="rtl">י״ג</span></b> <span>Psalms <i>69–71</i></span></a></li><li id="day-14"><a href="https://www.sefaria.org/Psalms.72-76"><img src="assets/num/small/14.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 14<span class="vh">,</span> <span lang="he" dir="rtl">י״ד</span></b> <span>Psalms <i>72–76</i></span></a></li><li id="day-15"><a href="https://www.sefaria.org/Psalms.77-78"><img src="assets/num/small/15.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 15<span class="vh">,</span> <span lang="he" dir="rtl">ט״ו</span></b> <span>Psalms <i>77–78</i></span></a></li><li id="day-16"><a href="https://www.sefaria.org/Psalms.79-82"><img src="assets/num/small/16.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 16<span class="vh">,</span> <span lang="he" dir="rtl">ט״ז</span></b> <span>Psalms <i>79–82</i></span></a></li><li id="day-17"><a href="https://www.sefaria.org/Psalms.83-87"><img src="assets/num/small/17.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 17<span class="vh">,</span> <span lang="he" dir="rtl">י״ז</span></b> <span>Psalms <i>83–87</i></span></a></li><li id="day-18"><a href="https://www.sefaria.org/Psalms.88-89"><img src="assets/num/small/18.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 18<span class="vh">,</span> <span lang="he" dir="rtl">י״ח</span></b> <span>Psalms <i>88–89</i></span></a></li><li id="day-19"><a href="https://www.sefaria.org/Psalms.90-96"><img src="assets/num/small/19.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 19<span class="vh">,</span> <span lang="he" dir="rtl">י״ט</span></b> <span>Psalms <i>90–96</i></span></a></li><li id="day-20"><a href="https://www.sefaria.org/Psalms.97-103"><img src="assets/num/small/20.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 20<span class="vh">,</span> <span lang="he" dir="rtl">כ׳</span></b> <span>Psalms <i>97–103</i></span></a></li><li id="day-21"><a href="https://www.sefaria.org/Psalms.104-105"><img src="assets/num/small/21.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 21<span class="vh">,</span> <span lang="he" dir="rtl">כ״א</span></b> <span>Psalms <i>104–105</i></span></a></li><li id="day-22"><a href="https://www.sefaria.org/Psalms.106-107"><img src="assets/num/small/22.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 22<span class="vh">,</span> <span lang="he" dir="rtl">כ״ב</span></b> <span>Psalms <i>106–107</i></span></a></li><li id="day-23"><a href="https://www.sefaria.org/Psalms.108-112"><img src="assets/num/small/23.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 23<span class="vh">,</span> <span lang="he" dir="rtl">כ״ג</span></b> <span>Psalms <i>108–112</i></span></a></li><li id="day-24"><a href="https://www.sefaria.org/Psalms.113-118"><img src="assets/num/small/24.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 24<span class="vh">,</span> <span lang="he" dir="rtl">כ״ד</span></b> <span>Psalms <i>113–118</i></span></a></li><li id="day-25"><a href="https://www.sefaria.org/Psalms.119.1-96"><img src="assets/num/small/25.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 25<span class="vh">,</span> <span lang="he" dir="rtl">כ״ה</span></b> <span>Psalm <i>119:1–96</i></span></a></li><li id="day-26"><a href="https://www.sefaria.org/Psalms.119.97-176"><img src="assets/num/small/26.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 26<span class="vh">,</span> <span lang="he" dir="rtl">כ״ו</span></b> <span>Psalm <i>119:97–176</i></span></a></li><li id="day-27"><a href="https://www.sefaria.org/Psalms.120-134"><img src="assets/num/small/27.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 27<span class="vh">,</span> <span lang="he" dir="rtl">כ״ז</span></b> <span>Psalms <i>120–134</i></span></a></li><li id="day-28"><a href="https://www.sefaria.org/Psalms.135-139"><img src="assets/num/small/28.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 28<span class="vh">,</span> <span lang="he" dir="rtl">כ״ח</span></b> <span>Psalms <i>135–139</i></span></a></li><li id="day-29"><a href="https://www.sefaria.org/Psalms.140-144"><img src="assets/num/small/29.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 29<span class="vh">,</span> <span lang="he" dir="rtl">כ״ט</span></b> <span>Psalms <i>140–144</i></span></a></li><li id="day-30"><a href="https://www.sefaria.org/Psalms.145-150"><img src="assets/num/small/30.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day 30<span class="vh">,</span> <span lang="he" dir="rtl">ל׳</span></b> <span>Psalms <i>145–150</i></span></a></li></ol>
+<p class="lead">In a 29-day month, say both final portions on day 29, <a href="https://www.sefaria.org/Psalms.140-150">Psalms 140–150</a>.</p>
+</div></section><section class="scene scene--left"><div class="shot scene__shot" style="--rd:1.77778;--rp:0.84746;--px:1;--py:0.5"><div class="shot__in"><picture class="shot__art"><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/art/teh-port.avif" type="image/avif" width="1000" height="1180" /><source srcset="assets/art/teh-desk.avif" type="image/avif" /><img src="assets/art/teh-desk.jpg" width="1920" height="1080" alt="Daily Tehillim in Daven on the first of Teves, Psalms 1 to 9, on an iPhone beside a leather-bound Tehillim." loading="lazy" decoding="async" /></picture><div class="glass" data-glass data-desk="0.76065 0.23614 0.94336 0.23248 0.93653 0.95624 0.74982 0.93978" data-port="0.61349 0.32263 0.86758 0.32066 0.85747 0.80006 0.59836 0.79125" aria-hidden="true"><img data-src="assets/screens/tehillim.avif" width="408" height="880" alt="" /></div></div></div><div class="wrap scene__say">
+<h2 class="big">Tehillim in Daven</h2>
+<p class="lead">Open Daily Tehillim for the portion that goes with the Hebrew date, or search for a chapter by number. The full Hebrew text is free, offline and needs no account. Premium adds weekly cycle tracking and chapter checkmarks.</p>
+<div class="actions"><a class="badge" href="https://apps.apple.com/app/id6791022012"><img src="assets/badge/app-store.svg" width="180" height="60" alt="Download on the App Store" /></a></div></div></section><nav class="shelf shelf--four" id="guides" aria-labelledby="guide-title"><h2 class="vh" id="guide-title">More guides</h2><ul><li><a href="siddur-for-iphone.html"><img src="assets/art/tile-iphone.avif" width="560" height="760" alt="" loading="lazy" decoding="async" /><span>Set up on iPhone</span></a></li><li><a href="siddur-for-apple-watch.html"><img src="assets/art/tile-watch.avif" width="560" height="760" alt="" loading="lazy" decoding="async" /><span>The siddur on Apple Watch</span></a></li><li><a href="zmanim-guide.html"><img src="assets/art/tile-zmanim.avif" width="560" height="760" alt="" loading="lazy" decoding="async" /><span>Read your local zmanim</span></a></li><li><a href="chanukah-davening.html"><img src="assets/art/tile-chanukah.avif" width="560" height="760" alt="" loading="lazy" decoding="async" /><span>Chanukah davening</span></a></li></ul></nav></div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__brand">Daven</p>
+      <nav aria-label="Footer"><a href="share.html">Share Daven</a> <a href="faq.html">FAQ</a> <a href="support.html">Support</a> <a href="contact.html">Contact</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="siddur-he.html"><span lang="he" dir="rtl">עברית</span></a></nav>
     </div>
-  </footer>
-  <script src="site.js?v=10" defer></script>
+    <p class="footer__legal">© <span data-year>2026</span> Daven. Calendar and zmanim calculations vary by method and community custom. Follow your own halachic authority.</p>
+    <p class="footer__legal footer__marks">Apple, iPhone, Apple Watch and the App Store are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+
+<script src="scenes.js?v=71" defer></script>
+<script src="luach-data.js?v=71"></script>
+<script src="luach.js?v=71"></script>
+<script src="site.js?v=71" defer></script>
 </body>
 </html>

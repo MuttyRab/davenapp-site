@@ -1,27 +1,30 @@
 // Daven · davenapp.com — shared behavior for every page.
 document.documentElement.classList.add('js');
+// Section links glide once someone clicks. Until then the page must land at once, or late fonts leave it in the wrong place.
+document.addEventListener('click', () => document.documentElement.classList.add('glide'), { capture: true, once: true });
 
-// Reveal-on-scroll: elements marked .rise fade up once, 240ms, ease-out.
-(function reveals() {
-  const items = document.querySelectorAll('.rise');
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    items.forEach((el) => el.classList.add('in'));
-    return;
-  }
-  const io = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
-    }
-  }, { rootMargin: '0px 0px -8% 0px' });
-  items.forEach((el) => io.observe(el));
-  // The hero plays immediately on load, not on scroll.
-  requestAnimationFrame(() => document.querySelectorAll('.hero .rise').forEach((el) => el.classList.add('in')));
-})();
+// Bring the result of an action onto the screen when it would land outside it.
+const show = (element) => element.scrollIntoView({ block: 'nearest', behavior: 'instant' });
 
 // Footer year.
 document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 
 // Retire dated promotions while keeping the guide available from the guide list.
+// Scrolling back up brings the way to the app along.
+(function follow() {
+  const nav = document.querySelector('.nav');
+  if (!nav) return;
+  let last = scrollY;
+  let turned = scrollY;
+  addEventListener('scroll', () => {
+    const y = Math.max(0, scrollY);
+    if ((y < last) !== (last < turned)) turned = last;
+    if (y < 140 || y - turned > 40) nav.classList.remove('is-stuck');
+    else if (turned - y > 90 && y > innerHeight * 0.9) nav.classList.add('is-stuck');
+    last = y;
+  }, { passive: true });
+})();
+
 document.querySelectorAll('[data-hide-after]').forEach((element) => {
   element.hidden = Date.now() >= Date.parse(element.dataset.hideAfter);
 });
@@ -41,7 +44,11 @@ document.querySelectorAll('[data-hide-after]').forEach((element) => {
   document.addEventListener('click', (event) => {
     if (!sheet.hidden && !event.target.closest('.nav')) setOpen(false);
   });
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || sheet.hidden) return;
+    setOpen(false);
+    button.focus();
+  });
 })();
 
 // Contact form → the Daven contact endpoint. The message is emailed to the
@@ -61,13 +68,30 @@ document.querySelectorAll('[data-hide-after]').forEach((element) => {
 
   const errorEl = form.querySelector('.form__error');
   const button = form.querySelector('button[type="submit"]');
+  const clear = () => {
+    errorEl.textContent = '';
+    [form.email, form.message].forEach((field) => field.removeAttribute('aria-invalid'));
+  };
+  // An error sits under the field it is about, or above the button when sending failed.
+  const fail = (text, field) => {
+    if (field) {
+      field.after(errorEl);
+      field.setAttribute('aria-invalid', 'true');
+      field.focus({ preventScroll: true });
+      show(field);
+    } else {
+      button.parentElement.before(errorEl);
+    }
+    errorEl.textContent = text;
+    show(errorEl);
+  };
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    errorEl.textContent = '';
+    clear();
     const email = form.email.value.trim();
     const message = form.message.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errorEl.textContent = 'Enter the email address you want a reply at.'; form.email.focus(); return; }
-    if (message.length < 10) { errorEl.textContent = 'Add a little more detail so we can help.'; form.message.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail('Enter the email address you want a reply at.', form.email); return; }
+    if (message.length < 10) { fail('Add a little more detail so we can help.', form.message); return; }
     button.disabled = true;
     button.textContent = 'Sending…';
     const controller = new AbortController();
@@ -82,11 +106,16 @@ document.querySelectorAll('[data-hide-after]').forEach((element) => {
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error || 'The message could not be sent right now — please try again shortly.');
       form.hidden = true;
-      document.getElementById('contact-success').hidden = false;
+      const sent = document.getElementById('contact-success');
+      sent.hidden = false;
+      sent.focus({ preventScroll: true });
+      show(sent);
     } catch (err) {
-      errorEl.textContent = err instanceof Error && err.name !== 'AbortError' ? err.message : 'The connection timed out. Try again or use the email link below.';
       button.disabled = false;
       button.textContent = 'Send message';
+      if (err.name === 'AbortError') fail('The connection timed out. Try again or use the email link on this page.');
+      else if (err instanceof TypeError) fail('The message didn’t go through. Check your connection and try again, or use the email link on this page.');
+      else fail(err.message);
     } finally {
       clearTimeout(timeout);
     }
@@ -106,10 +135,11 @@ document.querySelectorAll('[data-hide-after]').forEach((element) => {
       await navigator.clipboard.writeText(message.value);
       status.textContent = 'Message copied. Paste it into a conversation you choose.';
     } catch {
-      message.focus();
+      message.focus({ preventScroll: true });
       message.select();
       status.textContent = 'Select and copy the highlighted message.';
     }
+    show(status);
   });
   if (navigator.share) {
     share.hidden = false;
@@ -117,7 +147,9 @@ document.querySelectorAll('[data-hide-after]').forEach((element) => {
       try {
         await navigator.share({ title: 'Daven — a free siddur for iPhone', text: message.value });
       } catch (error) {
-        if (error.name !== 'AbortError') status.textContent = 'Sharing is unavailable here. You can copy the message instead.';
+        if (error.name === 'AbortError') return;
+        status.textContent = 'Sharing is unavailable here. You can copy the message instead.';
+        show(status);
       }
     });
   }
