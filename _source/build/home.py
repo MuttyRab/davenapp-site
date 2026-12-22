@@ -18,7 +18,7 @@ faq=[('Does it work offline?','Yes. The prayers, the calendar, your bookmarks an
 ('Do I need an account?','No. An account is only there if you want to sync between your own devices.'),
 ('Why is my shul’s zman different?','Methods and locations differ. Check the city and the Israel or Diaspora setting, then follow your community and your own halachic authority.')]
 def room(k,t,h,line,what,first):
-    s=shot('day-'+k,f'Daven’s Today screen on {t}, beside {what}.',True,'room',(1920,1080),(1000,1240),.62,.7)
+    s=shot('day-'+k,f'Daven’s Today screen on {t}, beside {what}.',True,'room',(1920,1440),(1000,1240),1,.7)
     s=s.replace('(max-width: 53.75em), (max-aspect-ratio: 1/1)',TALL)
     return s.replace('class="shot room"',f'class="shot room{" is-on" if first else ""}" data-room="{k}"')
 body=f'''
@@ -59,13 +59,14 @@ body=f'''
 <section class="act act--gold" data-gold>
   <div class="act__say">
     <h2>Kedusha opens the way your shul says it</h2>
-    <p>Ashkenaz, Sefard, Edot Mizrach or Chabad. Choose once, and every service follows.</p>
+    <p>Choose your nusach once, and every service follows.</p>
   </div>
-  <div class="act__see">
-    <div class="words is-on" data-words="ash">{pic2('ash','',(1920,920),(1000,1940))}</div>
-    <div class="words" data-words="sef">{pic2('sef','',(1920,920),(1000,1940))}</div>
+  <div class="act__see" data-words>
+    <picture class="words"><source media="{TALL}" srcset="assets/film/gold/ash-port-4.avif" type="image/avif" width="800" height="860" /><img src="assets/film/gold/ash-desk-4.avif" width="1440" height="690" alt="" loading="lazy" decoding="async" /></picture>
+    <canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas>
     <p class="vh"><span lang="he" dir="rtl">נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם</span> in nusach Ashkenaz, <span lang="he" dir="rtl">נַקְדִּישָׁךְ וְנַעֲרִיצָךְ</span> in the others.</p>
   </div>
+  <div class="act__foot"><p class="shuls" aria-hidden="true"><b data-shul="0" class="is-on">Ashkenaz</b><b data-shul="1">Sefard</b><b data-shul="1">Edot Mizrach</b><b data-shul="1">Chabad</b></p>{HUSH}</div>
 </section>
 
 {window('<h2>The next zman, wherever you are</h2>'+ZMAN+'<p>Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p><a href="zmanim-guide.html">See today’s zmanim</a></p>')}
@@ -77,14 +78,14 @@ body=f'''
     <p><a href="siddur-for-apple-watch.html">See what’s on the watch</a></p>
   </div>
   <div class="act__see reel" data-reel="watch" data-frames="28" data-rest="27">
-    <img class="reel__still" src="assets/film/watch/27.avif" width="988" height="912" alt="Daven on a gold Apple Watch: 58 minutes and 8 seconds to Plag HaMincha, and a Daven Mincha button." loading="lazy" decoding="async" />
+    <img class="reel__still" src="assets/film/watch/27.avif" width="1600" height="900" alt="An iPhone has gone dark in the next room. In front, a gold Apple Watch is open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" />
     <canvas aria-hidden="true"></canvas>
   </div>
 </section>
 
 <section class="shelf-run" id="premium" data-shelf>
   <div class="act__see reel" data-reel="shelf" data-frames="40" data-rest="0">
-    <img class="reel__still" src="assets/film/shelf/00.avif" width="1200" height="676" alt="One long shelf in window light: a siddur and Tehillim bound in leather, and further along a Machzor, Selichos, Kinnos, Haggadah, Megillos and Daf Yomi. Two iPhones stand among them, open to Shacharis." loading="lazy" decoding="async" />
+    <img class="reel__still" src="assets/film/shelf/00.avif" width="2000" height="1125" alt="One long shelf in window light: a siddur and Tehillim bound in leather, then a Machzor, Selichos, Kinnos, Haggadah, Megillos and Daf Yomi, and in front of them all an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" />
     <canvas aria-hidden="true"></canvas>
   </div>
   <div class="act__say shelf-run__free">
@@ -106,9 +107,9 @@ body=f'''
 
 <section class="plans" aria-label="Premium prices"><div class="wrap">
   <dl>
-    <div><dt>Lifetime</dt><dd><b>$79.99</b> once, with no renewals</dd></div>
-    <div><dt>Yearly</dt><dd><b>$29.99</b> a year, after 7 days free</dd></div>
-    <div><dt>Monthly</dt><dd><b>$3.99</b> a month, after 7 days free</dd></div>
+    <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
+    <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7 days free</span></dd></div>
+    <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
   </dl>
   <p class="fine">Premium is optional. US prices; your local price and trial eligibility appear in the app before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically; cancel in your Apple Account settings at least 24 hours before the trial or billing period ends. Lifetime has no trial and nothing to renew.</p>
 </div></section>

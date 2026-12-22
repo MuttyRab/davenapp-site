@@ -15,7 +15,10 @@ import os,glob
 from PIL import Image
 S='/tmp/claude-0/s/286183541315/scratchpad/';D='/home/user/davenapp-site/_source/'
 def put(src,dst,q):
-    if os.path.exists(src) and (not os.path.exists(dst) or os.path.getmtime(src)>os.path.getmtime(dst)):Image.open(src).save(dst,quality=q,method=6)
+    if os.path.exists(src) and (not os.path.exists(dst) or os.path.getmtime(src)>os.path.getmtime(dst)):
+        try:im=Image.open(src);im.load()
+        except OSError:print('still being written, left out:',src);return
+        im.save(dst,quality=q,method=4)
 for n in('set-desk','set-port','free-desk','free-port','desk-desk','desk-port','panel','watch2-desk','watch2-port','wall-desk','wall-port'):
     if os.path.exists(S+f'state/{n}.done') or n.startswith('w'):put(S+f'look/{n}.png',D+f'masters/{n}.webp',96)
 for p in glob.glob(S+'look/st-*.png')+glob.glob(S+'look/sky2-*.png')+glob.glob(S+'look/watch-*.png'):
@@ -23,6 +26,10 @@ for p in glob.glob(S+'look/st-*.png')+glob.glob(S+'look/sky2-*.png')+glob.glob(S
     j=n.replace('watch-','watchB-') if n.startswith('watch-') else n
     if os.path.exists(S+f'state/{j}.done'):put(p,D+f'masters/{n}.webp',94)
 for p in glob.glob(S+'num2/*.png'):put(p,D+f'masters/num2-{os.path.basename(p)[:-4]}.webp',92)
+for k in('track3','turn3','gold'):                                       # film frames, so a render queue can be picked up where it stopped
+    if k=='gold' and not os.path.exists(S+'state/gold3.done'):continue
+    for p in glob.glob(S+k+'/*.png'):put(p,D+f'masters/{k}-{os.path.basename(p)[:-4]}.webp',92)
+    for p in glob.glob(S+k+'/*.json'):open(D+f'corners/{k}-{os.path.basename(p)}','w').write(open(p).read())
 for w in('ash','sef'):
     for f in('desk','port'):
         if os.path.exists(S+f'state/slate-{w}-{f}.done'):put(S+f'stone/d-{w}-{f}.png',D+f'masters/slate-{w}-{f}.webp',96)

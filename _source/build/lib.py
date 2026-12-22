@@ -1,7 +1,7 @@
 import math,re,json
 OUT='/home/user/davenapp-site/'
 APP='https://apps.apple.com/app/id6791022012'
-V='80'
+V='81'
 WALT={'now':'Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button.','siddur':'Siddur on the watch: Shacharis, Mincha, marked now, and Maariv.','zmanim':'Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52.','brachos':'Brachos on the watch: Birchas Hamazon, blessings before eating and blessings after eating.'}
 def watch(n): return f'<img src="assets/app/watch-{n}.webp" width="396" height="484" alt="{WALT[n]}" loading="lazy" decoding="async" />'
 def pic(n,w,h,alt,lazy=True,sizes='(max-width: 53.75em) 90vw, 32vw',cls=''):
@@ -27,7 +27,7 @@ def nav(cur='',he=False):
         <a class="nav__cta" href="{appl}">{cta}</a>
     </nav>
     <a class="nav__cta nav__cta--bar" href="{appl}">{cta}</a>
-    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet">{menu}</button>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" data-close="{'סגירה' if he else 'Close'}">{menu}</button>
   </div>
   <nav class="nav__sheet" id="nav-sheet" hidden aria-label="{menu}">
         {b.join(l(*x) for x in links+ex)}

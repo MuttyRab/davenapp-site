@@ -3,7 +3,7 @@ import sys;sys.path.insert(0,'/tmp/claude-0/s/286183541315/scratchpad/b3d')
 from things import *
 name,fmt,spp,scale,th=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]);D=fmt=='desk'
 DAY=name.startswith('day-');k=name.split('-')[-1]
-SIZE={'day':((1920,1080),(1000,1240)),'head':((1920,820),(1000,1000)),'big':((1920,1080),(1000,1180))}
+SIZE={'day':((1920,1440),(1000,1240)),'head':((1920,820),(1000,1000)),'big':((1920,1080),(1000,1180))}
 kind='day' if DAY else 'head' if name in('faq','support','contact','share','privacy','404') else 'big'
 W,H=SIZE[kind][0 if D else 1]
 s=reset(spp=spp,w=W,h=H,threads=th);s.render.resolution_percentage=scale;s.view_settings.look='AgX - Medium High Contrast'
@@ -40,24 +40,24 @@ if DAY:
     room(**P)
     g=antique('#93836a' if k=='av' else '#d09a3e',.32 if k=='av' else .23);light('AREA','rimR',9 if k not in('av','chan') else 2.5,(1,.86,.68),((300,-120,150) if D else (210,-120,150)),size=14,size_y=260,look=(100,-40,70))
     long=len(he(N))>2
-    if k=='chan' and D:SC=stand(116,-46,-12);c=cam((26,-740,112),(26,0,82),61,sx=.055,sy=.03)
-    elif k=='chan':SC=stand(52,-60,-11);c=cam((0,-760,120),(0,0,86),92,sy=.0)
-    elif D:place(letters(N,118 if not long else 130,g,22,206),-58 if not long else -51,-34,0,7);SC=stand(108,-46,-12);c=cam((26,-740,112),(26,0,82),61,sx=.055,sy=.03)
+    if k=='chan' and D:SC=stand(108,-46,-12);c=cam((26,-740,112),(26,0,82),61,sx=-.175,sy=.124)
+    elif k=='chan':SC=stand(46,-60,-11);c=cam((0,-760,120),(0,0,86),92,sy=.0)
+    elif D:place(letters(N,104 if not long else 96,g,22,206),-20 if not long else -16,-34,0,7);SC=stand(108,-46,-12);c=cam((26,-740,112),(26,0,82),61,sx=-.175,sy=.124)
     else:place(letters(N,96 if not long else 93,g,20,140),-56,20,0,6);SC=stand(46,-60,-11);c=cam((0,-760,120),(0,0,86),92,sy=.0)
     X=26 if D else 0
     wc=lambda st,col:windowcard((-520,-700,330),(0,0,60),420,560,st,col)
     if k=='tue':
         world((.72,.82,1),.30);sun(-46,34,(X-10,120,70),230,300,5.5,(1,.93,.82));wc(3.2,(.95,.97,1))
     if k=='chan':
-        world((.55,.5,.75),.035);R=bpy.data.objects.new('row',None);bpy.context.collection.objects.link(R);sil=silver();lo=lightsrow(9,R,sil,waxm(),23,True,7);yaw=math.radians(-4);rx,ry,q=(-42,-2,1.0) if D else (-54,-40,.56);R.location=(rx*M,ry*M,0);R.rotation_euler=(0,0,yaw);R.scale=(q,q,q);lo=[(x*q,z*q) for x,z in lo]
-        FL=flames([(rx+x*math.cos(yaw),ry+x*math.sin(yaw),z) for x,z in lo],1.0);wc(2.6,(1,.62,.30));light('AREA','warm',70,(1,.60,.30),(-160,-420,260),size=220,look=(X,0,60))
+        world((.55,.5,.75),.035);R=bpy.data.objects.new('row',None);bpy.context.collection.objects.link(R);sil=silver();lo=lightsrow(9,R,sil,waxm(),23,True,7);yaw=math.radians(-4);rx,ry,q=(-24,-2,.86) if D else (-54,-40,.56);R.location=(rx*M,ry*M,0);R.rotation_euler=(0,0,yaw);R.scale=(q,q,q);lo=[(x*q,z*q) for x,z in lo]
+        FL=flames([(rx+x*math.cos(yaw),ry+x*math.sin(yaw),z) for x,z in lo],3.4,(1,.55,.23));wc(.8 if D else .12,(1,.62,.30));light('AREA','warm',26,(1,.60,.30),(-160,-420,260),size=220,look=(X,0,60)).visible_glossy=False
     if k=='purim':
-        world((1,.90,.70),.30);sun(-40,42,(X-4,120,74),290,330,9,(1,.86,.58));wc(4.2,(1,.90,.66));mg=megillah();place(mg,58 if D else 8,56 if D else 90,0,20)
+        world((1,.90,.70),.30);sun(-40,42,(X-4,120,74),290,330,9,(1,.86,.58));wc(4.2,(1,.90,.66));mg=megillah();place(mg,66 if D else 8,56 if D else 90,0,20)
         if D:pass
     if k=='av':
         # no window sun, no gilt: one low light on the ground
-        world((.45,.56,.85),.11);t=lathe('stub',[(13,0),(13,20),(12.4,22),(9,21),(3,19),(.01,18.6)],waxm(),64,60);x,y=(26,-96) if D else (-20,-120);t.location=(x*M,y*M,0);lathe('w',[(.01,0),(.6,0),(.5,6),(.01,6.4)],mat('wick',(.02,.015,.01),.9),10).location=(x*M,y*M,18.4*M)
-        FL=flames([(x,y,24)],2.4,(1,.60,.30));wc(1.0,(.62,.72,1));light('AREA','moon',60,(.55,.68,1),(420,-300,420),size=200,look=(X,0,40))
+        world((.45,.56,.85),.11);t=lathe('stub',[(13,0),(13,20),(12.4,22),(9,21),(3,19),(.01,18.6)],waxm(),64,60);x,y=(48,-92) if D else (-20,-120);t.location=(x*M,y*M,0);lathe('w',[(.01,0),(.6,0),(.5,6),(.01,6.4)],mat('wick',(.02,.015,.01),.9),10).location=(x*M,y*M,18.4*M)
+        FL=flames([(x,y,24)],7,(1,.58,.28));wc(1.0,(.62,.72,1));light('AREA','moon',115,(.55,.68,1),(-420,-260,420),size=160,look=(X-30,0,50));light('AREA','edge',9,(.70,.80,1),(-190,60,190),size=16,size_y=200,look=(-10,-20,60))
     if k=='teshuva':
         world((.66,.72,1),.17);sun(-62,13,(X-6,120,64),240,250,5.5,(1,.60,.38));wc(2.4,(1,.76,.60));place(shofar(),-96 if D else -20,-128 if D else -150,0,-6 if D else 6)
         if not D:pass
@@ -135,4 +135,4 @@ if SC:js['c']=corners(SC)
 if name=='share':js['c2']=corners(SC2)
 if FL:js['f']=FL
 json.dump(js,open(S+f'exr/st-{name}-{fmt}.json','w'))
-render(S+f'look/st-{name}-{fmt}.png')
+render(S+(f'look/st-{name}-{fmt}.png' if len(sys.argv)<7 else sys.argv[6]))

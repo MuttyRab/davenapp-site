@@ -25,3 +25,14 @@ New rule for release: a new creative director, told nothing about earlier rounds
 |---|---|---|---|---|---|
 | 1 | Creative director A (new, no earlier context) | 8.5 | Rejected | Watch page strap does not join; screen edges step on the 3D phones; the hero ends on morning instead of the lit candles; inner pages thinner than the homepage; leather tile looks like mud; banding in the dark renders; menu lost over the light; plain App Store button; gold letters look like plastic; the zmanim sky is only a gradient; the same scenes reused too often | In progress: see commits after `d73df95` |
 | 2 | Creative director B (new, no earlier context), on interim release 1, live | 8.3 | Rejected | (1) The zmanim skyline is a tier below the rest: boxy towers, murky day sky, towers cutting the numerals. (2) Hero cropped at 1920, moves like four slides, and the phone says "Good Shabbos" before both candles are lit. (3) After the hero it becomes still lifes: weak opening day, ghosted day change, one repeated layout for Watch, free and Premium. Smaller: old floating numerals, heading over a book title, prayer text sinking into a fade, Kedusha phrases dissolving through each other, flat candles on the eight nights, shofar unreadable, repeated caption, mezuzah under the menu | In progress |
+
+
+### Release 2 (live, main 1189d78), new blind creative director: 8.5, not signed off
+
+Desktop home 8.6, phone home 8.4, motion and 3D 8.4, guides 8.6. "The opening is award-level. The rest is a handsome run of vignettes that never tops it."
+
+1. Shelf: the phone is the smallest, blurriest thing in the scene, its prayer page fades and slides off, the middle of the move is an empty table.
+2. Kedusha: dim lettering that goes black between wordings, and nothing names the nusach.
+3. After the opening the scenes become separate slides: soft-edged boxes, a ghost phone in the day change, a watch that turns and then does nothing.
+
+Smaller: ד under the headline, Tisha B'Av letters too dark, block-model city, two different Plag times in neighbouring scenes, late first paint, phone prices too long, menu button wording.

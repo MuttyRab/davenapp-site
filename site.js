@@ -35,8 +35,10 @@ document.querySelectorAll('[data-hide-after]').forEach((element) => {
   const button = document.querySelector('.nav__menu');
   const sheet = document.getElementById('nav-sheet');
   if (!button || !sheet) return;
+  const label = button.textContent;
   const setOpen = (open) => {
     sheet.hidden = !open;
+    button.textContent = open ? button.dataset.close : label;
     button.setAttribute('aria-expanded', String(open));
   };
   button.addEventListener('click', () => setOpen(sheet.hidden));

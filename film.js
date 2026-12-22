@@ -39,7 +39,7 @@
 
   // ---- A film: numbered pictures drawn on a canvas, blended so that few pictures make one smooth move.
   // Where the camera travels, `slide` says how far the things in view move sideways between two pictures, and both are laid in line first.
-  function reel(canvas, count, path, slide) {
+  function reel(canvas, count, path, slide, loop) {
     const context = canvas.getContext('2d');
     let blobs = []; let maps = new Map(); let set = ''; let want = -1; let busy = false; let shown = -1;
     const best = (i) => { for (let d = 0; d < count; d += 1) { if (blobs[i - d]) return i - d; if (blobs[i + d]) return i + d; } return -1; };
@@ -57,9 +57,9 @@
       busy = true;
       while (want >= 0 && want !== shown) {
         const at = want; const mine = set;
-        const i = Math.floor(at); const a = best(i);
+        const i = Math.floor(at) % count; const a = best(i);
         if (a < 0) break;
-        const b = i + 1 < count && blobs[i + 1] && a === i ? i + 1 : -1; const mix = at - i;
+        const after = loop ? (i + 1) % count : i + 1; const b = after < count && blobs[after] && a === i ? after : -1; const mix = at - Math.floor(at);
         try {
           const one = await map(a); const two = b >= 0 && mix > 0.02 ? await map(b) : null;
           if (mine !== set) continue;
@@ -68,9 +68,9 @@
           if (two && slide) {
             const far = slide[i] * one.width; const over = ease(clamp((mix - 0.3) / 0.4));
             context.drawImage(one, -mix * far, 0);
-            context.drawImage(two, (1 - mix) * far, 0);
+            context.drawImage(two, (1 - mix) * far, 0, one.width, one.height);
             context.globalAlpha = 1 - over; context.drawImage(one, -mix * far, 0);
-          } else if (two) { context.globalAlpha = mix; context.drawImage(two, 0, 0); }
+          } else if (two) { context.globalAlpha = mix; context.drawImage(two, 0, 0, one.width, one.height); }
           canvas.classList.add('is-on');
         } catch { /* the still picture stays */ }
         shown = at;
@@ -90,7 +90,7 @@
       };
       await Promise.all([work(), work(), work(), work()]);
     }
-    return { load, ready: (n) => blobs.filter(Boolean).length >= n, draw: (at) => { want = clamp(at, 0, count - 1); paint(); }, hide: () => canvas.classList.remove('is-on') };
+    return { load, ready: (n) => blobs.filter(Boolean).length >= n, draw: (at) => { want = clamp(at, 0, loop ? count : count - 1); paint(); }, hide: () => canvas.classList.remove('is-on') };
   }
   const cut = () => (tall.matches ? 'port' : 'desk');
 
@@ -126,6 +126,9 @@
     };
     new ResizeObserver(place).observe(set);
     place(); turn(0);
+    // the screen on the phone waits for the room it stands in
+    const still = set.querySelector('.set__still img'); const ready = () => still.decode().catch(() => {}).then(() => root.classList.add('is-ready'));
+    if (still.complete) ready(); else still.addEventListener('load', ready, { once: true });
     if (saver) return;
     let begun = false;
     const begin = () => setTimeout(() => { if (!calm.matches) film.load(); }, 500);
@@ -162,18 +165,28 @@
     live(root, (dt) => { spent += dt; if (spent > 4600 && !busy) next(); });
   })();
 
-  // ---- Kedusha. The scroll carries the light along the line, right to left; past the middle it is another shul's wording.
+  // ---- Kedusha. A light crosses the line from right to left, and where it has passed the other wording stands.
   (function gold() {
-    const root = document.querySelector('[data-gold]'); if (!root) return; const words = [...root.querySelectorAll('.words')]; const box = root.querySelector('.act__see');
-    let queued = 0;
-    const follow = () => {
-      queued = 0;
-      const r = box.getBoundingClientRect(); if (calm.matches || r.bottom < 0 || r.top > innerHeight) return;
-      const u = clamp((innerHeight * 0.72 - r.top) / (innerHeight * 0.3 + r.height * 0.75));
-      const second = words[1].classList.contains('is-on') ? u > 0.44 : u > 0.52;
-      words.forEach((w, i) => { w.classList.toggle('is-on', (i === 1) === second); w.style.setProperty('--u', clamp(i ? (u - 0.42) / 0.5 : u / 0.5).toFixed(3)); });
-    };
-    addEventListener('scroll', () => { queued ||= requestAnimationFrame(follow); }, { passive: true }); follow();
+    const root = document.querySelector('[data-gold]'); if (!root) return;
+    const box = root.querySelector('[data-words]'); const sheets = [...box.querySelectorAll('canvas')]; const shuls = [...root.querySelectorAll('[data-shul]')];
+    const LAST = 8; const PASS = 4200; const REST = 2600;
+    const films = ['ash', 'sef'].map((name, i) => reel(sheets[i], LAST + 1, (n) => 'assets/film/gold/' + name + '-' + cut() + '-' + Number(n) + '.avif', null, true));
+    if (saver) return;
+    // the film starts where the still picture stands, with the light over the middle of the first wording
+    let now = 0; let spent = PASS / 2; let first = true;
+    near(root, '1200px', () => films.forEach((film) => film.load(LAST / 2)));
+    tall.addEventListener('change', () => films.forEach((film) => { film.load(); film.draw(LAST / 2); }));
+    const say = (n) => shuls.forEach((name) => name.classList.toggle('is-on', Number(name.dataset.shul) === n));
+    live(root, (dt) => {
+      if (!films.every((film) => film.ready(LAST + 1))) return;
+      spent += dt;
+      const u = clamp(spent / PASS); const at = u * LAST + clamp((spent - PASS - REST + 1100) / 1100); // while the words rest, the light goes back to where it starts
+      films[now].draw(at); if (!first) films[1 - now].draw(at);
+      // how much of the line the light has crossed, from the right
+      sheets[now].style.setProperty('--seam', first ? '-12%' : (112 - 124 * u).toFixed(2) + '%');
+      if (u > 0.5) say(now);
+      if (spent > PASS + REST) { now = 1 - now; spent = 0; first = false; sheets[now].style.zIndex = 1; sheets[1 - now].style.zIndex = 0; sheets[now].style.setProperty('--seam', '112%'); sheets[1 - now].style.setProperty('--seam', '-12%'); }
+    });
   })();
 
   // ---- The window: the day runs from first light to this hour in New York, then keeps time.
@@ -248,11 +261,11 @@
     near(root, '1200px', () => { film.load(); wake(); });
     addEventListener('scroll', () => { scrolled = performance.now(); wake(); }, { passive: true }); addEventListener('resize', wake);
   }
-  carried(document.querySelector('[data-watch]'), 28, 'watch', (root, box) => { const r = box.getBoundingClientRect(); return clamp((innerHeight * 1.02 - r.top) / (innerHeight * 0.5 + r.height * 0.5)); });
+  carried(document.querySelector('[data-watch]'), 28, 'watch', (root, box) => { const r = box.getBoundingClientRect(); return clamp((innerHeight * 0.72 - r.top) / (innerHeight * 0.42 + r.height * 0.26)); });
   carried(document.querySelector('[data-shelf]'), 40, 'shelf', (root, box) => {
     const r = root.getBoundingClientRect();
     if (!tall.matches) return clamp(-r.top / (r.height - innerHeight));
     const b = box.getBoundingClientRect(); // it waits until the whole picture is in view, and arrives before the picture leaves
     const from = innerHeight - b.height * 0.95; return clamp((from - b.top) / Math.max(innerHeight * 0.25, from - innerHeight * 0.1));
-  }, [132, 172, 208, 238, 264, 285, 302, 315, 325, 332, 336, 339, 340, 339, 339, 337, 336, 335, 334, 334, 334, 335, 336, 337, 339, 339, 340, 339, 336, 332, 325, 315, 302, 285, 264, 238, 208, 172, 132].map((v) => v / 1e4));
+  }, [121, 139, 154, 167, 178, 186, 192, 197, 200, 203, 205, 208, 210, 214, 218, 224, 231, 239, 249, 185, 194, 206, 218, 231, 244, 256, 268, 279, 287, 284, 286, 285, 279, 258, 290, 263, 229, 189, 142].map((v) => v / 1e4));
 })();
