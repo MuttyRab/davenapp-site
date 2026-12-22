@@ -172,6 +172,7 @@
     const LAST = 8; const PASS = 4200; const REST = 2600;
     const films = ['ash', 'sef'].map((name, i) => reel(sheets[i], LAST + 1, (n) => 'assets/film/gold/' + name + '-' + cut() + '-' + Number(n) + '.avif', null, true));
     if (saver) return;
+    const plays = () => root.classList.toggle('plays', !calm.matches); plays(); calm.addEventListener('change', plays);
     // the film starts where the still picture stands, with the light over the middle of the first wording
     let now = 0; let spent = PASS / 2; let first = true;
     near(root, '1200px', () => films.forEach((film) => film.load(LAST / 2)));
@@ -254,7 +255,8 @@
       if (now < 0) now = to;
       now += (to - now) * 0.16;
       if (still && Math.abs(to - now) < 0.02) now = to;
-      film.draw(calm.matches ? Math.round(to / (count - 1)) * (count - 1) : now);
+      const at = calm.matches ? Math.round(to / (count - 1)) * (count - 1) : now;
+      film.draw(at); box.style.setProperty('--at', (at / (count - 1)).toFixed(4));
       moving = !calm.matches && (!still || now !== to) ? requestAnimationFrame(step) : 0;
     };
     const wake = () => { const r = root.getBoundingClientRect(); if (r.bottom > -200 && r.top < innerHeight + 200) moving ||= requestAnimationFrame(step); };

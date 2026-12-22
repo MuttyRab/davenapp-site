@@ -6,7 +6,7 @@ Every app screen on davenapp.com is a real screen of Daven 1.0.11, the version o
 
 They were rendered from the 1.0.11 release source, using the app's own web target at iPhone size (402 × 874 points, 3x) with the clock set to the moment shown. They are **not** captures from a physical iPhone. Location: New York. Nusach: Ashkenaz.
 
-What we added around them: the phone itself, the light falling on it, and the iPhone status bar with the matching time. The iPhone home bar is left out. Where a screen appears inside a rendered scene it is laid on the glass in perspective, and in some scenes the room's light passes over it.
+What we added around them: the phone itself, the light falling on it, and the iPhone status bar with the matching time. The iPhone home bar is left out. Where a screen appears inside a rendered scene it is laid on the glass in perspective, and in some scenes the room's light passes over it. On the homepage shelf the phone comes into focus as the camera reaches it, so its screen is soft in the passing frames and sharp where the camera rests.
 
 | File | Screen | Clock | Used on |
 |---|---|---|---|
@@ -15,9 +15,9 @@ What we added around them: the phone itself, the light falling on it, and the iP
 | `fri-late` | Today, dark theme, eight minutes to candle lighting | Fri 18 Dec 2026, 4:04 PM | Home, first picture |
 | `fri-gate` | Shabbos rest screen | Fri 18 Dec 2026, 4:20 PM | Home, first and last pictures |
 | `tue`, `chan`, `purim`, `av`, `teshuva`, `hoshana` | Today on six different days | The Hebrew and civil date is printed beside each one | Home, "Turn to any day"; `chan` also on the Chanukah guide |
-| `reader` | Start of Shacharis, Hebrew only (free) | 8:05 AM | Home, iPhone guide, Hebrew page, Share |
-| `flat` | Start of Shacharis, English beside the Hebrew (Premium) | 8:06 AM | Home, Premium benefits |
+| `reader` | Start of Shacharis, Hebrew only (free) | 8:05 AM | iPhone guide, Hebrew page, Share |
 | `zlist`, `zlist-dark` | Zmanim list, light and dark | Fri 11 Dec 2026, 8:50 AM | Zmanim guide, iPhone guide |
+| `shalom` | Shabbos at Home, page 3 of 6: Shalom Aleichem with English (Premium) | Fri 18 Dec 2026, 3:40 PM | Home, the shelf (Premium benefits) |
 | `cal` | Calendar, December 2026 | Fri 11 Dec 2026 | iPhone guide |
 | `tehillim` | Daily Tehillim, free version, first of the month | Fri 11 Dec 2026 | Tehillim guide |
 

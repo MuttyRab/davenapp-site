@@ -62,11 +62,10 @@ body=f'''
     <p>Choose your nusach once, and every service follows.</p>
   </div>
   <div class="act__see" data-words>
-    <picture class="words"><source media="{TALL}" srcset="assets/film/gold/ash-port-4.avif" type="image/avif" width="800" height="860" /><img src="assets/film/gold/ash-desk-4.avif" width="1440" height="690" alt="" loading="lazy" decoding="async" /></picture>
+    <picture class="words"><source media="{TALL}" srcset="assets/film/gold/ash-port-4.avif" type="image/avif" width="800" height="1000" /><img src="assets/film/gold/ash-desk-4.avif" width="1440" height="690" alt="" loading="lazy" decoding="async" /></picture>
     <canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas>
-    <p class="vh"><span lang="he" dir="rtl">נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם</span> in nusach Ashkenaz, <span lang="he" dir="rtl">נַקְדִּישָׁךְ וְנַעֲרִיצָךְ</span> in the others.</p>
   </div>
-  <div class="act__foot"><p class="shuls" aria-hidden="true"><b data-shul="0" class="is-on">Ashkenaz</b><b data-shul="1">Sefard</b><b data-shul="1">Edot Mizrach</b><b data-shul="1">Chabad</b></p>{HUSH}</div>
+  <div class="act__foot"><p class="both"><span lang="he" dir="rtl">נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם</span> in nusach Ashkenaz, <span lang="he" dir="rtl">נַקְדִּישָׁךְ וְנַעֲרִיצָךְ</span> in the others.</p><p class="shuls" aria-hidden="true"><b data-shul="0" class="is-on">Ashkenaz</b><b data-shul="1">Sefard</b><b data-shul="1">Edot Mizrach</b><b data-shul="1">Chabad</b></p>{HUSH}</div>
 </section>
 
 {window('<h2>The next zman, wherever you are</h2>'+ZMAN+'<p>Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p><a href="zmanim-guide.html">See today’s zmanim</a></p>')}

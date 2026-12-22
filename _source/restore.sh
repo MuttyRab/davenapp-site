@@ -3,7 +3,7 @@
 # Paths inside the scripts are rewritten to the new folder and to this checkout.
 set -e
 W=$(mkdir -p "$1" && cd "$1" && pwd); D=$(cd "$(dirname "$0")" && pwd); R=$(dirname "$D")
-mkdir -p $W/{exr,look,stone,cap3,state,docs,v,keep,rt,print,num2,badge}
+mkdir -p $W/{exr,look,stone,cap3,state,docs,v,keep,rt,print,num2,badge,track3,turn3,gold}
 cp -r $D/{build,b3d,tools} $W/; cp $D/{render.py,snapshot.sh,restore.sh,frank500.ttf} $W/; cp $D/corners/*.json $W/exr/; cp $D/stone-masks/* $W/stone/
 cp $D/state/*.done $W/state/ 2>/dev/null || true; cp $D/{REVIEW-LOG,SCREENSHOTS,RESUME}.md $W/docs/
 cp -r $D/badge/. $W/badge/ 2>/dev/null || true
@@ -13,7 +13,8 @@ import sys,glob,os
 from PIL import Image
 W,D=sys.argv[1]+'/',sys.argv[2]+'/'
 for p in glob.glob(D+'masters/*.webp'):
-    n=os.path.basename(p)[:-5];Image.open(p).save(W+('stone/d-'+n[6:] if n.startswith('slate') else 'num2/'+n[5:] if n.startswith('num2-') else 'look/'+n)+'.png')
+    n=os.path.basename(p)[:-5];Image.open(p).save(W+('stone/d-'+n[6:] if n.startswith('slate') else 'num2/'+n[5:] if n.startswith('num2-') else n.replace('-','/',1) if n.startswith(('track3-','turn3-','gold-')) else 'look/'+n)+'.png')
+for p in glob.glob(D+'corners/track3-*.json'):open(W+'track3/'+os.path.basename(p)[7:],'w').write(open(p).read())
 for p in glob.glob(D+'screens/*.webp'):Image.open(p).save(W+'cap3/'+os.path.basename(p)[:-5]+'.png')
 P
 grep -rlE "/tmp/claude-0/s/286183541315/scratchpad|/home/user/davenapp-site" $W --include=*.py --include=*.cjs --include=*.sh | grep -v "^$W/bl/" | xargs sed -i "s#/tmp/claude-0/s/286183541315/scratchpad#$W#g; s#/home/user/davenapp-site#$R#g"

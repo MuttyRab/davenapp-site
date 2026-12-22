@@ -109,7 +109,7 @@ elif name=='support': # come in: the doorpost
     dk=mat('dark',(.006,.005,.004),1);o=box('open',-1500,-46,40,64,-1500,1500,dk,.1)
     mz=mezuzah(silver(),gilt());mz.rotation_euler=(math.radians(90),math.radians(-17),0);mz.location=(-1*M,-7.5*M,10*M)
     world((.8,.82,1),.12);sun(50,28,(40,30,20),260,280,10,(1,.80,.54));windowcard((70,-800,150),(0,0,0),330,420,1.5)
-    c=cam((-40,-700,-60),(10,0,8),66,sx=-.22) if D else cam((-30,-760,-60),(-4,0,12),88,sy=.12)
+    c=cam((-40,-700,-60),(10,0,11),57,sx=-.22) if D else cam((-30,-760,-60),(-4,0,12),88,sy=.12)
 elif name=='contact':
     l=leather('desk','#33210f','#432c17');l.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.46;bpy.ops.mesh.primitive_plane_add(size=80);bpy.context.object.data.materials.append(l)
     place(envelope('#6d1410',gilt()),0,0,1.2,-14);world((.7,.68,.8),.16);sun(-66,26,(0,0,0),260,280,11,(1,.76,.48))

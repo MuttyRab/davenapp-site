@@ -149,11 +149,21 @@ def key(m):
     k.append(tube('shaft',2.6,64,m,(32,0,2.6),'X',32,.6));k.append(tube('col',4.2,3,m,(3,0,3.2),'X',32,.8));k.append(tube('col',3.8,2.2,m,(9,0,3.0),'X',32,.6));k.append(tube('tip',3.2,2.4,m,(64,0,2.8),'X',32,.7))
     for x,w,l in((50,5,15),(57,3.4,11)):k.append(box('bit',x,x+w,-l,0,1.2,4.2,m,.5))
     return parent(k,'key')
+def hammered():
+    # silver worked by hand: shallow hammer marks, a little tarnish left in the low places
+    m=mat('hammered',(.90,.86,.78),.24,1.0);t=m.node_tree;b=t.nodes['Principled BSDF'];g=t.nodes.new('ShaderNodeTexCoord')
+    v=t.nodes.new('ShaderNodeTexVoronoi');v.feature='SMOOTH_F1';v.inputs['Scale'].default_value=22;v.inputs['Smoothness'].default_value=.55;t.links.new(g.outputs['Object'],v.inputs['Vector'])
+    u=t.nodes.new('ShaderNodeBump');u.invert=True;u.inputs['Strength'].default_value=.55;u.inputs['Distance'].default_value=.012;t.links.new(v.outputs['Distance'],u.inputs['Height']);t.links.new(u.outputs[0],b.inputs['Normal'])
+    n=t.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=7;n.inputs['Detail'].default_value=6;t.links.new(g.outputs['Object'],n.inputs['Vector']);r=t.nodes.new('ShaderNodeValToRGB');r.color_ramp.elements[0].position=.34;r.color_ramp.elements[1].position=.62;r.color_ramp.elements[0].color=(.46,.40,.31,1);r.color_ramp.elements[1].color=(.92,.88,.80,1);t.links.new(n.outputs[0],r.inputs[0]);t.links.new(r.outputs[0],b.inputs['Base Color']);return m
 def mezuzah(m,gold):
-    k=[slab('case',19,128,13,5,2.6,m,8,20)]
-    for z in(-46,46):k.append(slab('band',20.6,5,14.4,2.4,1.1,gold,6,12));k[-1].location=(0,z*M,0)
-    k.append(slab('capt',12,9,9,4,2,m,6,16));k[-1].location=(0,66*M,0);k.append(slab('capb',12,9,9,4,2,m,6,16));k[-1].location=(0,-66*M,0)
-    t,_=text('ש',26,gold,None,.9);t.rotation_euler=(-math.pi/2,0,0);t.location=(0,20*M,6.9*M);k.append(t);return parent(k,'mez')
+    k=[slab('back',23,136,4,3,1.2,gold,6,16),slab('case',18,120,14,6,3,hammered(),8,24)]
+    for z in(-50,50):
+        for d,w,h in((0,20.6,15.4),(-5.2,19.6,14.8),(5.2,19.6,14.8)):k.append(slab('band',w,6 if d==0 else 2.2,h,2.4 if d==0 else 1.0,1.1 if d==0 else .6,gold,6,12));k[-1].location=(0,(z+d)*M,0)
+    for e in(-1,1):
+        f=lathe('finial',smooth_prof([(.01,0),(7.4,0),(7.6,1.4),(5.2,3.2),(3.2,5.2),(4.6,8),(4.4,10.6),(2.2,13),(1.3,15),(2.1,17),(1.6,18.8),(.01,19.6)],6),gold,48);f.rotation_euler=(-e*math.pi/2,0,0);f.location=(0,e*59.5*M,6*M);k.append(f)
+    k.append(slab('plaque',15,25,1.2,5,.5,mat('niello',(.035,.030,.026),.34,.7),8,20));k[-1].location=(0,12*M,7.2*M)
+    k.append(slab('rim',16.8,26.8,.8,5.8,.35,gold,8,20));k[-1].location=(0,12*M,7.0*M)
+    t,_=text('ש',21,gold,None,1.3);t.rotation_euler=(-math.pi/2,0,0);t.location=(0,12*M,8.1*M);k.append(t);return parent(k,'mez')
 def lightsrow(n,R,sil,wax,gap=23,sham=True,lit=None):
     # the low silver menorah; returns the tops of the lit candles in local x
     tops=[];put=lambda o,x,z:(setattr(o,'parent',R),setattr(o,'location',(x*M,0,z*M)))

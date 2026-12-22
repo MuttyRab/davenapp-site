@@ -21,16 +21,38 @@ def glass(a,i):
     soft=(1-j['f'])*3.2*w/1200
     if soft>.25:L=cv2.GaussianBlur(L,(0,0),soft);M=cv2.GaussianBlur(M,(0,0),soft)
     return a*(1-M[...,None])+np.clip(L,0,1)**(1/2.2)*.93*np.array([1,.975,.93],np.float32)
+PANES={}
+def panes(k):
+    # where the glass is: whatever is ever lit between the black bars of the window
+    if k in PANES:return PANES[k]
+    import cv2
+    src=F[k][0];m=0
+    for i in range(0,37,3):m=np.maximum(m,np.asarray(Image.open(S+src.format(f'{i:02d}')).convert('RGB'),np.float32).max(2)/255)
+    lit=(m>.17).astype(np.uint8);lit=cv2.morphologyEx(lit,cv2.MORPH_OPEN,np.ones((3,3),np.uint8));n,lab,st,cen=cv2.connectedComponentsWithStats(lit,connectivity=4);h,w=lit.shape
+    keep=np.zeros_like(lit)
+    for j in range(1,n):
+        x,y,a,b,area=st[j]
+        if area>.004*h*w and area<.08*h*w and x>=GLASS[k][0]*w and x+a<=GLASS[k][1]*w and y+b<=GLASS[k][2]*h:keep|=cv2.medianBlur(cv2.morphologyEx((lab==j).astype(np.uint8)*255,cv2.MORPH_CLOSE,np.ones((13,13),np.uint8)),7)//255
+    PANES[k]=keep.astype(np.float32);return PANES[k]
+GLASS={'window-desk':(.06,.44,.90),'window-port':(.19,.78,.76)}
+def lens(a,k):
+    # the room is in focus, the city is not: a round aperture, in linear light, only through the glass
+    import cv2
+    m=panes(k);r=6.2*a.shape[1]/1382*(1 if 'desk' in k else 1.9);R=int(r+2);y,x=np.mgrid[-R:R+1,-R:R+1];disc=np.clip(r+.5-np.hypot(x,y),0,1).astype(np.float32);disc/=disc.sum()
+    l=a.astype(np.float32)**2.2;t=l.max(2);u=cv2.GaussianBlur(t*m,(0,0),r*2.6)/np.maximum(cv2.GaussianBlur(m,(0,0),r*2.6),1e-3);l=l*(1+1.5*np.clip((t-u-.12)/.3,0,1)*np.clip((.62-u)/.3,0,1))[...,None];f=lambda q:cv2.filter2D(q,-1,disc,borderType=cv2.BORDER_REPLICATE)
+    b=f(l*m[...,None])/np.maximum(f(m),1e-3)[...,None];b=np.clip(b,0,1)**(1/2.2);g=cv2.GaussianBlur(m,(0,0),.7)[...,None];return a*(1-g)+b*g
 def one(k,i):
     src,w,q=F[k];n=f'{i:02d}' if k!='gold' else i;w=BIG.get((k,i),w);p=S+src.format(n if k!='gold' else i[:-1]+'0'+i[-1]);o=A+f'{k}/{n}.avif'
     if not os.path.exists(p) or (os.path.exists(o) and os.path.getmtime(o)>os.path.getmtime(p)):return 0
     im=Image.open(p).convert('RGB');im=im.resize((w if 'port' not in str(i) or k!='gold' else 800,round(im.height*(w if 'port' not in str(i) or k!='gold' else 800)/im.width)),Image.LANCZOS)
     a=np.asarray(im,np.float32)/255;a=a**.93;a=a+.03*np.sin((a-.5)*np.pi)*.8          # open the shadows a touch, keep the snap
     if k=='gold':
-        if 'port' in i:a=a[round(a.shape[0]*.545):round(a.shape[0]*.545)+round(a.shape[1]*860/800)]
+        a=np.clip(a,0,1)
+        if 'port' in i:a=a[-round(a.shape[1]*1000/800):]
         g=np.clip((a[...,0]-a[...,2]-.12)/.16,0,1)[...,None];a=np.clip(a*g*1.08+(1-g)*(a**1.42)*np.array([.80,1.0,.84],np.float32)*1.02,0,1)
     if k.startswith('window') and 9<=i<=27:                                             # daylight a little warmer and clearer than the raw sky
         d=min(1,(i-8)/4,(28-i)/4);l=a.mean(2,keepdims=True);a=l+(a-l)*(1+.28*d);a=a*(1+np.array([.05,.012,-.055],np.float32)*d);a=np.clip(a,0,1);a=a*a*(3-2*a)*.22*d+a*(1-.22*d)
+    if k.startswith('window'):a=lens(np.clip(a,0,1),k)
     if k=='shelf':a=glass(a,i)
     a=a+np.random.default_rng(i if isinstance(i,int) else 7).normal(0,.0045,a.shape[:2])[...,None]                  # a breath of grain against banding
     os.makedirs(A+k,exist_ok=True);Image.fromarray((np.clip(a,0,1)*255+.5).astype(np.uint8)).save(o,quality=q,speed=5);return os.path.getsize(o)

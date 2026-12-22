@@ -31,6 +31,21 @@ Finished jobs have a marker in `state/` and are never rendered twice. Final web 
 6. After each meaningful revision, export separate phone-size screenshots (1170 x 2532 PNG, no contact sheets).
 7. Checkpoint often to this branch. No paid services or overages.
 
+## Release 3, in progress (22 December 2026)
+
+Live now: release 2, `main` at `1189d78cbd9d09e7df635a511ae595b82b21b3b9`, which is also the rollback point. The owner wants every tested, better version deployed; the two 10/10 reviews are only for calling the work final. Any score above 9.5 triggers a fresh whole-site evaluation first. Keep the unique artifact name in `.github/workflows/pages.yml`.
+
+Rebuilt because of review C (8.5): the shelf (`b3d/track3.py`, 40 frames), the watch (`b3d/turn3.py`, 28), Kedusha (`b3d/slate3.py`, 36: two wordings, two shapes, nine light positions) and the day scenes (`b3d/still.py day-purim|day-av|day-chan`). The page code in `film.css`, `film.js` and `build/home.py` already expects them. Missing frames can be rendered one by one:
+
+```bash
+bl/bin/python b3d/track3.py 26 75 4 40 5,7          # frames 0 and 39: 56 125
+bl/bin/python b3d/turn3.py 28 75 4 28 3,4           # frame 27: 60 125
+bl/bin/python b3d/slate3.py ash desk 28 75 4 9 4,0  # port: 24 80
+bl/bin/python tools/films.py shelf watch gold window && bl/bin/python tools/assets2.py stills
+```
+
+Then: look at every scene on desktop, tall phone, short phone, landscape and enlarged text; run `v/tmp/suite.sh`'s checks (`tools/*.cjs`); pull request without `_source/`; deploy; live check; new phone screenshots; new blind review.
+
 ## Release gates, both on the same final build
 
 1. A creative director who has not seen earlier rounds reviews real desktop and phone renders. Anything under a genuine 10/10 goes back for substantial revision and another review.
