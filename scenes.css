@@ -21,6 +21,7 @@
 .cover .btn--quiet { color: var(--ivory); border-color: rgb(247 239 223 / 0.6); }
 .cover .btn--quiet:hover { background: var(--ivory); color: #17130d; }
 .cover--menorah .cover__art img { object-position: 50% 60%; }
+@media (min-width: 861px) { .cover--menorah .cover__say > * { max-width: 33vw; } }
 .cover--wrist .cover__art img { object-position: 100% 50%; }
 .cover--wall .cover__art img { height: clamp(360px, 31vw, 580px); object-position: 60% 40%; }
 .cover--wall .cover__say > * { max-width: min(56vw, 52rem); }
@@ -228,7 +229,7 @@
 .stone__pick { grid-column: 2; margin-top: 22px; display: flex; flex-wrap: wrap; gap: 0 26px; }
 .stone__pick button, .wrist__pick button { min-height: 48px; padding: 0 0 2px; border: 0; background: none; font-weight: 600; color: inherit; border-bottom: 2px solid transparent; opacity: 0.86; }
 .stone__pick button:hover, .wrist__pick button:hover { border-color: currentcolor; }
-.stone__pick [aria-pressed="true"] { color: #f6d29a; border-color: var(--glow); opacity: 1; }
+.stone__pick [aria-pressed="true"] { color: #fbdfb2; border-color: var(--glow); opacity: 1; }
 
 /* The next zman, over New York's horizon at that hour */
 .horizon { position: relative; color: var(--ivory); --focus: var(--ivory); background: #14100b; overflow: hidden; overflow: clip; }

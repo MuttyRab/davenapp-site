@@ -119,7 +119,7 @@ if what=='covers':
             a=shotat(f,t,'reader',fl);save(a,A+f'art/{n}-{f}.avif',58)
             if f=='desk':save(a,A+f'art/{n}-desk.jpg',jpg=True)
         if os.path.exists(S+f'look/watch2-{f}.png'):
-            r=np.asarray(Image.open(S+f'look/watch2-{f}.png').convert('RGB'),np.float32)/255;a=wwarp(r,'/home/user/davenapp-site/assets/app/watch-siddur.webp',json.load(open(S+f'exr/watch2-{f}.json'))['c']);save(a,A+f'art/wrist-{f}.avif',56)
+            r=np.asarray(Image.open(S+f'look/watch2-{f}.png').convert('RGB'),np.float32)/255;r=np.clip(r,0,1)**1.5*np.array([.9,.78,.61],np.float32);a=wwarp(r,'/home/user/davenapp-site/assets/app/watch-siddur.webp',json.load(open(S+f'exr/watch2-{f}.json'))['c']);save(a,A+f'art/wrist-{f}.avif',56)
             if f=='desk':save(a,A+'art/wrist-desk.jpg',jpg=True)
         if os.path.exists(S+f'look/wall-{f}.png'):
             i=np.asarray(Image.open(S+f'look/wall-{f}.png').convert('RGB'),np.float32)/255;i=np.clip(i,0,1)**1.12*np.array([.98,.80,.58],np.float32);save(i,A+f'art/wall-{f}.avif',48)
