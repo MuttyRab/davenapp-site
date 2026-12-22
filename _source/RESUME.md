@@ -98,3 +98,11 @@ Scenes marked done with `70` in their `state` file are at 70% size. Render them 
 ## Owner rule added after release 2
 
 When an independent reviewer scores an exact candidate above 9.5, that is not near completion. Start a fresh, exhaustive whole-site evaluation on Opus 5.6 at Extra High effort (confirm the model and effort actually used; if not available, name the highest that is). It judges the $50k wow factor on the real desktop and mobile experience: motion, 3D, originality, cohesion, hierarchy, conversion, app screens, small details, large text. Fix the highest-impact issues. The two blind 10/10 gates on one exact candidate still decide completion. Tested interim candidates are deployed as they are ready.
+
+
+## Release 3b: real films instead of picture sequences (owner feedback, 22 Dec: "it's just flicking through 2 images")
+
+Diagnosis: 44 pictures over 15.5 s, dissolved; days were two stills behind a wipe; pictures decoded in software, 64-198 ms apart on a throttled 320 px phone.
+Now: `tools/cine.py` turns dense renders into 30 fps films (`assets/film/<name>-<desk|port>.{mp4,webm}`), `film.js` `cine()` fetches each whole, then plays it over its still.
+Queue `v/tmp/q5.sh` (skips finished files): `turn4` 82 (watch), `days4` 3x78 (one long table, `b3d/days4.py`), `sun` 106 x desk/port (`b3d/sun4.py`), `track4` 118 (shelf), `gold4` 25 x 4 (`b3d/slate4.py`). Then `bl/bin/python tools/cine.py watch days friday shelf gold window`; put the printed glass corners in `build/home.py` GD/GP.
+Motion evidence: `tools/motion.cjs` (real-time recording and frame gaps), `tools/strip.py`.

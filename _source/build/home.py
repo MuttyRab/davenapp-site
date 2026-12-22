@@ -11,6 +11,7 @@ HUSH='<button class="hush" type="button" data-hush hidden aria-pressed="false"><
 HJ=J('desk'),J('port')
 SCREENS=['fri-am','fri-pm','fri-late','fri-gate']
 BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','Eight minutes to candle lighting'),('4:20 PM','Resting for Shabbos')]
+GD=GP='0 0 1 0 1 1 0 1'
 DAYS=[('purim','Purim','14 Adar II','Al HaNissim is in its place. Tachanun is gone.','the Hebrew date in gold letters and a megillah'),
 ('av','Tisha B’Av','9 Av','Kinnos, Aneinu and Nachem, each where it belongs.','the Hebrew date in dark letters and one low candle on the floor'),
 ('chan','Rosh Chodesh on Chanukah','1 Teves','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim, all there.','a silver menorah with seven lights and the shamash burning')]
@@ -31,7 +32,6 @@ body=f'''
   <div class="act__see">
     <div class="set">
       {hero()}
-      <canvas class="set__film" aria-hidden="true"></canvas>
       {flames('night',lambda f:'fl-'+f)}
       <div class="glass" data-desk="{pts(HJ[0]['c'])}" data-port="{pts(HJ[1]['c'])}" aria-hidden="true">{''.join(f'<img data-src="assets/screens/{n}.avif" width="408" height="880" alt="" />' for n in SCREENS)}<span class="sheen"></span></div>
       <span class="set__glow" aria-hidden="true"></span>
@@ -51,7 +51,10 @@ body=f'''
     </div>
   </div>
   <div class="act__see">
-    {''.join(room(*d,i==0) for i,d in enumerate(DAYS))}
+    <div class="table"><div class="table__in">
+      <picture><source media="{TALL}" srcset="assets/film/day-purim-port.avif" type="image/avif" width="800" height="992" /><source srcset="assets/film/day-purim-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/day-purim-desk.jpg" width="1600" height="1200" alt="Daven’s Today screen on Purim, beside the Hebrew date in gold letters and a megillah, on a long table in window light." loading="lazy" decoding="async" /></picture>
+      <div class="glass" data-desk="{GD}" data-port="{GP}" aria-hidden="true">{''.join(f'<img data-src="assets/screens/{k}.avif" width="408" height="880" alt="" />' for k,*_ in DAYS)}</div>
+    </div></div>
   </div>
   <div class="act__foot"><p class="hour hour--today" data-luach-today hidden><b></b> <span></span></p>{HUSH}</div>
 </section>
@@ -62,8 +65,7 @@ body=f'''
     <p>Choose your nusach once, and every service follows.</p>
   </div>
   <div class="act__see" data-words>
-    <picture class="words"><source media="{TALL}" srcset="assets/film/gold/ash-port-4.avif" type="image/avif" width="800" height="1000" /><img src="assets/film/gold/ash-desk-4.avif" width="1440" height="690" alt="" loading="lazy" decoding="async" /></picture>
-    <canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas>
+    <picture class="words"><source media="{TALL}" srcset="assets/film/gold-port.avif" type="image/avif" width="800" height="1000" /><img src="assets/film/gold-desk.avif" width="1440" height="690" alt="" loading="lazy" decoding="async" /></picture>
   </div>
   <div class="act__foot"><p class="both"><span lang="he" dir="rtl">נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם</span> in nusach Ashkenaz, <span lang="he" dir="rtl">נַקְדִּישָׁךְ וְנַעֲרִיצָךְ</span> in the others.</p><p class="shuls" aria-hidden="true"><b data-shul="0" class="is-on">Ashkenaz</b><b data-shul="1">Sefard</b><b data-shul="1">Edot Mizrach</b><b data-shul="1">Chabad</b></p>{HUSH}</div>
 </section>
@@ -76,16 +78,15 @@ body=f'''
     <p>Daven on Apple Watch keeps its own siddur, brachos and zmanim, and works offline.</p>
     <p><a href="siddur-for-apple-watch.html">See what’s on the watch</a></p>
   </div>
-  <div class="act__see reel" data-reel="watch" data-frames="28" data-rest="27">
-    <img class="reel__still" src="assets/film/watch/27.avif" width="1600" height="900" alt="An iPhone has gone dark in the next room. In front, a gold Apple Watch is open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" />
-    <canvas aria-hidden="true"></canvas>
+  <div class="act__see reel">
+    <img class="reel__still" src="assets/film/watch-rest.avif" width="1600" height="900" alt="An iPhone has gone dark in the next room. In front, a gold Apple Watch is open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" />
   </div>
 </section>
 
 <section class="shelf-run" id="premium" data-shelf>
-  <div class="act__see reel" data-reel="shelf" data-frames="40" data-rest="0">
-    <img class="reel__still" src="assets/film/shelf/00.avif" width="2000" height="1125" alt="One long shelf in window light: a siddur and Tehillim bound in leather, then a Machzor, Selichos, Kinnos, Haggadah, Megillos and Daf Yomi, and in front of them all an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" />
-    <canvas aria-hidden="true"></canvas>
+  <div class="act__see reel">
+    <img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="One long shelf in window light: a siddur and Tehillim bound in leather, then a Machzor, Selichos, Kinnos, Haggadah, Megillos and Daf Yomi, and in front of them all an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" />
+    <img class="reel__still" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="" loading="lazy" decoding="async" />
   </div>
   <div class="act__say shelf-run__free">
     <h2>The daily siddur is free, and it stays free</h2>

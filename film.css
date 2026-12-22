@@ -30,10 +30,11 @@
 .act--open .act__say { padding-top: 110px; }
 .act--open .act__see { container-type: size; }
 .set { position: absolute; left: auto; right: 0; bottom: 0; --w: min(103cqw, 178cqh); width: var(--w); aspect-ratio: 16 / 9; transform-origin: 66% 60%; }
-@supports (mask-image: linear-gradient(#000, #000)) { .act--open .set { mask-image: linear-gradient(90deg, transparent, #000 26%), linear-gradient(transparent, #000 20%); mask-composite: intersect; } }
-.set__still img, .set__film { position: absolute; inset: 0; width: 100%; height: 100%; }
-.set__film { opacity: 0; }
-.set__film.is-on { opacity: 1; }
+.act--open .set::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--night), transparent 26%), linear-gradient(var(--night), transparent 20%); }
+/* A film lies exactly over its still, and shows only once its first picture is there */
+.cine { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.35s; pointer-events: none; }
+.cine.is-on { opacity: 1; }
+.set__still img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .set .glass img { opacity: 0; transition: opacity 0.7s; }
 .set .glass { visibility: hidden; }
 .is-ready .set .glass { visibility: visible; }
@@ -52,21 +53,19 @@
 .hour--today span { opacity: 1; }
 .hour b { font: 500 1.375rem/1.2 var(--serif); margin-right: 0.35em; color: var(--ivory); }
 
-/* Days. One room, and the phone never moves: the next day arrives behind the edge of a passing shadow. */
-.act--days .act__see { container-type: size; }
-.act--days .room .shot__in { --w: min(100cqw, 236cqh); left: auto; right: 0; top: auto; bottom: min(5.6rem, 9.5cqh); mask-image: linear-gradient(transparent, #000 18%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 9%); mask-composite: intersect; }
+/* Days. One long table. The phone keeps its place in the picture and the year goes by behind it. */
+.act--days .act__see, .table { container-type: size; }
+.table { position: absolute; inset: 0; }
+.table__in { --w: min(100cqw, 236cqh); position: absolute; right: 0; bottom: min(5.6rem, 9.5cqh); width: var(--w); aspect-ratio: 4 / 3; }
+.table__in::after { content: ""; position: absolute; inset: -1px; pointer-events: none; background: linear-gradient(90deg, var(--night), transparent 9%), linear-gradient(var(--night), transparent 18%), linear-gradient(0deg, var(--night), transparent 12%); }
+.table .glass img { opacity: 0; transition: opacity 0.3s; }
+.table .glass .is-on { opacity: 1; }
 .act--days .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.9) 4%, rgb(13 10 6 / 0.66) 27%, transparent 43%), linear-gradient(var(--night), transparent 16%, transparent 86%, var(--night)); }
 .act--days .act__say { width: min(33vw, 38rem); }
 .act--days .takes p { max-width: 27vw; }
-@property --cut { syntax: "<percentage>"; inherits: true; initial-value: 130%; }
-.act__see .room { position: absolute; inset: 0; width: auto; height: auto; visibility: hidden; }
-.act__see .room.is-on { visibility: visible; }
-.room.is-next { visibility: visible; z-index: 1; mask-image: linear-gradient(105deg, #000 calc(var(--cut) - 1%), transparent var(--cut)); animation: cut 1.5s cubic-bezier(0.45, 0, 0.3, 1) both; }
-.act__see .veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(105deg, transparent calc(var(--cut) - 34%), #080503 calc(var(--cut) - 7%), #080503 calc(var(--cut) + 5%), transparent calc(var(--cut) + 30%)); animation: cut 1.5s cubic-bezier(0.45, 0, 0.3, 1) both; }
-@keyframes cut { from { --cut: -34%; } to { --cut: 136%; } }
 .takes { display: grid; }
 .takes p { grid-area: 1 / 1; opacity: 0; transition: opacity 0.45s; }
-.takes .is-on { opacity: 1; transition-delay: 0.45s; }
+.takes .is-on { opacity: 1; transition-delay: 0.4s; }
 .takes b { display: block; font: 500 clamp(1.5rem, 2.1vw, 2.3rem)/1.2 var(--serif); color: var(--glow); }
 .takes__date { display: block; margin-bottom: 0.5em; }
 
@@ -75,9 +74,7 @@
 .act--gold .act__say { align-self: start; width: min(74vw, 74rem); padding-block: clamp(84px, 7.4vw, 140px) 0; }
 .act--gold .act__say p { max-width: 36em; }
 .act--gold .act__see::after { background: linear-gradient(var(--night), transparent 16%, transparent 88%, var(--night)), linear-gradient(rgb(6 12 8 / 0.7), transparent 46%); }
-.act--gold .act__see > canvas, .words img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
-.act--gold canvas { opacity: 0; --seam: -12%; mask-image: linear-gradient(90deg, transparent calc(var(--seam) - 3.5%), #000 calc(var(--seam) + 3.5%)); }
-.act--gold canvas.is-on { opacity: 1; }
+.act--gold .cine, .words img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
 .shuls { display: flex; flex-wrap: wrap; gap: 2px clamp(16px, 2.6vw, 44px); margin-right: auto; }
 .shuls b { font: 500 clamp(1.25rem, 1.7vw, 1.9rem)/1.3 var(--serif); color: #b7ad97; transition: color 0.8s; }
 .shuls .is-on { color: var(--glow); }
@@ -92,10 +89,8 @@
 .reels .flames--desk { display: block; }
 .reels .flames--port { display: none; }
 
-/* Films drawn on a canvas */
-.reel canvas, .reel__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.reel canvas { opacity: 0; }
-.reel canvas.is-on { opacity: 1; }
+/* Stills */
+.reel__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .act--window { background: var(--night); color: var(--ivory); --focus: var(--glow); }
 .act--window .act__say { margin-inline-start: auto; margin-inline-end: var(--edge); width: calc((100% - 2 * var(--edge)) * 0.465); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--window .act__see { top: 50%; bottom: auto; height: min(100%, 60vw); transform: translateY(-50%); } }
@@ -126,9 +121,13 @@
 .shelf-run .act__see { position: sticky; top: 0; grid-area: 1 / 1 / 3 / 2; align-self: start; height: 100vh; height: 100svh; min-height: 520px; }
 .shelf-run .act__say { min-height: clamp(520px, 100svh, 1080px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: min(34vw, 40rem); }
 .shelf-run .reel > * { object-position: 60% 50%; }
+.shelf-run .reel__still { transition: opacity 0.5s; }
+.shelf-run .reel__still + .reel__still, .shelf-run .cine.is-on ~ .reel__still:not(.is-rest), .js .shelf-run .reel__still:not(.is-rest) { opacity: 0; }
+.shelf-run .reel__still.is-rest { opacity: 1; }
+.shelf-run .cine.is-on ~ .reel__still:not(.is-rest) { transition-duration: 0.18s; }
 .shelf-run .act__say p { max-width: 24vw; }
 .shelf-run__more h2 { font-size: clamp(2rem, 3.2vw, 3.8rem); }
-.shelf-run__free { grid-area: 1 / 1; margin-bottom: 55vh; }
+.shelf-run__free { grid-area: 1 / 1; margin-bottom: 12vh; }
 .shelf-run__more { grid-area: 2 / 1; }
 .shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.86), rgb(13 10 6 / 0.6) 27%, transparent 42%), linear-gradient(var(--night), transparent 12%, transparent 90%, var(--night)); }
 .shelf-run__more ul { max-width: 24.5vw; }
@@ -174,24 +173,24 @@
   .act--open .act__see { flex: 1 1 auto; aspect-ratio: auto; min-height: max(360px, 92vw); max-height: none; margin-top: 0; }
   .act--open .act__foot { margin-bottom: 14px; }
   .act--days .act__say { width: auto; } .act--days .takes p { max-width: none; }
-  .act--days .act__see { container-type: normal; }
   .act--days .act__see::after { background: linear-gradient(var(--night), transparent 12%, transparent 90%, var(--night)); }
-  .act--days .room .shot__in { --w: max(100cqw, calc(100cqh * var(--r))); left: calc((100cqw - var(--w)) * var(--px)); top: calc((100cqh - var(--w) / var(--r)) * var(--py)); right: auto; bottom: auto; mask-image: none; }
+  .table__in { --w: max(100cqw, calc(100cqh * 800 / 992)); right: 0; bottom: auto; top: calc((100cqh - var(--w) * 992 / 800) * 0.7); aspect-ratio: 800 / 992; }
+  .table__in::after { content: none; }
   .set { --w: max(100cqw, calc(100cqh * 0.92)); right: auto; left: calc((100cqw - var(--w)) / 2); bottom: calc(var(--w) * -0.19); aspect-ratio: 2 / 3; transform-origin: 50% 60%; }
-  .act--open .set { mask-image: linear-gradient(transparent 4%, #000 18%); }
+  .act--open .set::after { background: linear-gradient(var(--night) 4%, transparent 18%); }
   .set__glow { background: radial-gradient(34% 22% at 14% 40%, rgb(255 176 88 / 0.18), transparent), radial-gradient(34% 22% at 86% 40%, rgb(255 176 88 / 0.18), transparent); }
   .act--gold .act__see { aspect-ratio: 800 / 1000; margin-top: 0; }
-  .act--gold .act__see > canvas, .words img { object-position: 50% 50%; }
+  .act--gold .cine, .words img { object-position: 50% 50%; }
   .act--gold .act__see::after { background: linear-gradient(var(--night), transparent 14%, transparent 86%, var(--night)); }
   .act--window .act__see { aspect-ratio: 1000 / 1120; }
   .act--window .reel > *, .act--window .reel__still { object-position: 50% 50%; }
   .act--watch .act__see { aspect-ratio: 1; }
-  .act--watch .reel > * { object-position: 82% 50%; }
+  .act--watch .reel > * { object-position: 82% 50%; } .act--watch .cine, .act--window .cine { object-position: 50% 50%; }
   .act--watch .act__see::after { background: linear-gradient(var(--night), transparent 14%, transparent 86%, var(--night)); }
   .shelf-run { display: flex; flex-direction: column; }
   .shelf-run__free { order: -1; }
   .shelf-run .act__see { position: relative; align-self: stretch; width: 100%; height: auto; min-height: 0; aspect-ratio: 4 / 5; max-height: max(420px, 92svh); margin-top: 20px; }
-  .shelf-run .reel > * { object-position: calc(68% + 24% * var(--at, 1)) 50%; }
+  .shelf-run .reel > * { object-position: 68% 50%; } .shelf-run .reel__still + .reel__still { object-position: 92% 50%; }
   .shelf-run .act__see::after { background: linear-gradient(var(--night), transparent 15%, transparent 84%, var(--night)); }
   .shelf-run__more ul, .shelf-run .act__say p { max-width: none; }
   .shelf-run .act__say { display: block; }

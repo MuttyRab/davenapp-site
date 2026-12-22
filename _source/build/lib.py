@@ -156,7 +156,6 @@ def window(say,id='zmanim',tag='section',lazy=True):
   </div>
   <div class="act__see reel">
     <picture><source media="{TALLF}" srcset="assets/film/window-port/28.avif" width="800" height="944" /><img class="reel__still" src="assets/film/window-desk/28.avif" width="1382" height="806" alt="An arched window in a plaster wall, looking out over New York rooftops and water towers in late sun. A siddur stands on the sill."{l} /></picture>
-    <canvas aria-hidden="true"></canvas>
   </div>
 </{tag}>'''
 ZMAN='<p class="zman" data-zman hidden><span data-z="name"></span> <b data-z="at"></b> <span data-z="left"></span></p>'
