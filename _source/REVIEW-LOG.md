@@ -1,0 +1,26 @@
+# Design review log
+
+An independent creative director reviewed each build from its own renders and running pages, and scored it from 1 to 10. The person building the site never scored it. Anything under 10 was sent back.
+
+| Round | Score | Verdict | Main reasons | What changed next |
+|---|---|---|---|---|
+| Concepts | – | Direction chosen | Several routes compared. The date page won: it shows what the app does before you install it | Built around the date page, the two Fridays and the sun |
+| 1 | 7.5 | Rejected | Date page ended Shabbos at sunset; Morid HaTal shown outside Israel; no Omer; collapsed word spaces; clipped labels on the zmanim guide; English screen on the Hebrew page; weak Watch section | Calendar rules corrected and tested on 38 dates and places; type fixed; real Watch captures; new layouts for the Hebrew, Chanukah, FAQ and policy pages |
+| 2 | 8.6 | Rejected | Zmanim section broke between 861 and 1180 px and at 200% text; prices wrapped; the Fridays table said the Amidah was unchanged; crowded day 30; Free and Premium flat; iPhone guide weakest | Sections sized by their own width; Amidah row added; page turn, dark Shabbos page, large Watch face, larger free list and phone Kedusha; iPhone guide rebuilt |
+| 3 | 9.1 | Rejected | On phones, tapping "Tomorrow" twice led back to today; a large hole beside the Fridays table on tablets; two prayers ran together at 200% text; soft Watch captures; stray single words on phones; date page caption wrong on Shabbos | Back and forward can no longer move; sections recomposed for tablets; lists balanced; Watch captures shown at a sharper size; captions follow the page being shown; Watch and Chanukah guides tidied |
+| 4 | 9.4 | Rejected | "Back to today" printed over the heading on narrow phones and at larger text; screenshot started too low beside the Fridays table on tablets; empty corner in the homepage Watch section | Control bar rebuilt to follow text size and tested in 550 combinations; screenshot level with the table; Watch section recomposed; Chanukah screenshot stays in view |
+| 5 | 9.7 | Rejected | Homepage Watch section squeezed its text between 561 and 679px; "Al HaNissim" split over two lines on large iPhones | Watch section stacks at those widths; the name stays together; every page swept at 12px steps from 320 to 1500, which also led to stacking the Watch install steps below 1020px |
+| 6 | 9.7 | Rejected | "Rosh Chodesh" control past the margin at 357 to 372px; a time touching the curve on the zmanim guide on tablets; table type shrinking as the screen widened; two dates split over lines | All four fixed; new automatic checks for margins, split dates, type size and the distance from every label to the curve |
+| 7 | 9.9 | Rejected | Two lists on the Support page started at slightly different places on wide screens | Lists share one edge; curve ends brought onto the margin on very wide screens; new check for edges that nearly line up |
+| 8 | 9.9 | Rejected | On phones "Message sent" could appear off screen after sending the contact form; dragging the sun to the end widened the page by up to 4px on narrow phones | Both fixed. A new test of 158 actions at 9 screen sizes also led to clearer form errors, a plain offline message, a steady "Show fewer" button, a visible copy result and correct focus after closing the menu |
+| 9 | 9.9 | Rejected | On a first visit, a link straight to a homepage section could land too far down, with the heading cut off | Gliding now starts only after the first click; 1,455 test landings across every section link had no faults |
+| 10 | 9.9 | Rejected | A Tehillim tab left open overnight still showed the day before | Dates refresh when a tab is reopened and at sunset; 100 comparisons against fresh page loads |
+| Owner | – | **Direction rejected** | The bare gold sun line with dots on the zmanim guide; no wow factor; not agency quality. A separate assessment put the wow standard at 5.5 out of 10: an outsized date and ivory newspaper look instead of a product reveal, long beige text blocks, loose Watch strips | Whole visual direction retired. "Time, illuminated" started from zero: a modelled room, phone, watch and candlesticks, lit by a real sun path |
+
+## Time, illuminated
+
+New rule for release: a new creative director, told nothing about earlier rounds, must reach a genuine 10. Then a second reviewer, given only the brand brief, screenshots and user journey of that exact build, must independently reach 10 as well. Any change after that restarts both. Functional, accessibility and performance checks must also pass on the same build.
+
+| Round | Reviewer | Score | Verdict | Main reasons | What changed next |
+|---|---|---|---|---|---|
+| 1 | Creative director A (new, no earlier context) | 8.5 | Rejected | Watch page strap does not join; screen edges step on the 3D phones; the hero ends on morning instead of the lit candles; inner pages thinner than the homepage; leather tile looks like mud; banding in the dark renders; menu lost over the light; plain App Store button; gold letters look like plastic; the zmanim sky is only a gradient; the same scenes reused too often | In progress: see commits after `d73df95` |
