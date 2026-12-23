@@ -1,9 +1,9 @@
-# the menorah on each of the eight nights: nights.py <desk|port> <samples> <scale> <threads> <frames a:b:step> . 8 frames a night: the new candle comes down into its cup from the right, then takes light from the shamash's side
+# the menorah on each of the eight nights: nights.py <desk|port> <samples> <scale> <threads>
 # eight lights and a shamash on a silver bench, seen from one end so the row recedes. Two passes, graded with the closing scene.
 import sys,os;sys.path.insert(0,'/tmp/claude-0/s/286183541315/scratchpad/b3d')
 from room import *
 fmt,spp,scale,th=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]);D=fmt=='desk'
-s=reset(spp=spp,w=1920 if D else 1000,h=1080 if D else 1250,threads=th);s.render.resolution_percentage=scale;s.view_settings.view_transform='Raw'
+s=reset(spp=spp,w=1600 if D else 880,h=900 if D else 1100,threads=th);s.render.resolution_percentage=scale;s.view_settings.view_transform='Raw'
 w,l=stone('ivory');bpy.ops.mesh.primitive_plane_add(size=60,location=(0,130*M,0),rotation=(math.pi/2,0,0));bpy.context.object.data.materials.append(w)
 box('ledge',-2000,2000,-300,132,-90,0,l,3)
 sil=mat('silver',(.93,.90,.84),.13,1.0);wax=mat('wax',(.93,.88,.76),.45,0,Subsurface_Weight=.6,Subsurface_Radius=(1.0,.55,.3),Subsurface_Scale=.05)
@@ -30,25 +30,23 @@ for x,z in tops:
 O=S+'nights/';os.makedirs(O,exist_ok=True);json.dump({'f':FL},open(O+fmt+'.json','w'))
 ORDER=[8,7,6,5,3,2,1,0]                                  # the first night stands at the right, each new one to its left
 ez=lambda v:(lambda t:t*t*(3-2*t))(min(1,max(0,v)))
-a0,a1,st=map(int,sys.argv[5].split(':'))
-for q in range(a0,a1,st):
-    n,k=divmod(q,8)                                       # night n (0-7), step k: 0-3 the candle comes down, 4 it stands, 5-7 its light grows
-    down=1-ez((k+1)/4) if k<4 else 0;lit=ez((k-3.6)/2.6) if k>3 else 0
-    for name in('fill','glow'):
-        out=O+f'{fmt}-{q:02d}-{name}.exr'
+# three pictures a night, added together in light: the room, the candles that already burn, and the new one's own light. The page then grows each light smoothly.
+for n in range(8):
+    for name in('fill','old','new'):
+        out=O+f'{fmt}-{n+1}-{name}.exr'
         if os.path.exists(out):continue
         for i,(c1,c2,x,z,zw) in enumerate(CAN):
-            r=ORDER.index(i) if i!=4 else -1;here=r<=n;lift=down*70 if r==n else 0
-            for o,zz in((c1,z),(c2,zw)):o.hide_render=not here;o.location=(x*M,0,(zz+lift)*M)
+            r=ORDER.index(i) if i!=4 else -1
+            for o in(c1,c2):o.hide_render=r>n
         bpy.context.view_layer.update();ex=[]
         if name=='fill':
             world((1,1,1),.16);ex.append(light('AREA','sky',22,(1,1,1),(-420,-520,420),size=320,look=(X,0,80)))
         else:
             world((0,0,0),0)
             for i,(x,z) in enumerate(tops):
-                r=ORDER.index(i) if i!=4 else -1;v=1 if r<n else lit if r==n else 0
-                if v<=0:continue
-                px,py=P(x);f=flamemesh(z+1.2,21*(.4+.6*v),3.7*(.5+.5*v),9);f.location.x=px*M;f.location.y=py*M;f.visible_camera=False;ex.append(f);ex.append(light('POINT','c',.34*v,(1,1,1),(px,py,z+12),size=4))
+                r=ORDER.index(i) if i!=4 else -1
+                if (r!=n) if name=='new' else (r>=n):continue
+                px,py=P(x);f=flamemesh(z+1.2,21,3.7,9);f.location.x=px*M;f.location.y=py*M;f.visible_camera=False;ex.append(f);ex.append(light('POINT','c',.34,(1,1,1),(px,py,z+12),size=4))
         render(out+'.part.exr',True)
         for o in ex:bpy.data.objects.remove(o,do_unlink=True)
-        os.rename(out+'.part.exr',out);print('done',fmt,q,name,flush=True)
+        os.rename(out+'.part.exr',out);print('done',fmt,n+1,name,flush=True)

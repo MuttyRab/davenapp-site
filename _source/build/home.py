@@ -39,7 +39,7 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" id="features" data-days style="--len: 2.7"><div class="act act--days act__stage" data-room=".7">
+<section class="run" id="features" data-days style="--len: 2.7"><div class="act act--days act__stage" data-room=".7" data-full="1.22">
   <div class="act__say">
     <h2>The day changes, and the siddur changes with it</h2>
     <div class="takes" data-stay>
@@ -68,7 +68,7 @@ body=f'''
   <p class="both"><span lang="he" dir="rtl">נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם</span> in nusach Ashkenaz, <span lang="he" dir="rtl">נַקְדִּישָׁךְ וְנַעֲרִיצָךְ</span> in Sefard, Edot Mizrach and Chabad.</p>
 </div></section>
 
-{window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__say act__after"><p>Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p><a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
+{window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__foot" data-late><p>Worked out on your phone, offline, wherever you travel. <a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
 
 <section class="run" id="watch" data-watch style="--len: 1"><div class="act act--watch act__stage" data-room=".8">
   <div class="act__say">
@@ -86,14 +86,14 @@ body=f'''
   <div class="act__see reel">
     <picture class="reel__first"><source media="{TALLF}" srcset="assets/film/shelf-first-port.avif" width="880" height="1400" /><img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" /></picture>
     <picture class="reel__end"><source media="{TALLF}" srcset="assets/film/shelf-last-port.avif" width="880" height="1400" /><img class="reel__still reel__last" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="Further along the same shelf: a Machzor, Selichos, Kinnos, Haggadah, Megillos and Daf Yomi, and in front of them an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" /></picture>
-    <p class="shelf-run__tag is-on" aria-hidden="true">The siddur and all 150 Tehillim, free</p><p class="shelf-run__tag" aria-hidden="true">Machzor to Daf Yomi, with Premium</p>
+    <p class="shelf-run__tag" aria-hidden="true">Machzor to Daf Yomi, with Premium</p>
   </div>
   </div></div>
-  <div class="act__say shelf-run__free">
+  <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
     <h2>The daily siddur is free, and it stays free</h2>
     <p>Shacharis, Mincha and Maariv. All 150 Tehillim. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
     <div class="get">{badge()}</div>
-  </div>
+  </div></div>
   <div class="act__say shelf-run__more">
     <h2>Premium benefits</h2>
     <ul>
@@ -120,6 +120,7 @@ body=f'''
     <h2>Before you download</h2>
     <div class="ask__all">{''.join(f'<div><h3>{q}</h3><p>{a}</p></div>' for q,a in faq)}</div>
     <p><a href="faq.html">All questions and answers</a></p>
+    <p class="fine">Calendar and zmanim calculations vary by method and community custom. Follow your own halachic authority. Apple, iPhone, Apple Watch and the App Store are trademarks of Apple Inc.</p>
   </div>
 </div>
 <nav class="wrap guides" id="guides" aria-labelledby="guide-title">

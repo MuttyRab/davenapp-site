@@ -139,3 +139,15 @@ Fresh reviewer, no history, neutral brief, exact live build (main `8ffdced8`), t
 Smaller: gold letters and menorah slide behind the caption on desktop; candles burn while the caption still says eight minutes to lighting; 320 px opening shows only the phone's top; price notes wrap on 320; the Hebrew guide link alone on a line at 1280; a bad heading break on the iPhone guide; small watch in a dark void on the watch guide; guides mostly still with thin text below.
 
 Must not be lost: the opening and its Shabbos ending, the gold, pewter and menorah sequence, the pan between days, the band of light, the watch waking, the dawn, restrained type, plain copy, early App Store button, the live "Today is" line, Tehillim letters, eight nights, mezuzah, wax seal.
+
+## Blind creative director H, release 10a (23 December 2026): 8.3 / 10
+
+Fresh reviewer, neutral brief, exact live build (main `c769a19c`), true recordings, and its own scrolling of the live site at both sizes. Desktop home 8.6, phone home 8.1, motion and 3D 8.2, response to scrolling 8.8, guides 7.7.
+
+1. **Moving pictures double-expose:** neighbouring pictures are laid over each other while objects travel (bookshelf, holiday change), so lettering doubles; seen once at rest on the menorah. Wanted: true in-between pictures, crisp lettering, always a clean picture at rest.
+2. **Scenes stop and start through darkness, and the ending fades out:** captions float in the gap, most scenes share one layout, and the last screen has no headline and a dimmed phone. Wanted: one light or move carried from scene to scene, one full-frame spectacle, a fully lit ending with headline, badge and product.
+3. **On a phone the pictures are boxed and trimmed:** the holiday phone grows out of the top, the Kedusha phone is cut at the foot, the film is a strip under black, captions go blank. Wanted: shots composed upright, the whole device or a deliberate close view, full-bleed, a label always there.
+
+Smaller: the Purim gershayim on posts read like extra yuds; the hero caption lags the screen; captions small on desktop; the holiday caption is empty mid-change; the zmanim picture enters narrower than the screen; three plain screens after Premium on a phone; the 320 px shelf caption on the phone; guides repeat other heroes and mostly stand still; the share message shows a raw link.
+
+Must not be lost: the Friday opening, Kedusha under the passing light ("the best moment on the site"), the zmanim window, the watch waking, free beside Premium, restrained type and palette, honest prices, scroll that obeys the visitor.

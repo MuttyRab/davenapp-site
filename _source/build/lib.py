@@ -1,7 +1,7 @@
 import math,re,json
 OUT='/home/user/davenapp-site/'
 APP='https://apps.apple.com/app/id6791022012'
-V='92'
+V='93'
 WALT={'now':'Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button.','siddur':'Siddur on the watch: Shacharis, Mincha, marked now, and Maariv.','zmanim':'Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52.','brachos':'Brachos on the watch: Birchas Hamazon, blessings before eating and blessings after eating.'}
 def watch(n): return f'<img src="assets/app/watch-{n}.webp" width="396" height="484" alt="{WALT[n]}" loading="lazy" decoding="async" />'
 def pic(n,w,h,alt,lazy=True,sizes='(max-width: 53.75em) 90vw, 32vw',cls=''):
@@ -34,11 +34,13 @@ def nav(cur='',he=False):
         <a href="{appl}">{cta}</a>
   </nav>
 </header>'''
-def footer(he=False):
+def footer(he=False,home=False):
     if he:
         L=[('share.html','שיתוף'),('faq.html','שאלות'),('support.html','תמיכה'),('contact.html','יצירת קשר'),('privacy.html','פרטיות'),('terms.html','תנאי שימוש'),('siddur-for-iphone.html','English')];t='לוח השנה וזמני היום משתנים לפי שיטת החישוב ומנהג הקהילה. יש לפעול לפי הוראת הרב שלכם.';lab='קישורים'
     else:
         L=[('share.html','Share Daven'),('faq.html','FAQ'),('support.html','Support'),('contact.html','Contact'),('privacy.html','Privacy'),('terms.html','Terms'),('siddur-he.html','<span lang="he" dir="rtl">עברית</span>')];t='Calendar and zmanim calculations vary by method and community custom. Follow your own halachic authority.';lab='Footer'
+    if home:
+        return f'''<footer class="footer footer--home"><div class="wrap"><p class="footer__legal">© <span data-year>2026</span> Daven</p> <nav aria-label="{lab}">{' '.join(f'<a href="{h}">{x}</a>' for h,x in L)}</nav></div></footer>'''
     return f'''<footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -88,7 +90,7 @@ def page(name,title,desc,body,cur='',he=False,head='',og='assets/og.png',scripts
 {body.strip(chr(10))}
 </main>
 
-{footer(he)}
+{footer(he,name=='index.html')}
 
 {scripts}<script src="{'/' if name=='404.html' else ''}site.js?v={V}" defer></script>
 </body>
@@ -167,10 +169,10 @@ def window(say,id='zmanim',tag='section',lazy=True,after='',shot='zman',sees='la
   <div class="act__see reel">
     <picture><source media="{TALLF}" srcset="assets/film/{shot}-port.avif" width="880" height="1100" /><img class="reel__still" src="assets/film/{shot}-desk.avif" width="1600" height="900" alt="Daven on an iPhone on a window sill beside a siddur, open to the day’s zmanim with the next one marked. Outside, New York in {sees}."{l} /></picture>
   </div>
-  <div class="act__foot"><p class="hour hour--note">New York on 23 December<span data-now></span></p></div>
-</div></{tag}>{after}'''
+  {after}
+</div></{tag}>'''
 DAYZ=[('Alos','5:49 AM'),('Earliest tallis and tefillin','6:14 AM'),('Netz','7:17 AM'),('Latest Shema, Magen Avraham','8:52 AM'),('Latest Shema, Vilna Gaon','9:36 AM'),('Latest Shacharis','10:22 AM'),('Chatzos','11:55 AM'),('Mincha Gedolah','12:25 PM'),('Mincha Ketanah','2:37 PM'),('Plag HaMincha','3:35 PM'),('Shkiah','4:32 PM'),('Tzeis','5:18 PM'),('Alos, tomorrow','5:49 AM')]
-ZMAN='<div class="zman zman--day" data-zman-day data-stay aria-hidden="true">'+''.join(f'<p{" class=is-on" if i==0 else ""}><span>{n}</span> <b>{t}</b></p>' for i,(n,t) in enumerate(DAYZ))+'</div><p class="zman zman--now" data-zman hidden><span data-z="name"></span> <b data-z="at"></b> <span data-z="left"></span></p>'
+ZMAN='<div class="when" data-stay><div class="zman zman--day" data-zman-day aria-hidden="true">'+''.join(f'<p{" class=is-on" if i==0 else ""}><span>{n}</span> <b>{t}</b></p>' for i,(n,t) in enumerate(DAYZ))+'</div><p class="zman zman--now" data-zman hidden><span data-z="name"></span> <b data-z="at"></b> <span data-z="left"></span></p><p class="hour hour--note">New York on 23 December<span data-now></span></p></div>'
 def times():
     return f'''<section class="times" aria-labelledby="times-title"><div class="wrap">
   <h2 id="times-title">Zmanim in New York <span data-z-date>Friday, 11 December 2026</span></h2>
