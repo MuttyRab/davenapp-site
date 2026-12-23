@@ -134,10 +134,10 @@
 .zman--day .is-on { opacity: 1; }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--window .act__foot { display: none; } }
 .act--window .act__foot { justify-content: start; } .act--window .act__foot p { color: #eadfca; line-height: 1.4; } .act--window .act__foot a { color: var(--ivory); text-decoration-color: var(--glow); text-underline-offset: 0.22em; }
-.act--nights { background: var(--night); color: var(--ivory); --focus: var(--glow); }
-.act--nights .act__say { width: min(39vw, 44rem); } .act--nights .zman b { font-size: min(clamp(2rem, 3.3vw, 4.1rem), 8.4vw); line-height: 1.15; letter-spacing: -0.02em; }
-.act--nights .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.9), rgb(13 10 6 / 0.78) 26%, transparent 52%), linear-gradient(var(--night), transparent 14%, transparent 86%, var(--night)); }
-.act--nights .reel > *, .act--nights .reel__still { object-position: 100% 60%; }
+:is(.act--nights, .act--morning) { background: var(--night); color: var(--ivory); --focus: var(--glow); }
+:is(.act--nights, .act--morning) .act__say { width: min(39vw, 44rem); } .act--nights .zman b { font-size: min(clamp(2rem, 3.3vw, 4.1rem), 8.4vw); line-height: 1.15; letter-spacing: -0.02em; }
+:is(.act--nights, .act--morning) .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.9), rgb(13 10 6 / 0.78) 26%, transparent 52%), linear-gradient(var(--night), transparent 14%, transparent 86%, var(--night)); }
+:is(.act--nights, .act--morning) .reel :is(img, canvas) { object-position: 100% 60%; }
 .act--watch .act__say { width: min(31vw, 36rem); }
 .act--watch .reel > * { object-position: 100% 50%; }
 .act--watch .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.8), transparent 40%), linear-gradient(var(--night), transparent 14%, transparent 88%, var(--night)); }
@@ -212,7 +212,7 @@ body .plans .ask h2 { color: var(--ivory); }
   .act__say p, .act__say li { font-size: clamp(1.125rem, 2.6vw, 1.5rem); }
   .act--last .get__free { display: inline; }
   .act, .act--open, .act--gold, .act--last { display: flex; flex-direction: column; min-height: 0; }
-  .act .act__say, .act--open .act__say, .act--gold .act__say, .act--window .act__say, .act--watch .act__say, .act--nights .act__say, .shelf-run .act__say { width: auto; min-height: 0; margin: 0 var(--m); padding-block: clamp(56px, 13vw, 100px) 0; }
+  .act .act__say, .act--open .act__say, .act--gold .act__say, .act--window .act__say, .act--watch .act__say, .act--nights .act__say, .act--morning .act__say, .shelf-run .act__say { width: auto; min-height: 0; margin: 0 var(--m); padding-block: clamp(56px, 13vw, 100px) 0; }
   .act .act__see { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: max(420px, 92svh); margin-top: clamp(10px, 3vw, 30px); }
   .act__see::after { background: linear-gradient(var(--night), transparent 12%, transparent 88%, var(--night)); }
   /* a picture's first and last line stay under the shade, or they show as a hairline where a phone's pixels do not fall on whole points */
@@ -283,7 +283,7 @@ body .plans .ask h2 { color: var(--ivory); }
   .act--window .reel > *, .act--window .reel__still { object-position: 50% 70%; }
   .is-half .act__say .zman span:first-child { font-size: 1.25rem; } .is-half .act--window .reel > * { object-position: 50% 82%; }
   .hour--note [data-now] { display: none; }
-  .act--nights .act__see { aspect-ratio: 880 / 1100; } .act--nights .act__see::after { background: linear-gradient(var(--night), transparent 12%, transparent 92%, var(--night)); } .act--nights .reel > *, .act--nights .reel__still { object-position: 50% 70%; }
+  :is(.act--nights, .act--morning) .act__see { aspect-ratio: 880 / 1100; } :is(.act--nights, .act--morning) .act__see::after { background: linear-gradient(var(--night), transparent 12%, transparent 92%, var(--night)); } :is(.act--nights, .act--morning) .reel :is(img, canvas) { object-position: 50% 70%; }
   .act--watch .act__see { aspect-ratio: 1; }
   .act--watch .reel > * { object-position: 82% 50%; } .act--watch .cine { object-position: 82% 50%; } .act--window .cine { object-position: 50% 70%; }
   .act--watch .act__see::after { background: linear-gradient(var(--night), transparent 14%, transparent 86%, var(--night)); }

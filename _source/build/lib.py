@@ -168,15 +168,18 @@ def window(say,id='zmanim',tag='section',lazy=True,after='',shot='zman',sees='la
   </div>
   {after}
 </div></{tag}>'''
-def nights(say):
-    return f'''<header class="run" data-nights style="--len: 2.6"><div class="act act--nights act__stage" data-room=".74">
+def opening(k,say,alt,len_):
+    # a guide that opens on a scene of its own: the words, and one picture that moves with the page
+    return f'''<header class="run" data-{k} style="--len: {len_}"><div class="act act--{k} act__stage" data-room=".74">
   <div class="act__say">
     {say}
   </div>
   <div class="act__see reel">
-    <picture><source media="{TALLF}" srcset="assets/film/nights-port.avif" width="880" height="1100" /><img class="reel__still" src="assets/film/nights-desk.avif" width="1600" height="900" alt="A low silver menorah on the first night of Chanukah: the shamash and one candle burn. As the page moves on, a candle is added each night until all eight are lit." fetchpriority="high" /></picture>
+    <picture><source media="{TALLF}" srcset="assets/film/{k}-port.avif" width="880" height="1100" /><img class="reel__still" src="assets/film/{k}-desk.avif" width="1600" height="900" alt="{alt}" fetchpriority="high" /></picture>
   </div>
 </div></header>'''
+def nights(say): return opening('nights',say,'A low silver menorah on the first night of Chanukah: the shamash and one candle burn. As the page moves on, a candle is added each night until all eight are lit.',2.6)
+def morning(say): return opening('morning',say,'Daven’s reader at the start of Shacharis on an iPhone, leaning on three leather-bound seforim as the morning light comes round.',1.3)
 DAYZ=[('Alos','5:49 AM'),('Earliest tallis and tefillin','6:14 AM'),('Netz','7:17 AM'),('Latest Shema, Magen Avraham','8:52 AM'),('Latest Shema, Vilna Gaon','9:36 AM'),('Latest Shacharis','10:22 AM'),('Chatzos','11:55 AM'),('Mincha Gedolah','12:25 PM'),('Mincha Ketanah','2:37 PM'),('Plag HaMincha','3:35 PM'),('Shkiah','4:32 PM'),('Tzeis','5:18 PM'),('Alos, tomorrow','5:49 AM')]
 ZMAN='<div class="when" data-stay><div class="zman zman--day" data-zman-day aria-hidden="true">'+''.join(f'<p{" class=is-on" if i==0 else ""}><span>{n}</span> <b>{t}</b></p>' for i,(n,t) in enumerate(DAYZ))+'</div><p class="zman zman--now" data-zman hidden><span data-z="name"></span> <b data-z="at"></b> <span data-z="left"></span></p><p class="hour hour--note">New York on 23 December<span data-now></span></p></div>'
 def times():
