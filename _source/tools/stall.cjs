@@ -6,7 +6,7 @@ const T={html:'text/html',css:'text/css',js:'text/javascript',png:'image/png',we
 const asked=[];const t0=Date.now();const at=()=>((Date.now()-t0)/1000).toFixed(1);let bad=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+at()+' s  '+m);if(!c)bad++};
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p==='/')p='/index.html';const f=path.join(D,p);if(!fs.existsSync(f)){r.statusCode=404;return r.end()}const b=fs.readFileSync(f);r.setHeader('content-type',T[path.extname(f).slice(1)]||'application/octet-stream');r.setHeader('content-length',b.length);
  if(/\.roll$/.test(p)){asked.push([at(),path.basename(p)]);q.on('close',()=>{});r.on('close',()=>{if(!r.writableFinished)asked.push([at(),path.basename(p)+' given up'])})}
- if(/friday-/.test(p)){r.write(b.subarray(0,60000));return}r.end(b)});
+ if(/friday-.*\.roll$/.test(p)){r.write(b.subarray(0,60000));return}r.end(b)});
 srv.listen(0,async()=>{const base='http://127.0.0.1:'+srv.address().port+'/';const b=await chromium.launch();const c=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:DSF,isMobile:W<700,hasTouch:W<700});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));
  const s=await c.newCDPSession(p);await s.send('Network.enable');await s.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:KBPS*125,uploadThroughput:KBPS*60});if(CPU>1)await s.send('Emulation.setCPUThrottlingRate',{rate:CPU});
  // every change of picture is written down as it happens: a film laid over its still, or taken away, and any jump of the layout
