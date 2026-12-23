@@ -1,9 +1,8 @@
-# Now (23 Dec 2026, 20:45 UTC): release 9 in progress
+# Now (23 Dec 2026, 22:40 UTC): release 10 being tested
 
-- Live: release 8, main `8ffdced8242b731553334981b088752002cb1efb`, `?v=88`. That is also the rollback for release 9. Blind review G of the live build: 8.6.
-- Release 9 answers G: the zmanim scene is a close view of the real list on a sill (`b3d/sill.sh`), Kedusha shows one opening at a time with a still camera (`b3d/ked2.sh`), and the shelf's words change only with their picture.
-- Page code is written (`film.js`, `film.css`, `build/`), v=89. **The branch is not releasable until the new films exist**: when `sill/` has 74 pictures and `ked2/` has 92, run `python tools/cine.py window` and `python tools/cine.py kedusha`, then all gates. Both render scripts skip finished pictures.
-- `pages.yml` now waits 25 s before publishing.
+- Live: release 9, main `98fdbf3fd1e5d58c99886a04d8ce939c278e4d54`, `?v=90`, pull request 11: every scene runs on the visitor's scroll (`scroll.js`, `film.js`, `assets/roll/*.roll`), no autoplay, no pause button. It is the rollback for release 10.
+- Release 10 (`?v=91`): the 823 pictures from the owner's graphics card are in (`S/gpu/r9/got/full`, manifest checked), packed by `tools/roll.py friday|kedusha|window|shelf`, stills by `tools/stills9.py`. Kedusha shows one opening at a time (`QQ=40`; upright cut at 940 rows, above the line with the Name). The zmanim window has the real list on the phone. New opening, new shelf for phones.
+- Then: gates `v/tmp/g9.sh`, `match`, `ghost`, `stall`, `scrub`, `through`; pull request 12; live check; blind reviewer H with `critic-h/BRIEF.md`.
 
 ## Release 8 is live (23 Dec 2026, 20:05 UTC)
 

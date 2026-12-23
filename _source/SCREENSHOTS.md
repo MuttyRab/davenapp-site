@@ -26,9 +26,11 @@ What we added around them: the phone itself, the light falling on it, and the iP
 | `cal` | Calendar, December 2026 | Fri 11 Dec 2026 | iPhone guide |
 | `tehillim` | Daily Tehillim, free version, first of the month | Fri 11 Dec 2026 | Tehillim guide |
 
-### The zmanim list on the sill (release 9)
+### The zmanim list on the sill
 
-`cap/w-a` to `cap/w-l` are real captures of the app's own web build, taken in an emulated iPhone window for Wednesday 23 December 2026 in New York, one for each time of day. Each shows the app's real list scrolled to "Coming up", so the next zman in the picture is the one the app itself marks. The films `window-*` and the stills `assets/film/window-*/NN.avif` use them unchanged: only the phone's status-bar time is set to match, and the page says which day and city the phone shows. The app has no "Coming up" after nightfall, so no picture claims one.
+`w-a` to `w-l` are real captures of the app's own web build, taken in an emulated iPhone window for Wednesday 23 December 2026 in New York, one for each time of day. Each shows the app's real list scrolled to "Coming up", so the next zman in the picture is the one the app itself marks. The films `window-*` and the stills `assets/film/window-*/NN.avif` use them unchanged: only the phone's status-bar time is set to match, and the page says which day and city the phone shows. The app has no "Coming up" after nightfall, so no picture claims one.
+
+### The two Kedusha pages
 
 In the Kedusha film one screen gives way to the other as the light passes. From “Congregation says and Chazzan repeats” down, both nusachim have the same words, and the two captures set them three pixels or less apart. The film keeps the first capture's lines there throughout, so that the line with Hashem's Name stands still and whole while the rest of the page changes. On a phone the picture ends above that line.
 
@@ -40,7 +42,7 @@ In the Kedusha film one screen gives way to the other as the light passes. From 
 
 The App Store badges are Apple's own artwork, English and Hebrew, used unaltered.
 
-The candlesticks, menorah, leather volumes, gold Hebrew letters, skies, rooms, iPhone and Watch bodies are 3D scenes made for this site. The candle flames are drawn over the pictures so that they can move. The volumes stand for the texts in the app; they are not products and not pictures of published editions. The films in `assets/film` are made from the same scenes: rendered pictures, some with calculated in-between pictures, joined at 30 a second. They have no sound. No stock photographs, stock video or image generators were used.
+The candlesticks, menorah, leather volumes, gold Hebrew letters, skies, rooms, iPhone and Watch bodies are 3D scenes made for this site. Each scene is a sequence of finished pictures (`assets/roll/`) that moves with the visitor's scroll and with nothing else. The volumes stand for the texts in the app; they are not products and not pictures of published editions. The films in `assets/film` are made from the same scenes: rendered pictures, some with calculated in-between pictures, joined at 30 a second. They have no sound. No stock photographs, stock video or image generators were used.
 
 Calendar text on the site comes from the app's own calendar and zmanim code:
 

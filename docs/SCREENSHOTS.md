@@ -19,11 +19,20 @@ What we added around them: the phone itself, the light falling on it, and the iP
 | `purim-page`, `chan-page` | Shacharis, the Amidah: Al HaNissim, marked "Add today", with the day's own paragraph under it | 23 Mar 2027 (14 Adar II) and 11 Dec 2026 (1 Teves), 8:02 AM; Ashkenaz, text size 1.5, Hebrew only | Home, the year along the table |
 | `av-page` | Shacharis on Tisha B'Av: the start of the Kinnos | 12 Aug 2027 (9 Av), 8:02 AM; Ashkenaz, text size 1.5, Hebrew only | Home, the year along the table |
 | `kedusha-a`, `kedusha-s` | Shacharis with a minyan: Kedusha in nusach Ashkenaz and nusach Sefard | Wed 23 Dec 2026, 8:10 AM; text size 1.5 | Home page, the Kedusha scene |
+| `w-a` to `w-l`, twelve captures | Zmanim list, once for every zman that can be next, from Alos to Tzeis; dark theme before sunrise and after sunset | Wed 23 Dec 2026, 5:20 AM to 4:52 PM | Home, the zmanim window; zmanim guide; the picture linking to that guide |
 | `reader` | Start of Shacharis, Hebrew only (free) | 8:05 AM | iPhone guide, Hebrew page, Share |
 | `zlist`, `zlist-dark` | Zmanim list, light and dark | Fri 11 Dec 2026, 8:50 AM | Zmanim guide, iPhone guide |
 | `shalom` | Shabbos at Home, page 3 of 6: Shalom Aleichem with English (Premium) | Fri 18 Dec 2026, 3:40 PM | Home, the shelf (Premium benefits) |
 | `cal` | Calendar, December 2026 | Fri 11 Dec 2026 | iPhone guide |
 | `tehillim` | Daily Tehillim, free version, first of the month | Fri 11 Dec 2026 | Tehillim guide |
+
+### The zmanim list on the sill
+
+`w-a` to `w-l` are real captures of the app's own web build, taken in an emulated iPhone window for Wednesday 23 December 2026 in New York, one for each time of day. Each shows the app's real list scrolled to "Coming up", so the next zman in the picture is the one the app itself marks. The films `window-*` and the stills `assets/film/window-*/NN.avif` use them unchanged: only the phone's status-bar time is set to match, and the page says which day and city the phone shows. The app has no "Coming up" after nightfall, so no picture claims one.
+
+### The two Kedusha pages
+
+In the Kedusha film one screen gives way to the other as the light passes. From “Congregation says and Chazzan repeats” down, both nusachim have the same words, and the two captures set them three pixels or less apart. The film keeps the first capture's lines there throughout, so that the line with Hashem's Name stands still and whole while the rest of the page changes. On a phone the picture ends above that line.
 
 ## Apple Watch screens
 
