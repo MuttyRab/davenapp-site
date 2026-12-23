@@ -1,11 +1,11 @@
 // A true recording of the screen: a real browser window on a virtual display, filmed from outside the browser.
 // node screen.cjs <base> <out.mp4> <W> <H> <dsf> <cpu> <display> [scene,scene]
 const {chromium}=require('playwright');const {spawn}=require('child_process');
-(async()=>{const [base,out,W,H,D,cpu,disp,only]=process.argv.slice(2);const w=Math.round(W*D),h=Math.round(H*D);
-const x=spawn('Xvfb',[':'+disp,'-screen','0',`${w}x${h}x24`,'-nolisten','tcp'],{stdio:'ignore'});await new Promise(r=>setTimeout(r,900));
-const b=await chromium.launch({headless:false,env:{...process.env,DISPLAY:':'+disp},args:['--kiosk','--window-position=0,0',`--window-size=${w},${h}`,`--force-device-scale-factor=${D}`,'--hide-scrollbars','--disable-infobars'],ignoreDefaultArgs:['--enable-automation']});
-const p=await(await b.newContext({viewport:null})).newPage();if(+cpu>1){const c=await p.context().newCDPSession(p);await c.send('Emulation.setCPUThrottlingRate',{rate:+cpu})}
-const f=spawn('ffmpeg',['-y','-loglevel','error','-f','x11grab','-framerate','30','-draw_mouse','0','-video_size',`${w}x${h}`,'-i',':'+disp,'-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-vf','scale=trunc(iw/2)*2:trunc(ih/2)*2',out],{stdio:['pipe','ignore','inherit']});
+(async()=>{const [base,out,W,H,D,cpu,disp,only]=process.argv.slice(2);const w=Math.round(W*D),h=Math.round(H*D);const B=Math.round(87*D),SW=Math.max(w,Math.round(520*D)),SH=h+B+Math.round(12*D);const m=+W<700;
+const x=spawn('Xvfb',[':'+disp,'-screen','0',`${SW}x${SH}x24`,'-nolisten','tcp'],{stdio:'ignore'});await new Promise(r=>setTimeout(r,900));
+const b=await chromium.launch({headless:false,env:{...process.env,DISPLAY:':'+disp},args:['--window-position=0,0',`--window-size=${Math.round(SW/D)},${Math.round(SH/D)}`,`--force-device-scale-factor=${D}`,'--hide-scrollbars','--disable-infobars'],ignoreDefaultArgs:['--enable-automation']});
+const p=await(await b.newContext({viewport:{width:+W,height:+H},deviceScaleFactor:+D,isMobile:m,hasTouch:m})).newPage();const slow=+W<=320;/* the smallest phone is also a slow one, on a slow line */if(+cpu>1||slow){const c=await p.context().newCDPSession(p);await c.send('Emulation.setCPUThrottlingRate',{rate:slow?4:+cpu});if(slow){await c.send('Network.enable');await c.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:375000,uploadThroughput:180000})}}
+const f=spawn('ffmpeg',['-y','-loglevel','error','-f','x11grab','-framerate','30','-draw_mouse','0','-video_size',process.env.FULL?`${SW}x${SH}`:`${w}x${h}`,'-i',process.env.FULL?':'+disp:`:${disp}+${process.env.OX||0},${process.env.OY||B}`,'-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-vf','scale=trunc(iw/2)*2:trunc(ih/2)*2',out],{stdio:['pipe','ignore','inherit']});
 const t0=Date.now();await p.goto(base,{waitUntil:'commit'});const T=[];const mark=m=>T.push(m+' '+((Date.now()-t0)/1000).toFixed(1));
 await p.waitForTimeout(only?2500:14000);console.log(await p.evaluate(()=>innerWidth+'x'+innerHeight+' @'+devicePixelRatio));
 const glide=(y,ms)=>p.evaluate(([y,ms])=>new Promise(r=>{document.documentElement.style.scrollBehavior='auto';const a=scrollY,t=performance.now();const f=n=>{const u=Math.min(1,(n-t)/ms);scrollTo(0,a+(y-a)*(u*u*(3-2*u)));u<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)}),[y,ms]);
