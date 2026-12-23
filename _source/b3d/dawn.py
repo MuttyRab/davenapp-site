@@ -41,9 +41,9 @@ def room():
     obj('reveal',V,F,r,True,60)
     # sill: one thick board, its nose past the wall
     box('sill',-(OW/2+150),OW/2+150,-95,DEP+30,-46,0,wd,7);box('apron',-(OW/2+110),OW/2+110,-30,4,-120,-46,wd,4)
-    # the frame: arch, one mullion, two rails
+    # the frame: arch and two rails; no upright, because crossed bars make a sign that has no place here
     ring('frame',arch(OW+6,OH+3),[(x*.0+(x-math.copysign(46,x)),max(z,46) if z<OH-OW/2 else (OH-OW/2)+(z-(OH-OW/2))*((OW/2-46)/(OW/2))) for x,z in [(x if z<OH-OW/2 else x*((OW/2-46)/(OW/2))+math.copysign(46,x) if abs(x)>1e-6 else 46.0,z) for x,z in arch(OW,OH)]],DEP-52,DEP+6,wd,3)
-    box('mull',-17,17,DEP-46,DEP,0,OH-20,wd,3)
+#    box('mull',-17,17,DEP-46,DEP,0,OH-20,wd,3)
     for z in(OH*.36,OH*.67):box('rail',-OW/2+20,OW/2-20,DEP-46,DEP,z-15,z+15,wd,3)
     # the rest of the room is dark behind us
     dk=mat('dark',(.02,.015,.01),1);bpy.ops.mesh.primitive_cube_add(size=1,location=(0,-45,0));c=bpy.context.object;c.scale=(120,89.9,120);c.data.materials.append(dk);c.visible_camera=False

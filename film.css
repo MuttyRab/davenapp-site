@@ -56,11 +56,11 @@
 /* Days. One long table. The phone keeps its place in the picture and the year goes by behind it. */
 .act--days .act__see, .table { container-type: size; }
 .table { position: absolute; inset: 0; }
-.table__in { --w: min(89cqw, 226cqh); position: absolute; right: 0; bottom: min(5.6rem, 9.5cqh); width: var(--w); aspect-ratio: 4 / 3; }
-.table__in::after { content: ""; position: absolute; inset: -1px; pointer-events: none; background: linear-gradient(90deg, var(--night), transparent 9%), linear-gradient(var(--night), transparent 18%), linear-gradient(0deg, var(--night), transparent 12%); }
+.table__in { --w: min(80cqw, 122cqh); position: absolute; right: 0; bottom: min(4rem, 7cqh); width: var(--w); aspect-ratio: 4 / 3; overflow: hidden; overflow: clip; }
+.table__in::after { content: ""; position: absolute; inset: -1px; pointer-events: none; background: linear-gradient(90deg, var(--night), transparent 14%), linear-gradient(var(--night), transparent 9%), linear-gradient(0deg, var(--night), transparent 10%); }
 .table .glass img { opacity: 0; transition: opacity 0.3s; }
 .table .glass .is-on { opacity: 1; }
-.act--days .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.9) 4%, rgb(13 10 6 / 0.66) 27%, transparent 43%), linear-gradient(var(--night), transparent 16%, transparent 86%, var(--night)); }
+.act--days .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.9) 4%, rgb(13 10 6 / 0.66) 27%, transparent 43%), linear-gradient(var(--night), transparent 9%); }
 .act--days .act__say { width: min(33vw, 38rem); }
 .act--days .takes p { max-width: 27vw; }
 .takes { display: grid; }

@@ -10,7 +10,8 @@ def stone(kind):
         w=mat('wall',hexl('#2a2c25'),.88);noise_bump(w,12,.4,.02,hexl('#1c1e19'),1.0,12)
         l=mat('ledge',hexl('#17181500'[:7]),.22);noise_bump(l,40,.05,.002,hexl('#26271f'),2.6,12)
     return w,l
-def gobo(az,el,target,W=230,H=330,bars=(2,3),dist=900,arch=True):
+# the bars only ever run one way: crossed, their shadow makes a sign that has no place in this room
+def gobo(az,el,target,W=230,H=330,bars=(1,3),dist=900,arch=True):
     # window between the sun and the target; blocks everything except its panes
     m=mat('gobo',(0,0,0),1);t=16
     d=Vector((math.sin(math.radians(az))*math.cos(math.radians(el)),-math.cos(math.radians(az))*math.cos(math.radians(el)),math.sin(math.radians(el))))

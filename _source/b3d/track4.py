@@ -18,7 +18,7 @@ for i,(t,T,h,c) in enumerate(B):
 PX,PY=612,-250
 lean=math.radians(9);p,sc=iphone(S+'cap3/shalom.png',.30);p.rotation_euler=(math.pi/2-lean,0,math.radians(-9));p.location=(PX*M,PY*M,(74.8*math.cos(lean)+4*math.sin(lean)+.2)*M)
 world((.75,.62,.48),.20)
-g,su=gobo(-50,29,(70,90,140),440,430,(2,3),900);su.data.energy=15;su.data.color=(1,.76,.48);g0=g.location.copy()
+g,su=gobo(-50,29,(70,90,140),440,430,(1,3),900);su.data.energy=15;su.data.color=(1,.76,.48);g0=g.location.copy()
 rim=light('AREA','rim',60,(1,.70,.38),(420,120,330),size=160,look=(60,0,120));soft=light('AREA','soft',70,(1,.82,.6),(-60,-620,260),size=320,look=(0,0,110));r0,s0=rim.location.copy(),soft.location.copy()
 light('AREA','edge',10,(1,.80,.55),(PX+150,PY-20,150),size=14,size_y=220,look=(PX,PY,75))
 c=cam((20,-980,170),(0,0,112),47,sx=-.237,sy=-.012);c0=c.location.copy();R0=c.rotation_euler.copy()

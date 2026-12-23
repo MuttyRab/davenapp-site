@@ -13,7 +13,7 @@ def room(wall='#a98f69',wall2='#8f7650',led='#6f5638',led2='#55402a',wy=150,roug
     l=mat('ledge',hexl(led),rough);noise_bump(l,34,.10,.003,hexl(led2),2.2,12)
     bpy.ops.mesh.primitive_plane_add(size=80,location=(0,wy*M,0),rotation=(math.pi/2,0,0));bpy.context.object.data.materials.append(w)
     box('ledge',-3000,3000,-420,wy+5,-90,0,l,3)
-def sun(az,el,t,w,h,e,col,bars=(2,3)):
+def sun(az,el,t,w,h,e,col,bars=(1,3)):
     g,su=gobo(az,el,t,w,h,bars,800);su.data.energy=e;su.data.color=col
 def stand(x,y,yaw=-13,lean=8):
     p,sc=iphone(None);a=math.radians(lean);p.rotation_euler=(math.pi/2-a,0,math.radians(yaw));p.location=(x*M,y*M,(74.8*math.cos(a)+4*math.sin(a)+.2)*M);return sc

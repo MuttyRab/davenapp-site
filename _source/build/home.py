@@ -11,7 +11,7 @@ HUSH='<button class="hush" type="button" data-hush hidden aria-pressed="false"><
 HJ=J('desk'),J('port')
 SCREENS=['fri-am','fri-pm','fri-late','fri-gate']
 BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','Eight minutes to candle lighting'),('4:20 PM','Resting for Shabbos')]
-GD='0.76449 0.40902 0.93079 0.40666 0.92637 0.89464 0.75674 0.88705';GP='0.69333 0.51091 0.92075 0.50896 0.91470 0.91281 0.68272 0.90652'
+GD='0.47714 -0.09535 0.86970 -0.10510 0.87499 1.07436 0.46314 1.05721';GP='0.04860 -0.23651 0.96153 -0.25163 0.97384 1.57699 0.01604 1.55039'
 DAYS=[('purim','Purim','14 Adar II','Al HaNissim is in its place. Tachanun is gone.','the Hebrew date in gold letters and a megillah'),
 ('av','Tisha B’Av','9 Av','Kinnos, Aneinu and Nachem, each where it belongs.','the Hebrew date in dark letters and one low candle on the floor'),
 ('chan','Rosh Chodesh on Chanukah','1 Teves','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim, all there.','a silver menorah with seven lights and the shamash burning')]

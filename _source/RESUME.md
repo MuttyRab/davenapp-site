@@ -6,6 +6,8 @@ Work in progress on the Daven website redesign. Branch `claude/tender-cannon-8tl
 
 Live and rollback point: release 3, main `9b3cf9fcd470f2fc8e3f64d84cfa7c03569800d7`. Review D gave it 8.3; what it asked for is in REVIEW-LOG.md.
 
+**Change of plan, 23 December, 08:00 UTC:** the window's one upright crossed its rails and threw a cross-shaped shadow on the hero wall, the Siddur and Tehillim covers, the envelope and three more walls. The window now has two rails and no upright (`room.py` gobo, `window.py`, `dawn.py`). Everything lit through it is rendered again by `tools/q8.sh` (skips what exists; order: num3, five stills, hero light `sun/`, shelf `track4/`, dawn, gold5, window `win/` with markers in `state/xw/`). Then: `cine.py friday shelf dawn gold watch window`, `assets2.py night stills num tiles`, and the shelf stills. The year film is finished and in the page. Never render crossed bars again; look for crosses in every new picture.
+
 New scenes: the year (`b3d/days5.py`, frames in `days5/`), Kedusha with both wordings on one cover (`b3d/slate5.py`, `gold5/`, lettering by `tools/letters5.cjs`), daybreak at the end of the page (`b3d/dawn.py`, `dawn/`, needs the skies in `win/sky-*.npy` from `window.py`'s sky step), Tehillim numerals on the wall (`b3d/num3.py`, `num3/`).
 Queue: `v/tmp/q6.sh` renders the year, then starts `v/tmp/q7.sh` for the rest; both skip what exists. Markers: `state/{days5,num3,dawn,gold5}.done`.
 Then: `tools/cine.py days gold dawn watch`, `tools/assets2.py num`, `tools/assets2.py tiles tehillim`; put the printed glass corners into GD/GP in `build/home.py`; run `build/home.py` and `build/pages.py`; full checks; release as v83.
