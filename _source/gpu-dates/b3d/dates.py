@@ -46,7 +46,7 @@ def station(k,X):
     # everything stands behind the line the phone travels on, and to the left of where it stops
     L=X+(8 if DESK else 22);K=1.32 if DESK else 1
     if k=='purim':
-        g=antique('#d09a3e',.23);place(letters(14,60*K,g,15,68*K),L,-6,0,5);sun(-40,42,(X+4,150,80),290,330,9,(1,.86,.58),(3,1));small(megillah(),.92 if DESK else .80,X-62 if DESK else X-8,92 if DESK else 80,20)
+        g=antique('#d09a3e',.23);place(letters(14,60*K,g,15,68*K),L,-6,0,5);sun(-40,42,(X+4,150,80),290,330,9,(1,.86,.58),(3,1));small(megillah(),.92 if DESK else .80,X+66 if DESK else X-8,92 if DESK else 80,20)
     if k=='av':
         g=antique('#93836a',.32);place(letters(9,60*K,g,15,56*K),L-7,-6,0,6)
         q=.72;t=lathe('stub',[(13*q,0),(13*q,20*q),(12.4*q,22*q),(9*q,21*q),(3*q,19*q),(.01,18.6*q)],waxm(),64,60);x,y=X+(58 if DESK else 56),-14;t.location=(x*M,y*M,0);lathe('w',[(.01,0),(.6,0),(.5,6),(.01,6.4)],mat('wick',(.02,.015,.01),.9),10).location=(x*M,y*M,18.4*q*M)

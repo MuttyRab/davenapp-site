@@ -1,3 +1,9 @@
+# Now (23 Dec 2026, 17:25 UTC)
+
+- Live: release 7, main `2d74fbb3ddb05f03094c08ac2ea4f7e94fdab3eb` (`?v=87`). Rollback: `19870d010c46fc879f478a9dfd25f652c0d1cfab` (release 6).
+- Kedusha: 720 card frames fetched and checked, film live. A letter touches the edge at the low point; 458 frames from farther back are the last job of the dates worker.
+- Dates film: `gpu-dates/` is the worker bundle. References are rendering; then pin the commit and ask the owner to start it. Compositor: `cine.py dates` (folder `gpu/dates/full/dates/`). Page layout: `tools/dates-layout.css`. After it: release 8, then a new blind review.
+
 # Resume here
 
 Work in progress on the Daven website redesign. Branch `claude/tender-cannon-8tlfxx`. Nothing here is live, and it must not go to `main` until both release gates below pass. This folder (`_source/`) is for work only: **delete it before the release pull request is merged**, because GitHub Pages serves everything on `main`.

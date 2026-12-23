@@ -308,6 +308,6 @@ for p in sorted(glob.glob(S+'sun/*.exr'))+[S+f'exr/{f}-{k}.exr' for f in('desk',
         n=int(FT*FPS);encode('friday-'+f,w,h,spread(lambda i:at(clock(i/(n-1))),n),23,33)
         Image.fromarray((at(0)*255+.5).astype(np.uint8)).save(S+f'v/tmp/fr0-{f}.png')
 def main():
-    for n in('watch','shelf','window','gold','kedusha','days','dawn','friday'):
+    for n in('watch','shelf','window','gold','kedusha','days','dates','dawn','friday'):
         if n in sys.argv[1:]:globals()[n]()
 if __name__=='__main__':main()
