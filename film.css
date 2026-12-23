@@ -56,7 +56,7 @@
 /* Days. One long table. The phone keeps its place in the picture and the year goes by behind it. */
 .act--days .act__see, .table { container-type: size; }
 .table { position: absolute; inset: 0; }
-.table__in { --w: min(100cqw, 236cqh); position: absolute; right: 0; bottom: min(5.6rem, 9.5cqh); width: var(--w); aspect-ratio: 4 / 3; }
+.table__in { --w: min(89cqw, 226cqh); position: absolute; right: 0; bottom: min(5.6rem, 9.5cqh); width: var(--w); aspect-ratio: 4 / 3; }
 .table__in::after { content: ""; position: absolute; inset: -1px; pointer-events: none; background: linear-gradient(90deg, var(--night), transparent 9%), linear-gradient(var(--night), transparent 18%), linear-gradient(0deg, var(--night), transparent 12%); }
 .table .glass img { opacity: 0; transition: opacity 0.3s; }
 .table .glass .is-on { opacity: 1; }

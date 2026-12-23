@@ -34,7 +34,7 @@
     ['muted', 'playsinline'].forEach((a) => video.setAttribute(a, '')); video.setAttribute('aria-hidden', 'true'); video.className = 'cine';
     if (after) after.after(video); else if (under) box.prepend(video); else box.append(video);
     const kind = video.canPlayType('video/mp4; codecs="avc1.640028"') ? 'mp4' : 'webm';
-    const film = { video, ready: false, on: false, seen: false, want: false, held: null, get at() { return video.currentTime; } };
+    const film = { video, ready: false, on: false, seen: false, want: false, held: null, refused: () => {}, get at() { return video.currentTime; } };
     let set = ''; let url = '';
     const shown = (run) => { if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(run); else setTimeout(run, 120); };
     film.load = () => {
@@ -54,7 +54,8 @@
     film.hide = () => { film.on = false; video.classList.remove('is-on'); };
     film.sync = () => {
       const go = film.want && film.seen && film.ready && !idle() && !video.ended;
-      if (go && video.paused) { film.show(); video.play().catch(() => { film.want = false; film.hide(); }); } else if (!go && !video.paused) video.pause();
+      if (go && video.paused) { film.show(); video.play().catch((why) => { if (why.name === 'AbortError') return; film.want = false; film.ready = false; film.hide(); film.refused(); }); } // a phone saving its battery may refuse
+      else if (!go && !video.paused) video.pause();
     };
     film.play = () => { film.want = true; film.sync(); };
     new IntersectionObserver((entries) => { film.seen = entries[entries.length - 1].isIntersecting; film.sync(); }, { threshold: 0.12 }).observe(box);
@@ -191,6 +192,7 @@ const still = box.querySelector('.reel__still'); const film = cine(box, 'window'
     arrived.then(() => { tick(); setInterval(() => { if (!document.hidden) tick(); }, 5000); });
     // the still is this hour's own light
     const now = () => { const n = String(Math.round(goal)).padStart(2, '0'); if (n === '28' && !still.dataset.at) return; still.dataset.at = n; box.querySelectorAll('source').forEach((one) => { one.srcset = 'assets/film/window-port/' + n + '.avif'; }); still.src = 'assets/film/window-desk/' + n + '.avif'; };
+    film.refused = now;
     near(root, '1800px', () => arrived.then(() => {
       if (!known) return;
       // the day may only start over while nobody is looking; otherwise the window keeps its still
@@ -230,6 +232,7 @@ const still = box.querySelector('.reel__still'); const film = cine(box, 'window'
       if (!moving) return;
       if (video.ended || t >= (place ? video.duration : END) - 0.04) { moving = false; film.want = false; video.pause(); rest(1 - place); setTimeout(move, 60); }
     });
+    film.refused = () => { moving = false; rest(tall.matches ? 1 : goal); };
     const see = () => {
       if (tall.matches) { const r = box.getBoundingClientRect(); goal = r.top + r.height * 0.62 < innerHeight ? 1 : r.top > innerHeight ? 0 : goal; } else goal = more.getBoundingClientRect().top < innerHeight * 0.72 ? 1 : 0;
       move();

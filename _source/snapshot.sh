@@ -26,7 +26,7 @@ for p in glob.glob(S+'look/st-*.png')+glob.glob(S+'look/sky2-*.png')+glob.glob(S
     j=n.replace('watch-','watchB-') if n.startswith('watch-') else n
     if os.path.exists(S+f'state/{j}.done'):put(p,D+f'masters/{n}.webp',94)
 for p in glob.glob(S+'num2/*.png'):put(p,D+f'masters/num2-{os.path.basename(p)[:-4]}.webp',92)
-for k in('track3','turn3','gold'):                                       # film frames, so a render queue can be picked up where it stopped
+for k in('track3','turn3','gold','turn4','track4','days4','gold4'):                                       # film frames, so a render queue can be picked up where it stopped
     if k=='gold' and not os.path.exists(S+'state/gold3.done'):continue
     for p in glob.glob(S+k+'/*.png'):put(p,D+f'masters/{k}-{os.path.basename(p)[:-4]}.webp',92)
     for p in glob.glob(S+k+'/*.json'):open(D+f'corners/{k}-{os.path.basename(p)}','w').write(open(p).read())

@@ -140,7 +140,7 @@
 /* Every room is dim until you reach it, and its light comes up as you do. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .scene .shot__in { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 48%; transform-origin: 60% 60%; }
+    @media (min-width: 53.76em) { .scene .shot__in { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 48%; transform-origin: 60% 60%; } }
     @keyframes settle { from { scale: 1.09; } }
     .scene__shot::after { content: ""; position: absolute; inset: 0; background: #0b0805; pointer-events: none; animation: lightup linear both; animation-timeline: view(); animation-range: entry 5% cover 28%; }
     @keyframes lightup { from { opacity: 0.6; } to { opacity: 0; } }

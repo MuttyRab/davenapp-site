@@ -16,16 +16,23 @@ light('AREA','lamp',330,(1,.80,.58),(-420,1330,420),size=160,look=(-300,1850,60)
 p,sc=watch(S+'v/watch-siddur.png','#cfa35c','#1d1913');p.rotation_euler=(math.radians(80),0,math.radians(10));p.location=(0,0,33.6*M);ground(p)
 wm=[m for m in bpy.data.materials if m.use_nodes and any(n.type=='TEX_IMAGE' and 'watch-siddur' in n.image.filepath for n in m.node_tree.nodes)][0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
 world((.80,.70,.55),.17)
-windowcard((-240,-640,260),(0,0,34),260,340,1.3,(1,.90,.74))
+wc=windowcard((-240,-640,260),(0,0,34),260,340,1.3,(1,.90,.74))
 light('AREA','rim',26,(1,.74,.44),(150,110,120),size=26,size_y=170,look=(0,0,30));light('AREA','rimL',17,(1,.86,.66),(-118,60,205),size=22,size_y=160,look=(0,0,30))
 st=light('AREA','strip',5.0,(1,.90,.74),(0,-240,90),size=9,size_y=200,look=(0,0,34))
 g,su=gobo(-50,30,(60,120,40),190,230,dist=700);su.data.energy=9;su.data.color=(1,.76,.48);g0=g.location.copy()
 g2,su2=gobo(-44,24,(110,Y,90),420,430,dist=900);su2.data.energy=13;su2.data.color=(1,.74,.44)
 c=cam((6,-330,64),(0,0,34),74,1.5,(0,-16,40),sx=-.27,sy=.02)
 sm=lambda a,b,u:(lambda t:t*t*(3-2*t))(min(1,max(0,(u-a)/(b-a))))
+def ang(i):
+    # the last light slows down as it reaches the glass, and crosses it in half a second
+    a=-112
+    for j in range(i):a+=2.494-1.42*sm(.60,.74,j/81)
+    return a
+DIM=[n for m in bpy.data.materials if m.use_nodes for n in m.node_tree.nodes if n.type=='EMISSION' and abs(n.inputs['Strength'].default_value-1.3)<1e-4][0].inputs['Strength']
 for i in only:
-    u=i/(N-1);st.data.energy=5;e=1-(1-u)**2.2
+    u=i/(N-1);st.data.energy=5-2.2*sm(.56,.70,u);e=1-(1-u)**2.2
     p.rotation_euler=(math.radians(80),0,math.radians(74-56*e))
-    a=math.radians(-112+202*u);st.location=Vector((math.sin(a)*230*M,-math.cos(a)*230*M,95*M));st.rotation_euler=(Vector((0,0,34*M))-st.location).to_track_quat('-Z','Y').to_euler()
+    a=math.radians(ang(i));DIM.default_value=1.3*(.22+.78*sm(.06,.36,u));   # the window's reflection is a sheen as the glass comes round, not a flash
+    st.location=Vector((math.sin(a)*230*M,-math.cos(a)*230*M,95*M));st.rotation_euler=(Vector((0,0,34*M))-st.location).to_track_quat('-Z','Y').to_euler()
     pm.default_value=.85*(1-sm(.12,.42,u));wm.default_value=1.15*sm(.34,.60,u)
     g.location=g0+Vector(((-60+60*e)*M,0,0));render(S+f'turn4/{i:03d}.png');print('TURN',i,flush=True)

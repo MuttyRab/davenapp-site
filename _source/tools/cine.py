@@ -7,11 +7,11 @@ from concurrent.futures import ThreadPoolExecutor
 S='/tmp/claude-0/s/286183541315/scratchpad/';OUT='/home/user/davenapp-site/assets/film/';FPS=30;DRAFT='draft' in sys.argv
 import builtins;_a=sys.argv;sys.argv=['x','none'];ns={};exec(compile(open(S+'tools/films.py').read(),'films','exec'),ns);exec(compile(open(S+'tools/assets2.py').read().split("if what=='flame':")[0],'assets2','exec'),ns);sys.argv=_a
 RNG=np.random.default_rng(3)
-def encode(name,w,h,frames,crf=21,vcrf=31):
+def encode(name,w,h,frames,crf=21,vcrf=31,key=None):
     # a fine, still dither before eight bits, so dark walls stay smooth
     d=(RNG.random((h,w,1),np.float32)+RNG.random((h,w,1),np.float32)-1)*.9;os.makedirs(OUT,exist_ok=True);tag=['-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv'];vf=['-vf','scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p']
     raw=['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(FPS),'-i','-']
-    p=subprocess.Popen(raw+vf+['-c:v','libx264','-preset','medium' if DRAFT else 'veryslow','-profile:v','high','-crf',str(crf),'-g','90','-bf','2','-x264-params','aq-mode=3:aq-strength=1.1:deblock=1,1',*tag,'-movflags','+faststart','-an',OUT+name+'.mp4']+vf+['-c:v','libvpx-vp9','-crf',str(vcrf),'-b:v','0','-g','90','-row-mt','1','-cpu-used','5' if DRAFT else '2',*tag,'-an',OUT+name+'.webm'],stdin=subprocess.PIPE);n=0
+    p=subprocess.Popen(raw+vf+['-c:v','libx264','-preset','medium' if DRAFT else 'veryslow','-profile:v','high','-crf',str(crf),'-g','300',*(['-force_key_frames',key] if key else []),'-bf','2','-x264-params','aq-mode=3:aq-strength=1.1:deblock=1,1',*tag,'-movflags','+faststart','-an',OUT+name+'.mp4']+vf+['-c:v','libvpx-vp9','-crf',str(vcrf),'-b:v','0','-g','300',*(['-force_key_frames',key] if key else []),'-row-mt','1','-cpu-used','5' if DRAFT else '2',*tag,'-an',OUT+name+'.webm'],stdin=subprocess.PIPE);n=0
     for f in frames:
         assert f.shape[:2]==(h,w),(f.shape,h,w);p.stdin.write((np.clip(f*255+d+.5,0,255)).astype(np.uint8).tobytes());n+=1
     p.stdin.close();assert p.wait()==0;print(name,n,'frames',round(n/FPS,2),'s',*(os.path.getsize(OUT+name+e)//1024 for e in('.mp4','.webm')),'KB',flush=True)
@@ -39,18 +39,21 @@ def cubic(get,n,at):
 def flow(a,b,t):
     from loo import inter
     return a if t<.01 else b if t>.99 else inter(a,b,t)
+def sheen(a,i):
+    # as the glass comes round it mirrors the lamp for a moment; that is brought down from white to a sheen, and thin glints are left alone
+    if not 3<=i<=16:return a
+    l=a.mean(2);m=np.clip((l-.30)/.35,0,1);m[:,:700]=0;k=np.ones((17,17),np.uint8);b=cv2.dilate(cv2.erode(m,k),np.ones((23,23),np.uint8));b=cv2.GaussianBlur(b,(0,0),5)[...,None];return a*(1-b*(1-np.array([.27,.215,.15],np.float32)))
 # ---- the watch turns to you. Real pictures, 82 of them; only its first half second is slowed, so it starts from rest.
 def watch():
-    G=functools.lru_cache(8)(lambda i:tone(any3('turn4',i,1200)));N=82;T=3.1;fr=[]
-    def src(t):a=.75;v=(N-1)/(T-a/2);return v*t*t/(2*a) if t<a else v*(t-a/2)        # speed rises from nothing, then the move's own easing takes over
-    pos=[min(N-1,src(i/FPS)) for i in range(int(T*FPS)+1)]+[N-1]*4
+    G=functools.lru_cache(8)(lambda i:sheen(tone(any3('turn4',i,1200)),i));N=82
+    A=8;pos=[i*i/(2*A) for i in range(A)]+[A/2+i for i in range(N-A//2)]+[N-1]*6              # a moment to get under way, then every picture is a real one
     def get(p):i=min(N-2,int(p));return flow(G(i),G(i+1),p-i)
-    encode('watch-desk',1200,674,(crop(get(p),0,0,1200,674) for p in pos));x=round(.82*(1200-674));encode('watch-port',674,674,(crop(get(p),x,0,674,674) for p in pos),22,32)
+    encode('watch-desk',1200,674,(crop(get(p),0,0,1200,674) for p in pos));x=round(.82*(1200-674));encode('watch-port',674,674,(crop(get(p),x,0,674,674) for p in pos),22,32);still('watch-rest',G(N-1),62)
 # ---- along the shelf. Every picture is a real one.
 def shelf():
     N=118;G=functools.lru_cache(4)(lambda i:ns['glass'](tone(any3('track4',i,1200)),i));W4=540
     ns['TRACK4']=True;hold=6
-    F=[0]*hold+list(range(N))+[N-1]*hold;encode('shelf-desk',1200,674,(crop(G(i),0,0,1200,674) for i in F+F[::-1]))
+    F=[0]*hold+list(range(N))+[N-1]*hold;encode('shelf-desk',1200,674,(crop(G(i),0,0,1200,674) for i in F+F[::-1]),key='0,%.4f'%(131/30))
     def port(i):u=i/(N-1);x=round((.68+.24*(u*u*(3-2*u)))*(1200-W4));return crop(G(i),x,0,W4,674)
     encode('shelf-port',W4,674,(port(i) for i in F),22,32)
 # ---- the window: a day, from first light to dark
@@ -141,7 +144,7 @@ def friday():
     N=106
     for f,w,h in(('desk',1600,900),('port',800,1200)):
         fit=lambda a:cv2.resize(a,(w,h),interpolation=cv2.INTER_AREA) if a.shape[1]!=w else a
-        F,C=fit(exr(S+f'exr/{f}-fill.exr')),fit(exr(S+f'exr/{f}-glow.exr'));G=functools.lru_cache(6)(lambda i:fit(np.maximum(exr(S+f'sun/{f}-{i:03d}.exr') if f!='x' else 0,0)) if True else 0)
+        F,C=fit(exr(S+f'exr/{f}-fill.exr')),fit(exr(S+f'exr/{f}-glow.exr'))
         up=lambda a:cv2.resize(a,(w,h),interpolation=cv2.INTER_CUBIC) if a.shape[1]<w else fit(a);G=functools.lru_cache(6)(lambda i:np.maximum(up(exr(S+f'sun/{f}-{i:03d}.exr')),0))
         def at(t):return np.clip(film(bloom(compose(F,C,cubic(G,N,min(1,t/.86)*(N-1)) if t<.95 else None,t))),0,1).astype(np.float32)
         n=int(FT*FPS);clock=lambda u:.62*u+.38*(u*u*(3-2*u))                              # it leaves gently and comes gently to rest
