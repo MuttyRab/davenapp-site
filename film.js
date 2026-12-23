@@ -5,7 +5,7 @@
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
   const saver = Boolean(navigator.connection?.saveData);
   document.documentElement.classList.toggle('is-live', !calm.matches);
-  const V = '86'; const films = [];
+  const V = '87'; const films = [];
 
   // ---- One pause for everything that moves by itself.
   const store = { get: () => { try { return sessionStorage.getItem('still') === '1'; } catch { return false; } }, set: (v) => { try { sessionStorage.setItem('still', v ? '1' : '0'); } catch { /* private window */ } } };
@@ -153,10 +153,10 @@
     tall.addEventListener('change', () => { film.hide(); film.want = false; tell(0); start(); });
   })();
 
-  // ---- Kedusha. Both wordings stand on one cover, and a light goes from one to the other.
+  // ---- Kedusha. Both openings are pressed into one cover. The light goes from one to the other, and the page on the phone goes with it.
   (function gold() {
     const root = document.querySelector('[data-gold]'); if (!root) return;
-    const film = cine(root.querySelector('[data-words]'), 'gold', { loop: true });
+    const film = cine(root.querySelector('[data-words]'), 'kedusha', { loop: true });
     const start = () => film.load().then(() => film.play()).catch(quiet);
     near(root, '900px', () => settled(start));
     tall.addEventListener('change', () => { film.hide(); film.want = false; start(); });
@@ -229,7 +229,7 @@
     follow(film, (t) => {
       if (!rest || !film.want) return;
       rest -= (t - was + ROUND * 1.5) % ROUND - ROUND / 2; was = t;
-      if (rest <= 0.03) { rest = 0; film.want = false; film.video.pause(); live(); return; }
+      if (rest <= 0.03) { rest = 0; film.want = false; film.video.pause(); live(); line.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' }); return; }
       film.video.playbackRate = Math.max(0.35, Math.min(1, rest / 0.9, 0.35 + (ROUND - rest) / 0.9));
       const at = (t / ROUND) * STEPS; const k = MARKS.findLast((i) => today[i] && frame(today[i], today) <= at + 0.4);
       if (k === undefined || k === said || rest > ROUND - 0.5 || rest < 0.35) return;
