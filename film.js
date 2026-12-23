@@ -5,7 +5,7 @@
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
   const saver = Boolean(navigator.connection?.saveData);
   document.documentElement.classList.toggle('is-live', !calm.matches);
-  const V = '82'; const films = [];
+  const V = '83'; const films = [];
 
   // ---- One pause for everything that moves by itself.
   const store = { get: () => { try { return sessionStorage.getItem('still') === '1'; } catch { return false; } }, set: (v) => { try { sessionStorage.setItem('still', v ? '1' : '0'); } catch { /* private window */ } } };
@@ -36,6 +36,17 @@
     } catch { return 'mp4'; }
   })();
   let line = Promise.resolve(); // films arrive one after another, never all at once
+  // One that stops arriving gives up its place, so it can never hold back the ones after it. Its still stays.
+  const QUIET = 8000; const ENOUGH = 40000;
+  async function bring(address, stop) {
+    let timer = 0; const late = () => stop.abort(); const wait = () => { clearTimeout(timer); timer = setTimeout(late, QUIET); }; const whole = setTimeout(late, ENOUGH);
+    try {
+      wait(); const answer = await fetch(address, { signal: stop.signal }); if (!answer.ok) throw new Error('film');
+      const parts = []; const reader = answer.body.getReader();
+      for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); wait(); }
+      return new Blob(parts, { type: answer.headers.get('content-type') || '' });
+    } finally { clearTimeout(timer); clearTimeout(whole); }
+  }
   function cine(box, name, { loop = false, after = null, under = false } = {}) {
     const video = document.createElement('video');
     video.muted = true; video.loop = loop; video.playsInline = true; video.preload = 'auto'; video.disableRemotePlayback = true; video.tabIndex = -1;
@@ -46,13 +57,13 @@
     const shown = (run) => { if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(run); else setTimeout(run, 120); };
     film.load = () => {
       if (slow() || weak || calm.matches) return Promise.reject(new Error('still'));
-      const mine = cut(); if (set === mine) return film.held; set = mine; film.ready = false;
+      const mine = cut(); if (set === mine) return film.held; set = mine; film.ready = false; film.stop?.abort(); const stop = film.stop = new AbortController();
       film.held = line.then(async () => {
         const kind = await format;
-        const answer = await fetch('assets/film/' + name + '-' + mine + '.' + kind + '?v=' + V); if (!answer.ok) throw new Error('film');
-        const blob = await answer.blob(); if (set !== mine) throw new Error('turned');
+        if (set !== mine) throw new Error('turned');
+        const blob = await bring('assets/film/' + name + '-' + mine + '.' + kind + '?v=' + V, stop); if (set !== mine) throw new Error('turned');
         if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob);
-        await new Promise((done, fail) => { video.addEventListener('canplaythrough', done, { once: true }); video.addEventListener('error', fail, { once: true }); video.src = url; video.load(); });
+        await new Promise((done, fail) => { video.addEventListener('canplaythrough', done, { once: true }); video.addEventListener('error', fail, { once: true }); setTimeout(fail, QUIET); video.src = url; video.load(); });
         film.ready = true;
       });
       line = film.held.catch(() => {}); return film.held;
@@ -109,7 +120,13 @@
     const still = set.querySelector('.set__still img'); const ready = () => still.decode().catch(() => {}).then(() => root.classList.add('is-ready'));
     if (still.complete) ready(); else still.addEventListener('load', ready, { once: true });
     const film = cine(set, 'friday', { after: set.querySelector('.set__still') });
-    const start = () => film.load().then(() => film.play()).catch(quiet);
+    // On a very short screen only the tips of the candles show under the words, so it waits until there is a picture to see.
+    const start = () => film.load().then(() => {
+      const see = new IntersectionObserver((entries) => {
+        const e = entries[entries.length - 1]; if (e.intersectionRatio < 0.33 && e.intersectionRect.height < innerHeight * 0.6) return;
+        see.disconnect(); film.play();
+      }, { threshold: [0.1, 0.2, 0.33, 0.4, 0.5] }); see.observe(set);
+    }).catch(quiet);
     settled(start);
     tall.addEventListener('change', () => { film.hide(); film.want = false; place(); turn(0); delete root.dataset.lit; start(); });
     follow(film, (t) => {
@@ -122,22 +139,23 @@
   // ---- The day changes. One long table: the camera travels along it and the phone travels with the camera, so the year goes by behind it.
   (function days() {
     const root = document.querySelector('[data-days]'); if (!root) return;
-    const takes = [...root.querySelectorAll('[data-take]')]; const REST = 4.8; const STEP = REST + 2.6;
+    // one day: a wide look, the camera closes in, time to read, then on along the table. The next day's screen comes in on the way.
+    const takes = [...root.querySelectorAll('[data-take]')]; const DAY = 7.3; const READ = [2.75, 4.85]; const TURN = 6.05;
     const film = cine(root.querySelector('.table__in'), 'days', { loop: true, after: root.querySelector('.table picture') });
     const glass = [...root.querySelectorAll('.table .glass img')]; const box = root.querySelector('.table__in');
     const place = () => { const host = glass[0].parentElement; const m = onto(402, 874, scale(host.dataset[cut()].split(' ').map(Number), box.clientWidth, box.clientHeight)) + EDGE; glass.forEach((img) => { img.style.transform = m; }); };
     new ResizeObserver(place).observe(box);
     // where the display can show more than the film holds, the app's own screen is laid on while the camera rests
     const fine = () => box.clientWidth * devicePixelRatio > (tall.matches ? 800 : 1600) * 1.1;
-    let day = 0; let rest = null;
+    let day = 0; let rest = -1;
     const tell = (t) => {
-      const u = t + REST / 2; const k = Math.floor(u / STEP); const into = u - k * STEP;
-      const now = (into > REST + 1.25 ? k + 1 : k) % 3; const still = into > 0.1 && into < REST - 0.35 ? k % 3 : -1;
+      const k = Math.floor(t / DAY); const into = t - k * DAY; const now = (into >= TURN ? k + 1 : k) % 3; const still = into > READ[0] && into < READ[1] ? k % 3 : -1;
       if (now !== day) { day = now; takes.forEach((take, i) => take.classList.toggle('is-on', i === now)); }
-      if (still !== rest) { rest = still; const sharp = fine(); glass.forEach((img, i) => { if (sharp) img.src ||= img.dataset.src; img.classList.toggle('is-on', sharp && i === still); }); }
+      if (into > 1 && fine()) glass[k % 3].src ||= glass[k % 3].dataset.src;
+      if (still !== rest) { rest = still; const sharp = fine(); glass.forEach((img, i) => img.classList.toggle('is-on', sharp && i === still)); }
     };
     follow(film, tell);
-    const start = () => film.load().then(() => film.play()).catch(quiet);
+    const start = () => film.load().then(() => { film.video.currentTime = 0.64; film.play(); }).catch(quiet); // where the film and its still are the same picture
     near(root, '900px', () => settled(start));
     tall.addEventListener('change', () => { film.hide(); film.want = false; tell(0); start(); });
   })();
@@ -156,10 +174,16 @@
     });
   })();
 
+  // A film that is seen once: it waits on its first picture until enough of it is in view. If it comes too late, the finished picture stays.
+  const once = (box, film, share, begin = () => { film.show(); film.video.currentTime = 0.001; }) => {
+    if (!away(box)) return false;
+    begin(); const see = new IntersectionObserver((entries) => { if (!entries.some((e) => e.isIntersecting)) return; see.disconnect(); film.play(); }, { threshold: share }); see.observe(box); return true;
+  };
+
   // ---- The window: the day runs from first light to this hour in New York, then keeps time.
   (function zmanim() {
     const root = document.querySelector('[data-window]'); if (!root) return; const box = root.querySelector('.reel');
-const still = box.querySelector('.reel__still'); const film = cine(box, 'window'); const LAST = 5.2;
+    const still = box.querySelector('.reel__still'); const film = cine(box, 'window'); const LAST = 5.2;
     const line = root.querySelector('[data-zman]'); const part = (n) => line.querySelector('[data-z="' + n + '"]');
     const NAMES = ['Alos', 'Earliest tallis and tefillin', 'Netz', 'Latest Shema, Magen Avraham', 'Latest Shema, Vilna Gaon', 'Latest Shacharis', 'Chatzos', 'Mincha Gedolah', 'Mincha Ketanah', 'Plag HaMincha', 'Candle lighting', 'Shkiah', 'Tzeis'];
     const DIGITS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
@@ -202,7 +226,7 @@ const still = box.querySelector('.reel__still'); const film = cine(box, 'window'
     near(root, '1100px', () => arrived.then(() => {
       if (!known) return;
       // the day may only start over while nobody is looking; otherwise the window keeps its still
-      film.load().then(() => { if (away(box)) { film.show(); film.video.currentTime = 0.001; film.play(); } else now(); }).catch(now);
+      film.load().then(() => { if (!once(box, film, 0.5)) now(); }).catch(now);
       if (away(box)) now();
     }));
     follow(film, (t) => {
@@ -212,16 +236,11 @@ const still = box.querySelector('.reel__still'); const film = cine(box, 'window'
     });
   })();
 
-  // ---- The phone goes dark in the next room, and the watch turns to you. It plays once, when it is in view.
-  (function watch() {
-    const root = document.querySelector('[data-watch]'); if (!root) return; const box = root.querySelector('.reel'); const film = cine(box, 'watch');
-    near(root, '1300px', () => settled(() => film.load().then(() => {
-      if (!away(box)) return; // already being looked at: the finished picture stays
-      film.show(); film.video.currentTime = 0.001;
-      const see = new IntersectionObserver((entries) => { if (!entries.some((e) => e.isIntersecting)) return; see.disconnect(); film.play(); }, { threshold: 0.45 });
-      see.observe(box);
-    }).catch(quiet)));
-  })();
+  // ---- The phone goes dark in the next room, and the watch turns to you. At the end of the page the day begins again, and the phone wakes.
+  [['[data-watch]', 'watch', 0.45], ['[data-dawn]', 'dawn', 0.5]].forEach(([where, name, share]) => {
+    const root = document.querySelector(where); if (!root) return; const box = root.querySelector('.reel'); const film = cine(box, name);
+    near(root, '1300px', () => settled(() => film.load().then(() => once(box, film, share)).catch(quiet)));
+  });
 
   // ---- One camera move along the shelf, there and, on a wide screen, back again when the words change back.
   (function shelf() {

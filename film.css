@@ -47,8 +47,8 @@
 [data-lit="2"] .set__glow { opacity: 1; animation: breathe 3.1s 1.4s ease-in-out infinite; }
 @keyframes breathe { 0%, 100% { opacity: 1; } 22% { opacity: 0.62; } 41% { opacity: 0.94; } 63% { opacity: 0.55; } 80% { opacity: 0.86; } }
 .hour { display: grid; margin-right: auto; font-size: 1.0625rem; color: #eadfca; }
-.hour span { grid-area: 1 / 1; opacity: 0; transition: opacity 0.5s; }
-.hour .is-on { opacity: 1; }
+.hour span { grid-area: 1 / 1; opacity: 0; transition: opacity 0.22s; }
+.hour .is-on { opacity: 1; transition: opacity 0.5s 0.24s; }
 .hour--today { display: block; max-width: min(56vw, 44em); }
 .hour--today span { opacity: 1; }
 .hour b { font: 500 1.375rem/1.2 var(--serif); margin-right: 0.35em; color: var(--ivory); }
@@ -56,16 +56,16 @@
 /* Days. One long table. The phone keeps its place in the picture and the year goes by behind it. */
 .act--days .act__see, .table { container-type: size; }
 .table { position: absolute; inset: 0; }
-.table__in { --w: min(89cqw, 226cqh); position: absolute; right: 0; bottom: min(5.6rem, 9.5cqh); width: var(--w); aspect-ratio: 4 / 3; }
-.table__in::after { content: ""; position: absolute; inset: -1px; pointer-events: none; background: linear-gradient(90deg, var(--night), transparent 9%), linear-gradient(var(--night), transparent 18%), linear-gradient(0deg, var(--night), transparent 12%); }
+.table__in { --w: min(80cqw, 122cqh); position: absolute; right: 0; bottom: min(4rem, 7cqh); width: var(--w); aspect-ratio: 4 / 3; overflow: hidden; overflow: clip; }
+.table__in::after { content: ""; position: absolute; inset: -1px; pointer-events: none; background: linear-gradient(90deg, var(--night), transparent 14%), linear-gradient(var(--night), transparent 9%), linear-gradient(0deg, var(--night), transparent 10%); }
 .table .glass img { opacity: 0; transition: opacity 0.3s; }
 .table .glass .is-on { opacity: 1; }
-.act--days .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.9) 4%, rgb(13 10 6 / 0.66) 27%, transparent 43%), linear-gradient(var(--night), transparent 16%, transparent 86%, var(--night)); }
+.act--days .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.9) 4%, rgb(13 10 6 / 0.66) 27%, transparent 43%), linear-gradient(var(--night), transparent 9%); }
 .act--days .act__say { width: min(33vw, 38rem); }
 .act--days .takes p { max-width: 27vw; }
 .takes { display: grid; }
-.takes p { grid-area: 1 / 1; opacity: 0; transition: opacity 0.45s; }
-.takes .is-on { opacity: 1; transition-delay: 0.4s; }
+.takes p { grid-area: 1 / 1; opacity: 0; transition: opacity 0.22s; }
+.takes .is-on { opacity: 1; transition: opacity 0.5s 0.24s; }
 .takes b { display: block; font: 500 clamp(1.5rem, 2.1vw, 2.3rem)/1.2 var(--serif); color: var(--glow); }
 .takes__date { display: block; margin-bottom: 0.5em; }
 
@@ -129,7 +129,7 @@
 .shelf-run__more h2 { font-size: clamp(2rem, 3.2vw, 3.8rem); }
 .shelf-run__free { grid-area: 1 / 1; margin-bottom: 12vh; }
 .shelf-run__more { grid-area: 2 / 1; }
-.shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.86), rgb(13 10 6 / 0.6) 27%, transparent 42%), linear-gradient(var(--night), transparent 12%, transparent 90%, var(--night)); }
+.shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.97), rgb(13 10 6 / 0.93) 25%, rgb(13 10 6 / 0.4) 33%, transparent 42%), linear-gradient(var(--night), transparent 12%, transparent 90%, var(--night)); }
 .shelf-run__more ul { max-width: 24.5vw; }
 .shelf-run ul { padding: 0; list-style: none; }
 .shelf-run li { padding-block: 0.5em; font-family: var(--serif); color: var(--ivory); border-bottom: 1px solid var(--rule); }
@@ -174,7 +174,8 @@
   .act--open .act__foot { margin-bottom: 14px; }
   .act--days .act__say { width: auto; } .act--days .takes p { max-width: none; }
   .act--days .act__see::after { background: linear-gradient(var(--night), transparent 12%, transparent 90%, var(--night)); }
-  .table__in { --w: max(100cqw, calc(100cqh * 800 / 992)); right: 0; bottom: auto; top: calc((100cqh - var(--w) * 992 / 800) * 0.7); aspect-ratio: 800 / 992; }
+  .act--days .act__see { aspect-ratio: 800 / 900; }
+  .table__in { --w: max(100cqw, calc(100cqh * 800 / 900)); right: calc((100cqw - var(--w)) / 2); bottom: auto; top: calc((100cqh - var(--w) * 900 / 800) * 0.6); aspect-ratio: 800 / 900; }
   .table__in::after { content: none; }
   .set { --w: max(100cqw, calc(100cqh * 0.92)); right: auto; left: calc((100cqw - var(--w)) / 2); bottom: calc(var(--w) * -0.19); aspect-ratio: 2 / 3; transform-origin: 50% 60%; }
   .act--open .set::after { background: linear-gradient(var(--night) 4%, transparent 18%); }
@@ -214,7 +215,10 @@
   .act__say, .act--open .act__say { padding-block: 64px 56px; }
   .shelf-run .act__see { min-height: 0; }
 }
-@media (max-width: 40em) and (max-height: 26em) { .act--open { min-height: 0; } }
+@media (max-width: 40em) and (max-height: 32em) {
+  .act--open { min-height: 0; } .act--open .act__say { padding-top: 66px; }
+  .act--open h1 { font-size: min(1.8rem, 10vw); } .act--open .act__say p { font-size: 1.0625rem; line-height: 1.4; margin-top: 10px; } .act--open .get { margin-top: 14px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .takes { display: block; } .takes p { opacity: 1; } .takes p + p { margin-top: 20px; }
   .set__glow { animation: none !important; }
