@@ -40,7 +40,7 @@
   // ---- Kedusha. The camera comes down to the leather; a light crosses it, and where it has passed, the gold and the page on the phone carry the other opening.
   (function gold() {
     const root = document.querySelector('[data-gold]'); if (!root) return;
-    const film = roll(root.querySelector('[data-words]'), 'kedusha', { rest: 0.43, after: root.querySelector('.words') });
+    const film = roll(root.querySelector('[data-words]'), 'kedusha', { rest: 0.379, after: root.querySelector('.words') });
     run(root, { film, tell: words(all(root, '[data-nusach] b'), film, [[0, 0.52], [0.54, 1]]), from: 0.22, to: 0.12 });
   })();
 
@@ -73,7 +73,10 @@
     }
     const get = () => { const script = document.createElement('script'); script.src = 'ny-zmanim.js?v=1'; script.onload = () => { tick(); setInterval(() => { if (!document.hidden) tick(); }, 5000); }; document.head.append(script); };
     if (document.readyState === 'complete') get(); else addEventListener('load', get, { once: true });
-    run(root, { film, tell: steps.length ? words(steps, film, steps.map((_, i) => [i / steps.length, (i + 1) / steps.length])) : () => {}, from: 0.5, to: 0.25, first: root.matches('header'), start: root.matches('header') ? 0.25 : 0 });
+    const name = steps.length ? words(steps, film, steps.map((_, i) => [i / steps.length, (i + 1) / steps.length])) : () => {}; let put = '';
+    // on a wide screen the phone starts where the words are, so the picture stands aside until the camera has come round
+    const aside = (u) => { const v = u === null ? '' : Math.max(0, 1 - u / 0.65) ** 1.3; const now = v === '' ? '' : v.toFixed(3); if (now !== put) { put = now; box.style.setProperty('--aside', now); } };
+    run(root, { film, tell: (u) => { name(u); aside(u); }, from: 0.5, to: 0.25, first: root.matches('header'), start: root.matches('header') ? 0.25 : 0 });
   })();
 
   // ---- The phone goes dark in the next room, and the watch turns to you. At the end of the page the day begins again, and the phone wakes.
