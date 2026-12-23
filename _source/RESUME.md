@@ -2,6 +2,13 @@
 
 Work in progress on the Daven website redesign. Branch `claude/tender-cannon-8tlfxx`. Nothing here is live, and it must not go to `main` until both release gates below pass. This folder (`_source/`) is for work only: **delete it before the release pull request is merged**, because GitHub Pages serves everything on `main`.
 
+## Release 6, in progress (23 Dec 2026, 15:55 UTC)
+
+Pages are at `?v=86` in this branch. Done: the dates film (each day opens to its own prayers), guides, prices with questions, type sizes. Encoding: `cine.py window`, then `cine.py dawn`. Then the full checks (`v/tmp/full.sh`), release, live checks. Rollback for it: `48ebd23e85db760651eec8a6d1d8dce41bb3421e` (release 5). **It does not wait for Kedusha**, which keeps the release 4 film until its own release.
+
+New Kedusha: `tools/kkeys.sh` renders about 100 real key views on the processor into `kedusha/` (`tools/kkeys.json`, coarse half first, resumable). `tools/ibr.py` rebuilds every frame between them from the exact camera, relief and phone (needs `v/tmp/kcam-*.npz`, made by `tools/kcam.py`). Port needs all its keys, because the lamp moves fast there.
+Rented card: `gpu-kedusha/worker.sh`, pinned at `fb19aaa19d9851157fd345bec4b9e08ead8371e0`, sends archives to qurl.sh. The owner starts it and pastes the INDEX line. `get.sh` fetches; compare with `ref` and `floor`; then `signal` line 1 `go <run>`, line 2 the frames already in `kedusha/`; stop the processor queue then. `done <run>` when every archive is here. Do not merge or reset this branch while a worker is waiting: it reads `signal` from it.
+
 ## Release 5 is live (23 Dec 2026, 14:01 UTC)
 
 Main `48ebd23e85db760651eec8a6d1d8dce41bb3421e`, `?v=85`: release 4 with the zmanim window without its upright. Rollback: `af6a8845db9214b6d6a0ce57ab482452caefda1f` (release 4, v84). Nothing is waiting to render. Next: a new blind creative director (E) judges the live site from `critic-e/`, then its top three points together. `tools/film.cjs` runs in three parts with `PART=1|2|3`.

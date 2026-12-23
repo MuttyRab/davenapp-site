@@ -105,3 +105,13 @@ Smaller: 320 px first screen shows only candle tips; muddy dissolve from Mincha 
 
 Must not be lost: the hero, headline and one calm download action, the shelf move, real light on leather, silver and gold, the serif, restraint, live zmanim and Hebrew date, eight nights, wax seal, 404 shelf.
 
+
+### Release 6 (23 December): answering E
+
+- **The day changes.** The camera never stands still. Each day starts at its Today card and opens to its own prayers: Al HaNissim on Purim and Chanukah, Kinnos on Tisha B'Av, all real app pages. The words no longer lie over the props.
+- **The window** runs through one whole day while the clock steps through its zmanim, then rests on the next real one.
+- **The opening** changes screens with a moving edge of light instead of a muddy dissolve.
+- **After Premium:** prices beside the questions, and guides in one line, instead of long lists.
+- **Guides:** each leads to one other guide, seen large. The Tehillim month is plain type. The watch tour covers only its real screens. Reading text on wide screens is larger.
+- **The ending:** the phone wakes sooner, the letters on the spine are gone, the code sits beside the button.
+- Left for the next release: Kedusha with the app in the scene.
