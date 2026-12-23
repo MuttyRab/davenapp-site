@@ -77,3 +77,11 @@ Desktop home 8.5, phone home 8.1, motion and 3D 8.2, guides 8.0. No stutter seen
 
 Smaller: the window plays before it is in view; only New York is named; three nuschaos lit together; ghosted volumes behind the Premium text; status lines overprint in the opening; the watch's glare bar; guides mostly still; Tehillim thumbnails alike; the iPhone tile's text over its phone; the iPhone guide's last line in shadow; the contact address; no hint of the scene on a 320 px first screen.
 
+### Release 4, first part (interim, 23 December): answering D
+
+- **The year** is filmed again: on every day the camera now closes in until "Remember today" can be read, and the words change with the picture instead of after it.
+- **Window light.** We found ourselves that the window's upright crossed its rails and threw a cross on walls and covers. The guide pictures, the numerals and the shelf are rendered again without it. The opening film has lost the upright too, but for about a second one candle's shadow still crosses a rail; that light is being rendered again.
+- **Films that stop arriving.** Films load one after another, and one that stalled held back all the rest. On the live build with the first film stalled, no other film had started after 80 seconds. Now a film that has sent nothing for 8 seconds gives up its place and its still stays (`tools/stall.cjs`).
+- **On a very short phone screen** the opening film waits until its picture is in view, instead of playing under the edge.
+- Still to come from D's list: both Kedusha wordings standing together with a light between them, a daybreak ending in place of the night candles, and the window without its upright.
+

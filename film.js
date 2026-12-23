@@ -36,6 +36,17 @@
     } catch { return 'mp4'; }
   })();
   let line = Promise.resolve(); // films arrive one after another, never all at once
+  // One that stops arriving gives up its place, so it can never hold back the ones after it. Its still stays.
+  const QUIET = 8000; const ENOUGH = 40000;
+  async function bring(address, stop) {
+    let timer = 0; const late = () => stop.abort(); const wait = () => { clearTimeout(timer); timer = setTimeout(late, QUIET); }; const whole = setTimeout(late, ENOUGH);
+    try {
+      wait(); const answer = await fetch(address, { signal: stop.signal }); if (!answer.ok) throw new Error('film');
+      const parts = []; const reader = answer.body.getReader();
+      for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); wait(); }
+      return new Blob(parts, { type: answer.headers.get('content-type') || '' });
+    } finally { clearTimeout(timer); clearTimeout(whole); }
+  }
   function cine(box, name, { loop = false, after = null, under = false } = {}) {
     const video = document.createElement('video');
     video.muted = true; video.loop = loop; video.playsInline = true; video.preload = 'auto'; video.disableRemotePlayback = true; video.tabIndex = -1;
@@ -46,13 +57,13 @@
     const shown = (run) => { if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(run); else setTimeout(run, 120); };
     film.load = () => {
       if (slow() || weak || calm.matches) return Promise.reject(new Error('still'));
-      const mine = cut(); if (set === mine) return film.held; set = mine; film.ready = false;
+      const mine = cut(); if (set === mine) return film.held; set = mine; film.ready = false; film.stop?.abort(); const stop = film.stop = new AbortController();
       film.held = line.then(async () => {
         const kind = await format;
-        const answer = await fetch('assets/film/' + name + '-' + mine + '.' + kind + '?v=' + V); if (!answer.ok) throw new Error('film');
-        const blob = await answer.blob(); if (set !== mine) throw new Error('turned');
+        if (set !== mine) throw new Error('turned');
+        const blob = await bring('assets/film/' + name + '-' + mine + '.' + kind + '?v=' + V, stop); if (set !== mine) throw new Error('turned');
         if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob);
-        await new Promise((done, fail) => { video.addEventListener('canplaythrough', done, { once: true }); video.addEventListener('error', fail, { once: true }); video.src = url; video.load(); });
+        await new Promise((done, fail) => { video.addEventListener('canplaythrough', done, { once: true }); video.addEventListener('error', fail, { once: true }); setTimeout(fail, QUIET); video.src = url; video.load(); });
         film.ready = true;
       });
       line = film.held.catch(() => {}); return film.held;
@@ -109,7 +120,13 @@
     const still = set.querySelector('.set__still img'); const ready = () => still.decode().catch(() => {}).then(() => root.classList.add('is-ready'));
     if (still.complete) ready(); else still.addEventListener('load', ready, { once: true });
     const film = cine(set, 'friday', { after: set.querySelector('.set__still') });
-    const start = () => film.load().then(() => film.play()).catch(quiet);
+    // On a very short screen only the tips of the candles show under the words, so it waits until there is a picture to see.
+    const start = () => film.load().then(() => {
+      const see = new IntersectionObserver((entries) => {
+        const e = entries[entries.length - 1]; if (e.intersectionRatio < 0.33 && e.intersectionRect.height < innerHeight * 0.6) return;
+        see.disconnect(); film.play();
+      }, { threshold: [0.1, 0.2, 0.33, 0.4, 0.5] }); see.observe(set);
+    }).catch(quiet);
     settled(start);
     tall.addEventListener('change', () => { film.hide(); film.want = false; place(); turn(0); delete root.dataset.lit; start(); });
     follow(film, (t) => {
@@ -138,7 +155,7 @@
       if (still !== rest) { rest = still; const sharp = fine(); glass.forEach((img, i) => img.classList.toggle('is-on', sharp && i === still)); }
     };
     follow(film, tell);
-    const start = () => film.load().then(() => film.play()).catch(quiet);
+    const start = () => film.load().then(() => { film.video.currentTime = 0.64; film.play(); }).catch(quiet); // where the film and its still are the same picture
     near(root, '900px', () => settled(start));
     tall.addEventListener('change', () => { film.hide(); film.want = false; tell(0); start(); });
   })();
