@@ -127,3 +127,15 @@ Fresh reviewer, no history, neutral brief, exact live build (main `19870d01`), t
 Smaller: the watch freezes after its turn, its screen is small and dim and never shows a prayer; no download button between the opening and "The daily siddur is free"; on a small phone the first screen shows only the phone's tip and the shelf journey does not play; the green siddur ghosts behind the Premium list and the titles blur away; desktop opening's lit wall behind the end of the intro; Kedusha's lamed dims into the fade; a murky phone in the iPhone guide; the Tehillim oval; personal Gmail; a long tracking link in the share message.
 
 Must not be lost: the opening, the zmanim window, free books leading to Premium, real screens, calm type, plain copy, honest prices, uncluttered phone, the dawn, the candle count.
+
+## Blind creative director G, release 8 (23 December 2026): 8.6 / 10
+
+Fresh reviewer, no history, neutral brief, exact live build (main `8ffdced8`), three true screen recordings, 77 stills. Desktop home 8.9, phone home 8.3, motion and 3D 8.8, guides 8.2. No jump seen at the loop points.
+
+1. **Kedusha**, most of all on a phone: the device squeezes the two openings to the edges, the nusach names are tiny and break up, the camera tilts away just when the words should be compared. Wanted: one opening at a time, large, with its nusach as live type; light, cover and screen change together; the camera holds still while there is something to read.
+2. **The zman window:** the weakest render, boxy buildings, a black stub of a siddur, no app; seven zmanim in ten seconds under "next zman". Wanted: a view to hero standard, the real zmanim screen on the sill in the changing light, the true next zman dominant, the day's others as a quiet track.
+3. **Free to Premium:** the pan is not tied to the words. Prices arrive beside free books; on a phone the shelf scrolls away before it is composed; scrolling back shows "free" beside Premium volumes.
+
+Smaller: gold letters and menorah slide behind the caption on desktop; candles burn while the caption still says eight minutes to lighting; 320 px opening shows only the phone's top; price notes wrap on 320; the Hebrew guide link alone on a line at 1280; a bad heading break on the iPhone guide; small watch in a dark void on the watch guide; guides mostly still with thin text below.
+
+Must not be lost: the opening and its Shabbos ending, the gold, pewter and menorah sequence, the pan between days, the band of light, the watch waking, the dawn, restrained type, plain copy, early App Store button, the live "Today is" line, Tehillim letters, eight nights, mezuzah, wax seal.

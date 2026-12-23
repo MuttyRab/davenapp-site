@@ -26,6 +26,8 @@ jobs:
           path: .
           # Isolate attempts so an Actions rerun cannot collide with an earlier upload.
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      # GitHub sometimes needs a moment before it lists a new upload; publishing at once can fail with "No artifacts named".
+      - run: sleep 25
       - id: deployment
         uses: actions/deploy-pages@v4
         with:

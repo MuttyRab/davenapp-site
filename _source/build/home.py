@@ -9,7 +9,7 @@ def pic2(n,alt,w,p,lazy=True,cls='',port=True,x=''):
     return f'<img class="reel__still" src="assets/film/{n}.avif" alt="{alt}" loading="lazy" decoding="async" />'
 HJ=J('desk'),J('port')
 SCREENS=['fri-am','fri-pm','fri-late','fri-gate']
-BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','Eight minutes to candle lighting'),('4:20 PM','Resting for Shabbos')]
+BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','Eight minutes to candle lighting'),('4:12 PM','Candle lighting'),('4:20 PM','Resting for Shabbos')]
 DAYS=[('purim','Purim','14 Adar II','Al HaNissim is in its place. Tachanun is gone.','the Hebrew date in gold letters and a megillah'),
 ('av','Tisha B’Av','9 Av','Kinnos, Aneinu and Nachem, each where it belongs.','the Hebrew date in dark letters and one low candle on the floor'),
 ('chan','Rosh Chodesh on Chanukah','1 Teves','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim, all there.','a silver menorah with seven lights and the shamash burning')]
@@ -61,8 +61,11 @@ body=f'''
     <h2>Kedusha opens the way your shul says it</h2>
     <p>Choose your nusach once, and every service follows.</p>
   </div>
+  <div class="tooled">
   <div class="act__see" data-words>
-    <picture class="words"><source media="{TALL}" srcset="assets/film/kedusha-port.avif" type="image/avif" width="880" height="1320" /><img src="assets/film/kedusha-desk.avif" width="1600" height="900" alt="An iPhone lies on a green leather cover with both openings of Kedusha pressed into it in gold. The light is on the Ashkenaz wording, and Daven’s Amidah on the phone opens with the same words." loading="lazy" decoding="async" /></picture>
+    <picture class="words"><source media="{TALL}" srcset="assets/film/kedusha-port.avif" type="image/avif" width="880" height="1100" /><img src="assets/film/kedusha-desk.avif" width="1600" height="720" alt="The Ashkenaz opening of Kedusha pressed in gold into green leather. Daven’s Amidah, on the iPhone lying beside it, opens with the same words." loading="lazy" decoding="async" /></picture>
+  </div>
+  <p class="nusach" data-nusach aria-hidden="true"><b class="is-on">Ashkenaz</b><b>Sefard, Edot Mizrach and Chabad</b></p>
   </div>
   <p class="both"><span lang="he" dir="rtl">נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם</span> in nusach Ashkenaz, <span lang="he" dir="rtl">נַקְדִּישָׁךְ וְנַעֲרִיצָךְ</span> in Sefard, Edot Mizrach and Chabad.</p>
   <div class="act__foot">{HUSH}</div>
@@ -83,13 +86,14 @@ body=f'''
 
 <section class="shelf-run" id="premium" data-shelf>
   <div class="act__see reel">
-    <img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="One long shelf in window light: a siddur and Tehillim bound in leather, then a Machzor, Selichos, Kinnos, Haggadah, Megillos and Daf Yomi, and in front of them all an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" />
-    <img class="reel__still" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="" loading="lazy" decoding="async" />
+    <img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" />
+    <img class="reel__still" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="Further along the same shelf: a Machzor, Selichos, Kinnos, Haggadah, Megillos and Daf Yomi, and in front of them an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" />
   </div>
   <div class="act__say shelf-run__free">
     <h2>The daily siddur is free, and it stays free</h2>
     <p>Shacharis, Mincha and Maariv. All 150 Tehillim. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
     <div class="get">{badge()}</div>
+    <img class="shelf-run__own" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" />
   </div>
   <div class="act__say shelf-run__more">
     <h2>Premium benefits</h2>

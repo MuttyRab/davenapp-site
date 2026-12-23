@@ -1,4 +1,11 @@
-# Now (23 Dec 2026, 20:05 UTC)
+# Now (23 Dec 2026, 20:45 UTC): release 9 in progress
+
+- Live: release 8, main `8ffdced8242b731553334981b088752002cb1efb`, `?v=88`. That is also the rollback for release 9. Blind review G of the live build: 8.6.
+- Release 9 answers G: the zmanim scene is a close view of the real list on a sill (`b3d/sill.sh`), Kedusha shows one opening at a time with a still camera (`b3d/ked2.sh`), and the shelf's words change only with their picture.
+- Page code is written (`film.js`, `film.css`, `build/`), v=89. **The branch is not releasable until the new films exist**: when `sill/` has 74 pictures and `ked2/` has 92, run `python tools/cine.py window` and `python tools/cine.py kedusha`, then all gates. Both render scripts skip finished pictures.
+- `pages.yml` now waits 25 s before publishing.
+
+## Release 8 is live (23 Dec 2026, 20:05 UTC)
 
 - Live: release 8, main `8ffdced8242b731553334981b088752002cb1efb`, `?v=88`, pull request 10. Rollback: `2d74fbb3ddb05f03094c08ac2ea4f7e94fdab3eb` (release 7). All 308 live files match; all seven films play live at 1280, 390 and 320.
 - The deploy run failed twice with "No artifacts named" (GitHub's index lags the upload); the third run of the same workflow worked. If it keeps happening, a short wait before `deploy-pages` would settle it.

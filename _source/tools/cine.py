@@ -1,6 +1,7 @@
 # the site's films, 30 pictures a second, each as H.264 (phones and Safari decode it in hardware) and VP9.
 # usage: python cine.py [friday days gold window watch shelf dawn] [draft]
 import sys,os,subprocess,json,functools;sys.path.insert(0,'/tmp/claude-0/s/286183541315/scratchpad/tools')
+import math
 import numpy as np,cv2
 from PIL import Image
 from concurrent.futures import ThreadPoolExecutor
@@ -68,8 +69,78 @@ def shelf():
     def port(i):u=i/(N-1);x=round((.68+.24*(u*u*(3-2*u)))*(1200-W4));return K[i][:,x:x+W4].astype(np.float32)
     encode('shelf-desk',1200,674,(K[i].astype(np.float32) for i in F+F[::-1]),22,33,key='0,%.4f'%(131/30));encode('shelf-port',W4,674,(port(i) for i in F),22,32)
     for n,i in(('first',0),('last',N-1)):still('shelf-'+n,ns['glass'](tone(rd(S+f'track4hi/{i:03d}.png')),i),58)            # the same two pictures, larger: track4.py 40 125 4 118 0,117 track4hi
-# ---- the window: a day, from first light to dark
+# ---- the sill: one winter day in New York passes over the phone, and the app's own zmanim list moves on with it. 23 December 2026.
+ZT=[349,374,437,532,576,622,715,745,877,935,992,1038]      # alos, tallis, netz, shema x2, shacharis, chatzos, gedolah, ketanah, plag, shkiah, tzeis, as the app shows them
+ZK=[(ZT[0]-30,0),(ZT[0],2),(ZT[2],8),(ZT[2]+150,13),(ZT[6],18),(ZT[9],25),(ZT[10],30),(ZT[11],34),(ZT[11]+40,36)]   # the same places film.js uses
+ROUND=14.
+def sillscreens():
+    # a real capture for every zman that can be next; before netz and after shkiah the phone is in its dark appearance
+    from device import make
+    AT=dict(a='5:20',b='6:00',c='6:50',d='8:10',e='9:10',f='10:00',g='11:10',h='12:10',i='1:40',j='3:05',k='4:05',l='4:52')
+    for k,t in AT.items():
+        n='w-'+k+('-dark' if k in 'abl' else '');o=S+f'cap3/w-{k}.png'
+        if not os.path.exists(o):make(n,t,o)
+    return {k:ns['screen']('w-'+k) for k in AT}
+def minute(q):
+    for (a,x),(b,y) in zip(ZK,ZK[1:]):
+        if q<=y:return a+(b-a)*(q-x)/(y-x)
+    return ZK[-1][0]
+def nextat(q):m=minute(q)+1e-6;k=[i for i,t in enumerate(ZT) if t>m];return 'abcdefghijkl'[k[0]] if k else 'a'
 def window():
+    N=37;JOIN=5;L=N-1+JOIN;SC=sillscreens()
+    STEPS=[(0,'a'),(4.2,'c'),(8,'e'),(13,'g'),(18.6,'i'),(25,'k'),(30,'l'),(35,'a')]     # what the phone shows as the day goes by: no more than one change in a second and a half
+    for f,w,h in(('desk',1600,900),('port',880,1100)):
+        c=json.load(open(S+f'sill/{f}.json'));os.makedirs(OUT+'window-'+f,exist_ok=True)
+        G=[]
+        have=[i for i in range(N) if os.path.exists(S+f'sill/{f}-{i:02d}.png')];assert 'peek' in sys.argv or len(have)==N,have
+        for i in range(N):G.append(np.clip(tone(rd(S+f'sill/{f}-{i:02d}.png')),0,1).astype(np.float16) if i in have else None)
+        def light(q):
+            if q<=N-1:return cubic(lambda i:G[i].astype(np.float32),N,q)
+            u=ease((q-(N-1))/JOIN);return G[N-1].astype(np.float32)*(1-u)+G[0].astype(np.float32)*u
+        def put(a,s,q):
+            # the glass is dimmed with the room, as the phone does it by itself
+            d=float(np.interp(q%L,[0,6,9,27,32,36,L],[.74,.80,.93,.93,.80,.74,.74]));return np.clip(ns['onto'](a,s,c,b=d),0,1)
+        X=np.linspace(0,1,1206,dtype=np.float32)[None,:,None]
+        def frame(n):
+            q=n/FPS/ROUND*L;a=light(q);k=max(i for i,(x,_) in enumerate(STEPS) if x<=q);s=SC[STEPS[k][1]];u=(q-STEPS[k][0])/L*ROUND/.75
+            if k and u<1:
+                e=u*u*(3-2*u);b=1.16-1.32*e;g=ease((X-b)/.10+.5);s=np.clip(SC[STEPS[k-1][1]]*(1-g)+s*g+.5*np.exp(-((X-b)/.05)**2)*np.array([1,.92,.76],np.float32),0,1)
+            return put(a,s,q)
+        if 'peek' in sys.argv:
+            for i in have:
+                if os.path.exists(S+f'sill/{f}-{i:02d}.png'):Image.fromarray((put(G[i].astype(np.float32),SC[nextat(i)],i)*255+.5).astype(np.uint8)).save(S+f'v/tmp/si-{f}-{i:02d}.png')
+            continue
+        for i in range(N):
+            a=put(G[i].astype(np.float32),SC[nextat(i)],i);Image.fromarray((np.clip(a+RNG.normal(0,.0035,a.shape[:2])[...,None],0,1)*255+.5).astype(np.uint8)).save(OUT+f'window-{f}/{i:02d}.avif',quality=58,speed=4)
+        encode('window-'+f,w,h,spread(frame,round(ROUND*FPS)),23,34)
+# ---- Kedusha: one opening at a time. The camera keeps still; a light crosses from right to left, and where it has passed the cover and the page carry the other wording.
+KH,KX=3.9,1.75
+def kedusha():
+    NS=18;T=2*(KH+KX);pages=[ns['screen']('kedusha-'+k) for k in 'as'];Y=np.linspace(0,1,2622,dtype=np.float32)[:,None,None];top=np.clip((1745/2622-Y)/.012,0,1);pages[1]=pages[0]*(1-top)+pages[1]*top     # the Kadosh with the Name is one line on both pages, and stands still
+    for f,w,h,view,off in(('desk',1600,720,312,-4),('port',880,1100,152,0)):
+        c=json.load(open(S+f'ked2/{f}.json'))['c'];W=420 if f=='desk' else 220
+        mk=cv2.warpPerspective(ns['rmask'](1311,603,90),cv2.getPerspectiveTransform(np.float32([[0,0],[603,0],[603,1311],[0,1311]]),np.float32([[x*w,y*h] for x,y in c])),(w,h),flags=cv2.INTER_AREA)[...,None]
+        def grade(a):
+            a=np.clip(tone(a),0,1);g=cv2.GaussianBlur(np.clip((a[...,0]-a[...,2]-.10)/.18,0,1),(0,0),.6)[...,None];l=a**1.16*np.array([.97,1.,.88],np.float32);y=l.mean(2,keepdims=True);l=y+(l-y)*1.12;return np.clip(a*np.array([1.05,.985,.86],np.float32)*g+(1-g)*l,0,1)
+        def one(k,i):
+            q=S+f'ked2/{f}-{"as"[k]}-{i:03d}.png'
+            if DRAFT and not os.path.exists(q):return None
+            a=grade(rd(q));return np.clip(ns['onto'](a*(1-mk*.85),pages[k]*.94,c),0,1).astype(np.float16)
+        G={(k,i):one(k,i) for k in(0,1) for i in list(range(NS))+[100,101,102,103,104]}
+        X=(np.arange(w,dtype=np.float32)/w)[None,:,None]
+        def rest(k,v):return cubic(lambda i:G[k,100+i].astype(np.float32),5,v*4)
+        def frame(n):
+            t=n/FPS%T;k=int(t//(KH+KX));t-=k*(KH+KX)
+            if t<KH:return rest(k,math.sin(math.pi*t/KH)**2)
+            u=(t-KH)/KX;p=.72*u+.28*ease(u);on=ease(u/.16)*(1-ease((u-.84)/.16));pic=lambda j:G[j,100].astype(np.float32)*(1-on)+cubic(lambda i:G[j,i].astype(np.float32),NS,p*(NS-1))*on
+            x=((1-2*p)*(W*.5+30)-off)/view+.5;g=ease((X-x)/.09+.5)
+            return np.clip(pic(k)*(1-g)+pic(1-k)*g,0,1) if 0<g.max() and g.min()<1 else pic(1-k) if g.min()>=1 else pic(k)
+        if 'peek' in sys.argv:
+            for n in(0,round((KH+KX*.35)*FPS),round((KH+KX*.55)*FPS),round((KH+KX+2)*FPS)):Image.fromarray((frame(n)*255+.5).astype(np.uint8)).save(S+f'v/tmp/kk-{f}-{n:03d}.png')
+            continue
+        encode('kedusha-'+f,w,h,spread(frame,round(T*FPS)),22,33);still('kedusha-'+f,frame(0),62)
+# ---- the window as it was until release 8
+def window8():
     N=37;JOIN=5;L=N-1+JOIN;T=9.2;ns['GRAIN']=0;ns['QUAL']=94;ns['A']=S+'v/tmp/nog/'                          # the same pictures without their grain, which a film cannot carry
     for f in('desk','port'):
         with ThreadPoolExecutor(2) as e:list(e.map(lambda i:ns['one'](f'window-{f}',i),range(N)))
@@ -109,7 +180,7 @@ def gold():
         encode('gold-'+f,w,h,spread(lambda i:at(1.9+i/FPS),int(round(T*FPS))),25,35);still('gold-'+f,at(1.9))
 # ---- Kedusha: the light finds one opening in the leather, and the same words stand on the phone; then the other.
 KE0=122                                                                                     # the film begins, and its still is, where all of it is seen and the first wording is lit
-def kedusha():
+def kedusha8():
     N=360;src=S+('gpu/run/r8/kedusha/' if os.path.isdir(S+'gpu/run/r8/kedusha') else 'gpu/run/full/kedusha/');pages=[ns['screen']('kedusha-'+k) for k in 'as'];PH,PW=pages[0].shape[:2];LINE=1745/2622
     # below LINE stands the Kadosh with the Name: it is the same line at the same place on both pages, and nothing ever crosses it
     Y=np.linspace(0,1,PH,dtype=np.float32)[:,None,None];top=np.clip((LINE-Y)/.012,0,1);X=np.linspace(0,1,PW,dtype=np.float32)[None,:,None];soft=lambda q:(lambda q:q*q*(3-2*q))(np.clip(q,0,1))

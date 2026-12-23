@@ -25,6 +25,10 @@ What we added around them: the phone itself, the light falling on it, and the iP
 | `cal` | Calendar, December 2026 | Fri 11 Dec 2026 | iPhone guide |
 | `tehillim` | Daily Tehillim, free version, first of the month | Fri 11 Dec 2026 | Tehillim guide |
 
+### The zmanim list on the sill (release 9)
+
+`cap/w-a` to `cap/w-l` are real captures of the app's own web build, taken in an emulated iPhone window for Wednesday 23 December 2026 in New York, one for each time of day. Each shows the app's real list scrolled to "Coming up", so the next zman in the picture is the one the app itself marks. The films `window-*` and the stills `assets/film/window-*/NN.avif` use them unchanged: only the phone's status-bar time is set to match, and the page says which day and city the phone shows. The app has no "Coming up" after nightfall, so no picture claims one.
+
 ## Apple Watch screens
 
 `watch-now`, `watch-siddur`, `watch-zmanim` and `watch-brachos` are real captures from a 45 mm Apple Watch, 396 × 484 pixels, taken on 22 Av 5786 (5 August 2026) in New York. They are the captures used in the App Store listing. They predate 1.0.11. The labels on them were checked against the 1.0.11 watch source and still match; the app was not run on a watch again for this site.

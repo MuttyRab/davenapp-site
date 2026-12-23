@@ -40,7 +40,7 @@ page('siddur-for-iphone.html','Free Siddur App for iPhone — Daven',D['siddur-f
 <p class="lead">Then open Today and begin the service it suggests, or pick another from the prayer library. You can change the size of the text while you read.</p>
 </div></section>
 '''+scene('lie','''
-<h2 class="big">Local zmanim, with the method shown</h2>
+<h2 class="big">Every zman names its method</h2>
 <p class="lead">See the day’s times for your city. Calculation methods and local practice differ, so follow your community’s guidance. Premium adds six opinions side by side. <a href="zmanim-guide.html">How to read your local zmanim</a></p>
 ''','Daven’s zmanim list at 8:50 AM on an iPhone lying on leather: Latest Shema at 9:29, Latest Shacharis at 10:16, Chatzos at 11:49, Earliest Mincha at 12:19 and Mincha Ketanah at 2:32, each with its Hebrew name and the opinion behind it.','scene--left',x=1)+scene('stack','''
 <h2 class="big">Find the weekly parsha</h2>

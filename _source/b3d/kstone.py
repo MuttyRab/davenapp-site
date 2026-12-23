@@ -5,6 +5,17 @@ Q=12  # dots to the millimetre
 LAY={
  'desk':dict(size=(420,262),rule=(-172,-93,172,93),rows=[('נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם',-57,43,210,0),('Ashkenaz',-57,14,0,9.2),('נַקְדִּישָׁךְ וְנַעֲרִיצָךְ',-57,-27,172,0),('Sefard, Edot Mizrach, Chabad',-57,-55,0,9.2)]),
  'port':dict(size=(230,330),rule=(-80,-127,80,127),rows=[('נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם',0,103,134,0),('Ashkenaz',0,89,0,6.2),('נַקְדִּישָׁךְ וְנַעֲרִיצָךְ',0,-97,112,0),('Sefard, Edot Mizrach, Chabad',0,-113.5,0,6.4)])}
+# release 9: one opening to a cover, large, on two lines
+A2=('נְקַדֵּשׁ אֶת־שִׁמְךָ','בָּעוֹלָם');S2=('נַקְדִּישָׁךְ','וְנַעֲרִיצָךְ')
+LAY2={'port':dict(size=(220,260),x=0,at=(72,34),high=17.5,s=((70,28),25)),'desk':dict(size=(420,250),x=-52,at=(9,-37),high=22.5,s=((8,-46),31))}
+def make2(f,c,words):
+    # both lines at one size of letter: high is the height of a plain letter in millimetres
+    L=dict(LAY2[f])
+    if c=='s':L['at'],L['high']=L['s']
+    w,h=L['size'];im=Image.new('L',(w*Q,h*Q),0);d=ImageDraw.Draw(im);k=dict(direction='rtl',language='he')
+    f_=ImageFont.truetype(F,1000);b=f_.getbbox('ם',**k);n=round(1000*L['high']*Q/(b[3]-b[1]));f_=ImageFont.truetype(F,n)
+    for s,y in zip(words,L['at']):d.text(((L['x']+w/2)*Q,(h/2-y)*Q),s,font=f_,fill=255,anchor='ms',**k);b=d.textbbox((0,0),s,font=f_,anchor='ms',**k);print(f,c,s,round((b[2]-b[0])/Q),'mm wide')
+    im.filter(ImageFilter.GaussianBlur(Q*.10)).save(OUT+f'ked2-{f}-{c}.png',optimize=True)
 def make(f):
     L=LAY[f];w,h=L['size'];im=Image.new('L',(w*Q,h*Q),0);d=ImageDraw.Draw(im);X=lambda x:(x+w/2)*Q;Y=lambda y:(h/2-y)*Q
     x0,y0,x1,y1=L['rule']
@@ -16,4 +27,7 @@ def make(f):
     im.filter(ImageFilter.GaussianBlur(Q*.10)).save(OUT+f'kedusha-{f}.png',optimize=True)
 if __name__=='__main__':
     os.makedirs(OUT,exist_ok=True)
-    for f in LAY:make(f)
+    if 'two' in sys.argv:
+        for f in LAY2:make2(f,'a',A2);make2(f,'s',S2)
+    else:
+        for f in LAY:make(f)

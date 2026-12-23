@@ -1,7 +1,7 @@
 import math,re,json
 OUT='/home/user/davenapp-site/'
 APP='https://apps.apple.com/app/id6791022012'
-V='88'
+V='89'
 WALT={'now':'Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button.','siddur':'Siddur on the watch: Shacharis, Mincha, marked now, and Maariv.','zmanim':'Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52.','brachos':'Brachos on the watch: Birchas Hamazon, blessings before eating and blessings after eating.'}
 def watch(n): return f'<img src="assets/app/watch-{n}.webp" width="396" height="484" alt="{WALT[n]}" loading="lazy" decoding="async" />'
 def pic(n,w,h,alt,lazy=True,sizes='(max-width: 53.75em) 90vw, 32vw',cls=''):
@@ -166,9 +166,9 @@ def window(say,id='zmanim',tag='section',lazy=True):
     {say}
   </div>
   <div class="act__see reel">
-    <picture><source media="{TALLF}" srcset="assets/film/window-port/28.avif" width="800" height="944" /><img class="reel__still" src="assets/film/window-desk/28.avif" width="1382" height="806" alt="An arched window in a plaster wall, looking out over New York rooftops and water towers in late sun. A siddur stands on the sill."{l} /></picture>
+    <picture><source media="{TALLF}" srcset="assets/film/window-port/28.avif" width="880" height="1100" /><img class="reel__still" src="assets/film/window-desk/28.avif" width="1600" height="900" alt="Daven on an iPhone on a window sill in New York, open to the day’s zmanim, with the next one marked. Behind it the city stands in late sun."{l} /></picture>
   </div>
-  <div class="act__foot">{HUSH}</div>
+  <div class="act__foot"><p class="hour hour--note">The phone shows New York on 23 December</p>{HUSH}</div>
 </{tag}>'''
 ZMAN='<p class="zman" data-zman hidden><span data-z="name"></span> <b data-z="at"></b> <span data-z="left"></span></p>'
 def times():
