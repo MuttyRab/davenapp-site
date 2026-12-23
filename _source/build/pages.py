@@ -58,8 +58,9 @@ WATCH=f'''<section class="onwatch" data-pin><div class="wrap onwatch__grid"><h2 
 <div class="onwatch__pin"><div class="shot onwatch__shot" style="--rd:{1000/1250:.5f};--rp:{1000/1250:.5f};--px:.5;--py:.5"><div class="shot__in"><img class="shot__art" src="assets/art/watch-port.avif" width="1000" height="1250" alt="Daven on a gold Apple Watch with a dark band." loading="lazy" decoding="async" />
 <div class="wrist__glass" data-desk="{pts(WJ[1])}" data-port="{pts(WJ[1])}">{''.join(f'<img data-face="{k}" src="assets/app/watch-{k}.webp" width="396" height="484" alt="{WALT[k]}" loading="lazy" decoding="async"{"" if k=="now" else " hidden"} />' for t,d,k in WL if k)}</div></div></div></div>
 <dl class="names names--big">
-{chr(10).join(f'<div{" data-for="+chr(34)+k+chr(34) if k else ""}><dt>{t}</dt><dd>{d}</dd></div>' for t,d,k in WL)}
-</dl></div></section>'''
+{chr(10).join(f'<div data-for="{k}"><dt>{t}</dt><dd>{d}</dd></div>' for t,d,k in WL if k)}
+</dl></div>
+<div class="wrap onwatch__more"><h3>Also on the watch</h3><dl>{''.join(f'<div><dt>{t}</dt><dd>{d}</dd></div>' for t,d,k in WL if not k)}</dl></div></section>'''
 page('siddur-for-apple-watch.html','Offline Siddur and Zmanim for Apple Watch — Daven',D['siddur-for-apple-watch.html'],'<div class="guide-page">'+cover('A siddur for Apple Watch','Read today’s tefillah or check the next zman on your wrist. It works offline, even when your iPhone is somewhere else.',acts(L('','https://apps.apple.com/app/id6791022012?platform=watch')),'wrist','Daven’s siddur on a gold Apple Watch, standing on a stone ledge in window light.','cover--wrist',(1920,1000),(1000,1250),x=1)+WATCH+f'''<section class="install"><div class="wrap">
 <h2 class="big">How to install it</h2>
 <div class="routes">
@@ -95,15 +96,14 @@ T=['1–9','10–17','18–22','23–28','29–34','35–38','39–43','44–48'
 def heb(n):
     l='טו' if n==15 else 'טז' if n==16 else ['','י','כ','ל'][n//10]+['','א','ב','ג','ד','ה','ו','ז','ח','ט'][n%10]
     return l+'׳' if len(l)==1 else l[0]+'״'+l[1]
-TODAY='<div class="portion" data-tehillim-today><img data-portion="number" src="assets/num/1.avif" width="1000" height="800" alt="" /><p data-portion="date">On the first of the month</p><a href="#day-1">Psalms 1–9</a></div>'
-rows=''.join(f'<li id="day-{i}"><a href="https://www.sefaria.org/Psalms.{t.replace(":",".").replace("–","-")}"><img src="assets/num/small/{i}.avif" width="300" height="240" alt="" loading="lazy" decoding="async" /><b>Day {i}<span class="vh">,</span> <span lang="he" dir="rtl">{heb(i)}</span></b> <span>{"Psalm" if t.startswith("119") else "Psalms"} {t}</span></a></li>' for i,t in enumerate(T,1))
+TODAY='<div class="portion" data-tehillim-today><img data-portion="number" src="assets/num/1.avif" width="1000" height="800" alt="" /><p data-portion="date">On the first of the month</p><a href="#day-1">Tehillim 1–9</a></div>'
+rows=''.join(f'<li id="day-{i}"><a href="https://www.sefaria.org/Psalms.{t.replace(":",".").replace("–","-")}"><b lang="he" dir="rtl">{heb(i)}</b> <span>Day {i}<span class="vh">,</span></span> <i>{t}</i></a></li>' for i,t in enumerate(T,1))
 import re as _re
-rows=_re.sub(r'(Psalms? )([\d:–-]+)(</span>)',r'\1<i>\2</i>\3',rows)
 MONTH=f'''<section class="month" aria-labelledby="monthly-tehillim"><div class="wrap">
 <h2 class="big" id="monthly-tehillim">Monthly Tehillim schedule</h2>
 <p class="lead">Each day opens its text on Sefaria. You can also <a href="https://www.hebcal.com/learning/psalms">look up today’s portion on Hebcal</a>.</p>
 <ol>{rows}</ol>
-<p class="lead">In a 29-day month, say both final portions on day 29, <a href="https://www.sefaria.org/Psalms.140-150">Psalms 140–150</a>.</p>
+<p class="lead">In a 29-day month, say both final portions on day 29, <a href="https://www.sefaria.org/Psalms.140-150">Tehillim 140–150</a>.</p>
 </div></section>'''
 page('daily-tehillim.html','Daily Tehillim by Hebrew Date &amp; Free iPhone App — Daven',D['daily-tehillim.html'],'<div class="guide-page">'+'<header class="cover cover--num"><div class="wrap cover__say"><div><h1>Daily Tehillim by Hebrew date</h1><p class="lead">'+'Find the day of the Hebrew month in the schedule below. In the free Daven app, today’s portion is already open, and all 150 chapters work offline.'+'</p>'+acts(L(),B('Share on WhatsApp',wa('Daily Tehillim by Hebrew date, with links to read each portion.','daily-tehillim.html'),True))+'</div>'+TODAY+'</div></header>'+MONTH+scene('teh',f'''
 <h2 class="big">Tehillim in Daven</h2>

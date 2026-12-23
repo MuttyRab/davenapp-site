@@ -70,7 +70,7 @@ def shelf():
     for n,i in(('first',0),('last',N-1)):still('shelf-'+n,ns['glass'](tone(rd(S+f'track4hi/{i:03d}.png')),i),58)            # the same two pictures, larger: track4.py 40 125 4 118 0,117 track4hi
 # ---- the window: a day, from first light to dark
 def window():
-    N=37;T=5.2;ns['GRAIN']=0;ns['QUAL']=94;ns['A']=S+'v/tmp/nog/'                          # the same pictures without their grain, which a film cannot carry
+    N=37;JOIN=5;L=N-1+JOIN;T=9.2;ns['GRAIN']=0;ns['QUAL']=94;ns['A']=S+'v/tmp/nog/'                          # the same pictures without their grain, which a film cannot carry
     for f in('desk','port'):
         with ThreadPoolExecutor(2) as e:list(e.map(lambda i:ns['one'](f'window-{f}',i),range(N)))
     for f,w,h in(('desk',1382,806),('port',800,944)):
@@ -78,7 +78,11 @@ def window():
         def G(i):
             a=np.asarray(Image.open(S+f'v/tmp/nog/window-{f}/{i:02d}.avif').convert('RGB'),np.float32)/255
             return a
-        encode('window-'+f,w,h,(crop(cubic(G,N,min(N-1,i/FPS/T*(N-1))),0,0,w,h) for i in range(int(T*FPS)+1)),21 if f=='desk' else 22)
+        def day(p):
+            # one whole round: the day, then the night gives way to the next first light, so it can start and stop at any hour
+            if p<=N-1:return cubic(G,N,p)
+            u=ease((p-(N-1))/JOIN);return G(N-1)*(1-u)+G(0)*u
+        encode('window-'+f,w,h,(crop(day(i/FPS/T*L),0,0,w,h) for i in range(round(T*FPS))),22 if f=='desk' else 23,33)
 # ---- the two wordings of Kedusha on one cover, and a light that goes round them
 def turning(get,n,at):
     # as cubic(), for pictures that come round again
@@ -107,12 +111,12 @@ def gold():
 def dawn():
     A0,A1,T=1,7,6.4;scr=ns['screen']('dawn')
     for f,w,h in(('desk',1600,900),('port',800,1000)):
-        c0=np.array(json.load(open(S+f'dawn/{f}.json')));K={i:tone(np.maximum(cv2.resize(rd(S+f'dawn/{f}-{i:02d}.png'),(w,h),interpolation=cv2.INTER_AREA),0)) for i in range(A0,A1+1)}
+        c0=np.array(json.load(open(S+f'dawn/{f}.json')));K={i:tone(np.clip(rd(S+f'dawn/{f}-{i:02d}.png'),0,1)) for i in range(A0,A1+1)}
         def at(t):
-            u=min(1,t/T);k=.55*u+.45*ease(u);p=k*(A1-A0);a=cubic(lambda i:K[A0+i],A1-A0+1,p);z=.90+.10*(1-k)**1.6 if f=='desk' else .93+.07*(1-k)**1.6
-            cx,cy=c0[:,0].mean()*.6+.2,c0[:,1].mean()*.7+.15;x,y=(1-z)*cx,(1-z)*cy
-            M_=np.float32([[1/z,0,-x*w/z],[0,1/z,-y*h/z]]);a=np.clip(cv2.warpAffine(a,M_,(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE),0,1);c=[((X-x)/z,(Y-y)/z) for X,Y in c0]
-            wake=float(ease((t-1.5)/1.1))
+            u=min(1,t/T);k=.55*u+.45*ease(u);p=k*(A1-A0);a=cubic(lambda i:K[A0+i],A1-A0+1,p);z=.90+.10*(1-k)**1.6 if f=='desk' else .74+.26*(1-k)**1.3
+            cx,cy=(c0[:,0].mean()*.6+.2,c0[:,1].mean()*.7+.15) if f=='desk' else (.45,1.);x,y=(1-z)*cx,(1-z)*cy
+            R_=w/a.shape[1];M_=np.float32([[R_/z,0,-x*w/z],[0,R_/z,-y*h/z]]);a=np.clip(cv2.warpAffine(cv2.GaussianBlur(a,(0,0),.35) if R_/z<.95 else a,M_,(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE),0,1);c=[((X-x)/z,(Y-y)/z) for X,Y in c0]
+            wake=float(ease((t-.3)/1.0))
             if wake>0:
                 # the screen lights the wood and the room a little as it comes on
                 mk=cv2.warpPerspective(ns['rmask'](1311,603,90),cv2.getPerspectiveTransform(np.float32([[0,0],[603,0],[603,1311],[0,1311]]),np.float32([[X*w,Y*h] for X,Y in c])),(w,h),flags=cv2.INTER_AREA)
@@ -138,43 +142,55 @@ def halo(o,x,y,r,g):
     if x1<=x0 or y1<=y0:return
     yy,xx=np.mgrid[y0:y1,x0:x1].astype(np.float32);d=np.clip(1-np.hypot(xx-x,yy-y)/r,0,1)**2.2;o[y0:y1,x0:x1]=1-(1-o[y0:y1,x0:x1])*(1-d[...,None]*g*np.array([1,.62,.27],np.float32))
 # ---- the year on one table: the camera closes in on the phone, draws back, and travels on to the next day
-SEE,NP,READ,NT=20,61,66,72;DAY=SEE+NP+READ+NT                                              # the day, the way in, time to read, the way on
+SEE,NT=20,72;DAY=252                                                                      # the wide look, the way on, one whole day
+def pch(X,Y):
+    # one speed curve through the marks, never standing still between them and never turning back (Fritsch-Carlson)
+    X=np.array(X,float);Y=np.array(Y,float);h=np.diff(X);d=np.diff(Y)/h;m=np.zeros(len(X));m[0]=d[0];m[-1]=d[-1]
+    for i in range(1,len(X)-1):w1,w2=2*h[i]+h[i-1],h[i]+2*h[i-1];m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i])
+    def f(x):
+        i=int(np.clip(np.searchsorted(X,x,side='right')-1,0,len(h)-1));t=(x-X[i])/h[i];t2=t*t;t3=t2*t
+        return Y[i]*(2*t3-3*t2+1)+h[i]*m[i]*(t3-2*t2+t)+Y[i+1]*(3*t2-2*t3)+h[i]*m[i+1]*(t3-t2)
+    return f
 def days():
-    TOT=3*DAY;scr=[ns['screen'](n) for n in('purim','av','chan')];OPEN=0
+    TOT=3*DAY;OPEN=(88,104);names=('purim','av','chan');scr=[ns['screen'](n) for n in names];page=[ns['screen'](n+'-page') for n in names]
+    # the pictures of one leg in a row: in to the phone (0-60), then back out and on (61-132). The camera slows to a creep while there is something to read, and does not stop.
+    path=pch([0,20,56,80,158,184,200,251],[0,7,29,35,45,69,83,132]);LAST=132
     def raw(l,n):
         p=S+f'days5/{l}-{n}.png';return rd(p) if os.path.exists(p) else None
-    @functools.lru_cache(8)
-    def get(l,n):
-        a=raw(l,n)
-        if a is None and n[0]=='p':i=int(n[1:]);a=flow(big(raw(l,f'p{i-1:02d}')),big(raw(l,f'p{i+1:02d}')),.5)
-        return np.clip(tone(big(a)),0,1),info(l,n)
     big=lambda a:a if a.shape[1]==1280 else cv2.resize(a,(1280,960),interpolation=cv2.INTER_CUBIC)
-    def info(l,n):
-        p=S+f'days5/{l}-{n}.json'
-        if os.path.exists(p):return json.load(open(p))
-        i=int(n[1:]);a,b=(json.load(open(S+f'days5/{l}-p{i+o:02d}.json')) for o in(-1,1));return dict(c=((np.array(a['c'])+b['c'])/2).tolist(),fl=[[(x+y)/2 for x,y in zip(f,g)] for f,g in zip(a['fl'],b['fl'])],v=0,e=0,z=(a['z']+b['z'])/2)
+    nm=lambda i:f'p{i:02d}' if i<61 else f't{i-61:02d}'
+    @functools.lru_cache(8)
+    def get(l,i):
+        a=raw(l,nm(i))
+        if a is None:a=flow(big(raw(l,nm(i-1))),big(raw(l,nm(i+1))),.5)
+        return np.clip(tone(big(a)),0,1)
+    def mixed(a,b,t):return dict(c=(np.array(a['c'])*(1-t)+np.array(b['c'])*t).tolist(),fl=[[x*(1-t)+y*t for x,y in zip(f,g)] for f,g in zip(a['fl'],b['fl'])],**{k:a[k]*(1-t)+b[k]*t for k in('v','z')})
+    @functools.lru_cache(64)
+    def info(l,i):
+        p=S+f'days5/{l}-{nm(i)}.json'
+        return json.load(open(p)) if os.path.exists(p) else mixed(info(l,i-1),info(l,i+1),.5)
+    def at(l,s):
+        s=float(s);i=min(LAST-1,int(s));t=s-i
+        return (get(l,i) if t<.02 else get(l,i+1) if t>.98 else flow(get(l,i),get(l,i+1),t)),mixed(info(l,i),info(l,i+1),t)
     def win(f,j):
-        # what each cut sees of the picture: a wide screen all of it, a phone the phone
+        # what each cut sees of the picture. A phone comes closer to the glass, but never so close that the day's own things leave the picture.
         if f=='desk':return 0,0,1,1
-        z=j['z'];c=np.array(j['c']);w=.667-.237*z;h=w*1.5;x=(1-w)*(1-z)+(c[:,0].mean()-w/2)*z
-        ty,by=c[:2,1].mean(),c[2:,1].mean();top=ty+(by-ty)*(118/874);return x,(1-h)*(1-z)+top*z,w,h
+        z=j['z'];c=np.array(j['c']);w=.667-.06*z;h=w*1.5;x=(1-w)*(1-z)+(c[:,0].mean()-w*.645)*z
+        ty,by=c[:2,1].mean(),c[2:,1].mean();top=ty+(by-ty)*(118/874)*.55;return min(x,1-w),(1-h)*(1-z)+top*z,w,h
+    def edge(a,b,q):
+        if q<=0:return a
+        if q>=1:return b
+        X=np.linspace(0,1,a.shape[1],dtype=np.float32)[None,:,None];d=X-(1.12-1.24*q);g=ease(d/.05+.5);return np.clip(a*(1-g)+b*g+.42*np.exp(-(d/.045)**2)*np.array([1,.90,.70],np.float32),0,1)
+    soft=lambda q:(lambda q:q*q*(3-2*q))(np.clip(q,0,1))
     def frame(f,n):
-        n=n%TOT;k,m=divmod(n,DAY);t=n/TOT;W_,H_=(1600,1200) if f=='desk' else (800,900);q=0
-        if m<SEE:nm='p00'
-        elif m<SEE+NP:nm=f'p{m-SEE:02d}'
-        elif m<SEE+NP+READ:nm='p60'
-        else:nm=f't{m-SEE-NP-READ:02d}'
-        a,j=get(k,nm);scrn=scr[k]
-        if nm[0]=='t':
-            # the edge between two days crosses the glass from right to left, and the next day's screen stands where it has passed
-            q=np.clip((int(nm[1:])-27)/15,0,1);q=q*q*(3-2*q)
-            if q>=1:scrn=scr[(k+1)%3]
-            elif q>0:
-                X=np.linspace(0,1,scrn.shape[1],dtype=np.float32)[None,:,None];d=X-(1.12-1.24*q);g=ease(d/.05+.5);scrn=np.clip(scrn*(1-g)+scr[(k+1)%3]*g+.42*np.exp(-(d/.045)**2)*np.array([1,.90,.70],np.float32),0,1)
+        n=n%TOT;k,m=divmod(n,DAY);t=n/TOT;W_,H_=(1600,1200) if f=='desk' else (864,972);s=path(m)
+        a,j=at(k,s)
+        # first the day, then its page: a light crosses the glass and the prayer stands where it has passed. On the way to the next day it crosses again.
+        q=soft((s-61-27)/15);scrn=edge(edge(scr[k],page[k],soft((m-OPEN[0])/(OPEN[1]-OPEN[0]))),scr[(k+1)%3],q)
         # one leg's last picture and the next one's first are the same place seen with other lamps still burning far off
         if m<SEE:
             g=ease((m+1)/SEE)
-            if g<1:b,_=get((k-1)%3,f't{NT-1:02d}');a=b*(1-g)+a*g
+            if g<1:a=get((k-1)%3,LAST)*(1-g)+a*g
         x,y,w,h=win(f,j);A=np.float32([[W_/(w*1280),0,-x*W_/w],[0,H_/(h*960),-y*H_/h]]);A[:,2]+=(A[0,0]-1)/2,(A[1,1]-1)/2
         img=np.clip(cv2.warpAffine(a,A,(W_,H_),flags=cv2.INTER_CUBIC if A[0,0]>1 else cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE),0,1)
         T=lambda X,Y:((X-x)/w,(Y-y)/h);c=[T(*p) for p in j['c']];mk=cv2.warpPerspective(ns['rmask'](1311,603,90),cv2.getPerspectiveTransform(np.float32([[0,0],[603,0],[603,1311],[0,1311]]),np.float32([[X*W_,Y*H_] for X,Y in c])),(W_,H_),flags=cv2.INTER_AREA)[...,None]
@@ -183,8 +199,8 @@ def days():
             X,Y=T(X,Y);hh/=h
             if not -.2<X<1.2:continue
             if c[0][0]<X<c[1][0]:continue                                                 # behind the phone
-            fh=max(8,int(round(hh/.70*H_)));fw=max(4,int(round(fh*.4)));L=int(round(v*.5));u=flame(t,fw,fh,i);soft=j['z']*W_/w*.0022;halo(img,X*W_,Y*H_-fh*.36,fh*1.5,.17)
-            if soft>.6:u=cv2.GaussianBlur(cv2.copyMakeBorder(u,8,8,8,8,cv2.BORDER_CONSTANT),(0,0),soft)
+            fh=max(8,int(round(hh/.70*H_)));fw=max(4,int(round(fh*.4)));L=int(round(v*.5));u=flame(t,fw,fh,i);sft=j['z']*W_/w*.0022;halo(img,X*W_,Y*H_-fh*.36,fh*1.5,.17)
+            if sft>.6:u=cv2.GaussianBlur(cv2.copyMakeBorder(u,8,8,8,8,cv2.BORDER_CONSTANT),(0,0),sft)
             if L>1:u=cv2.blur(cv2.copyMakeBorder(u,0,0,L,L,cv2.BORDER_CONSTANT),(L,1))
             x0,y0=int(round(X*W_-u.shape[1]/2)),int(round(Y*H_-.88*fh-(u.shape[0]-fh)/2));X0,Y0=max(0,x0),max(0,y0);X1,Y1=min(W_,x0+u.shape[1]),min(H_,y0+u.shape[0])
             if X1>X0 and Y1>Y0:img[Y0:Y1,X0:X1]=1-(1-img[Y0:Y1,X0:X1])*(1-np.clip(u[Y0-y0:Y1-y0,X0-x0:X1-x0],0,1)*(1-mk[Y0:Y1,X0:X1]))
@@ -194,12 +210,11 @@ def days():
             for i in map(int,sys.argv[-1].split(',')):Image.fromarray((np.clip(frame(f,i),0,1)*255).astype(np.uint8)).save(S+f'v/tmp/dz-{f}-{i}.png')
         return
     for f in('desk','port'):
-        j=info(0,'p60');x,y,w,h=win(f,j);print('glass',f,*(f'{(X-x)/w:.5f} {(Y-y)/h:.5f}' for X,Y in j['c']))
         if f+'only' not in sys.argv and any(a.endswith('only') for a in sys.argv):continue
-        encode('days-'+f,*((1600,1200) if f=='desk' else (800,900)),spread(functools.partial(frame,f),TOT),24 if f=='desk' else 23,34 if f=='desk' else 33)
+        encode('days-'+f,*((1600,1200) if f=='desk' else (864,972)),spread(functools.partial(frame,f),TOT),25 if f=='desk' else 24,35 if f=='desk' else 34)
         a=frame(f,SEE-1);still('day-purim-'+f,a)
         if f=='desk':Image.fromarray((a*255+.5).astype(np.uint8)).save(OUT+'day-purim-desk.jpg',quality=80,optimize=True,progressive=True)
-    print('days clock',dict(see=SEE/FPS,into=NP/FPS,read=READ/FPS,on=NT/FPS,day=DAY/FPS))
+    print('day',DAY/FPS,'s; page at',OPEN[1]/FPS,'; next day at',next(m for m in range(DAY) if path(m)>=61+34)/FPS)
 # ---- one Friday, from Shacharis until the candles
 FT=12.4
 def clock(u):return .62*u+.38*(u*u*(3-2*u))                                              # it leaves gently and comes gently to rest

@@ -28,3 +28,5 @@ if __name__=='__main__':
     for n,t in {'fri-am':'8:02','fri-pm':'1:40','fri-late':'4:04','fri-gate':'4:20','tue':'8:02','chan':'8:02','purim':'8:02','omer':'8:40','pesach':'8:02','teshuva':'8:02','av':'8:02','hoshana':'8:02'}.items():make('d-'+n,t,S+f'cap3/{n}.png',n=='fri-gate')
 
     for n,t,o in(('r-modeh','8:05','reader'),('z-list','8:50','zlist'),('z-list-dark','8:50','zlist-dark'),('t-cal','8:50','cal'),('t-tehillim','8:06','tehillim'),('e-bi','8:06','flat')):make(n,t,S+f'cap3/{o}.png')
+    for n in('purim','av0','chan'):make('n-'+n,'8:02',S+f"cap3/{n.replace('0','')}-page.png")
+    for n in('ka','ks'):make('n-'+n,'8:10',S+f'cap3/kedusha-{n[1]}.png')

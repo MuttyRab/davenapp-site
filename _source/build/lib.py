@@ -1,7 +1,7 @@
 import math,re,json
 OUT='/home/user/davenapp-site/'
 APP='https://apps.apple.com/app/id6791022012'
-V='85'
+V='86'
 WALT={'now':'Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button.','siddur':'Siddur on the watch: Shacharis, Mincha, marked now, and Maariv.','zmanim':'Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52.','brachos':'Brachos on the watch: Birchas Hamazon, blessings before eating and blessings after eating.'}
 def watch(n): return f'<img src="assets/app/watch-{n}.webp" width="396" height="484" alt="{WALT[n]}" loading="lazy" decoding="async" />'
 def pic(n,w,h,alt,lazy=True,sizes='(max-width: 53.75em) 90vw, 32vw',cls=''):
@@ -142,11 +142,22 @@ def art(n,alt,cls='',lazy=True,w=(1920,1080),p=(1000,1200),v=''):
         tall+=f' {p[0]}w, assets/art/{n}-port-fine.avif 1197w';ts=' sizes="max(100vw, 67vh)"';wide+=f' 1600w, assets/art/{n}-desk-fine.avif 2400w';ws=' sizes="max(100vw, 178vh)"'
     return f'<picture class="{cls}"><source media="(max-width: 53.75em), (max-aspect-ratio: 1/1)" srcset="{tall}"{ts} type="image/avif" width="{p[0]}" height="{p[1]}" /><source srcset="{wide}"{ws} type="image/avif" /><img src="assets/art/{n}-desk.jpg" width="{w[0]}" height="{w[1]}" alt="{alt}"'+(' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"')+f'{v} /></picture>'
 TILES=[('iphone','siddur-for-iphone.html','Set up on iPhone'),('watch','siddur-for-apple-watch.html','The siddur on Apple Watch'),('zmanim','zmanim-guide.html','Read your local zmanim'),('tehillim','daily-tehillim.html','Tehillim by Hebrew date'),('chanukah','chanukah-davening.html','Chanukah davening')]
+ONWARD={'siddur-for-iphone.html':'watch','siddur-for-apple-watch.html':'zmanim','zmanim-guide.html':'tehillim','daily-tehillim.html':'chanukah','chanukah-davening.html':'iphone'}
+BAND={'iphone':('assets/art/lean-desk.avif','assets/art/lean-port.avif','Set up Daven on your iPhone','Choose your nusach, your city and whether you daven with a minyan.','75% 60%'),
+'watch':('assets/art/wrist-desk.avif','assets/art/wrist-port.avif','The siddur on Apple Watch','Tefillah, brachos and zmanim on your wrist, without your phone.','70% 60%'),
+'zmanim':('assets/film/window-desk/28.avif','assets/film/window-port/28.avif','How to read your local zmanim','Today’s times, what the names mean, and why two calendars differ.','50% 62%'),
+'tehillim':('assets/art/teh-desk.avif','assets/art/teh-port.avif','Daily Tehillim by Hebrew date','Today’s portion, and all thirty days of the month.','70% 60%'),
+'chanukah':('assets/art/menorah-lit-desk.avif','assets/art/menorah-lit-port.avif','Chanukah dates and davening','The candle count for each night, and what is added to davening.','60% 62%')}
 def shelf(me=''):
-    t=[x for x in TILES if x[1]!=me]
-    return f'<nav class="shelf{" shelf--four" if me else ""}" id="guides" aria-labelledby="guide-title"><h2 class="vh" id="guide-title">{"More guides" if me else "Guides"}</h2><ul>'+''.join(f'<li><a href="{u}"><img src="assets/art/tile-{k}.avif" width="560" height="760" alt="" loading="lazy" decoding="async" /><span>{n}</span></a></li>' for k,u,n in t)+'</ul></nav>'
+    # each guide leads on to one other, seen large; the rest are a line of links
+    nx=ONWARD.get(me,'iphone');url={k:u for k,u,n in TILES}[nx];d,q,t,l,at=BAND[nx]
+    rest=''.join(f'<li><a href="{u}">{n}</a></li>' for k,u,n in TILES if u not in(me,url))
+    return f'''<nav class="onward onward--{nx}" id="guides" aria-labelledby="guide-title"><h2 class="vh" id="guide-title">More guides</h2>
+<a class="onward__next" href="{url}"><picture><source media="(max-width: 53.75em), (max-aspect-ratio: 1/1)" srcset="{q}" type="image/avif" /><img src="{d}" width="1920" height="1000" alt="" loading="lazy" decoding="async" style="object-position:{at}" /></picture><span class="wrap"><b>{t}</b> <span>{l}</span></span></a>
+<ul class="wrap">{rest}</ul></nav>'''
 NY=[('alos','Alos',HE[0],''),('misheyakir','Earliest tallis and tefillin',HE[1],''),('sunrise','Netz',HE[2],''),('shemaMga','Latest Shema',HE[3],'Magen Avraham'),('shemaGra','Latest Shema',HE[4],'Vilna Gaon (Gra)'),('shacharis','Latest Shacharis',HE[5],'Vilna Gaon (Gra)'),('chatzos','Chatzos',HE[6],''),('minchaGedolah','Mincha Gedolah',HE[7],'Vilna Gaon (Gra)'),('minchaKetanah','Mincha Ketanah',HE[8],'Vilna Gaon (Gra)'),('plag','Plag HaMincha',HE[9],'Vilna Gaon (Gra)'),('candleLighting','Candle lighting',HE[10],''),('sunset','Shkiah',HE[11],''),('tzeis','Tzeis',HE[12],'')]
 FRI=[341,364,429,525,569,616,709,739,872,930,970,988,1033]
+HUSH='<button class="hush" type="button" data-hush hidden aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="hush__pause" d="M8 5v14M16 5v14" /><path class="hush__play" d="M8 5l11 7-11 7z" /></svg><span class="vh">Pause motion</span></button>'
 TALLF='(max-width: 40em), (max-aspect-ratio: 1/1)'
 def window(say,id='zmanim',tag='section',lazy=True):
     l=' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
@@ -157,6 +168,7 @@ def window(say,id='zmanim',tag='section',lazy=True):
   <div class="act__see reel">
     <picture><source media="{TALLF}" srcset="assets/film/window-port/28.avif" width="800" height="944" /><img class="reel__still" src="assets/film/window-desk/28.avif" width="1382" height="806" alt="An arched window in a plaster wall, looking out over New York rooftops and water towers in late sun. A siddur stands on the sill."{l} /></picture>
   </div>
+  <div class="act__foot">{HUSH}</div>
 </{tag}>'''
 ZMAN='<p class="zman" data-zman hidden><span data-z="name"></span> <b data-z="at"></b> <span data-z="left"></span></p>'
 def times():

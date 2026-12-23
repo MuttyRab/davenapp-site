@@ -7,11 +7,9 @@ def pic2(n,alt,w,p,lazy=True,cls='',port=True,x=''):
     if port:a+=f'<source media="{TALL}" srcset="assets/art/{n}-port.avif" type="image/avif" width="{p[0]}" height="{p[1]}" />'
     return a+f'<source srcset="assets/art/{n}-desk.avif" type="image/avif" /><img src="assets/art/{n}-desk.jpg" width="{w[0]}" height="{w[1]}" alt="{alt}"'+(' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"')+f'{x} /></picture>'
     return f'<img class="reel__still" src="assets/film/{n}.avif" alt="{alt}" loading="lazy" decoding="async" />'
-HUSH='<button class="hush" type="button" data-hush hidden aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="hush__pause" d="M8 5v14M16 5v14" /><path class="hush__play" d="M8 5l11 7-11 7z" /></svg><span class="vh">Pause motion</span></button>'
 HJ=J('desk'),J('port')
 SCREENS=['fri-am','fri-pm','fri-late','fri-gate']
 BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','Eight minutes to candle lighting'),('4:20 PM','Resting for Shabbos')]
-GD='0.47714 -0.09535 0.86970 -0.10510 0.87499 1.07436 0.46314 1.05721';GP='0.04860 -0.23651 0.96153 -0.25163 0.97384 1.57699 0.01604 1.55039'
 DAYS=[('purim','Purim','14 Adar II','Al HaNissim is in its place. Tachanun is gone.','the Hebrew date in gold letters and a megillah'),
 ('av','Tisha B’Av','9 Av','Kinnos, Aneinu and Nachem, each where it belongs.','the Hebrew date in dark letters and one low candle on the floor'),
 ('chan','Rosh Chodesh on Chanukah','1 Teves','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim, all there.','a silver menorah with seven lights and the shamash burning')]
@@ -27,13 +25,13 @@ body=f'''
   <div class="act__say">
     <h1>The siddur that knows what today is</h1>
     <p>Open it and today’s davening is ready in your nusach, with every addition already in its place.</p>
-    <div class="get">{badge()} <span>Free for iPhone<br />and Apple Watch</span></div>
+    <div class="get">{badge()} <span>Free for iPhone <br />and Apple Watch</span></div>
   </div>
   <div class="act__see">
     <div class="set">
       {hero()}
       {flames('night',lambda f:'fl-'+f)}
-      <div class="glass" data-desk="{pts(HJ[0]['c'])}" data-port="{pts(HJ[1]['c'])}" aria-hidden="true">{''.join(f'<img data-src="assets/screens/{n}.avif" width="408" height="880" alt="" />' for n in SCREENS)}<span class="sheen"></span></div>
+      <div class="glass" data-desk="{pts(HJ[0]['c'])}" data-port="{pts(HJ[1]['c'])}" aria-hidden="true">{''.join(f'<img data-src="assets/screens/{n}.avif" width="408" height="880" alt="" />' for n in SCREENS)}<span class="sheen"></span><span class="sweep"><i></i></span></div>
       <span class="set__glow" aria-hidden="true"></span>
     </div>
   </div>
@@ -52,8 +50,7 @@ body=f'''
   </div>
   <div class="act__see">
     <div class="table"><div class="table__in">
-      <picture><source media="{TALL}" srcset="assets/film/day-purim-port.avif" type="image/avif" width="800" height="900" /><source srcset="assets/film/day-purim-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/day-purim-desk.jpg" width="1600" height="1200" alt="Daven’s Today screen on Purim, beside the Hebrew date in gold letters and a megillah, on a long table in window light." loading="lazy" decoding="async" /></picture>
-      <div class="glass" data-desk="{GD}" data-port="{GP}" aria-hidden="true">{''.join(f'<img data-src="assets/screens/{k}.avif" width="408" height="880" alt="" />' for k,*_ in DAYS)}</div>
+      <picture><source media="{TALL}" srcset="assets/film/day-purim-port.avif" type="image/avif" width="864" height="972" /><source srcset="assets/film/day-purim-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/day-purim-desk.jpg" width="1600" height="1200" alt="Daven’s Today screen on Purim, beside the Hebrew date in gold letters and a megillah, on a long table in window light." loading="lazy" decoding="async" /></picture>
     </div></div>
   </div>
   <div class="act__foot"><p class="hour hour--today" data-luach-today hidden><b></b> <span></span></p>{HUSH}</div>
@@ -108,32 +105,32 @@ body=f'''
   </div>
 </section>
 
-<section class="plans" aria-label="Premium prices"><div class="wrap">
-  <dl>
-    <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
-    <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7 days free</span></dd></div>
-    <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
-  </dl>
-  <p class="fine">Premium is optional. US prices; your local price and trial eligibility appear in the app before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically; cancel in your Apple Account settings at least 24 hours before the trial or billing period ends. Lifetime has no trial and nothing to renew.</p>
-</div></section>
-
-<section class="ask" id="faq"><div class="wrap ask__two">
+<section class="plans"><div class="wrap plans__two">
   <div>
+    <h2>What Premium costs</h2>
+    <dl>
+      <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
+      <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7 days free</span></dd></div>
+      <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
+    </dl>
+    <p class="fine">Premium is optional. US prices; your local price and trial eligibility appear in the app before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically; cancel in your Apple Account settings at least 24 hours before the trial or billing period ends. Lifetime has no trial and nothing to renew.</p>
+  </div>
+  <div class="ask" id="faq">
     <h2>Before you download</h2>
     {''.join(f'<h3>{q}</h3><p>{a}</p>' for q,a in faq)}
     <p><a href="faq.html">All questions and answers</a></p>
   </div>
-  <nav id="guides" aria-labelledby="guide-title">
-    <h2 id="guide-title">Guides</h2>
-    <ul>{''.join(f'<li><a href="{u}">{n}</a></li>' for k,u,n in TILES)}<li><a href="siddur-he.html" lang="he" dir="rtl">מדריך בעברית</a></li></ul>
-  </nav>
-</div></section>
+</div>
+<nav class="wrap guides" id="guides" aria-labelledby="guide-title">
+  <h2 id="guide-title">Guides</h2>
+  <ul>{''.join(f'<li><a href="{u}">{n}</a></li>' for k,u,n in TILES)}<li><a href="siddur-he.html" lang="he" dir="rtl">מדריך בעברית</a></li></ul>
+</nav></section>
 
 <section class="act act--last" id="start" data-dawn>
   <div class="act__say">
     <h2>Ready for the next tefillah</h2>
-    <div class="get">{badge()} <span>Free for iPhone<br />and Apple Watch</span></div>
-    <div class="scan"><img src="assets/daven-app-store-qr.png" width="116" height="116" alt="QR code for Daven on the App Store" loading="lazy" /> <span>Or scan with<br />your iPhone</span></div>
+    <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch</span>
+    <div class="scan"><img src="assets/daven-app-store-qr.png" width="116" height="116" alt="QR code for Daven on the App Store" loading="lazy" /> <span>Or scan with<br />your iPhone</span></div></div>
   </div>
   <div class="act__see reel">
     <picture><source media="{TALL}" srcset="assets/film/dawn-port.avif" type="image/avif" width="800" height="1000" /><source srcset="assets/film/dawn-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/dawn-desk.jpg" width="1600" height="900" alt="Daybreak over the rooftops of New York, seen from a window sill. A siddur lies beside an iPhone that has just woken to Daven: Good morning, Shacharis, and sunrise at 7:17." loading="lazy" decoding="async" /></picture>

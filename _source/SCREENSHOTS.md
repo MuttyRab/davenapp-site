@@ -16,6 +16,9 @@ What we added around them: the phone itself, the light falling on it, and the iP
 | `fri-gate` | Shabbos rest screen | Fri 18 Dec 2026, 4:20 PM | Home, first picture |
 | `dawn` | Today before sunrise, Shacharis ready | Sun 17 Jan 2027 (9 Shevat), 6:58 AM | Home, last scene |
 | `purim`, `av`, `chan` | Today on Purim (14 Adar II), Tisha B'Av (9 Av) and Rosh Chodesh on Chanukah (1 Teves) | The Hebrew and civil date is on the screen itself | Home, the year along the table; `chan` also on the Chanukah guide |
+| `purim-page`, `chan-page` | Shacharis, the Amidah: Al HaNissim, marked "Add today", with the day's own paragraph under it | 23 Mar 2027 (14 Adar II) and 11 Dec 2026 (1 Teves), 8:02 AM; Ashkenaz, text size 1.5, Hebrew only | Home, the year along the table |
+| `av-page` | Shacharis on Tisha B'Av: the start of the Kinnos | 12 Aug 2027 (9 Av), 8:02 AM; Ashkenaz, text size 1.5, Hebrew only | Home, the year along the table |
+| `kedusha-a`, `kedusha-s` | Shacharis with a minyan: Kedusha in nusach Ashkenaz and nusach Sefard | Wed 23 Dec 2026, 8:10 AM; text size 1.5 | For the Kedusha scene that is still being rendered |
 | `reader` | Start of Shacharis, Hebrew only (free) | 8:05 AM | iPhone guide, Hebrew page, Share |
 | `zlist`, `zlist-dark` | Zmanim list, light and dark | Fri 11 Dec 2026, 8:50 AM | Zmanim guide, iPhone guide |
 | `shalom` | Shabbos at Home, page 3 of 6: Shalom Aleichem with English (Premium) | Fri 18 Dec 2026, 3:40 PM | Home, the shelf (Premium benefits) |
