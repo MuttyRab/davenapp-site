@@ -93,3 +93,15 @@ Smaller: the window plays before it is in view; only New York is named; three nu
 - A hairline at the top edge of some pictures on phones with fractional pixel sizes is gone.
 - The zmanim window has two rails and no upright (release 5, v85).
 
+## Blind creative director E, release 5 (23 December 2026): 8.1 / 10
+
+Fresh reviewer, no history, neutral brief, live site, three recordings, 74 stills. Desktop home 8.4, phone home 8.0, motion and 3D 8.2, guides 7.4.
+
+1. After the hero, the film stops selling the siddur. Kedusha is a light on words with no app; the window has no app and then stands still; no daily prayer page is ever shown.
+2. "The day changes" hides its own idea: three near-identical Shacharit cards, the difference in small chips; headline runs over the props on desktop; props pushed out on the phone; two seconds dead still at each hold.
+3. The spectacle thins out: one recipe repeated, long plain lists after Premium, guides from one template, watch guide stops at four of seven states, Tehillim letters like stock effects.
+
+Smaller: 320 px first screen shows only candle tips; muddy dissolve from Mincha to Good Shabbos; black phone for 1.5 s in the last scene, Latin D on the sefer's spine, QR code over the book; captions behind the sticky watch on a phone; "Psalms" beside "Tehillim"; small desktop body text; a personal Gmail address on the contact page.
+
+Must not be lost: the hero, headline and one calm download action, the shelf move, real light on leather, silver and gold, the serif, restraint, live zmanim and Hebrew date, eight nights, wax seal, 404 shelf.
+

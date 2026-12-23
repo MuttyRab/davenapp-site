@@ -2,7 +2,7 @@
 
 Work in progress on the Daven website redesign. Branch `claude/tender-cannon-8tlfxx`. Nothing here is live, and it must not go to `main` until both release gates below pass. This folder (`_source/`) is for work only: **delete it before the release pull request is merged**, because GitHub Pages serves everything on `main`.
 
-## Release 5 is live (23 Dec 2026, 14:05 UTC)
+## Release 5 is live (23 Dec 2026, 14:01 UTC)
 
 Main `48ebd23e85db760651eec8a6d1d8dce41bb3421e`, `?v=85`: release 4 with the zmanim window without its upright. Rollback: `af6a8845db9214b6d6a0ce57ab482452caefda1f` (release 4, v84). Nothing is waiting to render. Next: a new blind creative director (E) judges the live site from `critic-e/`, then its top three points together. `tools/film.cjs` runs in three parts with `PART=1|2|3`.
 
