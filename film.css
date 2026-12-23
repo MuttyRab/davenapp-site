@@ -70,19 +70,17 @@
 .takes__date { display: block; margin-bottom: 0.5em; }
 
 /* Kedusha, tooled in gold on the green leather of the siddur. Each wording stands where the light has passed. */
-.act--gold { min-height: clamp(460px, 51vw, 900px); }
-.act--gold .act__say { align-self: start; width: min(74vw, 74rem); padding-block: clamp(84px, 7.4vw, 140px) 0; }
+.act--gold { display: block; min-height: 0; }
+.act--gold .act__say { width: auto; margin-inline-end: var(--edge); padding-block: clamp(84px, 7.4vw, 140px) 0; }
 .act--gold .act__say p { max-width: 36em; }
-.act--gold .act__see::after { background: linear-gradient(var(--night), transparent 16%, transparent 88%, var(--night)), linear-gradient(rgb(6 12 8 / 0.7), transparent 46%); }
-.act--gold .cine, .words img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
-.shuls { display: flex; flex-wrap: wrap; gap: 2px clamp(16px, 2.6vw, 44px); margin-right: auto; }
-.shuls b { font: 500 clamp(1.25rem, 1.7vw, 1.9rem)/1.3 var(--serif); color: #b7ad97; transition: color 0.8s; }
-.shuls .is-on { color: var(--glow); }
-/* Where the light stands still, both wordings are written out; otherwise that line is for screen readers. */
-.act--gold:not(.plays) .shuls { display: none; }
-.both { margin-right: auto; font-size: clamp(1.125rem, 1.4vw, 1.5rem); line-height: 1.5; color: #e6dac4; }
-.both [lang] { font-family: var(--serif); color: var(--glow); }
-.plays .both { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.act--gold .act__see { position: relative; inset: auto; aspect-ratio: 1440 / 615; margin-top: -1.5vw; container-type: inline-size; }
+.act--gold .act__see::after { background: linear-gradient(var(--night), transparent 20%, transparent 86%, var(--night)); }
+.act--gold .act__foot { margin-top: -10px; }
+.act--gold .cine, .words img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Each wording has its name beneath it, on the leather. The same is said in words for a screen reader, and in print. */
+.shul { position: absolute; z-index: 2; inset-inline: 0; margin: 0; text-align: center; font: 500 clamp(1rem, 2cqw, 2.2rem)/1 var(--serif); font-size: clamp(16px, 2cqw, 36px); color: #f3e3bd; }
+.shul--a { top: 44.5%; } .shul--b { top: 88.5%; }
+.both { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Which picture a scene uses is decided here, not by the older rules */
 .reels .shot { --r: var(--rd); }
@@ -151,7 +149,6 @@
 .ask__two li a { display: block; padding-block: 13px; border-bottom: 1px solid var(--rule); font: 500 1.3125rem/1.3 var(--serif); text-decoration: none; }
 .ask__two li a:hover { color: var(--glow); }
 .act--last { min-height: clamp(520px, 88svh, 960px); }
-.act--last .shot { position: absolute; inset: 0; }
 .act--last .scan { display: flex; align-items: center; gap: 16px; color: #e6dac4; line-height: 1.35; }
 .act--last .scan img { padding: 7px; background: #fff; border-radius: 8px; }
 @media (hover: none) { .act--last .scan { display: none; } }
@@ -180,9 +177,9 @@
   .set { --w: max(100cqw, calc(100cqh * 0.92)); right: auto; left: calc((100cqw - var(--w)) / 2); bottom: calc(var(--w) * -0.19); aspect-ratio: 2 / 3; transform-origin: 50% 60%; }
   .act--open .set::after { background: linear-gradient(var(--night) 4%, transparent 18%); }
   .set__glow { background: radial-gradient(34% 22% at 14% 40%, rgb(255 176 88 / 0.18), transparent), radial-gradient(34% 22% at 86% 40%, rgb(255 176 88 / 0.18), transparent); }
-  .act--gold .act__see { aspect-ratio: 800 / 1000; margin-top: 0; }
-  .act--gold .cine, .words img { object-position: 50% 50%; }
-  .act--gold .act__see::after { background: linear-gradient(var(--night), transparent 14%, transparent 86%, var(--night)); }
+  .act--gold .act__see { aspect-ratio: 800 / 1000; max-height: none; margin-top: 0; }
+  .shul { font-size: clamp(14px, 4.9cqw, 38px); } .shul--a { top: 39%; } .shul--b { top: 86.5%; }
+  .act--gold .act__see::after { background: linear-gradient(var(--night), transparent 10%, transparent 90%, var(--night)); }
   .act--window .act__see { aspect-ratio: 1000 / 1120; }
   .act--window .reel > *, .act--window .reel__still { object-position: 50% 50%; }
   .act--watch .act__see { aspect-ratio: 1; }
@@ -225,4 +222,4 @@
 }
 html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } html:not(.js) .takes p + p { margin-top: 20px; }
 @media (forced-colors: active) { .hush { border-color: ButtonText; } }
-@media print { .act__see, .act__foot { display: none !important; } .act, .shelf-run { display: block; min-height: 0; } .act__say { width: auto !important; min-height: 0 !important; margin: 0 !important; padding-block: 12px !important; } .takes { display: block; } .takes p { opacity: 1; } .reels, .reels * { color: #000 !important; background: none !important; } }
+@media print { .both { position: static; width: auto; height: auto; clip-path: none; white-space: normal; } .act__see, .act__foot { display: none !important; } .act, .shelf-run { display: block; min-height: 0; } .act__say { width: auto !important; min-height: 0 !important; margin: 0 !important; padding-block: 12px !important; } .takes { display: block; } .takes p { opacity: 1; } .reels, .reels * { color: #000 !important; background: none !important; } }
