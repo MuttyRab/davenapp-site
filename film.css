@@ -16,7 +16,7 @@
 .act__say { position: relative; z-index: 2; min-width: 0; grid-area: 1 / 1; align-self: center; width: min(41vw, 46rem); margin-inline-start: var(--edge); padding-block: 96px 30px; }
 .act__see { position: absolute; inset: 0; overflow: hidden; overflow: clip; }
 .act__see .reel__still, .act__see .cine, .words img { clip-path: inset(2px 0); }
-.act__see::after { content: ""; position: absolute; inset: -1px; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgb(13 10 6 / 0.82), rgb(13 10 6 / 0.5) 34%, transparent 54%), linear-gradient(var(--night), transparent 15%, transparent 84%, var(--night)); }
+.act__see::after { content: ""; position: absolute; inset: -1px; z-index: 1; translate: 0 var(--stay, 0px); box-shadow: 0 0 0 40vh var(--night); pointer-events: none; background: linear-gradient(90deg, rgb(13 10 6 / 0.82), rgb(13 10 6 / 0.5) 34%, transparent 54%), linear-gradient(var(--night), transparent 15%, transparent 84%, var(--night)); }
 .act__foot { position: relative; z-index: 3; grid-area: 2 / 1; margin: 0 var(--edge) 22px; display: flex; align-items: center; justify-content: flex-end; gap: 18px; pointer-events: none; }
 .act__foot > * { pointer-events: auto; }
 
@@ -60,7 +60,7 @@
 .table { position: absolute; inset: 0; }
 .table__in { --w: min(104cqw, 166cqh); position: absolute; right: -3cqw; bottom: 0; width: var(--w); aspect-ratio: 16 / 10; overflow: hidden; overflow: clip; }
 .table__in::after { content: ""; position: absolute; inset: -1px; pointer-events: none; background: linear-gradient(90deg, var(--night), transparent 7%), linear-gradient(var(--night), transparent 11%), linear-gradient(0deg, var(--night), transparent 9%); }
-.act--days .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.88), rgb(13 10 6 / 0.74) 24%, transparent 37%); }
+.act--days .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.88), rgb(13 10 6 / 0.74) 24%, transparent 37%), linear-gradient(var(--night), transparent 12%, transparent 88%, var(--night)); }
 .act--days .act__say { width: min(27vw, 34rem); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--days .act__say h2 { font-size: clamp(1.9rem, 3.05vw, 3.9rem); } }
 .takes { display: grid; }
@@ -71,7 +71,7 @@
 
 /* Kedusha, pressed in gold into green leather, one opening at a time. The nusach stands on the leather under its words. */
 .act--gold { display: block; min-height: 0; }
-.act--gold .act__say { width: auto; margin-inline-end: var(--edge); padding-block: clamp(84px, 6.6vw, 130px) 0; }
+.act--gold .act__say { width: auto; align-self: stretch; margin-inline-end: var(--edge); padding-block: clamp(84px, 6.6vw, 130px) 0; }
 .act--gold .act__say p { max-width: 36em; }
 .tooled { position: relative; margin-top: clamp(20px, 2vw, 40px); }
 .act--gold .act__see { position: relative; inset: auto; aspect-ratio: 1600 / 720; width: 100%; }

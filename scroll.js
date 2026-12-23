@@ -127,8 +127,8 @@
       if (own) [a, b] = own; else if (one.half) { b = one.top + one.high - one.screen - (one.after || 0); a = first ? 0 : b - one.run - vh * 0.3; stuck = y > b - one.run && y < b; } else if (one.pinned) { a = first ? 0 : one.top - vh * from; b = one.top + one.high - one.tall + vh * to; } else { a = first ? 0 : one.seeTop - vh * 0.8; b = one.seeTop + one.seeHigh - vh * 0.25; }
       const p = start + (1 - start) * clamp((y - a) / Math.max(1, b - a)); one.goal = p;
       // the picture is further away than the words, so it passes more slowly; and the light comes up as the camera comes down to it
-      const over = one.pinned ? Math.max(0, at) || Math.min(0, at + one.high - one.tall) : 0; one.shift = tall.matches ? 0 : Math.round(-over * 0.3 * 10) / 10; // on a tall screen the words stand over and under the picture, so it keeps its place
-      see.style.translate = one.shift ? '0 ' + one.shift + 'px' : '';
+      const over = one.pinned ? Math.max(0, at) || Math.min(0, at + one.high - one.tall) : 0; one.shift = tall.matches || act.matches('.act--gold') ? 0 : Math.round(-over * 0.3 * 10) / 10; // on a tall screen the words stand over and under the picture, so it keeps its place; so do the gold letters, which carry their own caption
+      see.style.translate = one.shift ? '0 ' + one.shift + 'px' : ''; see.style.setProperty('--stay', -one.shift + 'px'); // the shade at the edges stays with the page while the picture slides under it
       const dark = one.pinned && !('plain' in act.dataset) ? ease(Math.abs(over) / vh / 0.42) : 0; if (dark !== one.dark) { one.dark = dark; lay.style.opacity = dark.toFixed(3); }
       one.stuck = stuck; let more = false; let u = p;
       if (film) { film.goal = p; film.seen = true; more = film.step(dt); if (film.ready) u = film.x / (film.head.n - 1); }
@@ -151,7 +151,7 @@
   const lay = () => {
     root.classList.toggle('is-live', live()); runs.forEach((one) => one.fit()); runs.forEach((one) => one.measure());
     if (wide !== innerWidth) { wide = innerWidth; runs.forEach((one) => { if (one.film && one.close) one.film.load(); }); }
-    if (!live()) runs.forEach((one) => { one.see.style.translate = ''; one.film?.canvas.classList.remove('is-on'); one.tell(null); }); wake();
+    if (!live()) runs.forEach((one) => { one.see.style.translate = ''; one.see.style.removeProperty('--stay'); one.film?.canvas.classList.remove('is-on'); one.tell(null); }); wake();
   };
   addEventListener('scroll', wake, { passive: true }); addEventListener('resize', lay); addEventListener('load', lay); calm.addEventListener('change', () => { wide = 0; lay(); });
 
