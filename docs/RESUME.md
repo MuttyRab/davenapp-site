@@ -1,8 +1,9 @@
-# Now (23 Dec 2026, 22:40 UTC): release 10 being tested
+# Now (23 Dec 2026, 23:05 UTC): release 10a is live
 
-- Live: release 9, main `98fdbf3fd1e5d58c99886a04d8ce939c278e4d54`, `?v=90`, pull request 11: every scene runs on the visitor's scroll (`scroll.js`, `film.js`, `assets/roll/*.roll`), no autoplay, no pause button. It is the rollback for release 10.
-- Release 10 (`?v=91`): the 823 pictures from the owner's graphics card are in (`S/gpu/r9/got/full`, manifest checked), packed by `tools/roll.py friday|kedusha|window|shelf`, stills by `tools/stills9.py`. Kedusha shows one opening at a time (`QQ=40`; upright cut at 940 rows, above the line with the Name). The zmanim window has the real list on the phone. New opening, new shelf for phones.
-- Then: gates `v/tmp/g9.sh`, `match`, `ghost`, `stall`, `scrub`, `through`; pull request 12; live check; blind reviewer H with `critic-h/BRIEF.md`.
+- Live: release 10a, main `c769a19c08fdb35018dea048f0560e9b2fe429e3`, `?v=92`, pull requests 12 and 13. Rollback: `98fdbf3fd1e5d58c99886a04d8ce939c278e4d54` (release 9, `?v=90`).
+- All 823 pictures from the owner's graphics card are in use; nothing waits to render.
+- Blind reviewer H is judging the live build from `critic-h/`. Next: fix its top three, then two independent 10/10 on one build.
+- To release: gates `v/tmp/g10.sh` and `v/tmp/move10.sh`, look at `v/tmp/hand.cjs W H` (hand-over between scenes), then `v/tmp/ship.sh "<title>" <body file>`.
 
 ## Release 8 is live (23 Dec 2026, 20:05 UTC)
 
