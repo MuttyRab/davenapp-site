@@ -1,0 +1,105 @@
+# The dates film: one long table, three days on it. The camera travels and the phone travels with it, so the days go by behind it.
+# In every close look the whole date and the whole phone stand in one picture, side by side, in a wide cut and in a tall one. Every picture is rendered; none is worked out from its neighbours.
+# usage: dates.py <desk|port> <leg 0|1|2> <spp> <scale%> <threads> <frames 0..251,>      leg: purim>av, av>chan, chan>purim
+import os,sys,json;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from things import *
+fmt=sys.argv[1];leg,spp,scale,th=[int(a) for a in sys.argv[2:6]];only=[int(a) for a in sys.argv[6].split(',')]
+DESK=fmt=='desk';RW,RH=(1600,1000) if DESK else (880,1100)
+D=292;NP,NT,DAY=61,72,252;YEAR=['purim','av','chan','purim'];DAYS=range(leg-1,leg+3)       # the two days of this leg, and a neighbour on either side
+s=reset(spp=spp,w=RW,h=RH,threads=th);s.view_settings.look='AgX - Medium High Contrast';s.cycles.sample_clamp_indirect=4
+def pch(X,Y):
+    # one speed curve through the marks, never standing still between them and never turning back (Fritsch-Carlson)
+    X=np.array(X,float);Y=np.array(Y,float);h=np.diff(X);d=np.diff(Y)/h;m=np.zeros(len(X));m[0]=d[0];m[-1]=d[-1]
+    for i in range(1,len(X)-1):w1,w2=2*h[i]+h[i-1],h[i]+2*h[i-1];m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i])
+    def f(x):
+        i=int(np.clip(np.searchsorted(X,x,side='right')-1,0,len(h)-1));t=(x-X[i])/h[i];t2=t*t;t3=t2*t
+        return float(Y[i]*(2*t3-3*t2+1)+h[i]*m[i]*(t3-2*t2+t)+Y[i+1]*(3*t2-2*t3)+h[i]*m[i+1]*(t3-t2))
+    return f
+path=pch([0,20,56,80,158,184,200,251],[0,7,33,41,50,69,83,132])
+def ramp(m,table,noise,scale_):
+    # one board, one wall: the colour of each day passes into the next, and the fourth day is the first again, grain and all
+    t=m.node_tree;b=t.nodes['Principled BSDF'];g=t.nodes.new('ShaderNodeNewGeometry');q=t.nodes.new('ShaderNodeSeparateXYZ');t.links.new(g.outputs['Position'],q.inputs[0]);grain={}
+    def look(j):
+        o=j//3
+        if o not in grain:
+            mv=t.nodes.new('ShaderNodeVectorMath');mv.inputs[1].default_value=(-3*o*D*M,0,0);t.links.new(g.outputs['Position'],mv.inputs[0]);n=t.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=noise;n.inputs['Detail'].default_value=12;t.links.new(mv.outputs[0],n.inputs['Vector'])
+            c=t.nodes.new('ShaderNodeMapRange');c.inputs['From Min'].default_value=.32;c.inputs['From Max'].default_value=.68;t.links.new(n.outputs[0],c.inputs['Value']);grain[o]=(n.outputs[0],c.outputs[0])
+        nf,cf=grain[o];x=t.nodes.new('ShaderNodeMix');x.data_type='RGBA';a,e=table[YEAR[j%3]];x.inputs[6].default_value=(*hexl(a),1);x.inputs[7].default_value=(*hexl(e),1);t.links.new(cf,x.inputs['Factor']);return x.outputs[2],nf
+    col,nf=look(DAYS[0])
+    for j in DAYS[1:]:
+        r=t.nodes.new('ShaderNodeMapRange');r.interpolation_type='SMOOTHSTEP';r.inputs['From Min'].default_value=(j-1+.30)*D*M;r.inputs['From Max'].default_value=(j-1+.74)*D*M;t.links.new(q.outputs[0],r.inputs['Value'])
+        c2,n2=look(j);x=t.nodes.new('ShaderNodeMix');x.data_type='RGBA';t.links.new(r.outputs[0],x.inputs['Factor']);t.links.new(col,x.inputs[6]);t.links.new(c2,x.inputs[7]);col=x.outputs[2]
+        if n2!=nf:y=t.nodes.new('ShaderNodeMix');t.links.new(r.outputs[0],y.inputs['Factor']);t.links.new(nf,y.inputs[2]);t.links.new(n2,y.inputs[3]);nf=y.outputs[0]
+    t.links.new(col,b.inputs['Base Color'])
+    u=t.nodes.new('ShaderNodeBump');u.inputs['Strength'].default_value=.35 if scale_>1 else .08;u.inputs['Distance'].default_value=.02 if scale_>1 else .003;t.links.new(nf,u.inputs['Height']);t.links.new(u.outputs[0],b.inputs['Normal'])
+WALL={'purim':('#bd9a62','#a07f4a'),'av':('#6e6a64','#57544f'),'chan':('#a98f69','#8f7650')};LEDGE={'purim':('#7a5a34','#5e4326'),'av':('#3b3733','#2e2b28'),'chan':('#6f5638','#55402a')}
+A,B=YEAR[leg],YEAR[leg+1];XA,XB=leg*D,(leg+1)*D;WY=205
+w=mat('wall',(.5,.4,.3),.92);ramp(w,WALL,1.5,2);l=mat('ledge',(.3,.2,.1),.36);ramp(l,LEDGE,5,1)
+bpy.ops.mesh.primitive_plane_add(size=160,location=(0,WY*M,0),rotation=(math.pi/2,0,0));bpy.context.object.data.materials.append(w);box('ledge',-6000,6000,-420,WY+5,-90,0,l,3)
+def sun(az,el,t,w,h,e,col,bars=(2,3)):
+    g,su=gobo(az,el,t,w,h,bars,800);su.data.energy=e;su.data.color=col;WIN.append((g,su))
+FL=[];WIN=[]
+def flames(tops,e,col,L):
+    for x,y,z in tops:light('POINT','c',e,col,(x,y,z+13),size=4.5);FL.append((x,y,z,L))
+def small(o,k,x,y,yaw=0):o.scale=(k,k,k);return place(o,x,y,0,yaw)
+def station(k,X):
+    # everything stands behind the line the phone travels on, and to the left of where it stops
+    L=X+(8 if DESK else 22);K=1.32 if DESK else 1
+    if k=='purim':
+        g=antique('#d09a3e',.23);place(letters(14,60*K,g,15,68*K),L,-6,0,5);sun(-40,42,(X+4,150,80),290,330,9,(1,.86,.58),(3,1));small(megillah(),.92 if DESK else .80,X-62 if DESK else X-8,92 if DESK else 80,20)
+    if k=='av':
+        g=antique('#93836a',.32);place(letters(9,60*K,g,15,56*K),L-7,-6,0,6)
+        q=.72;t=lathe('stub',[(13*q,0),(13*q,20*q),(12.4*q,22*q),(9*q,21*q),(3*q,19*q),(.01,18.6*q)],waxm(),64,60);x,y=X+(58 if DESK else 56),-14;t.location=(x*M,y*M,0);lathe('w',[(.01,0),(.6,0),(.5,6),(.01,6.4)],mat('wick',(.02,.015,.01),.9),10).location=(x*M,y*M,18.4*q*M)
+        flames([(x,y,24*q)],7,(1,.58,.28),19);light('AREA','moon',78,(.55,.68,1),(X-130,-420,420),size=160,look=(X-30,0,50)).data.spread=math.radians(40);light('AREA','edge',9,(.70,.80,1),(X-190,60,190),size=16,size_y=200,look=(X-10,-20,60))
+    if k=='chan':
+        R=bpy.data.objects.new('row',None);bpy.context.collection.objects.link(R);lo=lightsrow(9,R,silver(),waxm(),18.6,True,7);yaw=math.radians(-4);rx,ry,q=X+(8 if DESK else 22),-4,.60 if DESK else .44;R.location=(rx*M,ry*M,0);R.rotation_euler=(0,0,yaw);R.scale=(q,q,q);lo=[(x*q,z*q) for x,z in lo]
+        flames([(rx+x*math.cos(yaw),ry+x*math.sin(yaw),z) for x,z in lo],3.4,(1,.55,.23),27*q);o=light('AREA','warm',26,(1,.60,.30),(X-120,-420,260),size=220,look=(X,0,60));o.visible_glossy=False;o.data.spread=math.radians(48)
+for j in DAYS:station(YEAR[j%3],j*D)
+# a window shuts out its own sun and nothing else
+for o in [o for o in bpy.context.scene.objects if o.type=='LIGHT']:
+    other=[g for g,su in WIN if su!=o]
+    if other:
+        k=bpy.data.collections.new('free of '+o.name)
+        for g in other:k.objects.link(g)
+        o.light_linking.blocker_collection=k
+        for q in k.collection_objects:q.light_linking.link_state='EXCLUDE'
+PANE={'purim':(4.2,(1,.90,.66)),'av':(1.0,(.62,.72,1)),'chan':(2.6,(1,.74,.46))}
+# the window the glass and the gold see travels with the phone, and takes the light of the day it comes to
+card=windowcard((XA-520,-700,330),(XA,0,60),420,560,1,(1,1,1),(3,1));cd0=card.location.copy();EM=[n for m in bpy.data.materials if m.name.startswith('pane') for n in m.node_tree.nodes if n.type=='EMISSION']
+AIR={'purim':((1,.90,.70),.30,9),'av':((.45,.56,.85),.11,9),'chan':((.55,.5,.75),.035,2.5)}
+from bpy_extras.object_utils import world_to_camera_view as w2c
+p,sc=iphone(None);a=math.radians(6);P0=Vector((108*M,-62*M,(74.8*math.cos(a)+4*math.sin(a)+.2)*M))
+gl=bpy.data.materials['bezel'].node_tree.nodes['Principled BSDF'];gl.inputs['Specular IOR Level'].default_value=.12
+rim=light('AREA','rimR',7,(1,.86,.68),(300,-130,150),size=14,size_y=260,look=(110,-60,70));r0=rim.location.copy()
+LENS=55;c=cam((60,-452,112),(60,0,112-9),LENS);c.data.sensor_fit='HORIZONTAL';c.data.dof.use_dof=True
+sm=lambda t:(lambda t:t*t*t*(t*(6*t-15)+10))(min(1,max(0,t)));mixv=lambda a,b,t:a+(b-a)*t
+def pose(m):
+    # z: how close the camera stands (0 the whole day, 1 the date and its prayer). e: how far along the table
+    n=path(min(DAY-1,max(0,m)))+(m-min(DAY-1,max(0,m)))*.6
+    if n<NP-1:z,e=sm(n/(NP-1)),0
+    else:z,e=1-sm((n-NP)/48),sm((n-NP-5)/(NT-6))
+    X=Vector(((XA+D*e)*M,0,0));p.location=P0+X;p.rotation_euler=(math.pi/2-a,0,math.radians(-13+8*z));rim.location=r0+X;card.location=cd0+Vector((D*e*M,0,0))
+    wd=mixv(.190,.245,z) if DESK else mixv(.375,.500,z);dist=71.5/wd*LENS/36;c.location=Vector((108+(mixv(-46,-34,z) if DESK else mixv(-6,8,z)),-62-dist,mixv(112,96,z)))*M+X
+    bpy.context.view_layer.update()
+    q=c.matrix_world.inverted()@p.location;fx,fy=q.x/-q.z*LENS/36,q.y/-q.z*LENS/36                      # where the phone stands with no shift, in widths of the picture
+    tx,ty=(mixv(.775,.800,z)-.5,mixv(.012,.004,z)) if DESK else (mixv(.690,.715,z)-.5,mixv(.02,.005,z))    # and where it should
+    c.data.shift_x,c.data.shift_y=fx-tx,fy-ty
+    c.data.dof.focus_distance=-q.z+mixv(.10,.22,z);c.data.dof.aperture_fstop=mixv(1.7,1.5,z) if DESK else mixv(1.5,1.3,z)
+    return z,e
+s.render.use_motion_blur=True;s.render.motion_blur_shutter=.5
+if __name__=='__main__':
+    for n in only:
+        q=[pose(n+k) for k in(-1,0,1)]
+        for k,f in((-1,1),(0,2),(1,3)):
+            pose(n+k)
+            for o,d in((c,('location',)),(p,('location','rotation_euler')),(rim,('location',)),(card,('location',)),(c.data,('shift_x','shift_y')),(c.data.dof,('focus_distance','aperture_fstop'))):
+                for w_ in d:o.keyframe_insert(w_,frame=f)
+        s.frame_set(2);z,e=q[1];v=abs(q[2][1]-q[0][1])/2*D*(mixv(.190,.245,z) if DESK else mixv(.375,.500,z))/71.5*RW;m=sm((e-.2)/.6)
+        (ca,sa,ra),(cb,sb,rb)=AIR[A],AIR[B];world(tuple(x*(1-m)+y*m for x,y in zip(ca,cb)),sa*(1-m)+sb*m);rim.data.energy=ra*(1-m)*.8+rb*m*.8
+        (pa,ka),(pb,kb)=PANE[A],PANE[B]
+        for q_ in EM:q_.inputs[0].default_value=(*[(x*pa*(1-m)+y*pb*m)/(pa*(1-m)+pb*m) for x,y in zip(ka,kb)],1);q_.inputs[1].default_value=pa*(1-m)+pb*m
+        s.render.resolution_percentage=scale;bpy.context.view_layer.update();F=[]
+        for x,y,z_,L_ in FL:
+            g_=[w2c(s,c,Vector((x*M,y*M,(z_+h)*M))) for h in(1,L_)]
+            F.append([g_[0].x,1-g_[0].y,g_[1].y-g_[0].y])
+        name=f'{fmt}-{leg*DAY+n:03d}';json.dump({'c':corners(sc),'fl':F,'v':v,'e':e,'z':z},open(OUT(S+f'dates/{name}.json',S),'w'));render(S+f'dates/{name}.png');print('DATES',name,'v%.1f'%v,flush=True)
