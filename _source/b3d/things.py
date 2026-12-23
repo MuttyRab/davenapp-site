@@ -71,7 +71,7 @@ def letters(n,H,m,depth=20,maxw=None):
             zt=z0+(z1-z0)*.75;near=[c.x for c in g if c.z>zt];x=sum(near)/len(near)/M;top=zt/M
             kids.append(tube('rod',1.1,top,rod,(x,depth/2+1.0,top/2),seg=20));kids.append(tube('foot',5.5,1.6,rod,(x,depth/2+1.0,.8),seg=32,bev=.4))
     return parent(kids,'letters')
-def windowcard(loc,look,w,h,st,col=(1,.86,.66),bars=(2,3)):
+def windowcard(loc,look,w,h,st,col=(1,.86,.66),bars=(1,3)):
     # what the gold sees: the panes of the window itself
     m=bpy.data.materials.new('pane');m.use_nodes=True;t=m.node_tree;t.nodes.clear();o=t.nodes.new('ShaderNodeOutputMaterial');e=t.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=(*col,1);e.inputs[1].default_value=st;t.links.new(e.outputs[0],o.inputs[0])
     c,r=bars;k=[];q=Vector([a-b for a,b in zip(look,loc)]).to_track_quat('-Z','Y').to_euler()

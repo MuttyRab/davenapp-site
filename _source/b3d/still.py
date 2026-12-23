@@ -78,8 +78,8 @@ elif name=='kos':    # Hebrew page: late light, a becher
     c=cam((-10,-660,116),(4,0,88),58,sx=.19) if D else cam((0,-700,120),(6,0,92),80,sy=.10)
 elif name=='lie':    # on the desk, very close, sun raking across
     l=leather('desk','#2c1d12','#3a2616');l.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.44;bpy.ops.mesh.primitive_plane_add(size=80);bpy.context.object.data.materials.append(l)
-    SC=lie(0,0,-32 if D else -24);world((.7,.66,.75),.20);sun(-66,26,(-4,10,0),250,300,13,(1,.70,.40));windowcard((-900,700,520),(0,0,0),500,560,.6)
-    c=cam((-6,-215,236),(0,-6,0),52,sx=-.17,sy=.03) if D else cam((-14,-250,300),(0,-14,0),62)
+    SC=lie(0,0,-15 if D else -12);world((.8,.76,.80),.34);sun(-62,34,(-4,0,0),330,360,15,(1,.76,.48));windowcard((-900,700,520),(0,0,0),500,560,.6);light('AREA','soft',9,(1,.86,.68),(-300,-420,520),size=300,look=(0,0,0))
+    c=cam((-4,-172,330),(0,-2,0),56,sx=-.185) if D else cam((-6,-150,292),(0,-5,0),66)
 elif name=='stack':  # calendar: phone leaning on two seforim that stand open to the light, from the left
     room('#8f7452','#76603f','#5c442a','#44311d');G,Pg=gilt(),pages()
     b=book('מחזור',54,226,158,leather('wine','#3a0c11','#29080c'),G,Pg);b.rotation_euler=(0,0,math.radians(24));b.location=(-92*M,50*M,0)
