@@ -5,7 +5,7 @@
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
   const saver = Boolean(navigator.connection?.saveData);
   document.documentElement.classList.toggle('is-live', !calm.matches);
-  const V = '83'; const films = [];
+  const V = '84'; const films = [];
 
   // ---- One pause for everything that moves by itself.
   const store = { get: () => { try { return sessionStorage.getItem('still') === '1'; } catch { return false; } }, set: (v) => { try { sessionStorage.setItem('still', v ? '1' : '0'); } catch { /* private window */ } } };
