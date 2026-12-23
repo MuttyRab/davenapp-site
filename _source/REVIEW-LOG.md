@@ -36,3 +36,16 @@ Desktop home 8.6, phone home 8.4, motion and 3D 8.4, guides 8.6. "The opening is
 3. After the opening the scenes become separate slides: soft-edged boxes, a ghost phone in the day change, a watch that turns and then does nothing.
 
 Smaller: ד under the headline, Tisha B'Av letters too dark, block-model city, two different Plag times in neighbouring scenes, late first paint, phone prices too long, menu button wording.
+
+### Owner on the live site (22 Dec 2026): rejected for motion
+
+"None of the transitions are smooth; it's just flicking through 2 images and it's jarring."
+
+Recorded in real time before changing anything (`tools/motion.cjs`), the cause was plain: 44 pictures spread over 15.5 seconds and dissolved into each other, day changes that were two stills behind a wipe, and pictures decoded in software. On a slowed 320 px phone the gap between pictures was 64 to 206 ms, with 46 to 149 long tasks.
+
+Release 3 replaces every picture sequence with one real film each, 30 pictures a second:
+
+- The year is one unbroken camera move along a long table: Purim, Tisha B'Av, Rosh Chodesh on Chanukah, and round again. 234 newly rendered pictures; the join measures 0.4 out of 255.
+- The watch turn, the shelf, the hero's sunlight and the gold lettering are rendered three to four times more densely.
+- A film is fetched whole before it starts and lies exactly over its still. If it is late, broken, refused, or the connection is slow, the still stays.
+- Flames lean and stretch on the graphics chip instead of swapping sixteen pictures.

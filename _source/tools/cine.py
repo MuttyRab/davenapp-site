@@ -4,17 +4,29 @@ import sys,os,subprocess,json,functools;sys.path.insert(0,'/tmp/claude-0/s/28618
 import numpy as np,cv2
 from PIL import Image
 from concurrent.futures import ThreadPoolExecutor
+cv2.setNumThreads(0)
 S='/tmp/claude-0/s/286183541315/scratchpad/';OUT='/home/user/davenapp-site/assets/film/';FPS=30;DRAFT='draft' in sys.argv
 import builtins;_a=sys.argv;sys.argv=['x','none'];ns={};exec(compile(open(S+'tools/films.py').read(),'films','exec'),ns);exec(compile(open(S+'tools/assets2.py').read().split("if what=='flame':")[0],'assets2','exec'),ns);sys.argv=_a
 RNG=np.random.default_rng(3)
-def encode(name,w,h,frames,crf=21,vcrf=31,key=None):
-    # a fine, still dither before eight bits, so dark walls stay smooth
-    d=(RNG.random((h,w,1),np.float32)+RNG.random((h,w,1),np.float32)-1)*.9;os.makedirs(OUT,exist_ok=True);tag=['-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv'];vf=['-vf','scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p']
-    raw=['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(FPS),'-i','-']
-    p=subprocess.Popen(raw+vf+['-c:v','libx264','-preset','medium' if DRAFT else 'veryslow','-profile:v','high','-crf',str(crf),'-g','300',*(['-force_key_frames',key] if key else []),'-bf','2','-x264-params','aq-mode=3:aq-strength=1.1:deblock=1,1',*tag,'-movflags','+faststart','-an',OUT+name+'.mp4']+vf+['-c:v','libvpx-vp9','-crf',str(vcrf),'-b:v','0','-g','300',*(['-force_key_frames',key] if key else []),'-row-mt','1','-cpu-used','5' if DRAFT else '2',*tag,'-an',OUT+name+'.webm'],stdin=subprocess.PIPE);n=0
-    for f in frames:
-        assert f.shape[:2]==(h,w),(f.shape,h,w);p.stdin.write((np.clip(f*255+d+.5,0,255)).astype(np.uint8).tobytes());n+=1
-    p.stdin.close();assert p.wait()==0;print(name,n,'frames',round(n/FPS,2),'s',*(os.path.getsize(OUT+name+e)//1024 for e in('.mp4','.webm')),'KB',flush=True)
+def encode(name,w,h,frames,crf=21,vcrf=31,key=None):many([(name,w,h,crf,vcrf,None)],frames,key)
+def many(outs,frames,key=None):
+    # one pass over the pictures, several cuts of it. A fine, still dither before eight bits keeps dark walls smooth
+    os.makedirs(OUT,exist_ok=True);tag=['-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv'];vf=['-vf','scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p'];kf=['-force_key_frames',key] if key else [];P=[]
+    for name,w,h,crf,vcrf,cut in outs:
+        d=(RNG.random((h,w,1),np.float32)+RNG.random((h,w,1),np.float32)-1)*.9
+        P.append((d,cut,w,h,subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(FPS),'-i','-']+vf+['-c:v','libx264','-preset','medium' if DRAFT else 'veryslow','-profile:v','high','-crf',str(crf),'-g','300',*kf,'-bf','2','-x264-params','aq-mode=3:aq-strength=1.1:deblock=1,1',*tag,'-movflags','+faststart','-an',OUT+name+'.mp4']+vf+['-c:v','libvpx-vp9','-crf',str(vcrf),'-b:v','0','-g','300',*kf,'-row-mt','1','-cpu-used','5' if DRAFT else '2',*tag,'-an',OUT+name+'.webm'],stdin=subprocess.PIPE)))
+    n=0
+    for a in frames:
+        for d,cut,w,h,p in P:
+            f=cut(a) if cut else a;assert f.shape[:2]==(h,w),(f.shape,h,w);p.stdin.write((np.clip(f*255+d+.5,0,255)).astype(np.uint8).tobytes())
+        n+=1
+    for o,q in zip(outs,P):q[4].stdin.close();assert q[4].wait()==0;print(o[0],n,'frames',round(n/FPS,2),'s',*(os.path.getsize(OUT+o[0]+e)//1024 for e in('.mp4','.webm')),'KB',flush=True)
+def spread(f,n):
+    # the pictures made on every core, handed on in order
+    import multiprocessing as mp
+    global _f;_f=f
+    with mp.get_context('fork').Pool(4) as p:yield from p.imap(_g,range(n),4)
+def _g(i):cv2.setNumThreads(1);return _f(i).astype(np.float32)
 def still(name,a,q=60):Image.fromarray((np.clip(a+RNG.normal(0,.0035,a.shape[:2])[...,None],0,1)*255+.5).astype(np.uint8)).save(OUT+name+'.avif',quality=q,speed=4);print('  still',name,os.path.getsize(OUT+name+'.avif')//1024,'KB')
 def rd(p,w=None):
     im=Image.open(p).convert('RGB')
@@ -88,7 +100,7 @@ def gold():
                 k=ease(t/.55);q=lit(old,8.) if k<1 else 0                                  # the light that leaves on one side fades as the next comes in on the other
                 b=b*k+q*(1-k) if k<1 else b;a=a*m+b*(1-m)
             return a
-        t0=P+2.6;encode('gold-'+f,w,h,(at(t0+i/FPS) for i in range(int(round(2*C*FPS)))),22,33);still('gold-'+f,at(t0))
+        t0=P+2.6;encode('gold-'+f,w,h,spread(lambda i:at(t0+i/FPS),int(round(2*C*FPS))),22,33);still('gold-'+f,at(t0))
     print('gold clock',dict(C=C,t0=t0,P=P))
 # ---- a flame, drawn from the same shape as the site's others, for any moment
 def flame(t,w,h,k):
@@ -131,24 +143,34 @@ def days():
         for n in(0,):Image.fromarray((frame(n)*255).astype(np.uint8)).save(S+f'v/tmp/dz{n}.png')
         return
     c=json.load(open(S+'days4/0-000.json'))['c'];print('glass desk',*(f'{x:.5f} {(y*HH-(HH-1200))/1200:.5f}' for x,y in c));print('glass port',*(f'{(x*WW-PX)/PW:.5f} {y:.5f}' for x,y in c))
-    D=encode;fr=lambda f:(f(frame(n)) for n in range(TOT))
-    encode('days-desk',WW,1200,fr(DK),22,33);encode('days-port',800,992,fr(PT),22,33)
+    many([('days-desk',WW,1200,24,34,DK),('days-port',800,992,23,33,PT)],spread(frame,TOT))
     for k,n in enumerate(('purim','av','chan')):
         a=frame((k*(LEG+REST)));still(f'day-{n}-desk',DK(a));still(f'day-{n}-port',PT(a))
         if n=='purim':Image.fromarray((DK(a)*255+.5).astype(np.uint8)).save(OUT+'day-purim-desk.jpg',quality=80,optimize=True,progressive=True)
     print('days clock',dict(rest=RESTS,leg=LEG/FPS,total=TOT/FPS))
 # ---- one Friday, from Shacharis until the candles
 FT=12.4
+def clock(u):return .62*u+.38*(u*u*(3-2*u))                                              # it leaves gently and comes gently to rest
 def friday():
-    from grade import exr,compose,bloom,film
+    # Blender reads its own light files, in a process of its own; the rest is done on every core
+    subprocess.run([sys.executable,'-c',"""
+import sys,os,glob;sys.path.insert(0,'%stools')
+from grade import *
+os.makedirs(S+'sunN',exist_ok=True)
+for p in sorted(glob.glob(S+'sun/*.exr'))+[S+f'exr/{f}-{k}.exr' for f in('desk','port') for k in('fill','glow')]:
+    o=S+'sunN/'+os.path.basename(p)[:-4]+'.npy'
+    if not os.path.exists(o):np.save(o,np.clip(exr(p),0,6e4).astype(np.float16))
+"""%S],check=True,stdout=subprocess.DEVNULL)
+    from grade import compose,bloom,film
     N=106
     for f,w,h in(('desk',1600,900),('port',800,1200)):
-        fit=lambda a:cv2.resize(a,(w,h),interpolation=cv2.INTER_AREA) if a.shape[1]!=w else a
-        F,C=fit(exr(S+f'exr/{f}-fill.exr')),fit(exr(S+f'exr/{f}-glow.exr'))
-        up=lambda a:cv2.resize(a,(w,h),interpolation=cv2.INTER_CUBIC) if a.shape[1]<w else fit(a);G=functools.lru_cache(6)(lambda i:np.maximum(up(exr(S+f'sun/{f}-{i:03d}.exr')),0))
+        if f+'only' not in sys.argv and any(a.endswith('only') for a in sys.argv):continue
+        fit=lambda a:cv2.resize(a,(w,h),interpolation=cv2.INTER_CUBIC if a.shape[1]<w else cv2.INTER_AREA) if a.shape[1]!=w else a
+        rn=lambda n:np.maximum(fit(np.load(S+f'sunN/{f}-{n}.npy').astype(np.float32)),0)
+        F,C=rn('fill'),rn('glow');G=functools.lru_cache(6)(lambda i:rn(f'{i:03d}'))
         def at(t):return np.clip(film(bloom(compose(F,C,cubic(G,N,min(1,t/.86)*(N-1)) if t<.95 else None,t))),0,1).astype(np.float32)
-        n=int(FT*FPS);clock=lambda u:.62*u+.38*(u*u*(3-2*u))                              # it leaves gently and comes gently to rest
-        encode('friday-'+f,w,h,(at(clock(i/(n-1))) for i in range(n)),21 if f=='desk' else 22,32)
+        n=int(FT*FPS);encode('friday-'+f,w,h,spread(lambda i:at(clock(i/(n-1))),n),21 if f=='desk' else 22,32)
+        Image.fromarray((at(0)*255+.5).astype(np.uint8)).save(S+f'v/tmp/fr0-{f}.png')
 def main():
     for n in('watch','shelf','window','gold','days','friday'):
         if n in sys.argv[1:]:globals()[n]()

@@ -83,7 +83,7 @@
     const set = root.querySelector('.set'); const glass = set.querySelector('.glass');
     const screens = [...glass.querySelectorAll('img')]; const sheen = glass.querySelector('.sheen');
     const hours = [...root.querySelectorAll('[data-hour] span')];
-    const LENGTH = 12.4; const SCREEN = [0, 3.4, 6.7, 11.3]; const LIT = [9.9, 10.9];
+    const LENGTH = 12.4; const SCREEN = [0, 4.1, 7.9, 11.5]; const LIT = [10.2, 10.9];
     let screen = -1; let zoom = null;
     const place = () => {
       const w = set.clientWidth; const h = set.clientHeight; if (!w) return;
