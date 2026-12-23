@@ -93,7 +93,7 @@ def gold():
             if t<d:u=t/d;return a+(b-a)*(.35*u+.65*u*u*(3-2*u))
             t-=d
         return 0.
-    for f,w,h in(('desk',1440,615),('port',800,1000)):
+    for f,w,h in(('desk',1440,616),('port',800,1000)):
         if f+'only' not in sys.argv and any(a.endswith('only') for a in sys.argv):continue
         def grade(i):
             a=tone(rd(S+f'gold5/{f}-{i:02d}.png',w));a=np.clip(a,0,1);g=np.clip((a[...,0]-a[...,2]-.12)/.16,0,1)[...,None];l=a**1.42*np.array([.98,.97,.80],np.float32);y=l.mean(2,keepdims=True);l=y+(l-y)*.92;return np.clip(a*g*1.08+(1-g)*l,0,1)[:h].astype(np.float16)
