@@ -153,10 +153,10 @@
     tall.addEventListener('change', () => { film.hide(); film.want = false; tell(0); start(); });
   })();
 
-  // ---- Kedusha. Both wordings stand on one cover, and a light goes from one to the other.
+  // ---- Kedusha. Both openings are pressed into one cover. The light goes from one to the other, and the page on the phone goes with it.
   (function gold() {
     const root = document.querySelector('[data-gold]'); if (!root) return;
-    const film = cine(root.querySelector('[data-words]'), 'gold', { loop: true });
+    const film = cine(root.querySelector('[data-words]'), 'kedusha', { loop: true });
     const start = () => film.load().then(() => film.play()).catch(quiet);
     near(root, '900px', () => settled(start));
     tall.addEventListener('change', () => { film.hide(); film.want = false; start(); });

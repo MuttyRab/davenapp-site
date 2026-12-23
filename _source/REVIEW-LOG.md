@@ -115,3 +115,15 @@ Must not be lost: the hero, headline and one calm download action, the shelf mov
 - **Guides:** each leads to one other guide, seen large. The Tehillim month is plain type. The watch tour covers only its real screens. Reading text on wide screens is larger.
 - **The ending:** the phone wakes sooner, the letters on the spine are gone, the code sits beside the button.
 - Left for the next release: Kedusha with the app in the scene.
+
+## Blind creative director F, release 6 (23 December 2026): 8.3 / 10
+
+Fresh reviewer, no history, neutral brief, exact live build (main `19870d01`), three true screen recordings, 76 stills. Desktop home 8.4, phone home 8.4, motion and 3D 8.2, guides 7.7. No stutter or loop jump seen.
+
+1. **Kedusha has no payoff.** A light drifts over two phrases that never change; no app. Wanted: light finds the nusach, the words are tooled in, the same words resolve on the real app screen; let visitors choose.
+2. **"The day changes" is the best idea, badly staged.** Desktop: letters slide under the headline's dark fade, the phone covers part of the yud. Phone: in the close hold the date shrinks to a letter or two and the menorah loses half its lights. Both: in the fast pans a torn outline flickers down the phone's edge (desktop 21.4 to 21.9 s, 30.0, 38.2; phone 21.8).
+3. **A stack of similar dark vignettes that fades out before the end.** Scenes do not hand over; feathered rectangles; after the shelf only plain benefits, prices, questions, links; guides repeat a formula with stills.
+
+Smaller: the watch freezes after its turn, its screen is small and dim and never shows a prayer; no download button between the opening and "The daily siddur is free"; on a small phone the first screen shows only the phone's tip and the shelf journey does not play; the green siddur ghosts behind the Premium list and the titles blur away; desktop opening's lit wall behind the end of the intro; Kedusha's lamed dims into the fade; a murky phone in the iPhone guide; the Tehillim oval; personal Gmail; a long tracking link in the share message.
+
+Must not be lost: the opening, the zmanim window, free books leading to Premium, real screens, calm type, plain copy, honest prices, uncluttered phone, the dawn, the candle count.

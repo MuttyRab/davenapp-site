@@ -62,9 +62,7 @@ body=f'''
     <p>Choose your nusach once, and every service follows.</p>
   </div>
   <div class="act__see" data-words>
-    <picture class="words"><source media="{TALL}" srcset="assets/film/gold-port.avif" type="image/avif" width="800" height="1000" /><img src="assets/film/gold-desk.avif" width="1440" height="616" alt="" loading="lazy" decoding="async" /></picture>
-    <p class="shul shul--a" aria-hidden="true">Ashkenaz</p>
-    <p class="shul shul--b" aria-hidden="true">Sefard, Edot Mizrach and Chabad</p>
+    <picture class="words"><source media="{TALL}" srcset="assets/film/kedusha-port.avif" type="image/avif" width="880" height="1320" /><img src="assets/film/kedusha-desk.avif" width="1600" height="900" alt="An iPhone lies on a green leather cover with both openings of Kedusha pressed into it in gold. The light is on the Ashkenaz wording, and Daven’s Amidah on the phone opens with the same words." loading="lazy" decoding="async" /></picture>
   </div>
   <p class="both"><span lang="he" dir="rtl">נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם</span> in nusach Ashkenaz, <span lang="he" dir="rtl">נַקְדִּישָׁךְ וְנַעֲרִיצָךְ</span> in Sefard, Edot Mizrach and Chabad.</p>
   <div class="act__foot">{HUSH}</div>

@@ -107,6 +107,32 @@ def gold():
             z=.958-.012*np.cos(2*u);x,y=.5+.010*np.sin(u),.5-.012*np.sin(u+.35)                # the camera leans after the light, a little
             A=np.float32([[1/z,0,w/2-x*w/z],[0,1/z,h/2-y*h/z]]);return np.clip(cv2.warpAffine(a,A,(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT),0,1)
         encode('gold-'+f,w,h,spread(lambda i:at(1.9+i/FPS),int(round(T*FPS))),25,35);still('gold-'+f,at(1.9))
+# ---- Kedusha: the light finds one opening in the leather, and the same words stand on the phone; then the other.
+KE0=122                                                                                     # the film begins, and its still is, where all of it is seen and the first wording is lit
+def kedusha():
+    N=360;src=S+('gpu/run/full/kedusha/' if os.path.isdir(S+'gpu/run/full/kedusha') else 'gpu/run/bench/kedusha/');pages=[ns['screen']('kedusha-'+k) for k in 'as'];PH,PW=pages[0].shape[:2];LINE=1745/2622
+    # below LINE stands the Kadosh with the Name: it is the same line at the same place on both pages, and nothing ever crosses it
+    Y=np.linspace(0,1,PH,dtype=np.float32)[:,None,None];top=np.clip((LINE-Y)/.012,0,1);X=np.linspace(0,1,PW,dtype=np.float32)[None,:,None];soft=lambda q:(lambda q:q*q*(3-2*q))(np.clip(q,0,1))
+    pages[1]=pages[0]*(1-top)+pages[1]*top                                                      # the same words, one point apart in the two captures: they stand still
+    def page(i):
+        t=i/N;q,a,b=(soft((t-.455)/.10),0,1) if t<.70 else (soft((t-.86)/.10),1,0);a,b=pages[a],pages[b]
+        if q<=0:return a
+        if q>=1:return b
+        d=X-(1.14-1.28*q);g=ease(d/.06+.5)*top;return np.clip(a*(1-g)+b*g+.30*np.exp(-(d/.05)**2)*top*np.array([1,.90,.70],np.float32),0,1)
+    def grade(a):
+        a=np.clip(tone(a),0,1);g=cv2.GaussianBlur(np.clip((a[...,0]-a[...,2]-.10)/.18,0,1),(0,0),.6)[...,None];l=a**1.34*np.array([.96,.99,.86],np.float32);y=l.mean(2,keepdims=True);l=y+(l-y)*1.04
+        k=a*np.array([1.06,.985,.84],np.float32);return np.clip(k*g+(1-g)*l,0,1)
+    def frame(f,n):
+        i=(n+KE0)%N;a=rd(src+f'{f}-{i:03d}.png');j=json.load(open(src+f'{f}-{i:03d}.json'));h,w=a.shape[:2];c=j['c']
+        mk=cv2.warpPerspective(ns['rmask'](1311,603,90),cv2.getPerspectiveTransform(np.float32([[0,0],[603,0],[603,1311],[0,1311]]),np.float32([[x*w,y*h] for x,y in c])),(w,h),flags=cv2.INTER_AREA)[...,None]
+        a=grade(a);o=ns['onto'](a*(1-mk*.9),page(i)*.95,c)
+        return np.clip(o,0,1)
+    if 'peek' in sys.argv:
+        for q in sys.argv[-1].split(','):f,i=q.split('-');Image.fromarray((frame(f,(int(i)-KE0)%N)*255+.5).astype(np.uint8)).save(S+f'v/tmp/ke-{f}-{i}.png')
+        return
+    for f,w,h in(('desk',1600,900),('port',880,1320)):
+        if f+'only' not in sys.argv and any(a.endswith('only') for a in sys.argv):continue
+        encode('kedusha-'+f,w,h,spread(functools.partial(frame,f),N),23,33);still('kedusha-'+f,frame(f,0),62)
 # ---- daybreak at the window: the light comes up, and the phone wakes to Shacharis
 def dawn():
     A0,A1,T=1,7,6.4;scr=ns['screen']('dawn')
@@ -239,6 +265,6 @@ for p in sorted(glob.glob(S+'sun/*.exr'))+[S+f'exr/{f}-{k}.exr' for f in('desk',
         n=int(FT*FPS);encode('friday-'+f,w,h,spread(lambda i:at(clock(i/(n-1))),n),23,33)
         Image.fromarray((at(0)*255+.5).astype(np.uint8)).save(S+f'v/tmp/fr0-{f}.png')
 def main():
-    for n in('watch','shelf','window','gold','days','dawn','friday'):
+    for n in('watch','shelf','window','gold','kedusha','days','dawn','friday'):
         if n in sys.argv[1:]:globals()[n]()
 if __name__=='__main__':main()
