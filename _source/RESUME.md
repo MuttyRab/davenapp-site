@@ -1,7 +1,7 @@
 # Now (23 Dec 2026, 18:30 UTC)
 
 - Live: release 7, main `2d74fbb3ddb05f03094c08ac2ea4f7e94fdab3eb`. Rollback: `19870d010c46fc879f478a9dfd25f652c0d1cfab`.
-- Dates worker run 6c3921d121 has its go (18:06 UTC). Benchmark checked. When the owner sends the last INDEX: `_source/gpu-dates/get.sh <INDEX> S/gpu/dates`, check 756+756 dates and 229+229 Kedusha, then write `done 6c3921d121` in `gpu-dates/signal`. Nothing may push over that file until then.
+- Dates run 6c3921d121 is finished and fetched: 1970 of 1970 frames checked (`S/gpu/dates/salvage/unpacked/full`, Kedusha merged in `S/gpu/run/r8/kedusha`), `done` sent 19:17 UTC. The frames are only in the scratchpad, too large for the branch. Encoding: `cine.py dates`, then `cine.py kedusha`; the films before that are in `S/keep/r7-film`.
 - Release 8 (v88) in the working tree: dates scene full width (`film.css`, `home.py`, a close still for reduced motion), prices inside the shelf scene, FAQ in three columns, Tehillim cover on a full wall (`b3d/numwall.py`, `tools/numwall.py`). The dates stills and films in `assets/film` are still the old ones until `cine.py dates` runs; `day-purim-page-*` does not exist yet.
 
 

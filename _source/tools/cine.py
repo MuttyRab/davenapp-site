@@ -110,7 +110,7 @@ def gold():
 # ---- Kedusha: the light finds one opening in the leather, and the same words stand on the phone; then the other.
 KE0=122                                                                                     # the film begins, and its still is, where all of it is seen and the first wording is lit
 def kedusha():
-    N=360;src=S+('gpu/run/full/kedusha/' if os.path.isdir(S+'gpu/run/full/kedusha') else 'gpu/run/bench/kedusha/');pages=[ns['screen']('kedusha-'+k) for k in 'as'];PH,PW=pages[0].shape[:2];LINE=1745/2622
+    N=360;src=S+('gpu/run/r8/kedusha/' if os.path.isdir(S+'gpu/run/r8/kedusha') else 'gpu/run/full/kedusha/');pages=[ns['screen']('kedusha-'+k) for k in 'as'];PH,PW=pages[0].shape[:2];LINE=1745/2622
     # below LINE stands the Kadosh with the Name: it is the same line at the same place on both pages, and nothing ever crosses it
     Y=np.linspace(0,1,PH,dtype=np.float32)[:,None,None];top=np.clip((LINE-Y)/.012,0,1);X=np.linspace(0,1,PW,dtype=np.float32)[None,:,None];soft=lambda q:(lambda q:q*q*(3-2*q))(np.clip(q,0,1))
     pages[1]=pages[0]*(1-top)+pages[1]*top                                                      # the same words, one point apart in the two captures: they stand still
