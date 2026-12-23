@@ -1,7 +1,7 @@
 import math,re,json
 OUT='/home/user/davenapp-site/'
 APP='https://apps.apple.com/app/id6791022012'
-V='89'
+V='90'
 WALT={'now':'Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button.','siddur':'Siddur on the watch: Shacharis, Mincha, marked now, and Maariv.','zmanim':'Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52.','brachos':'Brachos on the watch: Birchas Hamazon, blessings before eating and blessings after eating.'}
 def watch(n): return f'<img src="assets/app/watch-{n}.webp" width="396" height="484" alt="{WALT[n]}" loading="lazy" decoding="async" />'
 def pic(n,w,h,alt,lazy=True,sizes='(max-width: 53.75em) 90vw, 32vw',cls=''):
@@ -157,20 +157,20 @@ def shelf(me=''):
 <ul class="wrap">{rest}</ul></nav>'''
 NY=[('alos','Alos',HE[0],''),('misheyakir','Earliest tallis and tefillin',HE[1],''),('sunrise','Netz',HE[2],''),('shemaMga','Latest Shema',HE[3],'Magen Avraham'),('shemaGra','Latest Shema',HE[4],'Vilna Gaon (Gra)'),('shacharis','Latest Shacharis',HE[5],'Vilna Gaon (Gra)'),('chatzos','Chatzos',HE[6],''),('minchaGedolah','Mincha Gedolah',HE[7],'Vilna Gaon (Gra)'),('minchaKetanah','Mincha Ketanah',HE[8],'Vilna Gaon (Gra)'),('plag','Plag HaMincha',HE[9],'Vilna Gaon (Gra)'),('candleLighting','Candle lighting',HE[10],''),('sunset','Shkiah',HE[11],''),('tzeis','Tzeis',HE[12],'')]
 FRI=[341,364,429,525,569,616,709,739,872,930,970,988,1033]
-HUSH='<button class="hush" type="button" data-hush hidden aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="hush__pause" d="M8 5v14M16 5v14" /><path class="hush__play" d="M8 5l11 7-11 7z" /></svg><span class="vh">Pause motion</span></button>'
 TALLF='(max-width: 40em), (max-aspect-ratio: 1/1)'
-def window(say,id='zmanim',tag='section',lazy=True):
+def window(say,id='zmanim',tag='section',lazy=True,after=''):
     l=' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return f'''<{tag} class="act act--window" id="{id}" data-window>
+    return f'''<{tag} class="run" id="{id}" data-window style="--len: 1.6"><div class="act act--window act__stage" data-room=".86">
   <div class="act__say">
     {say}
   </div>
   <div class="act__see reel">
     <picture><source media="{TALLF}" srcset="assets/film/window-port/28.avif" width="880" height="1100" /><img class="reel__still" src="assets/film/window-desk/28.avif" width="1600" height="900" alt="Daven on an iPhone on a window sill in New York, open to the day’s zmanim, with the next one marked. Behind it the city stands in late sun."{l} /></picture>
   </div>
-  <div class="act__foot"><p class="hour hour--note">The phone shows New York on 23 December</p>{HUSH}</div>
-</{tag}>'''
-ZMAN='<p class="zman" data-zman hidden><span data-z="name"></span> <b data-z="at"></b> <span data-z="left"></span></p>'
+  <div class="act__foot"><p class="hour hour--note">New York on 23 December<span data-now></span></p></div>
+</div></{tag}>{after}'''
+DAYZ=[('Alos','5:49 AM'),('Earliest tallis and tefillin','6:14 AM'),('Netz','7:17 AM'),('Latest Shema, Magen Avraham','8:52 AM'),('Latest Shema, Vilna Gaon','9:36 AM'),('Latest Shacharis','10:22 AM'),('Chatzos','11:55 AM'),('Mincha Gedolah','12:25 PM'),('Mincha Ketanah','2:37 PM'),('Plag HaMincha','3:35 PM'),('Shkiah','4:32 PM'),('Tzeis','5:18 PM'),('Alos, tomorrow','5:49 AM')]
+ZMAN='<div class="zman zman--day" data-zman-day aria-hidden="true">'+''.join(f'<p{" class=is-on" if i==0 else ""}><span>{n}</span> <b>{t}</b></p>' for i,(n,t) in enumerate(DAYZ))+'</div><p class="zman zman--now" data-zman hidden><span data-z="name"></span> <b data-z="at"></b> <span data-z="left"></span></p>'
 def times():
     return f'''<section class="times" aria-labelledby="times-title"><div class="wrap">
   <h2 id="times-title">Zmanim in New York <span data-z-date>Friday, 11 December 2026</span></h2>
@@ -178,7 +178,7 @@ def times():
   <p>These are Daven’s own times. In the app they follow you, offline, and each one names the opinion behind it.</p>
 </div></section>'''
 SCENES='<script src="scenes.js?v='+V+'" defer></script>\n'
-FILM='<script src="film.js?v='+V+'" defer></script>\n'
+FILM='<script src="scroll.js?v='+V+'" defer></script>\n<script src="film.js?v='+V+'" defer></script>\n'
 FILMCSS='  <link rel="stylesheet" href="film.css?v='+V+'" />\n'
 def cover(h,lead='',extra='',name='faq',alt='',cls='',w=(1920,1080),p=(1000,1180),x=.5,y=.5,key=None):
     return f'<header class="cover {cls}">{shot(name,alt,False,"cover__shot",w,p,x,y,"",key)}<div class="wrap cover__say"><h1>{h}</h1>'+(f'<p class="lead">{lead}</p>' if lead else '')+extra+'</div></header>'

@@ -6,10 +6,10 @@ S='/tmp/claude-0/s/286183541315/scratchpad/';A='/home/user/davenapp-site/assets/
 F={'shelf':('track3/{}.png',1200,56),'watch':('turn3/{}.png',1200,58),'window-desk':('win/desk-{}.png',1382,58),'window-port':('win/port-{}.png',800,56),'gold':('gold/{}.png',1440,56)}
 BIG={('shelf',0):2000,('shelf',39):2000,('watch',27):2000}                                # the pictures the camera rests on are drawn larger
 TRACK4=False;GRAIN=.0045;QUAL=0
-def glass(a,i):
+def glass(a,i,j=None):
     # the app screen is laid on afterwards from the capture itself, so the text is the app's own, sharp where the lens is
     import cv2,json
-    h,w=a.shape[:2];j=json.load(open(S+(f'track4/{i if os.path.exists(S+f"track4/{i:03d}.json") else i//3*3:03d}.json' if TRACK4 else f'track3/{i:02d}.json')));c=j['c']
+    h,w=a.shape[:2];j=j or json.load(open(S+(f'track4/{i if os.path.exists(S+f"track4/{i:03d}.json") else i//3*3:03d}.json' if TRACK4 else f'track3/{i:02d}.json')));c=j['c']
     if max(x for x,_ in c)<0 or min(x for x,_ in c)>1:return a
     s=cv2.imread(S+'cap3/shalom.png');cv2.rectangle(s,(603-186+54,40),(603+186-54,148),(0,0,0),-1)
     for x in(471,735):cv2.circle(s,(x,94),54,(0,0,0),-1,cv2.LINE_AA)

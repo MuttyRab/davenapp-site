@@ -1,9 +1,11 @@
-# Now (23 Dec 2026, 20:45 UTC): release 9 in progress
+# Now (21:35 UTC, 23 December): release 9, the page follows the scroll
 
-- Live: release 8, main `8ffdced8242b731553334981b088752002cb1efb`, `?v=88`. That is also the rollback for release 9. Blind review G of the live build: 8.6.
-- Release 9 answers G: the zmanim scene is a close view of the real list on a sill (`b3d/sill.sh`), Kedusha shows one opening at a time with a still camera (`b3d/ked2.sh`), and the shelf's words change only with their picture.
-- Page code is written (`film.js`, `film.css`, `build/`), v=89. **The branch is not releasable until the new films exist**: when `sill/` has 74 pictures and `ked2/` has 92, run `python tools/cine.py window` and `python tools/cine.py kedusha`, then all gates. Both render scripts skip finished pictures.
-- `pages.yml` now waits 25 s before publishing.
+Owner's direction (23:01 Israel, 23 December): no enclosed looping films and no pause button. The page must move because the reader scrolls: camera, light, words, forwards and back, and stop when the scroll stops. Deadline: live before 09:00 Israel on 24 December.
+
+* `scroll.js` is the engine: a scene ("run") is pinned while the page goes on under it, and its place decides which picture of the camera move is on the canvas. Pictures come from one file a scene and size, `assets/roll/<scene>-<desk|port|mini>.roll`, made by `_source/tools/roll.py`; the coarse pictures come first in the file. `film.js` says what each scene does with its place. If words and picture do not fit one screen, the scene is not pinned. Reduced motion, data saver and 2G keep the stills.
+* Pictures: days, shelf, watch and dawn come from renders that existed. Friday, Kedusha, the sill and the shelf for phones are new camera moves, 823 pictures: `_source/gpu-scroll/` (README there), made by the owner's rented card with `worker.sh`. When its INDEX link arrives: `bash _source/gpu-scroll/get.sh <INDEX> <scratch>/gpu/r9/got`, then `python tools/roll.py friday kedusha window shelf`.
+* Live is still release 8 (`8ffdced8242b731553334981b088752002cb1efb`), which is also the way back.
+* Then: tests (`tools/scrub.cjs` scrolls slow and fast, both ways, and measures), deploy, blind review with the scroll itself as the subject.
 
 ## Release 8 is live (23 Dec 2026, 20:05 UTC)
 

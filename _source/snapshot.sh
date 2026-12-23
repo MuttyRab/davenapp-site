@@ -8,7 +8,7 @@ mkdir -p $D/{build,b3d,tools,corners,masters,screens,state,shots}
 cp $S/build/{home,lib,pages}.py $D/build/
 cp $S/b3d/*.py $D/b3d/; cp $S/b3d/*.sh $D/b3d/; cp $S/tools/*.{py,cjs,sh} $D/tools/; rm -f $D/tools/img2.py; cp -r $S/badge $D/; cp $S/render.py $S/snapshot.sh $S/restore.sh $D/; cp $S/frank500.ttf $D/
 cp $S/exr/*.json $D/corners/; rm -f $D/state/*; cp $S/state/*.done $D/state/ 2>/dev/null || true
-rm -rf $D/gpu-bench; cp -r $S/gpu/daven-render-bench $D/gpu-bench; rm -rf $D/gpu-bench/win; cp $S/gpu/mkbundle.py $D/tools/mkbundle.py; cp $S/docs/*.md $D/; mkdir -p $D/stone-masks; cp $S/stone/{ash,sef}-desk.png $S/stone/{ash,sef}-port2.png $S/stone/both-*.png $D/stone-masks/
+rm -rf $D/gpu-bench; cp -r $S/gpu/daven-render-bench $D/gpu-bench; rm -rf $D/gpu-bench/win; mkdir -p $D/gpu-scroll; (cd $S/gpu/r9; cp -r b3d ref floor skies stone screens *.py *.sh *.md *.txt *.ttf $D/gpu-scroll/; find $D/gpu-scroll -name __pycache__ -prune -exec rm -r {} +); [ -e $D/gpu-scroll/signal ] || echo > $D/gpu-scroll/signal; cp $S/gpu/mk9.py $S/gpu/skies9.py $S/gpu/refs9.sh $D/tools/; cp $S/gpu/mkbundle.py $D/tools/mkbundle.py; cp $S/docs/*.md $D/; mkdir -p $D/stone-masks; cp $S/stone/{ash,sef}-desk.png $S/stone/{ash,sef}-port2.png $S/stone/both-*.png $D/stone-masks/
 $S/bl/bin/python - <<'P'
 # finished renders as near-lossless masters; app captures as they are, only smaller files
 import os,glob

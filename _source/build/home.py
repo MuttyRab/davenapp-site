@@ -21,7 +21,7 @@ def room(k,t,h,line,what,first):
     s=s.replace('(max-width: 53.75em), (max-aspect-ratio: 1/1)',TALL)
     return s.replace('class="shot room"',f'class="shot room{" is-on" if first else ""}" data-room="{k}"')
 body=f'''
-<section class="act act--open" id="friday" data-friday aria-label="Daven for iPhone and Apple Watch">
+<section class="run" id="friday" data-friday style="--len: 1.5" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-room=".7">
   <div class="act__say">
     <h1>The siddur that knows what today is</h1>
     <p>Open it and today’s davening is ready in your nusach, with every addition already in its place.</p>
@@ -37,11 +37,10 @@ body=f'''
   </div>
   <div class="act__foot">
     <p class="hour" data-hour>{''.join(f'<span{" class=is-on" if i==0 else ""}><b>{t}</b> {n}</span>' for i,(t,n) in enumerate(BEATS))}</p>
-    {HUSH}
   </div>
-</section>
+</div></section>
 
-<section class="act act--days" id="features" data-days>
+<section class="run" id="features" data-days style="--len: 2.7"><div class="act act--days act__stage" data-room=".78">
   <div class="act__say">
     <h2>The day changes, and the siddur changes with it</h2>
     <div class="takes">
@@ -53,10 +52,10 @@ body=f'''
       <picture><source media="(prefers-reduced-motion: reduce) and (max-width: 40em), (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1)" srcset="assets/film/day-purim-page-port.avif" type="image/avif" width="880" height="1100" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/film/day-purim-page-desk.avif" type="image/avif" /><source media="{TALL}" srcset="assets/film/day-purim-port.avif" type="image/avif" width="880" height="1100" /><source srcset="assets/film/day-purim-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/day-purim-desk.jpg" width="1600" height="1000" alt="Daven on an iPhone on Purim, beside the Hebrew date in gold letters and a megillah, on a long table in window light." loading="lazy" decoding="async" /></picture>
     </div></div>
   </div>
-  <div class="act__foot"><p class="hour hour--today" data-luach-today hidden><b></b> <span></span></p>{HUSH}</div>
-</section>
+  <div class="act__foot"><p class="hour hour--today" data-luach-today hidden><b></b> <span></span></p></div>
+</div></section>
 
-<section class="act act--gold" data-gold>
+<section class="run" data-gold style="--len: 1.3"><div class="act act--gold act__stage" data-plain data-room=".9">
   <div class="act__say">
     <h2>Kedusha opens the way your shul says it</h2>
     <p>Choose your nusach once, and every service follows.</p>
@@ -68,12 +67,11 @@ body=f'''
   <p class="nusach" data-nusach aria-hidden="true"><b class="is-on">Ashkenaz</b><b>Sefard, Edot Mizrach and Chabad</b></p>
   </div>
   <p class="both"><span lang="he" dir="rtl">נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם</span> in nusach Ashkenaz, <span lang="he" dir="rtl">נַקְדִּישָׁךְ וְנַעֲרִיצָךְ</span> in Sefard, Edot Mizrach and Chabad.</p>
-  <div class="act__foot">{HUSH}</div>
-</section>
+</div></section>
 
-{window('<h2>Always know the next zman</h2>'+ZMAN+'<p>Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p><a href="zmanim-guide.html">See today’s zmanim</a></p>')}
+{window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__say act__after"><p>Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p><a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
 
-<section class="act act--watch" id="watch" data-watch>
+<section class="run" id="watch" data-watch style="--len: 1"><div class="act act--watch act__stage" data-room=".8">
   <div class="act__say">
     <h2>Your phone can stay in the other room</h2>
     <p>Daven on Apple Watch keeps its own siddur, brachos and zmanim, and works offline.</p>
@@ -82,18 +80,20 @@ body=f'''
   <div class="act__see reel">
     <img class="reel__still" src="assets/film/watch-rest.avif" width="1600" height="900" alt="An iPhone has gone dark in the next room. In front, a gold Apple Watch is open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" />
   </div>
-</section>
+</div></section>
 
 <section class="shelf-run" id="premium" data-shelf>
+  <div class="run shelf-run__stage" style="--len: 1.5"><div class="act__stage">
   <div class="act__see reel">
     <img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" />
     <img class="reel__still" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="Further along the same shelf: a Machzor, Selichos, Kinnos, Haggadah, Megillos and Daf Yomi, and in front of them an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" />
+    <p class="shelf-run__tag is-on" aria-hidden="true">The siddur and all 150 Tehillim, free</p><p class="shelf-run__tag" aria-hidden="true">Machzor to Daf Yomi, with Premium</p>
   </div>
+  </div></div>
   <div class="act__say shelf-run__free">
     <h2>The daily siddur is free, and it stays free</h2>
     <p>Shacharis, Mincha and Maariv. All 150 Tehillim. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
     <div class="get">{badge()}</div>
-    <img class="shelf-run__own" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" />
   </div>
   <div class="act__say shelf-run__more">
     <h2>Premium benefits</h2>
@@ -128,7 +128,7 @@ body=f'''
   <ul>{''.join(f'<li><a href="{u}">{n}</a></li>' for k,u,n in TILES)}<li><a href="siddur-he.html" lang="he" dir="rtl">מדריך בעברית</a></li></ul>
 </nav></section>
 
-<section class="act act--last" id="start" data-dawn>
+<section class="run" id="start" data-dawn style="--len: .7"><div class="act act--last act__stage" data-room=".8">
   <div class="act__say">
     <h2>Ready for the next tefillah</h2>
     <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch</span>
@@ -137,8 +137,9 @@ body=f'''
   <div class="act__see reel">
     <picture><source media="{TALL}" srcset="assets/film/dawn-port.avif" type="image/avif" width="800" height="1000" /><source srcset="assets/film/dawn-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/dawn-desk.jpg" width="1600" height="900" alt="Daybreak over the rooftops of New York, seen from a window sill. A siddur lies beside an iPhone that has just woken to Daven: Good morning, Shacharis, and sunrise at 7:17." loading="lazy" decoding="async" /></picture>
   </div>
-</section>
+</div></section>
 <script src="scenes.js?v={V}" defer></script>
+<script src="scroll.js?v={V}" defer></script>
 <script src="film.js?v={V}" defer></script>
 <script src="luach-data.js?v={V}" defer></script>
 <script src="luach.js?v={V}" defer></script>
