@@ -20,3 +20,9 @@ tar cf kedusha-gpu.tar -C out kedusha frames.jsonl
 `compare.py` puts each card frame beside the same frame from the processor. `floor` holds two of those frames from the processor with another random seed: the difference that noise alone makes. Card frames are good when their numbers are about the size of the floor's and `bench/sheet.png` (reference, card, difference ×8) shows no shape in the third column.
 
 The `.json` beside each frame holds the corners of the phone's screen and must come back with the pictures. `run.py` can be stopped and started; finished frames are kept.
+
+## Unattended worker (no log-in, no open port)
+
+`worker.sh` runs by itself as the instance's entry point. It fetches this public bundle, opens an outbound Cloudflare quick tunnel to a read-only folder, renders the five benchmark frames, and waits. Its log prints `ADDRESS https://….trycloudflare.com   RUN …`. `get.sh` fetches the pictures and checks each one's SHA-256.
+
+`signal` in this folder is the only thing the worker listens to: `go <run>` renders all 720, `done <run>` ends it. It destroys its own instance (Vast's documented `CONTAINER_API_KEY`, which never leaves the machine) when told, after 40 minutes without an answer, or after 150 minutes whatever happens. Everything it handles is public: no key, token or password goes in or out.
