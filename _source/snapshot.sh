@@ -8,7 +8,7 @@ mkdir -p $D/{build,b3d,tools,corners,masters,screens,state,shots}
 cp $S/build/{home,lib,pages}.py $D/build/
 cp $S/b3d/*.py $D/b3d/; cp $S/tools/*.{py,cjs,sh} $D/tools/; rm -f $D/tools/img2.py; cp -r $S/badge $D/; cp $S/render.py $S/snapshot.sh $S/restore.sh $D/; cp $S/frank500.ttf $D/
 cp $S/exr/*.json $D/corners/; rm -f $D/state/*; cp $S/state/*.done $D/state/ 2>/dev/null || true
-cp $S/docs/*.md $D/; mkdir -p $D/stone-masks; cp $S/stone/{ash,sef}-desk.png $S/stone/{ash,sef}-port2.png $S/stone/both-*.png $D/stone-masks/
+rm -rf $D/gpu-bench; cp -r $S/gpu/daven-render-bench $D/gpu-bench; rm -rf $D/gpu-bench/win; cp $S/gpu/mkbundle.py $D/tools/mkbundle.py; cp $S/docs/*.md $D/; mkdir -p $D/stone-masks; cp $S/stone/{ash,sef}-desk.png $S/stone/{ash,sef}-port2.png $S/stone/both-*.png $D/stone-masks/
 $S/bl/bin/python - <<'P'
 # finished renders as near-lossless masters; app captures as they are, only smaller files
 import os,glob
