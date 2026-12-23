@@ -99,7 +99,9 @@
 .act--window { background: var(--night); color: var(--ivory); --focus: var(--glow); }
 .act--window .act__say { margin-inline-start: auto; margin-inline-end: var(--edge); width: calc((100% - 2 * var(--edge)) * 0.465); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--window .act__see { top: 50%; bottom: auto; height: min(100%, 60vw); transform: translateY(-50%); } }
-.act--window .act__see::after { background: linear-gradient(270deg, rgb(13 10 6 / 0.86), rgb(13 10 6 / 0.74) 36%, transparent 58%), linear-gradient(var(--night), transparent 14%, transparent 88%, var(--night)); }
+.act--window .act__see::after { background: linear-gradient(270deg, var(--night) 12%, rgb(13 10 6 / 0.95) 26%, rgb(13 10 6 / 0.86) 42%, transparent 60%), linear-gradient(var(--night), transparent 14%, transparent 88%, var(--night)); }
+/* the phone starts further right than the words allow, so the picture stands a little to the left until the camera has come round */
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--window .cine, .act--window .reel__still { translate: calc(var(--aside, 0) * -12%) 0; clip-path: inset(2px 0); } header.run { --aside: 0.53; } }
 .hour--note { display: block; font-size: 1rem; color: #cfc2a9; }
 .act--window .reel > *, .act--window .reel__still { object-position: 22% 60%; }
 .zman { padding-top: 4px; }
@@ -133,7 +135,7 @@
 .shelf-run { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); isolation: isolate; }
 .shelf-run .act__see { position: sticky; top: 0; grid-area: 1 / 1 / 4 / 2; align-self: start; height: 100vh; height: 100svh; min-height: 520px; }
 .shelf-run .act__say { min-height: clamp(520px, 100svh, 1080px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: min(34vw, 40rem); }
-.shelf-run .reel > * { object-position: 60% 50%; }
+.shelf-run .reel > *, .shelf-run .reel__still { object-position: 60% 50%; }
 .shelf-run .reel__last { opacity: 0; }
 .shelf-run .act__say p { max-width: 24vw; }
 .shelf-run__more h2, .shelf-run__cost h2 { max-width: 28vw; font-size: clamp(2rem, 3.2vw, 3.8rem); }
@@ -226,18 +228,15 @@ body .guides h2 { flex: 0 0 100%; font-size: 1.5rem; line-height: 1.3; color: va
   .table__in::after { content: none; }
   .set { --w: max(100cqw, calc(100cqh * 0.92)); right: auto; left: calc((100cqw - var(--w)) / 2); bottom: calc(var(--w) * -0.19); aspect-ratio: 2 / 3; transform-origin: 50% 60%; }
   .act--open .set::after { background: linear-gradient(var(--night) 4%, transparent 18%); }
-  .is-pinned .tooled { flex: 1 1 0; }
+  .is-pinned > .act--gold { justify-content: center; } .is-pinned .tooled { flex: 0 1 calc(3.4rem + 106.9vw); }
   .tooled { display: flex; flex-direction: column-reverse; margin-top: 18px; }
   .nusach { position: static; width: auto; margin: 0 var(--m); text-align: start; font-size: clamp(1.375rem, 5.4vw, 2.2rem); color: var(--glow); }
-  .act--gold .act__see { aspect-ratio: 880 / 1100; max-height: none; margin-top: 4px; }
+  .act--gold .act__see { aspect-ratio: 880 / 940; max-height: none; margin-top: 4px; }
   .act--gold .act__see::after { background: linear-gradient(var(--night), transparent 5%, transparent 95%, var(--night)); }
-  .is-pinned .tooled .act__see { --w: min(100cqw, calc((100cqh - 3.4rem) * 0.8)); }
+  .is-pinned .tooled .act__see { --w: min(100cqw, calc((100cqh - 3.4rem) * 0.936)); aspect-ratio: 880 / 940; }
+  .act--gold .cine, .words img { object-position: 50% 0; }
+  .is-half .act--gold .act__see { height: min(calc(100svh - var(--t) - var(--f)), 106.9vw); }
   .is-pinned .tooled .nusach { position: absolute; top: 0; bottom: auto; left: 0; width: auto; }
-  /* the cover with both openings on it, taller than the others and never cut */
-  [data-gold="both"] .act--gold .act__see { aspect-ratio: 880 / 1320; }
-  .is-pinned[data-gold="both"] .tooled .act__see { --w: min(100cqw, calc(100cqh * 0.6667)); aspect-ratio: 880 / 1320; }
-  .is-half[data-gold="both"] > .act__stage .act__see { align-self: center; width: min(100%, calc((100svh - var(--t)) * 0.6667)); }
-  [data-gold="both"] .act--gold .act__see::after { background: linear-gradient(var(--night), transparent 4%, transparent 96%, var(--night)), linear-gradient(90deg, var(--night), transparent 5%, transparent 95%, var(--night)); }
   .act--window .act__see { aspect-ratio: 880 / 1100; }
   .act--window .act__see::after { background: linear-gradient(var(--night), transparent 12%, transparent 92%, var(--night)); }
   .act--window .reel > *, .act--window .reel__still { object-position: 50% 70%; }
@@ -253,8 +252,9 @@ body .guides h2 { flex: 0 0 100%; font-size: 1.5rem; line-height: 1.3; color: va
   html:not(.is-live) .shelf-run__tag { display: none; }
   .shelf-run__tag.is-on { opacity: 1; transition: opacity 0.35s 0.18s; }
   .shelf-run .act__see { position: relative; align-self: stretch; width: 100%; height: auto; min-height: 0; aspect-ratio: 4 / 5; max-height: max(420px, 92svh); margin-top: 20px; }
-  .shelf-run .act__see .reel__still { object-position: 92% 50%; } .shelf-run .reel__first { display: none; } .shelf-run .act__see .reel__last { opacity: 1; }
-  .is-live .shelf-run .reel__first { display: contents; } .shelf-run .act__see .reel__first img { object-position: 60% 50%; } .is-live .shelf-run .act__see .reel__last { opacity: 0; }
+  .shelf-run .reel__first { display: none; } .shelf-run .act__see .reel__last { opacity: 1; }
+  .is-live .shelf-run .reel__first { display: contents; }
+  .shelf-run .reel > *, .shelf-run .reel__still { object-position: 50% 60%; } .is-live .shelf-run .act__see .reel__last { opacity: 0; }
   .shelf-run .act__see::after { background: linear-gradient(var(--night), transparent 15%, transparent 84%, var(--night)); }
   .shelf-run__more ul, .shelf-run__cost dl, .shelf-run__more h2, .shelf-run__cost h2, .shelf-run .act__say p { max-width: none; }
   .ask__all { grid-template-columns: minmax(0, 1fr); }
