@@ -99,7 +99,7 @@ def gold():
                 k=ease(t/.55);q=lit(old,8.) if k<1 else 0                                  # the light that leaves on one side fades as the next comes in on the other
                 b=b*k+q*(1-k) if k<1 else b;a=a*m+b*(1-m)
             return a
-        t0=P+2.6;encode('gold-'+f,w,h,spread(lambda i:at(t0+i/FPS),int(round(2*C*FPS))),22,33);still('gold-'+f,at(t0))
+        t0=P+2.6;encode('gold-'+f,w,h,spread(lambda i:at(t0+i/FPS),int(round(2*C*FPS))),26,36);still('gold-'+f,at(t0))
     print('gold clock',dict(C=C,t0=t0,P=P))
 # ---- a flame, drawn from the same shape as the site's others, for any moment
 def flame(t,w,h,k):
@@ -168,7 +168,7 @@ for p in sorted(glob.glob(S+'sun/*.exr'))+[S+f'exr/{f}-{k}.exr' for f in('desk',
         rn=lambda n:np.maximum(fit(np.load(S+f'sunN/{f}-{n}.npy').astype(np.float32)),0)
         F,C=rn('fill'),rn('glow');G=functools.lru_cache(6)(lambda i:rn(f'{i:03d}'))
         def at(t):return np.clip(film(bloom(compose(F,C,cubic(G,N,min(1,t/.86)*(N-1)) if t<.95 else None,t))),0,1).astype(np.float32)
-        n=int(FT*FPS);encode('friday-'+f,w,h,spread(lambda i:at(clock(i/(n-1))),n),21 if f=='desk' else 22,32)
+        n=int(FT*FPS);encode('friday-'+f,w,h,spread(lambda i:at(clock(i/(n-1))),n),23,33)
         Image.fromarray((at(0)*255+.5).astype(np.uint8)).save(S+f'v/tmp/fr0-{f}.png')
 def main():
     for n in('watch','shelf','window','gold','days','friday'):

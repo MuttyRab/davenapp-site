@@ -49,3 +49,20 @@ Release 3 replaces every picture sequence with one real film each, 30 pictures a
 - The watch turn, the shelf, the hero's sunlight and the gold lettering are rendered three to four times more densely.
 - A film is fetched whole before it starts and lies exactly over its still. If it is late, broken, refused, or the connection is slow, the still stays.
 - Flames lean and stretch on the graphics chip instead of swapping sixteen pictures.
+
+Recorded again in real time on the finished build (`tools/motion.cjs`; time between new pictures, median / 95th percentile, and waits over 100 ms while a film plays):
+
+| | Live before, 320 px slowed | Now, 320 px slowed | Now, phone 390 px | Now, desktop 1280 px |
+|---|---|---|---|---|
+| Opening | 23 / 48 ms, 1 | 33 / 50 ms, 0 | 33 / 34 ms, 0 | 33 / 50 ms, 0 |
+| The year | two stills and a wipe | 33 / 50 ms, 0 | 33 / 34 ms, 0 | 33 / 50 ms, 0 |
+| Gold lettering | not measured | 33 / 50 ms, 0 | 33 / 34 ms, 0 | 33 / 67 ms, 0 |
+| Window | 24 / 87 ms, 3 | 33 / 50 ms, 0 | 33 / 50 ms, 0 | 33 / 66 ms, 0 |
+| Watch | 29 / 94 ms, 12 | 33 / 50 ms, 0 | 33 / 34 ms, 0 | 33 / 50 ms, 0 |
+| Shelf | 64 / 206 ms, 12 | 33 / 50 ms, 0 | 33 / 34 ms, 0 | 33 / 50 ms, 0 |
+
+"Slowed" is a 320 by 427 screen, processor six times slower, 1.6 Mbit/s, nothing cached. A film runs at 30 pictures a second, so 33 ms is every picture on time. Long tasks fell from 46 to 2. The opening of the slowed run shows only 29 pictures because the visitor scrolls on before that film has arrived: it holds its still until then.
+
+At 0.4 Mbit/s with the largest text, hardly any film arrives before the visitor has moved on, and the stills stay, whole, without flicker.
+
+This is an emulated small phone, not a real Qin F21, and Chromium, not Safari.

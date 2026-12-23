@@ -18,7 +18,7 @@ await p.goto(base,{waitUntil:'commit'});await p.waitForTimeout(+process.env.HERO
 const secs=await p.evaluate(()=>[...document.querySelectorAll('[data-days],[data-gold],[data-window],[data-watch],[data-shelf]')].map(e=>{const r=e.getBoundingClientRect();return[Object.keys(e.dataset)[0],r.top+scrollY,r.height]}));
 // a hand on a wheel or a thumb: eased, continuous, driven by the page's own frames
 const glide=(y,ms)=>p.evaluate(([y,ms])=>new Promise(r=>{document.documentElement.style.scrollBehavior='auto';const a=scrollY,t=performance.now();const f=n=>{const u=Math.min(1,(n-t)/ms);scrollTo(0,a+(y-a)*(u*u*(3-2*u)));u<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)}),[y,ms]);
-for(const [k,top,h] of secs){mark(k);await glide(top,1500);if(h>+H*1.3){await glide(top+h-H,3500)}await p.waitForTimeout({days:9000,gold:14000,window:6000}[k]||4500)}
+for(const [k,top,h] of secs){mark(k);await glide(top,1500);if(h>+H*1.3){await glide(top+h-H,3500)}await p.waitForTimeout({days:23500,gold:14000,window:6000}[k]||4500)}
 mark('back');for(const [k,top] of secs.slice().reverse()){await glide(top,1200);await p.waitForTimeout(700)}mark('end');
 const r=await p.evaluate(()=>({d:window.__d,raf:window.__raf,long:window.__long||[],v:document.querySelectorAll('video').length}));await s.send('Page.stopScreencast');
 fs.writeFileSync(out+'/log.json',JSON.stringify({shots,marks,...r}));await b.close();

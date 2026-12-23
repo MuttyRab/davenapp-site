@@ -5,7 +5,7 @@
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
   const saver = Boolean(navigator.connection?.saveData);
   document.documentElement.classList.toggle('is-live', !calm.matches);
-  const V = '81'; const films = [];
+  const V = '82'; const films = [];
 
   // ---- One pause for everything that moves by itself.
   const store = { get: () => { try { return sessionStorage.getItem('still') === '1'; } catch { return false; } }, set: (v) => { try { sessionStorage.setItem('still', v ? '1' : '0'); } catch { /* private window */ } } };
@@ -27,13 +27,20 @@
   const slow = () => saver || /2g/.test(link?.effectiveType || '');
   const cut = () => (tall.matches ? 'port' : 'desk');
   let weak = false; // set when this device drops too many pictures to show a film well
+  // the smaller file, but only where the device plays it on its own graphics chip
+  const format = (async () => {
+    if (!document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"')) return 'webm';
+    try {
+      const can = await navigator.mediaCapabilities.decodingInfo({ type: 'file', video: { contentType: 'video/webm; codecs="vp09.00.40.08"', width: 1600, height: 1200, bitrate: 1200000, framerate: 30 } });
+      return can.supported && can.smooth && can.powerEfficient ? 'webm' : 'mp4';
+    } catch { return 'mp4'; }
+  })();
   let line = Promise.resolve(); // films arrive one after another, never all at once
   function cine(box, name, { loop = false, after = null, under = false } = {}) {
     const video = document.createElement('video');
     video.muted = true; video.loop = loop; video.playsInline = true; video.preload = 'auto'; video.disableRemotePlayback = true; video.tabIndex = -1;
     ['muted', 'playsinline'].forEach((a) => video.setAttribute(a, '')); video.setAttribute('aria-hidden', 'true'); video.className = 'cine';
     if (after) after.after(video); else if (under) box.prepend(video); else box.append(video);
-    const kind = video.canPlayType('video/mp4; codecs="avc1.640028"') ? 'mp4' : 'webm';
     const film = { video, ready: false, on: false, seen: false, want: false, held: null, refused: () => {}, get at() { return video.currentTime; } };
     let set = ''; let url = '';
     const shown = (run) => { if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(run); else setTimeout(run, 120); };
@@ -41,6 +48,7 @@
       if (slow() || weak || calm.matches) return Promise.reject(new Error('still'));
       const mine = cut(); if (set === mine) return film.held; set = mine; film.ready = false;
       film.held = line.then(async () => {
+        const kind = await format;
         const answer = await fetch('assets/film/' + name + '-' + mine + '.' + kind + '?v=' + V); if (!answer.ok) throw new Error('film');
         const blob = await answer.blob(); if (set !== mine) throw new Error('turned');
         if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob);
@@ -83,8 +91,8 @@
     const set = root.querySelector('.set'); const glass = set.querySelector('.glass');
     const screens = [...glass.querySelectorAll('img')]; const sheen = glass.querySelector('.sheen');
     const hours = [...root.querySelectorAll('[data-hour] span')];
-    const LENGTH = 12.4; const SCREEN = [0, 4.1, 7.9, 11.5]; const LIT = [10.2, 10.9];
-    let screen = -1; let zoom = null;
+    const SCREEN = [0, 4.1, 7.9, 11.5]; const LIT = [10.2, 10.9];
+    let screen = -1;
     const place = () => {
       const w = set.clientWidth; const h = set.clientHeight; if (!w) return;
       const matrix = onto(402, 874, scale(glass.dataset[cut()].split(' ').map(Number), w, h));
@@ -103,11 +111,9 @@
     const film = cine(set, 'friday', { after: set.querySelector('.set__still') });
     const start = () => film.load().then(() => film.play()).catch(quiet);
     settled(start);
-    tall.addEventListener('change', () => { film.hide(); film.want = false; place(); turn(0); delete root.dataset.lit; zoom?.cancel(); zoom = null; start(); });
+    tall.addEventListener('change', () => { film.hide(); film.want = false; place(); turn(0); delete root.dataset.lit; start(); });
     follow(film, (t) => {
       if (!film.want) return;
-      if (!zoom && set.animate) zoom = set.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.028)' }], { duration: LENGTH * 1000, easing: 'ease-in-out', fill: 'forwards' });
-      if (zoom) { if (film.video.paused && !film.video.ended) zoom.pause(); else if (zoom.playState === 'paused') zoom.play(); }
       root.dataset.lit = t > LIT[1] ? 2 : t > LIT[0] ? 1 : 0;
       turn(SCREEN.findLastIndex((from) => t >= from));
     });
@@ -132,7 +138,7 @@
     };
     follow(film, tell);
     const start = () => film.load().then(() => film.play()).catch(quiet);
-    near(root, '1500px', () => settled(start));
+    near(root, '900px', () => settled(start));
     tall.addEventListener('change', () => { film.hide(); film.want = false; tell(0); start(); });
   })();
 
@@ -142,7 +148,7 @@
     const shuls = [...root.querySelectorAll('[data-shul]')]; const film = cine(root.querySelector('[data-words]'), 'gold', { loop: true });
     const C = 8.4; const OPENS = 6.2; let now = 0;
     const start = () => film.load().then(() => { if (!calm.matches) root.classList.add('plays'); film.play(); }).catch(quiet);
-    near(root, '1500px', () => settled(start));
+    near(root, '900px', () => settled(start));
     tall.addEventListener('change', () => { film.hide(); film.want = false; start(); }); calm.addEventListener('change', () => root.classList.toggle('plays', !calm.matches && film.on));
     follow(film, (t) => {
       const u = (t + OPENS) % (2 * C); const n = (Math.floor(u / C) + (u % C < 1.9 ? 1 : 0)) % 2;
@@ -193,7 +199,7 @@ const still = box.querySelector('.reel__still'); const film = cine(box, 'window'
     // the still is this hour's own light
     const now = () => { const n = String(Math.round(goal)).padStart(2, '0'); if (n === '28' && !still.dataset.at) return; still.dataset.at = n; box.querySelectorAll('source').forEach((one) => { one.srcset = 'assets/film/window-port/' + n + '.avif'; }); still.src = 'assets/film/window-desk/' + n + '.avif'; };
     film.refused = now;
-    near(root, '1800px', () => arrived.then(() => {
+    near(root, '1100px', () => arrived.then(() => {
       if (!known) return;
       // the day may only start over while nobody is looking; otherwise the window keeps its still
       film.load().then(() => { if (away(box)) { film.show(); film.video.currentTime = 0.001; film.play(); } else now(); }).catch(now);
@@ -202,14 +208,14 @@ const still = box.querySelector('.reel__still'); const film = cine(box, 'window'
     follow(film, (t) => {
       const end = Math.max(0.05, (goal / 36) * LAST); if (film.video.ended) return;
       if (t >= end - 0.02) { film.want = false; film.video.pause(); return; }
-      film.video.playbackRate = Math.max(0.3, Math.min(1, (end - t) / 0.9));
+      film.video.playbackRate = Math.max(0.6, Math.min(1, (end - t) / 0.7));
     });
   })();
 
   // ---- The phone goes dark in the next room, and the watch turns to you. It plays once, when it is in view.
   (function watch() {
     const root = document.querySelector('[data-watch]'); if (!root) return; const box = root.querySelector('.reel'); const film = cine(box, 'watch');
-    near(root, '2400px', () => settled(() => film.load().then(() => {
+    near(root, '1300px', () => settled(() => film.load().then(() => {
       if (!away(box)) return; // already being looked at: the finished picture stays
       film.show(); film.video.currentTime = 0.001;
       const see = new IntersectionObserver((entries) => { if (!entries.some((e) => e.isIntersecting)) return; see.disconnect(); film.play(); }, { threshold: 0.45 });
@@ -239,7 +245,7 @@ const still = box.querySelector('.reel__still'); const film = cine(box, 'window'
     };
     // without the film, a phone shows the end of the shelf, where the app itself stands
     const alone = () => { if (tall.matches) rest(1); see(); };
-    rest(0); near(root, '2400px', () => settled(() => { film.load().then(see).catch(alone); addEventListener('scroll', see, { passive: true }); see(); }));
+    rest(0); near(root, '1300px', () => settled(() => { film.load().then(see).catch(alone); addEventListener('scroll', see, { passive: true }); see(); }));
     tall.addEventListener('change', () => { film.hide(); film.want = false; moving = false; rest(0); film.load().then(see).catch(alone); });
   })();
 })();

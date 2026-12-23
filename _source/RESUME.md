@@ -106,3 +106,5 @@ Diagnosis: 44 pictures over 15.5 s, dissolved; days were two stills behind a wip
 Now: `tools/cine.py` turns dense renders into 30 fps films (`assets/film/<name>-<desk|port>.{mp4,webm}`), `film.js` `cine()` fetches each whole, then plays it over its still.
 Queue `v/tmp/q5.sh` (skips finished files): `turn4` 82 (watch), `days4` 3x78 (one long table, `b3d/days4.py`), `sun` 106 x desk/port (`b3d/sun4.py`), `track4` 118 (shelf), `gold4` 25 x 4 (`b3d/slate4.py`). Then `bl/bin/python tools/cine.py watch days friday shelf gold window`; put the printed glass corners in `build/home.py` GD/GP.
 Motion evidence: `tools/motion.cjs` (real-time recording and frame gaps), `tools/strip.py`.
+
+All films done and encoded (friday and gold a second time, at about half the weight). `film.js` takes the smaller `.webm` only where `mediaCapabilities` says the device decodes it power-efficiently, else `.mp4`. Retired pictures (`assets/day`, `assets/art/day-{av,chan,purim}-*`, `assets/film/day-{av,chan}-*`) are gone. Next: release 3 from this build (rollback `1189d78`), then a new blind creative director who watches the recordings.
