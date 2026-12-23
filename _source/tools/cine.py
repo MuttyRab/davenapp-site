@@ -215,7 +215,7 @@ def dates():
     for f in('desk','port'):
         if f+'only' not in sys.argv and any(a.endswith('only') for a in sys.argv):continue
         encode('days-'+f,*SZ[f],spread(functools.partial(frame,f),TOT),25 if f=='desk' else 24,35 if f=='desk' else 34)
-        a=frame(f,SEE-1);still('day-purim-'+f,a)
+        a=frame(f,SEE-1);still('day-purim-'+f,a);still('day-purim-page-'+f,frame(f,110))
         if f=='desk':Image.fromarray((a*255+.5).astype(np.uint8)).save(OUT+'day-purim-desk.jpg',quality=80,optimize=True,progressive=True)
     print('day',DAY/FPS,'s; page at',OPEN[1]/FPS,'; next day at',next(m for m in range(DAY) if path(m)>=61+34)/FPS)
 # ---- one Friday, from Shacharis until the candles

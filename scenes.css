@@ -48,14 +48,18 @@
 .cover--head { margin-bottom: clamp(20px, 2.6vw, 48px); }
 .cover .actions > a:not(.btn, .badge) { display: inline-flex; align-items: center; min-height: 44px; }
 .cover .updated { color: #eadfca; }
-.cover--num { background: radial-gradient(54% 84% at 76% 50%, #35240f 0%, #1d150b 52%, var(--night) 100%); }
-.cover--num::after { display: none; }
-.cover--num .cover__say { position: relative; display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 50fr); column-gap: 4%; align-items: center; padding-block: clamp(110px, 9vw, 170px) clamp(48px, 5vw, 90px); }
-.cover--num .cover__say > * { max-width: none; }
-.portion img { width: 100%; }
-.portion { text-align: center; }
-.portion p { font-size: clamp(1.125rem, 1.4vw, 1.4rem); color: #eadfca; }
-.portion a { font: 500 clamp(2.4rem, 5vw, 5.4rem)/1.1 var(--serif); letter-spacing: -0.025em; text-decoration-thickness: 2px; text-underline-offset: 0.13em; text-decoration-color: var(--glow); }
+/* Tehillim: the day's letters on the wall, in the window's light. The wall is one picture; each letter picture lies on it to the pixel. */
+.cover--num { min-height: clamp(560px, 56vw, 960px); display: grid; align-items: center; }
+.cover--num::after { background: linear-gradient(rgb(13 10 6 / 0.7), transparent 14%, transparent 82%, var(--night)); }
+.cover--num .cover__say { position: relative; padding-block: 110px 70px; }
+.cover--num .cover__say > * { max-width: min(38vw, 41rem); }
+.wall { position: absolute; inset: 0; overflow: hidden; overflow: clip; container-type: size; }
+.wall__in { --w: max(100cqw, 160cqh); position: absolute; right: 0; top: calc((100cqh - var(--w) * 0.625) * 0.4); width: var(--w); aspect-ratio: 8 / 5; }
+.wall img { position: absolute; width: 100%; height: auto; }
+.wall .wall__day { left: 52.5%; top: 22%; width: 41.6667%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.portion { margin-top: 20px; }
+.portion span { display: block; font-size: clamp(1.125rem, 1.4vw, 1.4rem); color: #eadfca; }
+.portion a { display: inline-block; font: 500 clamp(2.1rem, 3.5vw, 3.8rem)/1.25 var(--serif); letter-spacing: -0.02em; color: var(--glow); text-decoration-thickness: 2px; text-underline-offset: 0.13em; }
 
 /* One picture, one thing to say */
 .scene { --focus: var(--glow); margin-top: calc(var(--gap) * -0.3); }
@@ -149,7 +153,6 @@
     @keyframes lightup { from { opacity: 0.6; } to { opacity: 0; } }
   }
 }
-.portion img { -webkit-mask-image: radial-gradient(closest-side, #000 52%, transparent 98%); mask-image: radial-gradient(closest-side, #000 52%, transparent 98%); }
 
 /* The watch */
 
@@ -219,8 +222,11 @@
   .scene .lead { margin-top: 14px; }
   .scene .actions { margin-top: 20px; }
   .scene .actions .btn { width: auto; min-height: 48px; padding: 10px 20px; }
-  .cover--num .cover__say { grid-template-columns: minmax(0, 1fr); padding-top: 92px; }
-  .portion { margin-top: 12px; }
+  .cover--num { display: flex; min-height: 0; }
+  .cover--num .cover__say { padding: 92px var(--m) 0; margin: 0; } .cover--num .cover__say > * { max-width: none; }
+  .wall { position: relative; inset: auto; order: 2; width: 100%; aspect-ratio: 1 / 1; margin-top: 10px; }
+  .wall__in { --w: 215cqw; right: auto; left: calc(50cqw - var(--w) * 0.733); top: calc(50cqh - var(--w) * 0.31); }
+  .cover--num::after { display: none; } .wall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--night), transparent 16%, transparent 84%, var(--night)); }
   .ask--two .ask__grid, .meaning .names--he, .why, .order .wrap { grid-template-columns: minmax(0, 1fr); }
   .onwatch { padding-block: 0 30px; }
   .onwatch__grid { grid-template-columns: minmax(0, 1fr); }

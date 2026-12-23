@@ -50,7 +50,7 @@ body=f'''
   </div>
   <div class="act__see">
     <div class="table"><div class="table__in">
-      <picture><source media="{TALL}" srcset="assets/film/day-purim-port.avif" type="image/avif" width="864" height="972" /><source srcset="assets/film/day-purim-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/day-purim-desk.jpg" width="1600" height="1200" alt="Daven’s Today screen on Purim, beside the Hebrew date in gold letters and a megillah, on a long table in window light." loading="lazy" decoding="async" /></picture>
+      <picture><source media="(prefers-reduced-motion: reduce) and (max-width: 40em), (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1)" srcset="assets/film/day-purim-page-port.avif" type="image/avif" width="880" height="1100" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/film/day-purim-page-desk.avif" type="image/avif" /><source media="{TALL}" srcset="assets/film/day-purim-port.avif" type="image/avif" width="880" height="1100" /><source srcset="assets/film/day-purim-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/day-purim-desk.jpg" width="1600" height="1000" alt="Daven on an iPhone on Purim, beside the Hebrew date in gold letters and a megillah, on a long table in window light." loading="lazy" decoding="async" /></picture>
     </div></div>
   </div>
   <div class="act__foot"><p class="hour hour--today" data-luach-today hidden><b></b> <span></span></p>{HUSH}</div>
@@ -101,10 +101,7 @@ body=f'''
     </ul>
     <p>Also Prayer Direction, yahrzeits and Hebrew birthdays in your calendar, Tehillim cycles with a cholim list, printing, and sync between your devices.</p>
   </div>
-</section>
-
-<section class="plans"><div class="wrap plans__two">
-  <div>
+  <div class="act__say shelf-run__cost plan">
     <h2>What Premium costs</h2>
     <dl>
       <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
@@ -113,9 +110,12 @@ body=f'''
     </dl>
     <p class="fine">Premium is optional. US prices; your local price and trial eligibility appear in the app before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically; cancel in your Apple Account settings at least 24 hours before the trial or billing period ends. Lifetime has no trial and nothing to renew.</p>
   </div>
+</section>
+
+<section class="plans"><div class="wrap">
   <div class="ask" id="faq">
     <h2>Before you download</h2>
-    {''.join(f'<h3>{q}</h3><p>{a}</p>' for q,a in faq)}
+    <div class="ask__all">{''.join(f'<div><h3>{q}</h3><p>{a}</p></div>' for q,a in faq)}</div>
     <p><a href="faq.html">All questions and answers</a></p>
   </div>
 </div>

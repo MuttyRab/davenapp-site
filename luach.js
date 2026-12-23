@@ -152,9 +152,10 @@
     keepCurrent(() => {
       const day = read(todayIndex());
       document.querySelector('[id^="day-"][aria-current]')?.removeAttribute('aria-current');
-      portion.hidden = !day.codes;
+      const letters = document.querySelector('[data-portion="number"]');
+      portion.hidden = letters.hidden = !day.codes;
       if (!day.codes) return;
-      portion.querySelector('[data-portion="number"]').src = 'assets/num/' + day.number + '.avif';
+      letters.src = 'assets/num/' + day.number + '.avif';
       portion.querySelector('[data-portion="date"]').textContent = (evening ? 'Tonight begins ' : 'Today is ') + day.number + ' ' + day.month[1];
       const link = portion.querySelector('a');
       link.textContent = 'Tehillim ' + day.tehillim;

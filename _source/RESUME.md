@@ -1,8 +1,9 @@
-# Now (23 Dec 2026, 17:25 UTC)
+# Now (23 Dec 2026, 18:30 UTC)
 
-- Live: release 7, main `2d74fbb3ddb05f03094c08ac2ea4f7e94fdab3eb` (`?v=87`). Rollback: `19870d010c46fc879f478a9dfd25f652c0d1cfab` (release 6).
-- Kedusha: 720 card frames fetched and checked, film live. A letter touches the edge at the low point; 458 frames from farther back are the last job of the dates worker.
-- Dates film: `gpu-dates/` is the worker bundle. References are rendering; then pin the commit and ask the owner to start it. Compositor: `cine.py dates` (folder `gpu/dates/full/dates/`). Page layout: `tools/dates-layout.css`. After it: release 8, then a new blind review.
+- Live: release 7, main `2d74fbb3ddb05f03094c08ac2ea4f7e94fdab3eb`. Rollback: `19870d010c46fc879f478a9dfd25f652c0d1cfab`.
+- Dates worker run 6c3921d121 has its go (18:06 UTC). Benchmark checked. When the owner sends the last INDEX: `_source/gpu-dates/get.sh <INDEX> S/gpu/dates`, check 756+756 dates and 229+229 Kedusha, then write `done 6c3921d121` in `gpu-dates/signal`. Nothing may push over that file until then.
+- Release 8 (v88) in the working tree: dates scene full width (`film.css`, `home.py`, a close still for reduced motion), prices inside the shelf scene, FAQ in three columns, Tehillim cover on a full wall (`b3d/numwall.py`, `tools/numwall.py`). The dates stills and films in `assets/film` are still the old ones until `cine.py dates` runs; `day-purim-page-*` does not exist yet.
+
 
 # Resume here
 
