@@ -240,6 +240,8 @@ body .guides h2 { flex: 0 0 100%; font-size: 1.5rem; line-height: 1.3; color: va
   .act--window .act__see { aspect-ratio: 880 / 1100; }
   .act--window .act__see::after { background: linear-gradient(var(--night), transparent 12%, transparent 92%, var(--night)); }
   .act--window .reel > *, .act--window .reel__still { object-position: 50% 70%; }
+  .is-half .act__say .zman span:first-child { font-size: 1.25rem; } .is-half .act--window .reel > * { object-position: 50% 82%; }
+  .is-half .hour--note [data-now] { position: absolute; }
   .act--watch .act__see { aspect-ratio: 1; }
   .act--watch .reel > * { object-position: 82% 50%; } .act--watch .cine { object-position: 82% 50%; } .act--window .cine { object-position: 50% 70%; }
   .act--watch .act__see::after { background: linear-gradient(var(--night), transparent 14%, transparent 86%, var(--night)); }
@@ -251,6 +253,8 @@ body .guides h2 { flex: 0 0 100%; font-size: 1.5rem; line-height: 1.3; color: va
   .shelf-run__tag { display: block; position: absolute; z-index: 2; inset: auto var(--m) max(40px, 9svh); font: 500 clamp(1.375rem, 5.8vw, 2.2rem)/1.2 var(--serif); color: var(--ivory); text-shadow: 0 1px 18px rgb(13 10 6 / 0.9); opacity: 0; transition: opacity 0.18s; }
   html:not(.is-live) .shelf-run__tag { display: none; }
   .shelf-run__tag.is-on { opacity: 1; transition: opacity 0.35s 0.18s; }
+  /* on a very short screen the caption goes under the phone, not on its foot */
+  @media (max-height: 560px) { .shelf-run .reel > *, .shelf-run .reel__still { object-position: 50% 100%; } .shelf-run__tag { bottom: 16px; font-size: 1.25rem; } }
   .shelf-run .act__see { position: relative; align-self: stretch; width: 100%; height: auto; min-height: 0; aspect-ratio: 4 / 5; max-height: max(420px, 92svh); margin-top: 20px; }
   .shelf-run .reel__first { display: none; } .shelf-run .act__see .reel__last { opacity: 1; }
   .is-live .shelf-run .reel__first { display: contents; }
