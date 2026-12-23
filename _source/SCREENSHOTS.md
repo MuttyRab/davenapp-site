@@ -13,7 +13,8 @@ What we added around them: the phone itself, the light falling on it, and the iP
 | `fri-am` | Today, morning, Shacharis ready | Fri 18 Dec 2026, 8:02 AM | Home, first picture; social image |
 | `fri-pm` | Today, Mincha next | Fri 18 Dec 2026, 1:40 PM | Home, first picture |
 | `fri-late` | Today, dark theme, eight minutes to candle lighting | Fri 18 Dec 2026, 4:04 PM | Home, first picture |
-| `fri-gate` | Shabbos rest screen | Fri 18 Dec 2026, 4:20 PM | Home, first and last scenes |
+| `fri-gate` | Shabbos rest screen | Fri 18 Dec 2026, 4:20 PM | Home, first picture |
+| `dawn` | Today before sunrise, Shacharis ready | Sun 17 Jan 2027 (9 Shevat), 6:58 AM | Home, last scene |
 | `purim`, `av`, `chan` | Today on Purim (14 Adar II), Tisha B'Av (9 Av) and Rosh Chodesh on Chanukah (1 Teves) | The Hebrew and civil date is on the screen itself | Home, the year along the table; `chan` also on the Chanukah guide |
 | `reader` | Start of Shacharis, Hebrew only (free) | 8:05 AM | iPhone guide, Hebrew page, Share |
 | `zlist`, `zlist-dark` | Zmanim list, light and dark | Fri 11 Dec 2026, 8:50 AM | Zmanim guide, iPhone guide |

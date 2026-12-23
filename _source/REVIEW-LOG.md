@@ -83,5 +83,13 @@ Smaller: the window plays before it is in view; only New York is named; three nu
 - **Window light.** We found ourselves that the window's upright crossed its rails and threw a cross on walls and covers. The guide pictures, the numerals and the shelf are rendered again without it. The opening film has lost the upright too, but for about a second one candle's shadow still crosses a rail; that light is being rendered again.
 - **Films that stop arriving.** Films load one after another, and one that stalled held back all the rest. On the live build with the first film stalled, no other film had started after 80 seconds. Now a film that has sent nothing for 8 seconds gives up its place and its still stays (`tools/stall.cjs`).
 - **On a very short phone screen** the opening film waits until its picture is in view, instead of playing under the edge.
-- Still to come from D's list: both Kedusha wordings standing together with a light between them, a daybreak ending in place of the night candles, and the window without its upright.
+- Left for the second part: Kedusha, the ending and the window.
+
+### Release 4, second part (23 December): answering D
+
+- **Kedusha** is one leather cover with both wordings pressed into it, each named beneath, always whole. A light travels along one and over to the other. No letter ever changes, so there is no moment that says nothing.
+- **The ending** is a new scene and a new mood: a city before sunrise, a siddur on the sill, and a phone that wakes to Shacharis. It replaces the night candles, which repeated the opening.
+- **The opening** has a plain arch of sun with no bars, so nothing crosses the candles' shadows. The social image is made from it.
+- A hairline at the top edge of some pictures on phones with fractional pixel sizes is gone.
+- Still to come: the zmanim window without its upright.
 
