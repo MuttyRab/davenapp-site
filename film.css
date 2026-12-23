@@ -73,7 +73,7 @@
 .act--gold { display: block; min-height: 0; }
 .act--gold .act__say { width: auto; margin-inline-end: var(--edge); padding-block: clamp(84px, 7.4vw, 140px) 0; }
 .act--gold .act__say p { max-width: 36em; }
-.act--gold .act__see { position: relative; inset: auto; aspect-ratio: 16 / 9; width: 100%; max-height: max(100vh, 48vw); max-height: max(100svh, 48vw); margin-top: clamp(28px, 3vw, 56px); }
+.act--gold .act__see { position: relative; inset: auto; aspect-ratio: 16 / 9; width: 100%; max-height: max(100vh, 52vw); max-height: max(100svh, 52vw); margin-top: clamp(28px, 3vw, 56px); }
 .act--gold .act__see::after { background: linear-gradient(var(--night), transparent 7%, transparent 93%, var(--night)); }
 .act--gold .act__foot { margin-top: -10px; }
 .act--gold .cine, .words img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

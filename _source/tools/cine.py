@@ -177,6 +177,49 @@ def pch(X,Y):
         i=int(np.clip(np.searchsorted(X,x,side='right')-1,0,len(h)-1));t=(x-X[i])/h[i];t2=t*t;t3=t2*t
         return Y[i]*(2*t3-3*t2+1)+h[i]*m[i]*(t3-2*t2+t)+Y[i+1]*(3*t2-2*t3)+h[i]*m[i+1]*(t3-t2)
     return f
+def dates():
+    TOT=3*DAY;OPEN=(88,104);names=('purim','av','chan');scr=[ns['screen'](n) for n in names];page=[ns['screen'](n+'-page') for n in names]
+    path=pch([0,20,56,80,158,184,200,251],[0,7,33,41,50,69,83,132])
+    # the reshoot: every picture is a real one, DAY of them a day, with the whole date and the whole phone in it
+    DS=next((d for d in(os.environ.get('DATES',''),S+'gpu/dates/full/dates/') if d and os.path.isdir(d)),'');SZ=dict(desk=(1600,1000),port=(880,1100))
+    def edge(a,b,q):
+        if q<=0:return a
+        if q>=1:return b
+        X=np.linspace(0,1,a.shape[1],dtype=np.float32)[None,:,None];d=X-(1.12-1.24*q);g=ease(d/.05+.5);return np.clip(a*(1-g)+b*g+.42*np.exp(-(d/.045)**2)*np.array([1,.90,.70],np.float32),0,1)
+    soft=lambda q:(lambda q:q*q*(3-2*q))(np.clip(q,0,1))
+    RAMP=26
+    @functools.lru_cache(8)
+    def step(f,k):
+        # what is left between one leg's last picture and the next one's first: the same place, a shade of light apart
+        a,b=[np.clip(tone(rd(DS+f'{f}-{i%TOT:03d}.png')),0,1) for i in(k*DAY-1,k*DAY)];return cv2.resize(cv2.GaussianBlur(cv2.resize(a-b,(160,int(160*SZ[f][1]/SZ[f][0])),interpolation=cv2.INTER_AREA),(0,0),7),SZ[f],interpolation=cv2.INTER_CUBIC)
+    def frame(f,n):
+        n=n%TOT;k,m=divmod(n,DAY);t=n/TOT;W_,H_=SZ[f];a=np.clip(tone(rd(DS+f'{f}-{n:03d}.png')),0,1);j=json.load(open(DS+f'{f}-{n:03d}.json'))
+        if m<RAMP:a=np.clip(a+step(f,k)*float(.5*(1-ease((m+.5)/RAMP))),0,1)
+        if m>=DAY-RAMP:a=np.clip(a-step(f,k+1)*float(.5*(1-ease((DAY-m-.5)/RAMP))),0,1)
+        # first the day, then its page: a light crosses the glass and the prayer stands where it has passed. On the way to the next day it crosses again.
+        q=soft((path(m)-61-27)/15);scrn=edge(edge(scr[k],page[k],soft((m-OPEN[0])/(OPEN[1]-OPEN[0]))),scr[(k+1)%3],q)
+        c=[tuple(p) for p in j['c']];mk=cv2.warpPerspective(ns['rmask'](1311,603,90),cv2.getPerspectiveTransform(np.float32([[0,0],[603,0],[603,1311],[0,1311]]),np.float32([[X*W_,Y*H_] for X,Y in c])),(W_,H_),flags=cv2.INTER_AREA)[...,None]
+        img=ns['onto'](a*(1-mk*.9),scrn,c);v=j['v']
+        for i,(X,Y,hh) in enumerate(j['fl']):
+            if not -.2<X<1.2 or c[0][0]<X<c[1][0]:continue                                 # out of sight, or behind the phone
+            fh=max(8,int(round(hh/.70*H_)));fw=max(4,int(round(fh*.4)));L=int(round(v*.5));u=flame(t,fw,fh,i);sft=(.3+j['z'])*W_*.0011;halo(img,X*W_,Y*H_-fh*.36,fh*1.5,.17)
+            if sft>.6:u=cv2.GaussianBlur(cv2.copyMakeBorder(u,8,8,8,8,cv2.BORDER_CONSTANT),(0,0),sft)
+            if L>1:u=cv2.blur(cv2.copyMakeBorder(u,0,0,L,L,cv2.BORDER_CONSTANT),(L,1))
+            x0,y0=int(round(X*W_-u.shape[1]/2)),int(round(Y*H_-.88*fh-(u.shape[0]-fh)/2));X0,Y0=max(0,x0),max(0,y0);X1,Y1=min(W_,x0+u.shape[1]),min(H_,y0+u.shape[0])
+            if X1>X0 and Y1>Y0:img[Y0:Y1,X0:X1]=1-(1-img[Y0:Y1,X0:X1])*(1-np.clip(u[Y0-y0:Y1-y0,X0-x0:X1-x0],0,1)*(1-mk[Y0:Y1,X0:X1]))
+        return img
+    if 'peek' in sys.argv:
+        if 1:
+            for f,i in((q.split('-')[0],int(q.split('-')[1])) for q in sys.argv[-1].split(',')):Image.fromarray((np.clip(frame(f,i),0,1)*255).astype(np.uint8)).save(S+f'v/tmp/da-{f}-{i}.png')
+        return
+    for f in('desk','port'):
+        if f+'only' not in sys.argv and any(a.endswith('only') for a in sys.argv):continue
+        encode('days-'+f,*SZ[f],spread(functools.partial(frame,f),TOT),25 if f=='desk' else 24,35 if f=='desk' else 34)
+        a=frame(f,SEE-1);still('day-purim-'+f,a)
+        if f=='desk':Image.fromarray((a*255+.5).astype(np.uint8)).save(OUT+'day-purim-desk.jpg',quality=80,optimize=True,progressive=True)
+    print('day',DAY/FPS,'s; page at',OPEN[1]/FPS,'; next day at',next(m for m in range(DAY) if path(m)>=61+34)/FPS)
+# ---- one Friday, from Shacharis until the candles
+FT=12.4
 def days():
     TOT=3*DAY;OPEN=(88,104);names=('purim','av','chan');scr=[ns['screen'](n) for n in names];page=[ns['screen'](n+'-page') for n in names]
     # the pictures of one leg in a row: in to the phone (0-60), then back out and on (61-132). The camera slows to a creep while there is something to read, and does not stop.
