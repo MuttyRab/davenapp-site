@@ -207,7 +207,7 @@ def kedusha8():
 # ---- daybreak at the window: the light comes up, and the phone wakes to Shacharis
 def dawn():
     A0,A1,T=1,7,6.4;scr=ns['screen']('dawn')
-    for f,w,h in(('desk',1600,900),('port',800,1000)):
+    for f,w,h in[z for z in(('desk',1600,900),('port',800,1000)) if os.environ.get('FORM',z[0])==z[0]]:
         c0=np.array(json.load(open(S+f'dawn/{f}.json')));K={i:tone(np.clip(rd(S+f'dawn/{f}-{i:02d}.png'),0,1)) for i in range(A0,A1+1)}
         def at(t):
             u=min(1,t/T);k=.55*u+.45*ease(u);p=k*(A1-A0);a=cubic(lambda i:K[A0+i],A1-A0+1,p);z=.90+.10*(1-k)**1.6 if f=='desk' else .74+.26*(1-k)**1.3

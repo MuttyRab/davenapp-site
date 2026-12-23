@@ -33,7 +33,7 @@ What we added around them: the phone itself, the light falling on it, and the iP
 
 The App Store badges are Apple's own artwork, English and Hebrew, used unaltered.
 
-The candlesticks, menorah, leather volumes, gold Hebrew letters, skies, rooms, iPhone and Watch bodies are 3D scenes made for this site. The candle flames are drawn over the pictures so that they can move. The volumes stand for the texts in the app; they are not products and not pictures of published editions. The films in `assets/film` are made from the same scenes: rendered pictures, some with calculated in-between pictures, joined at 30 a second. They have no sound. No stock photographs, stock video or image generators were used.
+The candlesticks, menorah, leather volumes, gold Hebrew letters, skies, rooms, iPhone and Watch bodies are 3D scenes made for this site. Each scene is a sequence of finished pictures (`assets/roll/`) that moves with the visitor's scroll and with nothing else. The volumes stand for the texts in the app; they are not products and not pictures of published editions. The films in `assets/film` are made from the same scenes: rendered pictures, some with calculated in-between pictures, joined at 30 a second. They have no sound. No stock photographs, stock video or image generators were used.
 
 Calendar text on the site comes from the app's own calendar and zmanim code:
 

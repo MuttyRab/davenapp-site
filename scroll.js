@@ -62,17 +62,30 @@
       const last = film.head.n - 1; const a = Math.floor(film.x); const to = Math.round(film.goal * last); const want = [];
       const add = (i) => { const k = have(Math.max(0, Math.min(last, i))); if (k >= 0 && !want.includes(k)) want.push(k); };
       // behind a fast hand, make for where it is going instead of every picture on the way
-      const step = Math.max(1, Math.min(6, Math.floor(Math.abs(to - film.x) / 8)));
-      add(a); add(a + 1); for (let i = 1; i <= KEEP * 0.6; i += 1) add(a + (way > 0 ? 1 : 0) + way * i * step); add(to); for (let i = 1; i <= 3; i += 1) add(a - way * i);
+      const step = Math.max(1, Math.min(4, Math.floor(Math.abs(to - film.x) / 8)));
+      add(a); if (step === 1) add(a + 1); const side = Math.sign(to - a); if (side) for (let i = a + side, d = 0; d < 9 && i >= 0 && i <= last; i += side, d += 1) if (blobs[i] && d + 1 >= step) { add(i); break; } for (let i = 1; i <= KEEP * 0.6; i += 1) add(a + (way > 0 ? 1 : 0) + way * i * step); add(to); for (let i = 1; i <= 3; i += 1) add(a - way * i);
       for (const i of want) { if (busy.size >= HANDS) break; if (clear.has(i) || busy.has(i)) continue; busy.add(i); const mine = set; const of = blobs;
         sharp(blobs[i]).then((map) => { if (mine !== set || of !== blobs) { map.close?.(); return; } busy.delete(i); clear.set(i, map); wake(); }).catch(() => { busy.delete(i); }); }
       if (clear.size > KEEP) [...clear.keys()].filter((i) => !want.includes(i)).sort((p, q) => Math.abs(q - film.x) - Math.abs(p - film.x)).slice(0, clear.size - KEEP).forEach(drop);
     };
+    // a slow phone cannot open every picture a fast hand passes. Then the scene follows a little later, through the pictures it has, and never leaps.
+    const onward = (x) => {
+      const from = film.drawn; if (from < 0) return x; const side = Math.sign(x - from); if (Math.abs(x - from) < 1.5) return x;
+      const far = Math.min(Math.abs(x - from), Math.max(3, film.head.n * 0.04)); const at = from + side * far; const f = Math.floor(at);
+      if (clear.has(f) && clear.has(f + 1)) return at;
+      let best = from; for (const k of clear.keys()) if ((k - best) * side > 0 && (at - k) * side >= 0) best = k;
+      if (best === from) { let next = Infinity; for (const k of clear.keys()) { const d = (k - from) * side; if (d > 0 && d < next) next = d; } if (next < 10 && next <= Math.abs(x - from) + 1) best = from + side * next; }
+      return best;
+    };
     // one step towards where the page stands. It rests on a whole picture, so a still page is a sharp page.
     film.step = (dt) => {
       if (!film.ready) return false;
+      // the still is on screen and the scene is about to take over from it: it always sets out from the picture that matches the still, and waits for that one if it has to
+      const from = Math.round(rest * (film.head.n - 1)); const wait = !film.on && film.seen && !film.near;
+      if (wait && !clear.has(have(from))) { film.x = from; work(); return true; }
+      if (wait && Math.abs(film.x - from) > 1) { film.x = from; fresh = performance.now(); }
       const to = Math.round(film.goal * (film.head.n - 1)); const gap = to - film.x;
-      if (!film.seen) film.x = to; else { const slow = fresh && performance.now() - fresh < 900 ? 320 : 95; film.x += gap * (1 - Math.exp(-dt / slow)); if (Math.abs(to - film.x) < 0.03) { film.x = to; fresh = 0; } }
+      if (!film.seen) film.x = to; else if (wait && film.drawn < 0) { /* this first picture is the still's own */ } else { const slow = fresh && performance.now() - fresh < 900 ? 320 : 95; film.x = onward(film.x + gap * (1 - Math.exp(-dt / slow))); if (Math.abs(to - film.x) < 0.03) { film.x = to; fresh = 0; } }
       if (gap) way = Math.sign(gap); work();
       const a = Math.floor(film.x); const f = film.x - a;
       let i = a; let mix = 0;
@@ -82,7 +95,7 @@
         if (mix) { pen.globalAlpha = mix; pen.drawImage(clear.get(i + 1), 0, 0, canvas.width, canvas.height); }
         film.drawn = i + mix;
         // it takes the place of the still in one go if nobody is looking yet; in view it only comes in where it shows what the still shows, so two moments are never seen through each other
-        if (!film.on) { const same = Math.abs(film.drawn / (film.head.n - 1) - rest) < 0.03; film.on = true; canvas.style.transition = film.near || !same ? 'none' : ''; canvas.classList.add('is-on'); }
+        if (!film.on) { film.on = true; canvas.style.transition = film.near ? 'none' : ''; canvas.classList.add('is-on'); }
       }
       return film.x !== to || film.drawn !== to;
     };

@@ -53,8 +53,10 @@ def shelf():
         def t(i):j=n(i);u=j/(M-1);return ns['glass'](tone(rd(G9+f'shelf/port-{j:03d}.png')),0,dict(c=json.load(open(G9+f'shelf/port-{j:03d}.json'))['c'],f=min(1,max(0,(u-.60)/.30))**1.4))
         pack('shelf',t,M,cuts('port'))
 def dawn():
-    got=catch(C.dawn);N=70
-    for f in both():g,n=got['dawn-'+f];pack('dawn',lambda i:g(round(i*(n-1)/(N-1))),N,cuts(f))
+    N=70
+    for f in both():
+        os.environ['FORM']=f;g,n=catch(C.dawn)['dawn-'+f]                      # one form at a time: the function that is caught reads the loop's own size
+        pack('dawn',lambda i:g(round(i*(n-1)/(N-1))),N,cuts(f))
 SCREENS=None
 def window():
     SC=C.sillscreens();N=109;KEYS='abcdefghijkl'
