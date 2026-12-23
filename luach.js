@@ -126,7 +126,7 @@
     const list = [...day.codes].filter((code) => code !== 'D' || inIsrael).map((code) => ITEMS[code]);
     if (omer(day)) list.unshift(['סְפִירַת הָעוֹמֶר', 'Omer, day ' + omer(day)]);
     if (day.event === 'Purim') list.unshift(['מְגִלַּת אֶסְתֵּר', 'Megillas Esther']);
-    if (list.length < 4) list.push(['שִׁיר שֶׁל יוֹם', 'Shir\u00a0Shel\u00a0Yom, Psalm\u00a0' + SHIR[day.weekday]]);
+    if (list.length < 4) list.push(['שִׁיר שֶׁל יוֹם', 'Shir Shel Yom, Psalm\u00a0' + SHIR[day.weekday]]);
     if (list.length < 4) list.push(['תְּהִלִּים', 'Tehillim ' + day.tehillim]);
     return list;
   }

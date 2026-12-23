@@ -1,98 +1,89 @@
-// Daven · davenapp.com: the homepage's scenes. They play by themselves; one control stops them all.
+// Daven · davenapp.com: the homepage's scenes. Each is a real film, played once it has fully arrived; one control stops them all.
 // The page is complete without this file, and nothing starts by itself when reduced motion is asked for.
 (function film() {
   const { calm, near, onto, scale, EDGE } = window.DAVEN;
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
   const saver = Boolean(navigator.connection?.saveData);
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const ease = (u) => u * u * (3 - 2 * u);
   document.documentElement.classList.toggle('is-live', !calm.matches);
+  const V = '82'; const films = [];
 
   // ---- One pause for everything that moves by itself.
   const store = { get: () => { try { return sessionStorage.getItem('still') === '1'; } catch { return false; } }, set: (v) => { try { sessionStorage.setItem('still', v ? '1' : '0'); } catch { /* private window */ } } };
   let paused = store.get();
   const idle = () => paused || calm.matches || document.hidden;
   const hushes = [...document.querySelectorAll('[data-hush]')];
-  const show = () => hushes.forEach((button) => {
+  const show = () => { films.forEach((film) => film.sync()); hushes.forEach((button) => {
     button.hidden = calm.matches;
     button.setAttribute('aria-pressed', String(paused));
     document.documentElement.classList.toggle('is-paused', paused);
-  });
+  }); };
   hushes.forEach((button) => button.addEventListener('click', () => { paused = !paused; store.set(paused); show(); }));
   calm.addEventListener('change', () => { document.documentElement.classList.toggle('is-live', !calm.matches); show(); });
-  show();
+  show(); document.addEventListener('visibilitychange', () => films.forEach((film) => film.sync()));
 
-  // Time that only passes while a scene is on screen and nothing is paused.
-  function live(root, tick) {
-    let seen = false; let last = 0; let on = 0;
-    const step = (now) => {
-      if (!seen) { on = 0; return; }
-      if (!idle()) tick(Math.min(64, now - last));
-      last = now;
-      on = requestAnimationFrame(step);
-    };
-    new IntersectionObserver((entries) => {
-      seen = entries[entries.length - 1].isIntersecting;
-      if (seen && !on) { last = performance.now(); on = requestAnimationFrame(step); }
-    }, { threshold: 0.3 }).observe(root);
-  }
-
-  // ---- A film: numbered pictures drawn on a canvas, blended so that few pictures make one smooth move.
-  // Where the camera travels, `slide` says how far the things in view move sideways between two pictures, and both are laid in line first.
-  function reel(canvas, count, path, slide) {
-    const context = canvas.getContext('2d');
-    let blobs = []; let maps = new Map(); let set = ''; let want = -1; let busy = false; let shown = -1;
-    const best = (i) => { for (let d = 0; d < count; d += 1) { if (blobs[i - d]) return i - d; if (blobs[i + d]) return i + d; } return -1; };
-    async function map(i) {
-      let image = maps.get(i);
-      if (!image) {
-        image = await createImageBitmap(blobs[i]);
-        maps.set(i, image);
-        if (maps.size > 12) { const old = maps.keys().next().value; maps.get(old).close?.(); maps.delete(old); }
-      }
-      return image;
-    }
-    async function paint() {
-      if (busy) return;
-      busy = true;
-      while (want >= 0 && want !== shown) {
-        const at = want; const mine = set;
-        const i = Math.floor(at); const a = best(i);
-        if (a < 0) break;
-        const b = i + 1 < count && blobs[i + 1] && a === i ? i + 1 : -1; const mix = at - i;
-        try {
-          const one = await map(a); const two = b >= 0 && mix > 0.02 ? await map(b) : null;
-          if (mine !== set) continue;
-          if (canvas.width !== one.width) { canvas.width = one.width; canvas.height = one.height; }
-          context.globalAlpha = 1; context.drawImage(one, 0, 0);
-          if (two && slide) {
-            const far = slide[i] * one.width; const over = ease(clamp((mix - 0.3) / 0.4));
-            context.drawImage(one, -mix * far, 0);
-            context.drawImage(two, (1 - mix) * far, 0);
-            context.globalAlpha = 1 - over; context.drawImage(one, -mix * far, 0);
-          } else if (two) { context.globalAlpha = mix; context.drawImage(two, 0, 0); }
-          canvas.classList.add('is-on');
-        } catch { /* the still picture stays */ }
-        shown = at;
-      }
-      busy = false;
-    }
-    async function load(first = 0) {
-      const mine = path(''); if (set === mine) return;
-      set = mine; blobs = []; maps.forEach((m) => m.close?.()); maps = new Map(); shown = -1;
-      // the frame in view, then every fourth, then the rest
-      const order = [first]; for (const gap of [4, 2, 1]) for (let i = 0; i < count; i += gap) if (!order.includes(i)) order.push(i);
-      const work = async () => {
-        while (order.length && mine === set) {
-          const i = order.shift();
-          try { const r = await fetch(path(String(i).padStart(2, '0'))); if (r.ok) { const blob = await r.blob(); if (mine === set) { blobs[i] = blob; if (want >= 0 && Math.abs(want - i) < 4) { shown = -1; paint(); } } } } catch { /* offline */ }
-        }
-      };
-      await Promise.all([work(), work(), work(), work()]);
-    }
-    return { load, ready: (n) => blobs.filter(Boolean).length >= n, draw: (at) => { want = clamp(at, 0, count - 1); paint(); }, hide: () => canvas.classList.remove('is-on') };
-  }
+  // ---- A film: one small video. It is fetched whole before it starts, so nothing can stop it half way.
+  // Until then, and wherever it cannot play smoothly, the still picture stays.
+  const link = navigator.connection;
+  const slow = () => saver || /2g/.test(link?.effectiveType || '');
   const cut = () => (tall.matches ? 'port' : 'desk');
+  let weak = false; // set when this device drops too many pictures to show a film well
+  // the smaller file, but only where the device plays it on its own graphics chip
+  const format = (async () => {
+    if (!document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"')) return 'webm';
+    try {
+      const can = await navigator.mediaCapabilities.decodingInfo({ type: 'file', video: { contentType: 'video/webm; codecs="vp09.00.40.08"', width: 1600, height: 1200, bitrate: 1200000, framerate: 30 } });
+      return can.supported && can.smooth && can.powerEfficient ? 'webm' : 'mp4';
+    } catch { return 'mp4'; }
+  })();
+  let line = Promise.resolve(); // films arrive one after another, never all at once
+  function cine(box, name, { loop = false, after = null, under = false } = {}) {
+    const video = document.createElement('video');
+    video.muted = true; video.loop = loop; video.playsInline = true; video.preload = 'auto'; video.disableRemotePlayback = true; video.tabIndex = -1;
+    ['muted', 'playsinline'].forEach((a) => video.setAttribute(a, '')); video.setAttribute('aria-hidden', 'true'); video.className = 'cine';
+    if (after) after.after(video); else if (under) box.prepend(video); else box.append(video);
+    const film = { video, ready: false, on: false, seen: false, want: false, held: null, refused: () => {}, get at() { return video.currentTime; } };
+    let set = ''; let url = '';
+    const shown = (run) => { if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(run); else setTimeout(run, 120); };
+    film.load = () => {
+      if (slow() || weak || calm.matches) return Promise.reject(new Error('still'));
+      const mine = cut(); if (set === mine) return film.held; set = mine; film.ready = false;
+      film.held = line.then(async () => {
+        const kind = await format;
+        const answer = await fetch('assets/film/' + name + '-' + mine + '.' + kind + '?v=' + V); if (!answer.ok) throw new Error('film');
+        const blob = await answer.blob(); if (set !== mine) throw new Error('turned');
+        if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob);
+        await new Promise((done, fail) => { video.addEventListener('canplaythrough', done, { once: true }); video.addEventListener('error', fail, { once: true }); video.src = url; video.load(); });
+        film.ready = true;
+      });
+      line = film.held.catch(() => {}); return film.held;
+    };
+    // lay the film over the still once its picture is really on the screen
+    film.show = () => { if (film.on) return; film.on = true; shown(() => { if (film.on) video.classList.add('is-on'); }); };
+    film.hide = () => { film.on = false; video.classList.remove('is-on'); };
+    film.sync = () => {
+      const go = film.want && film.seen && film.ready && !idle() && !video.ended;
+      if (go && video.paused) { film.show(); video.play().catch((why) => { if (why.name === 'AbortError') return; film.want = false; film.ready = false; film.hide(); film.refused(); }); } // a phone saving its battery may refuse
+      else if (!go && !video.paused) video.pause();
+    };
+    film.play = () => { film.want = true; film.sync(); };
+    new IntersectionObserver((entries) => { film.seen = entries[entries.length - 1].isIntersecting; film.sync(); }, { threshold: 0.12 }).observe(box);
+    // a device that cannot keep up keeps the stills instead
+    let from = 0;
+    video.addEventListener('playing', () => { from = performance.now(); });
+    video.addEventListener('timeupdate', () => {
+      const q = video.getVideoPlaybackQuality?.(); if (!q || performance.now() - from < 2500 || q.totalVideoFrames < 50) return;
+      if (q.droppedVideoFrames / q.totalVideoFrames > 0.4) weak = true;
+    });
+    films.push(film); return film;
+  }
+  // What the words and the lights do is read off the film's own clock.
+  function follow(film, tell) {
+    let on = 0; const step = () => { on = film.video.paused ? 0 : requestAnimationFrame(step); tell(film.at); };
+    ['playing', 'seeked', 'pause', 'ended'].forEach((name) => film.video.addEventListener(name, () => { on ||= requestAnimationFrame(step); }));
+  }
+  const settled = (run) => { const go = () => setTimeout(run, 300); if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); };
+  const away = (box) => { const r = box.getBoundingClientRect(); return r.top > innerHeight || r.bottom < 0; };
+  const quiet = () => {}; // a film that does not come leaves its still, which is complete
 
   // ---- One Friday, from Shacharis until Daven rests. The light never stops moving, and the candles burn before Shabbos is on the screen.
   (function friday() {
@@ -100,12 +91,8 @@
     const set = root.querySelector('.set'); const glass = set.querySelector('.glass');
     const screens = [...glass.querySelectorAll('img')]; const sheen = glass.querySelector('.sheen');
     const hours = [...root.querySelectorAll('[data-hour] span')];
-    const FRAMES = 44; const LENGTH = 15500;
-    // seconds as a share of the film, and the frame the light has reached
-    const KEYS = [[0, 0], [0.2, 9], [0.42, 22], [0.62, 32], [0.72, 35.4], [0.76, 36], [0.86, 41], [1, 43]];
-    const SCREEN = [[0, 0], [0.27, 1], [0.54, 2], [0.93, 3]];
-    const film = reel(set.querySelector('.set__film'), FRAMES, (n) => 'assets/day/' + cut() + '/' + n + '.avif');
-    let time = 0; let screen = -1;
+    const SCREEN = [0, 4.1, 7.9, 11.5]; const LIT = [10.2, 10.9];
+    let screen = -1;
     const place = () => {
       const w = set.clientWidth; const h = set.clientHeight; if (!w) return;
       const matrix = onto(402, 874, scale(glass.dataset[cut()].split(' ').map(Number), w, h));
@@ -113,80 +100,73 @@
     };
     const turn = (n) => {
       if (n === screen) return; screen = n;
-      screens.forEach((img, i) => { if (i === n || i === n + 1) img.src ||= img.dataset.src; img.classList.toggle('is-on', i === n); });
-      hours.forEach((line, i) => line.classList.toggle('is-on', i === n));
-    };
-    const at = (u) => {
-      let k = 0; while (k < KEYS.length - 2 && u > KEYS[k + 1][0]) k += 1;
-      const [a, x] = KEYS[k]; const [b, y] = KEYS[k + 1]; const frame = x + (y - x) * clamp((u - a) / (b - a));
-      root.dataset.lit = u > 0.87 ? 2 : u > 0.775 ? 1 : 0;
-      if (frame < 0.02) film.hide(); else film.draw(frame);
-      set.style.transform = 'scale(' + (1 + 0.028 * ease(clamp(u))).toFixed(5) + ')';
-      turn(SCREEN.findLast(([from]) => u >= from)[1]);
+      screens.forEach((img, i) => { if (i <= n + 1) img.src ||= img.dataset.src; img.classList.toggle('is-on', i <= n); });
+      hours.forEach((one, i) => one.classList.toggle('is-on', i === n));
     };
     new ResizeObserver(place).observe(set);
     place(); turn(0);
-    if (saver) return;
-    let begun = false;
-    const begin = () => setTimeout(() => { if (!calm.matches) film.load(); }, 500);
-    if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
-    tall.addEventListener('change', () => { place(); if (begun) { film.load(); at(time); } });
-    live(root, (dt) => {
-      if (time >= 1 || !film.ready(20)) return;
-      begun = true;
-      time = Math.min(1, time + dt / LENGTH);
-      at(time);
+    // the screen on the phone waits for the room it stands in
+    const still = set.querySelector('.set__still img'); const ready = () => still.decode().catch(() => {}).then(() => root.classList.add('is-ready'));
+    if (still.complete) ready(); else still.addEventListener('load', ready, { once: true });
+    const film = cine(set, 'friday', { after: set.querySelector('.set__still') });
+    const start = () => film.load().then(() => film.play()).catch(quiet);
+    settled(start);
+    tall.addEventListener('change', () => { film.hide(); film.want = false; place(); turn(0); delete root.dataset.lit; start(); });
+    follow(film, (t) => {
+      if (!film.want) return;
+      root.dataset.lit = t > LIT[1] ? 2 : t > LIT[0] ? 1 : 0;
+      turn(SCREEN.findLastIndex((from) => t >= from));
     });
   })();
 
-  // ---- The day changes. A shadow crosses the room, and it is another morning.
+  // ---- The day changes. One long table: the camera travels along it and the phone travels with the camera, so the year goes by behind it.
   (function days() {
     const root = document.querySelector('[data-days]'); if (!root) return;
-    const see = root.querySelector('.act__see');
-    const rooms = [...root.querySelectorAll('[data-room]')]; const takes = [...root.querySelectorAll('[data-take]')];
-    let now = 0; let spent = 0; let busy = false;
-    async function next() {
-      busy = true;
-      const to = (now + 1) % rooms.length; const room = rooms[to]; const img = room.querySelector('img');
-      img.loading = 'eager';
-      try { await img.decode(); } catch { busy = false; spent = 0; return; }
-      const veil = document.createElement('div'); veil.className = 'veil';
-      room.classList.add('is-next'); see.append(veil);
-      takes.forEach((take, i) => take.classList.toggle('is-on', i === to));
-      setTimeout(() => {
-        rooms[now].classList.remove('is-on'); room.classList.add('is-on'); room.classList.remove('is-next'); veil.remove();
-        now = to; spent = 0; busy = false;
-        rooms[(now + 1) % rooms.length].querySelector('img').loading = 'eager';
-      }, 1520);
-    }
-    live(root, (dt) => { spent += dt; if (spent > 4600 && !busy) next(); });
+    const takes = [...root.querySelectorAll('[data-take]')]; const REST = 4.8; const STEP = REST + 2.6;
+    const film = cine(root.querySelector('.table__in'), 'days', { loop: true, after: root.querySelector('.table picture') });
+    const glass = [...root.querySelectorAll('.table .glass img')]; const box = root.querySelector('.table__in');
+    const place = () => { const host = glass[0].parentElement; const m = onto(402, 874, scale(host.dataset[cut()].split(' ').map(Number), box.clientWidth, box.clientHeight)) + EDGE; glass.forEach((img) => { img.style.transform = m; }); };
+    new ResizeObserver(place).observe(box);
+    // where the display can show more than the film holds, the app's own screen is laid on while the camera rests
+    const fine = () => box.clientWidth * devicePixelRatio > (tall.matches ? 800 : 1600) * 1.1;
+    let day = 0; let rest = null;
+    const tell = (t) => {
+      const u = t + REST / 2; const k = Math.floor(u / STEP); const into = u - k * STEP;
+      const now = (into > REST + 1.25 ? k + 1 : k) % 3; const still = into > 0.1 && into < REST - 0.35 ? k % 3 : -1;
+      if (now !== day) { day = now; takes.forEach((take, i) => take.classList.toggle('is-on', i === now)); }
+      if (still !== rest) { rest = still; const sharp = fine(); glass.forEach((img, i) => { if (sharp) img.src ||= img.dataset.src; img.classList.toggle('is-on', sharp && i === still); }); }
+    };
+    follow(film, tell);
+    const start = () => film.load().then(() => film.play()).catch(quiet);
+    near(root, '900px', () => settled(start));
+    tall.addEventListener('change', () => { film.hide(); film.want = false; tell(0); start(); });
   })();
 
-  // ---- Kedusha. The scroll carries the light along the line, right to left; past the middle it is another shul's wording.
+  // ---- Kedusha. A light crosses the line from right to left, and where it has passed the other wording stands.
   (function gold() {
-    const root = document.querySelector('[data-gold]'); if (!root) return; const words = [...root.querySelectorAll('.words')]; const box = root.querySelector('.act__see');
-    let queued = 0;
-    const follow = () => {
-      queued = 0;
-      const r = box.getBoundingClientRect(); if (calm.matches || r.bottom < 0 || r.top > innerHeight) return;
-      const u = clamp((innerHeight * 0.72 - r.top) / (innerHeight * 0.3 + r.height * 0.75));
-      const second = words[1].classList.contains('is-on') ? u > 0.44 : u > 0.52;
-      words.forEach((w, i) => { w.classList.toggle('is-on', (i === 1) === second); w.style.setProperty('--u', clamp(i ? (u - 0.42) / 0.5 : u / 0.5).toFixed(3)); });
-    };
-    addEventListener('scroll', () => { queued ||= requestAnimationFrame(follow); }, { passive: true }); follow();
+    const root = document.querySelector('[data-gold]'); if (!root) return;
+    const shuls = [...root.querySelectorAll('[data-shul]')]; const film = cine(root.querySelector('[data-words]'), 'gold', { loop: true });
+    const C = 8.4; const OPENS = 6.2; let now = 0;
+    const start = () => film.load().then(() => { if (!calm.matches) root.classList.add('plays'); film.play(); }).catch(quiet);
+    near(root, '900px', () => settled(start));
+    tall.addEventListener('change', () => { film.hide(); film.want = false; start(); }); calm.addEventListener('change', () => root.classList.toggle('plays', !calm.matches && film.on));
+    follow(film, (t) => {
+      const u = (t + OPENS) % (2 * C); const n = (Math.floor(u / C) + (u % C < 1.9 ? 1 : 0)) % 2;
+      if (n !== now) { now = n; shuls.forEach((name) => name.classList.toggle('is-on', Number(name.dataset.shul) === n)); }
+    });
   })();
 
   // ---- The window: the day runs from first light to this hour in New York, then keeps time.
   (function zmanim() {
     const root = document.querySelector('[data-window]'); if (!root) return; const box = root.querySelector('.reel');
-    const film = reel(box.querySelector('canvas'), 37, (n) => 'assets/film/window-' + cut() + '/' + n + '.avif');
+const still = box.querySelector('.reel__still'); const film = cine(box, 'window'); const LAST = 5.2;
     const line = root.querySelector('[data-zman]'); const part = (n) => line.querySelector('[data-z="' + n + '"]');
     const NAMES = ['Alos', 'Earliest tallis and tefillin', 'Netz', 'Latest Shema, Magen Avraham', 'Latest Shema, Vilna Gaon', 'Latest Shacharis', 'Chatzos', 'Mincha Gedolah', 'Mincha Ketanah', 'Plag HaMincha', 'Candle lighting', 'Shkiah', 'Tzeis'];
     const DIGITS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
     const format = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
     const say = (t) => ((Math.floor(t / 60) + 11) % 12) + 1 + ':' + String(t % 60).padStart(2, '0') + ' ' + (t < 720 ? 'AM' : 'PM');
     const rows = [...document.querySelectorAll('[data-times] li')]; const date = document.querySelector('[data-z-date]');
-    let goal = 28; let at = 0; let known = false;
+    let goal = 28; let known = false;
     // where the light stands at a minute of the day: the film's own frames for first light, netz, midday, shkiah and tzeis
     const frame = (m, t) => {
       const keys = [[t[0] - 30, 0], [t[0], 2], [t[2], 8], [t[2] + 150, 13], [t[6], 18], [t[9], 25], [t[11], 30], [t[12], 34], [t[12] + 40, 36]];
@@ -210,45 +190,62 @@
       date.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(Date.UTC(now.year, now.month - 1, now.day) + (base ? 86400000 : 0))).replace(/^(\w+),? /, '$1, ');
       rows.forEach((row, i) => { row.hidden = !times[i]; row.firstElementChild.textContent = say(times[i]); row.classList.toggle('is-next', i === k); if (i === k) row.setAttribute('aria-current', 'time'); else row.removeAttribute('aria-current'); });
     }
-    near(root, '1200px', () => {
-      const script = document.createElement('script'); script.src = 'ny-zmanim.js?v=1';
-      script.onload = () => { tick(); setInterval(() => { if (!document.hidden) tick(); }, 5000); if (calm.matches || saver) film.load(Math.round(goal)).then(() => {}); film.draw(calm.matches || saver ? goal : 0); };
-      document.head.append(script);
-      if (!saver) film.load();
+    // the times are small: fetch them as soon as the page has settled, so they are never seen arriving
+    const arrived = new Promise((done) => {
+      const get = () => { const script = document.createElement('script'); script.src = 'ny-zmanim.js?v=1'; script.onload = done; document.head.append(script); };
+      if (document.readyState === 'complete') get(); else addEventListener('load', get, { once: true });
     });
-    tall.addEventListener('change', () => { film.load(); film.draw(at); });
-    live(root, (dt) => {
-      if (saver || !known || !film.ready(10) || Math.abs(at - goal) < 0.01) return;
-      at = Math.min(goal, at + (dt / 4600) * Math.max(goal, 12) * (0.35 + 1.3 * Math.min(1, (goal - at) / 6)));
-      film.draw(at);
+    arrived.then(() => { tick(); setInterval(() => { if (!document.hidden) tick(); }, 5000); });
+    // the still is this hour's own light
+    const now = () => { const n = String(Math.round(goal)).padStart(2, '0'); if (n === '28' && !still.dataset.at) return; still.dataset.at = n; box.querySelectorAll('source').forEach((one) => { one.srcset = 'assets/film/window-port/' + n + '.avif'; }); still.src = 'assets/film/window-desk/' + n + '.avif'; };
+    film.refused = now;
+    near(root, '1100px', () => arrived.then(() => {
+      if (!known) return;
+      // the day may only start over while nobody is looking; otherwise the window keeps its still
+      film.load().then(() => { if (away(box)) { film.show(); film.video.currentTime = 0.001; film.play(); } else now(); }).catch(now);
+      if (away(box)) now();
+    }));
+    follow(film, (t) => {
+      const end = Math.max(0.05, (goal / 36) * LAST); if (film.video.ended) return;
+      if (t >= end - 0.02) { film.want = false; film.video.pause(); return; }
+      film.video.playbackRate = Math.max(0.6, Math.min(1, (end - t) / 0.7));
     });
   })();
 
-  // ---- Two moves carried by the scroll: the watch turns to face you, and the camera travels along the shelf.
-  function carried(root, count, folder, along, slide) {
-    if (!root) return;
-    const box = root.querySelector('.reel'); const film = reel(box.querySelector('canvas'), count, (n) => 'assets/film/' + folder + '/' + n + '.avif', slide);
-    if (saver) return;
-    let now = -1; let moving = 0; let scrolled = 0;
-    const step = () => {
-      // once the scrolling stops, the film comes to rest on a whole picture
-      const still = performance.now() - scrolled > 160;
-      const free = along(root, box) * (count - 1); const to = still ? Math.round(free) : free;
-      if (now < 0) now = to;
-      now += (to - now) * 0.16;
-      if (still && Math.abs(to - now) < 0.02) now = to;
-      film.draw(calm.matches ? Math.round(to / (count - 1)) * (count - 1) : now);
-      moving = !calm.matches && (!still || now !== to) ? requestAnimationFrame(step) : 0;
+  // ---- The phone goes dark in the next room, and the watch turns to you. It plays once, when it is in view.
+  (function watch() {
+    const root = document.querySelector('[data-watch]'); if (!root) return; const box = root.querySelector('.reel'); const film = cine(box, 'watch');
+    near(root, '1300px', () => settled(() => film.load().then(() => {
+      if (!away(box)) return; // already being looked at: the finished picture stays
+      film.show(); film.video.currentTime = 0.001;
+      const see = new IntersectionObserver((entries) => { if (!entries.some((e) => e.isIntersecting)) return; see.disconnect(); film.play(); }, { threshold: 0.45 });
+      see.observe(box);
+    }).catch(quiet)));
+  })();
+
+  // ---- One camera move along the shelf, there and, on a wide screen, back again when the words change back.
+  (function shelf() {
+    const root = document.querySelector('[data-shelf]'); if (!root) return;
+    const box = root.querySelector('.reel'); const film = cine(box, 'shelf', { under: true }); const { video } = film; const more = root.querySelector('.shelf-run__more'); const [first, last] = box.querySelectorAll('.reel__still');
+    const END = 129.5 / 30; const BACK = 131 / 30; let place = 0; let goal = 0; let moving = false;
+    const rest = (n) => { place = n; [first, last].forEach((img, i) => img.classList.toggle('is-rest', i === n)); };
+    const move = () => {
+      if (moving || place === goal) return;
+      if (!film.ready || calm.matches || weak) { if (!tall.matches) rest(goal); return; }
+      moving = true; video.currentTime = goal ? 0 : BACK; film.play(); [first, last].forEach((img) => img.classList.remove('is-rest'));
     };
-    const wake = () => { const r = root.getBoundingClientRect(); if (r.bottom > -200 && r.top < innerHeight + 200) moving ||= requestAnimationFrame(step); };
-    near(root, '1200px', () => { film.load(); wake(); });
-    addEventListener('scroll', () => { scrolled = performance.now(); wake(); }, { passive: true }); addEventListener('resize', wake);
-  }
-  carried(document.querySelector('[data-watch]'), 28, 'watch', (root, box) => { const r = box.getBoundingClientRect(); return clamp((innerHeight * 1.02 - r.top) / (innerHeight * 0.5 + r.height * 0.5)); });
-  carried(document.querySelector('[data-shelf]'), 40, 'shelf', (root, box) => {
-    const r = root.getBoundingClientRect();
-    if (!tall.matches) return clamp(-r.top / (r.height - innerHeight));
-    const b = box.getBoundingClientRect(); // it waits until the whole picture is in view, and arrives before the picture leaves
-    const from = innerHeight - b.height * 0.95; return clamp((from - b.top) / Math.max(innerHeight * 0.25, from - innerHeight * 0.1));
-  }, [132, 172, 208, 238, 264, 285, 302, 315, 325, 332, 336, 339, 340, 339, 339, 337, 336, 335, 334, 334, 334, 335, 336, 337, 339, 339, 340, 339, 336, 332, 325, 315, 302, 285, 264, 238, 208, 172, 132].map((v) => v / 1e4));
+    follow(film, (t) => {
+      if (!moving) return;
+      if (video.ended || t >= (place ? video.duration : END) - 0.04) { moving = false; film.want = false; video.pause(); rest(1 - place); setTimeout(move, 60); }
+    });
+    film.refused = () => { moving = false; rest(tall.matches ? 1 : goal); };
+    const see = () => {
+      if (tall.matches) { const r = box.getBoundingClientRect(); goal = r.top + r.height * 0.62 < innerHeight ? 1 : r.top > innerHeight ? 0 : goal; } else goal = more.getBoundingClientRect().top < innerHeight * 0.72 ? 1 : 0;
+      move();
+    };
+    // without the film, a phone shows the end of the shelf, where the app itself stands
+    const alone = () => { if (tall.matches) rest(1); see(); };
+    rest(0); near(root, '1300px', () => settled(() => { film.load().then(see).catch(alone); addEventListener('scroll', see, { passive: true }); see(); }));
+    tall.addEventListener('change', () => { film.hide(); film.want = false; moving = false; rest(0); film.load().then(see).catch(alone); });
+  })();
 })();
