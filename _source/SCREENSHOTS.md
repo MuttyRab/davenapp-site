@@ -1,0 +1,50 @@
+# Where the site's pictures come from
+
+## App screens
+
+Every app screen on davenapp.com is a real screen of Daven 1.0.11, the version on the App Store when these were made (released 6 December 2026). No wording, time or colour inside a screen was drawn, changed or filled in.
+
+They were rendered from the 1.0.11 release source, using the app's own web target at iPhone size (402 × 874 points, 3x) with the clock set to the moment shown. They are **not** captures from a physical iPhone. Location: New York. Nusach: Ashkenaz.
+
+What we added around them: the phone itself, the light falling on it, and the iPhone status bar with the matching time. The iPhone home bar is left out. Where a screen appears inside a rendered scene it is laid on the glass in perspective, and in some scenes the room's light passes over it. The homepage films carry the same captures, laid on the glass picture by picture; nothing in a screen is redrawn for a film. On the homepage shelf the phone comes into focus as the camera reaches it, so its screen is soft in the passing frames and sharp where the camera rests.
+
+| File | Screen | Clock | Used on |
+|---|---|---|---|
+| `fri-am` | Today, morning, Shacharis ready | Fri 18 Dec 2026, 8:02 AM | Home, first picture; social image |
+| `fri-pm` | Today, Mincha next | Fri 18 Dec 2026, 1:40 PM | Home, first picture |
+| `fri-late` | Today, dark theme, eight minutes to candle lighting | Fri 18 Dec 2026, 4:04 PM | Home, first picture |
+| `fri-gate` | Shabbos rest screen | Fri 18 Dec 2026, 4:20 PM | Home, first picture |
+| `dawn` | Today before sunrise, Shacharis ready | Sun 17 Jan 2027 (9 Shevat), 6:58 AM | Home, last scene |
+| `purim`, `av`, `chan` | Today on Purim (14 Adar II), Tisha B'Av (9 Av) and Rosh Chodesh on Chanukah (1 Teves) | The Hebrew and civil date is on the screen itself | Home, the year along the table; `chan` also on the Chanukah guide |
+| `purim-page`, `chan-page` | Shacharis, the Amidah: Al HaNissim, marked "Add today", with the day's own paragraph under it | 23 Mar 2027 (14 Adar II) and 11 Dec 2026 (1 Teves), 8:02 AM; Ashkenaz, text size 1.5, Hebrew only | Home, the year along the table |
+| `av-page` | Shacharis on Tisha B'Av: the start of the Kinnos | 12 Aug 2027 (9 Av), 8:02 AM; Ashkenaz, text size 1.5, Hebrew only | Home, the year along the table |
+| `kedusha-a`, `kedusha-s` | Shacharis with a minyan: Kedusha in nusach Ashkenaz and nusach Sefard | Wed 23 Dec 2026, 8:10 AM; text size 1.5 | Home page, the Kedusha scene |
+| `w-a` to `w-l`, twelve captures | Zmanim list, once for every zman that can be next, from Alos to Tzeis; dark theme before sunrise and after sunset | Wed 23 Dec 2026, 5:20 AM to 4:52 PM | Home, the zmanim window; zmanim guide; the picture linking to that guide |
+| `reader` | Start of Shacharis, Hebrew only (free) | 8:05 AM | iPhone guide, Hebrew page, Share |
+| `zlist`, `zlist-dark` | Zmanim list, light and dark | Fri 11 Dec 2026, 8:50 AM | Zmanim guide, iPhone guide |
+| `shalom` | Shabbos at Home, page 3 of 6: Shalom Aleichem with English (Premium) | Fri 18 Dec 2026, 3:40 PM | Home, the shelf (Premium benefits) |
+| `cal` | Calendar, December 2026 | Fri 11 Dec 2026 | iPhone guide |
+| `tehillim` | Daily Tehillim, free version, first of the month | Fri 11 Dec 2026 | Tehillim guide |
+
+### The zmanim list on the sill
+
+`w-a` to `w-l` are real captures of the app's own web build, taken in an emulated iPhone window for Wednesday 23 December 2026 in New York, one for each time of day. Each shows the app's real list scrolled to "Coming up", so the next zman in the picture is the one the app itself marks. The films `window-*` and the stills `assets/film/window-*/NN.avif` use them unchanged: only the phone's status-bar time is set to match, and the page says which day and city the phone shows. The app has no "Coming up" after nightfall, so no picture claims one.
+
+### The two Kedusha pages
+
+In the Kedusha film one screen gives way to the other as the light passes. From “Congregation says and Chazzan repeats” down, both nusachim have the same words, and the two captures set them three pixels or less apart. The film keeps the first capture's lines there throughout, so that the line with Hashem's Name stands still and whole while the rest of the page changes. On a phone the picture ends above that line.
+
+## Apple Watch screens
+
+`watch-now`, `watch-siddur`, `watch-zmanim` and `watch-brachos` are real captures from a 45 mm Apple Watch, 396 × 484 pixels, taken on 22 Av 5786 (5 August 2026) in New York. They are the captures used in the App Store listing. They predate 1.0.11. The labels on them were checked against the 1.0.11 watch source and still match; the app was not run on a watch again for this site.
+
+## Everything else
+
+The App Store badges are Apple's own artwork, English and Hebrew, used unaltered.
+
+The candlesticks, menorah, leather volumes, gold Hebrew letters, skies, rooms, iPhone and Watch bodies are 3D scenes made for this site. Each scene is a sequence of finished pictures (`assets/roll/`) that moves with the visitor's scroll and with nothing else. The volumes stand for the texts in the app; they are not products and not pictures of published editions. The films in `assets/film` are made from the same scenes: rendered pictures, some with calculated in-between pictures, joined at 30 a second. They have no sound. No stock photographs, stock video or image generators were used.
+
+Calendar text on the site comes from the app's own calendar and zmanim code:
+
+- `luach-data.js` covers 1 December 2026 to 31 December 2031. After that the pages still show the Hebrew date but list nothing for the day.
+- `ny-zmanim.js` covers New York from 20 December 2026 to 2 January 2032. After that date the section keeps its printed example times, labelled with their own date, and the live countdown stops.
