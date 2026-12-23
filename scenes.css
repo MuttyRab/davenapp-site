@@ -19,6 +19,8 @@
 /* A flame moves by leaning and stretching from its wick, never by swapping pictures, so the graphics chip can carry it at full speed */
 .flames i::before { content: ""; position: absolute; inset: -34% -190% -26%; background: radial-gradient(closest-side, rgb(255 190 105 / 0.4), rgb(255 150 60 / 0.13) 42%, transparent 76%); animation: glow calc(var(--t) * 1.9) var(--d) ease-in-out infinite; }
 .flames i::after { content: ""; position: absolute; inset: 0; background: url(assets/art/flame.avif) 0 0 / 1600% 100%; transform-origin: 50% 88%; animation: burn calc(var(--t) * 2.3) var(--d) ease-in-out infinite; }
+/* the flames move while the page moves, and stand when it stands */
+html:not(.is-moving) .flames i::before, html:not(.is-moving) .flames i::after { animation-play-state: paused; }
 .flames--port { display: none; }
 @keyframes burn { 0%, 100% { transform: none; } 13% { transform: skewX(1.8deg) scale(0.98, 1.035); } 27% { transform: skewX(-0.7deg) scale(1.015, 0.985); } 42% { transform: skewX(-2.3deg) scale(0.975, 1.05); } 58% { transform: skewX(0.5deg) scale(1.01, 0.97); } 71% { transform: skewX(2.1deg) scale(0.985, 1.02); } 86% { transform: skewX(-1.1deg) scale(1.01, 1.03); } }
 @keyframes glow { 0%, 100% { opacity: 1; } 31% { opacity: 0.84; } 55% { opacity: 0.97; } 78% { opacity: 0.8; } }
@@ -112,6 +114,7 @@
 .onwatch { position: relative; padding-block: clamp(20px, 3vw, 56px) clamp(30px, 4vw, 72px); }
 .onwatch__grid { display: grid; grid-template-columns: minmax(0, 47fr) minmax(0, 47fr); gap: 0 6%; align-items: start; }
 .onwatch__pin { position: sticky; top: 0; }
+@media (min-width: 53.76em) { .onwatch__shot .shot__in { --w: calc(1.36 * max(100cqw, 100cqh * var(--r))); } }
 .onwatch__shot { height: min(100svh, 62vw); margin-inline: calc(var(--m) * -1) 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 80%, transparent), linear-gradient(transparent, #000 12%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 80%, transparent), linear-gradient(transparent, #000 12%, #000 84%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
 .names--big { padding-block: 6vw; }
 .names--big > div { padding-block: clamp(16px, 2.1vw, 40px); }

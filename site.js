@@ -188,3 +188,6 @@ document.querySelectorAll('[data-hide-after]').forEach((element) => {
     });
   });
 })();
+
+// candle flames move while the page moves (scenes.css)
+if (document.querySelector('.flames')) { let rest = 0; addEventListener('scroll', () => { document.documentElement.classList.add('is-moving'); clearTimeout(rest); rest = setTimeout(() => document.documentElement.classList.remove('is-moving'), 400); }, { passive: true }); }
