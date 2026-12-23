@@ -5,7 +5,7 @@
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
   const saver = Boolean(navigator.connection?.saveData);
   document.documentElement.classList.toggle('is-live', !calm.matches);
-  const V = '83'; const films = [];
+  const V = '84'; const films = [];
 
   // ---- One pause for everything that moves by itself.
   const store = { get: () => { try { return sessionStorage.getItem('still') === '1'; } catch { return false; } }, set: (v) => { try { sessionStorage.setItem('still', v ? '1' : '0'); } catch { /* private window */ } } };
@@ -160,18 +160,13 @@
     tall.addEventListener('change', () => { film.hide(); film.want = false; tell(0); start(); });
   })();
 
-  // ---- Kedusha. A light crosses the line from right to left, and where it has passed the other wording stands.
+  // ---- Kedusha. Both wordings stand on one cover, and a light goes from one to the other.
   (function gold() {
     const root = document.querySelector('[data-gold]'); if (!root) return;
-    const shuls = [...root.querySelectorAll('[data-shul]')]; const film = cine(root.querySelector('[data-words]'), 'gold', { loop: true });
-    const C = 8.4; const OPENS = 6.2; let now = 0;
-    const start = () => film.load().then(() => { if (!calm.matches) root.classList.add('plays'); film.play(); }).catch(quiet);
+    const film = cine(root.querySelector('[data-words]'), 'gold', { loop: true });
+    const start = () => film.load().then(() => film.play()).catch(quiet);
     near(root, '900px', () => settled(start));
-    tall.addEventListener('change', () => { film.hide(); film.want = false; start(); }); calm.addEventListener('change', () => root.classList.toggle('plays', !calm.matches && film.on));
-    follow(film, (t) => {
-      const u = (t + OPENS) % (2 * C); const n = (Math.floor(u / C) + (u % C < 1.9 ? 1 : 0)) % 2;
-      if (n !== now) { now = n; shuls.forEach((name) => name.classList.toggle('is-on', Number(name.dataset.shul) === n)); }
-    });
+    tall.addEventListener('change', () => { film.hide(); film.want = false; start(); });
   })();
 
   // A film that is seen once: it waits on its first picture until enough of it is in view. If it comes too late, the finished picture stays.
@@ -179,6 +174,8 @@
     if (!away(box)) return false;
     begin(); const see = new IntersectionObserver((entries) => { if (!entries.some((e) => e.isIntersecting)) return; see.disconnect(); film.play(); }, { threshold: share }); see.observe(box); return true;
   };
+  // If the still was already being looked at when the film came, it is left alone, and the film waits until it is out of sight.
+  const later = (box, run) => new IntersectionObserver((entries, eye) => { if (entries[entries.length - 1].isIntersecting) return; eye.disconnect(); run(); }).observe(box);
 
   // ---- The window: the day runs from first light to this hour in New York, then keeps time.
   (function zmanim() {
@@ -237,9 +234,9 @@
   })();
 
   // ---- The phone goes dark in the next room, and the watch turns to you. At the end of the page the day begins again, and the phone wakes.
-  [['[data-watch]', 'watch', 0.45], ['[data-dawn]', 'dawn', 0.5]].forEach(([where, name, share]) => {
+  [['[data-watch]', 'watch', 0.45, '1300px'], ['[data-dawn]', 'dawn', 0.5, '3800px']].forEach(([where, name, share, from]) => {
     const root = document.querySelector(where); if (!root) return; const box = root.querySelector('.reel'); const film = cine(box, name);
-    near(root, '1300px', () => settled(() => film.load().then(() => once(box, film, share)).catch(quiet)));
+    near(root, from, () => settled(() => film.load().then(() => { if (!once(box, film, share)) later(box, () => once(box, film, share)); }).catch(quiet)));
   });
 
   // ---- One camera move along the shelf, there and, on a wide screen, back again when the words change back.
