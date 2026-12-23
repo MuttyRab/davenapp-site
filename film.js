@@ -160,13 +160,18 @@
     tall.addEventListener('change', () => { film.hide(); film.want = false; tell(0); start(); });
   })();
 
-  // ---- Kedusha. Both wordings stand on one cover, and a light goes from one to the other.
+  // ---- Kedusha. A light crosses the line from right to left, and where it has passed the other wording stands.
   (function gold() {
     const root = document.querySelector('[data-gold]'); if (!root) return;
-    const film = cine(root.querySelector('[data-words]'), 'gold', { loop: true });
-    const start = () => film.load().then(() => film.play()).catch(quiet);
+    const shuls = [...root.querySelectorAll('[data-shul]')]; const film = cine(root.querySelector('[data-words]'), 'gold', { loop: true });
+    const C = 8.4; const OPENS = 6.2; let now = 0;
+    const start = () => film.load().then(() => { if (!calm.matches) root.classList.add('plays'); film.play(); }).catch(quiet);
     near(root, '900px', () => settled(start));
-    tall.addEventListener('change', () => { film.hide(); film.want = false; start(); });
+    tall.addEventListener('change', () => { film.hide(); film.want = false; start(); }); calm.addEventListener('change', () => root.classList.toggle('plays', !calm.matches && film.on));
+    follow(film, (t) => {
+      const u = (t + OPENS) % (2 * C); const n = (Math.floor(u / C) + (u % C < 1.9 ? 1 : 0)) % 2;
+      if (n !== now) { now = n; shuls.forEach((name) => name.classList.toggle('is-on', Number(name.dataset.shul) === n)); }
+    });
   })();
 
   // A film that is seen once: it waits on its first picture until enough of it is in view. If it comes too late, the finished picture stays.
