@@ -33,7 +33,15 @@ def panes(k):
     keep=np.zeros_like(lit)
     for j in range(1,n):
         x,y,a,b,area=st[j]
-        if area>.004*h*w and area<.08*h*w and x>=GLASS[k][0]*w and x+a<=GLASS[k][1]*w and y+b<=GLASS[k][2]*h:keep|=cv2.medianBlur(cv2.morphologyEx((lab==j).astype(np.uint8)*255,cv2.MORPH_CLOSE,np.ones((13,13),np.uint8)),7)//255
+        if area>.004*h*w and area<.2*h*w and x>=GLASS[k][0]*w and x+a<=GLASS[k][1]*w and y+b<=GLASS[k][2]*h:keep|=cv2.medianBlur(cv2.morphologyEx((lab==j).astype(np.uint8)*255,cv2.MORPH_CLOSE,np.ones((13,13),np.uint8)),7)//255
+    # the panes are plain shapes: every row is whole from side to side, but for the siddur standing at the foot of the lowest one
+    n,lab,st,cen=cv2.connectedComponentsWithStats(keep,connectivity=4);low=max(range(1,n),key=lambda j:st[j][1]);keep[:]=0
+    for j in range(1,n):
+        q=(lab==j);x,y,a,b,_=st[j];c=q.sum(1);foot=y+b*(.6 if j==low else 1.1)
+        for r in range(y,y+b):
+            if y>st[1:,1].min()+5 and c[r]<.6*a:continue
+            if r<foot:v=np.flatnonzero(q[r]);keep[r,v[0]:v[-1]+1]=1
+            else:keep[r]|=q[r]
     PANES[k]=keep.astype(np.float32);return PANES[k]
 GLASS={'window-desk':(.06,.44,.90),'window-port':(.19,.78,.76)}
 def lens(a,k):
