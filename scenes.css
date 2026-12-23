@@ -59,7 +59,7 @@
 .wall .wall__day { left: 52.5%; top: 22%; width: 41.6667%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 .portion { margin-top: 20px; }
 .portion span { display: block; font-size: clamp(1.125rem, 1.4vw, 1.4rem); color: #eadfca; }
-.portion a { display: inline-block; font: 500 clamp(2.1rem, 3.5vw, 3.8rem)/1.25 var(--serif); letter-spacing: -0.02em; color: var(--glow); text-decoration-thickness: 2px; text-underline-offset: 0.13em; }
+.portion a { display: inline-block; min-height: 44px; font: 500 clamp(min(2.1rem, 13.5vw), 3.5vw, 3.8rem)/1.25 var(--serif); letter-spacing: -0.02em; color: var(--glow); text-decoration-thickness: 2px; text-underline-offset: 0.13em; }
 
 /* One picture, one thing to say */
 .scene { --focus: var(--glow); margin-top: calc(var(--gap) * -0.3); }
