@@ -13,7 +13,7 @@ Four camera moves, 823 pictures, for a homepage in which the camera, the sun and
 
 1. It proves its way out (a small file, there and back) before anything is installed.
 2. It installs Blender 5.3.1 as a Python module and checks every sky picture against `skies/sums.json`.
-3. **Quality gate.** It makes the seven reference pictures in `ref/` at full quality and compares them with the processor's own (`compare.py`, `gate.py`). Two random seeds on one processor are 38 to 45 dB apart; here each picture must reach PSNR ≥ 46 dB, SSIM ≥ .997, and no change of light, texture or shape. Only then does it go on. If one fails, it sends all seven, waits 15 minutes for a person, and ends.
+3. **Quality gate.** It makes the seven reference pictures in `ref/` at full quality and compares them with the processor's own (`compare.py`, `gate.py`). Two random seeds on one processor are 38 to 45 dB apart; here each picture must reach PSNR ≥ 46 dB, SSIM ≥ .997, and no change of light, texture or shape. Each scene stands or falls by its own references: scenes that pass are rendered at once, a scene that fails is left out. If none passes it sends all seven, waits 15 minutes for a person, and ends.
 4. It renders every third picture of every scene first and then the ones between, so a run cut short is still even.
 5. It sends archives of at most 72 MB (never above 80), each with its SHA-256, reads each one back from the store and compares it, and lists them in an INDEX. At the end a manifest gives the SHA-256 of every file.
 6. It stops rendering 16 minutes before `LIMIT` (90 minutes), sends what it has, and destroys its own instance. Names in `skip.txt` are not made: that is how a later run finishes an earlier one.

@@ -19,6 +19,8 @@
 /* A flame moves by leaning and stretching from its wick, never by swapping pictures, so the graphics chip can carry it at full speed */
 .flames i::before { content: ""; position: absolute; inset: -34% -190% -26%; background: radial-gradient(closest-side, rgb(255 190 105 / 0.4), rgb(255 150 60 / 0.13) 42%, transparent 76%); animation: glow calc(var(--t) * 1.9) var(--d) ease-in-out infinite; }
 .flames i::after { content: ""; position: absolute; inset: 0; background: url(assets/art/flame.avif) 0 0 / 1600% 100%; transform-origin: 50% 88%; animation: burn calc(var(--t) * 2.3) var(--d) ease-in-out infinite; }
+/* the flames move while the page moves, and stand when it stands */
+html:not(.is-moving) .flames i::before, html:not(.is-moving) .flames i::after { animation-play-state: paused; }
 .flames--port { display: none; }
 @keyframes burn { 0%, 100% { transform: none; } 13% { transform: skewX(1.8deg) scale(0.98, 1.035); } 27% { transform: skewX(-0.7deg) scale(1.015, 0.985); } 42% { transform: skewX(-2.3deg) scale(0.975, 1.05); } 58% { transform: skewX(0.5deg) scale(1.01, 0.97); } 71% { transform: skewX(2.1deg) scale(0.985, 1.02); } 86% { transform: skewX(-1.1deg) scale(1.01, 1.03); } }
 @keyframes glow { 0%, 100% { opacity: 1; } 31% { opacity: 0.84; } 55% { opacity: 0.97; } 78% { opacity: 0.8; } }

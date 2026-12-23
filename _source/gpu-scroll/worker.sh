@@ -38,12 +38,15 @@ P=$B/venv/bin/python; [ -n "${TEST:-}" ] && P=python3
 say "benchmark on $DEVICE: seven full-quality pictures"; $P $B/run.py --device $DEVICE --bench ${TINY:+--test} --out "$W/out/bench" 2>&1 | tee out/bench.txt
 [ -s out/bench/bench.json ] || fail "the benchmark did not finish"
 $P $B/compare.py $B/ref out/bench --floor $B/floor --sheet out/bench/sheet.png 2>&1 | tee out/compare.txt
-$P $B/gate.py out/bench 7 2>&1 | tee out/gate.txt; PASS=${PIPESTATUS[0]}
+$P $B/gate.py out/bench 7 good.txt 2>&1 | tee out/gate.txt; PASS=${PIPESTATUS[0]}
 ( cd out && find commit.txt bench* compare.txt gate.txt $(ls setup.txt 2>/dev/null) -type f ) | send bench || fail "the benchmark could not be sent"
-if [ "$PASS" != 0 ] && [ -z "${TINY:-}" ]; then say "WAITING for go $RUN (up to $WAIT minutes)"; T1=$(date +%s); S=
+SCENES="${ONLY:-fri ked2 sill shelf}"; [ -n "${TINY:-}" ] || SCENES=$(cat good.txt)
+if [ -z "$SCENES" ]; then say "WAITING for go $RUN (up to $WAIT minutes)"; T1=$(date +%s); S=
   while [ "$S" != "go $RUN" ]; do [ "$S" = "done $RUN" ] && end "told to"; [ $(( $(date +%s)-T1 )) -gt $((WAIT*60)) ] && end "the gate failed and nobody answered"; sleep $POLL; S=$(signal | head -1); done; fi
-F=out/full; mkdir -p $F; [ "$PASS" = 0 ] && for d in fri ked2 sill shelf; do mkdir -p $F/$d; cp out/bench/$d/* $F/$d/; done; [ "$PASS" = 0 ] && cp out/bench/frames.jsonl $F/; : > sent; say "rendering 823 pictures"
-$P $B/run.py --device $DEVICE --out "$W/$F" ${TINY:+--test} --skip "$(cat $B/skip.txt)" >> out/full.txt 2>&1 & R=$!; N=0
+[ -n "$SCENES" ] || SCENES="fri ked2 sill shelf"; NOT=$($P $B/run.py --list | while read n; do case " $SCENES " in *" ${n%%/*} "*) ;; *) echo -n "$n ";; esac; done)
+[ "$PASS" = 0 ] || say "scenes that passed and are rendered: $SCENES. The others are left out: $(echo $NOT | wc -w) pictures"
+F=out/full; mkdir -p $F; [ -s good.txt ] && for d in $(cat good.txt); do mkdir -p $F/$d; cp out/bench/$d/* $F/$d/; done; [ -s good.txt ] && cp out/bench/frames.jsonl $F/; : > sent; say "rendering $(( 823 - $(echo $NOT $(cat $B/skip.txt) | wc -w) )) pictures"
+$P $B/run.py --device $DEVICE --out "$W/$F" ${TINY:+--test} --skip "$(cat $B/skip.txt) $NOT" >> out/full.txt 2>&1 & R=$!; N=0
 # files that are finished and not sent, as many as fit under CAP bytes; the first word of the answer is their size
 pick(){ local PYTHONPATH=; $P - "$F" sent $CAP <<'PY'
 import sys,json,os

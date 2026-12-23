@@ -27,20 +27,20 @@
     addEventListener('load', () => screens.forEach((img) => { img.src ||= img.dataset.src; }), { once: true });
     const still = set.querySelector('.set__still img'); const ready = () => still.decode().catch(() => {}).then(() => root.classList.add('is-ready'));
     if (still.complete) ready(); else still.addEventListener('load', ready, { once: true });
-    run(root, { film, tell, first: true, to: 0.12 });
+    run(root, { film, tell, first: true, to: -0.14 });
   })();
 
   // ---- The day changes. One long table: the camera travels along it, and the year goes by behind the phone.
   (function days() {
     const root = document.querySelector('[data-days]'); if (!root) return;
     const film = roll(root.querySelector('.table__in'), 'days', { after: root.querySelector('.table picture') });
-    run(root, { film, tell: words(all(root, '[data-take]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]]), from: 0.45, to: 0.2 });
+    run(root, { film, tell: words(all(root, '[data-take]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]]), from: 0.2, to: 0.05 });
   })();
 
   // ---- Kedusha. The camera comes down to the leather; a light crosses it, and where it has passed, the gold and the page on the phone carry the other opening.
   (function gold() {
     const root = document.querySelector('[data-gold]'); if (!root) return;
-    const film = roll(root.querySelector('[data-words]'), 'kedusha', { after: root.querySelector('.words') });
+    const film = roll(root.querySelector('[data-words]'), 'kedusha', { rest: 0.43, after: root.querySelector('.words') });
     run(root, { film, tell: words(all(root, '[data-nusach] b'), film, [[0, 0.52], [0.54, 1]]), from: 0.6, to: 0.3 });
   })();
 

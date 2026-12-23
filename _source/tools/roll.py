@@ -30,9 +30,9 @@ def pack(name,f,n,cuts,**meta):
         open(R+f'{name}-{c}.roll','wb').write(struct.pack('>I',len(h))+h+b''.join(b));print(name,c,n,'pictures',g[0][c][1:],os.path.getsize(R+f'{name}-{c}.roll')//1024,'KB',round(time.time()-t),'s',flush=True)
 def cuts(f):return [c for c in(('desk',) if f=='desk' else ('port','mini')) if not any(k in A for k in W) or c in A]
 both=lambda:[f for f in('desk','port') if cuts(f)]
-def catch(run,*a):
+def catch(run,*argv):
     # the scenes that cine.py already makes as a function of the moment: taken as they are, before they are made into a film
-    got=[];C.spread=lambda f,n:(f,n);C.encode=lambda name,w,h,fr,*x,**k:got.append((name,fr));C.still=lambda *a,**k:None;sys.argv=['cine'];run();return dict(got)
+    got=[];C.spread=lambda f,n:(f,n);C.encode=lambda name,w,h,fr,*x,**k:got.append((name,fr));C.still=lambda *a,**k:None;sys.argv=['cine',*argv];run();return dict(got)
 def even_by(w,n):
     # n places along a way whose steps weigh w
     c=np.concatenate([[0],np.cumsum(w)]);return [int(round(v)) for v in np.interp(np.linspace(0,c[-1],n),c,np.arange(len(c)))]
@@ -114,5 +114,41 @@ def friday():
                 if X1>X0 and Y1>Y0:a[Y0:Y1,X0:X1]=1-(1-a[Y0:Y1,X0:X1])*(1-np.clip(u[Y0-y0:Y1-y0,X0-x0:X1-x0],0,1))
             return a
         pack('friday',g,N,cuts(f),c=[[round(v,5) for p in j['c'] for v in p] for j in J_])
+# ---- release 8's own pictures (full quality, an older camera), for a scene whose new ones are not here yet: add r8 to the command
+def friday8():
+    from grade import compose,bloom,film
+    N=121
+    for f in both():
+        c=json.load(open(S+f'exr/{f}.json'));c=c.get('c') or c;L=json.load(open(S+f'exr/fl-{f}.json'))['f'];w,h=(1600,900) if f=='desk' else (800,1200)
+        def rn(n,f=f,w=w,h=h):a=np.load(S+f'sunN/{f}-{n}.npy').astype(np.float32);return np.maximum(cv2.resize(a,(w,h),interpolation=cv2.INTER_CUBIC if a.shape[1]<w else cv2.INTER_AREA) if a.shape[1]!=w else a,0)
+        sun=functools.lru_cache(6)(lambda i,rn=rn:rn(f'{i:03d}'));fill,glow=rn('fill'),rn('glow')
+        def light(t,sun=sun,fill=fill,glow=glow):return np.clip(film(bloom(compose(fill,glow,C.cubic(sun,106,min(1,t/.86)*105) if t<.95 else None,t))),0,1).astype(np.float32)
+        def g(i,light=light):
+            t=i/(N-1);a=light(t).copy();h,w=a.shape[:2]
+            for k,(x,y,l) in enumerate(L):
+                on=float(ease((t-(.855+.02*k))/.035))
+                if on<=0:continue
+                fh=max(8,int(round(l*h*1.12*(.55+.45*on))));fw=max(4,int(round(fh*.4)));u=C.flame(i/9.1%1,fw,fh,k)*on;C.halo(a,x*w,y*h-fh*.36,fh*2.1,.16*on);x0,y0=int(round(x*w-fw/2)),int(round(y*h-.88*fh));X0,Y0=max(0,x0),max(0,y0);X1,Y1=min(w,x0+fw),min(h,y0+fh)
+                if X1>X0 and Y1>Y0:a[Y0:Y1,X0:X1]=1-(1-a[Y0:Y1,X0:X1])*(1-np.clip(u[Y0-y0:Y1-y0,X0-x0:X1-x0],0,1))
+            return a
+        pack('friday',g,N,cuts(f))
+def kedusha8():
+    N=113
+    for f in both():
+        fr=catch(C.kedusha8,f+'only')['kedusha-'+f][0];pack('kedusha',lambda i:fr((26+2*i-C.KE0)%360),N,cuts(f),cues=[[0,.68],[.70,1]])
+def window8():
+    N=109;
+    ks=[C.nextat(i/3) for i in range(N)];runs_=[];z=0
+    while z<N:
+        y=z
+        while y+1<N and ks[y+1]==ks[z]:y+=1
+        runs_.append([ks[z],z,y]);z=y+1
+    e=[r[1] for r in runs_[1:]]
+    for f in both():
+        w,h=(1382,806) if f=='desk' else (800,944)                                         # the arched window of release 8, without a phone in it
+        K=functools.lru_cache(5)(lambda i,f=f:np.asarray(Image.open(S+f'v/tmp/nog/window-{f}/{i:02d}.avif').convert('RGB'),np.float32)/255)
+        def g(j,K=K,w=w,h=h):return crop(np.clip(C.cubic(K,37,j/3),0,1),0,0,w,h)
+        pack('window',g,N,cuts(f),cues=[[round((a-.5)/(N-1),4),round((b+.499)/(N-1),4)] for k,a,b in runs_],zman=[k for k,a,b in runs_])
+if 'r8' in A:friday,kedusha,window=friday8,kedusha8,window8
 for n in('friday','days','kedusha','window','watch','shelf','dawn'):
     if n in A:globals()[n]()

@@ -30,9 +30,7 @@ body=f'''
   <div class="act__see">
     <div class="set">
       {hero()}
-      {flames('night',lambda f:'fl-'+f)}
       <div class="glass" data-desk="{pts(HJ[0]['c'])}" data-port="{pts(HJ[1]['c'])}" aria-hidden="true">{''.join(f'<img data-src="assets/screens/{n}.avif" width="408" height="880" alt="" />' for n in SCREENS)}<span class="sheen"></span><span class="sweep"><i></i></span></div>
-      <span class="set__glow" aria-hidden="true"></span>
     </div>
   </div>
   <div class="act__foot">
@@ -40,10 +38,10 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" id="features" data-days style="--len: 2.7"><div class="act act--days act__stage" data-room=".78">
+<section class="run" id="features" data-days style="--len: 2.7"><div class="act act--days act__stage" data-room=".7">
   <div class="act__say">
     <h2>The day changes, and the siddur changes with it</h2>
-    <div class="takes">
+    <div class="takes" data-stay>
       {''.join(f'<p data-take="{k}"{" class=is-on" if i==0 else ""}><b>{t}</b> <span class="takes__date">{h}</span> <span>{l}</span></p>' for i,(k,t,h,l,w) in enumerate(DAYS))}
     </div>
   </div>
@@ -52,19 +50,18 @@ body=f'''
       <picture><source media="(prefers-reduced-motion: reduce) and (max-width: 40em), (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1)" srcset="assets/film/day-purim-page-port.avif" type="image/avif" width="880" height="1100" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/film/day-purim-page-desk.avif" type="image/avif" /><source media="{TALL}" srcset="assets/film/day-purim-port.avif" type="image/avif" width="880" height="1100" /><source srcset="assets/film/day-purim-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/day-purim-desk.jpg" width="1600" height="1000" alt="Daven on an iPhone on Purim, beside the Hebrew date in gold letters and a megillah, on a long table in window light." loading="lazy" decoding="async" /></picture>
     </div></div>
   </div>
-  <div class="act__foot"><p class="hour hour--today" data-luach-today hidden><b></b> <span></span></p></div>
+  <div class="act__foot" data-late><p class="hour hour--today" data-luach-today hidden><b></b> <span></span></p></div>
 </div></section>
 
-<section class="run" data-gold style="--len: 1.3"><div class="act act--gold act__stage" data-plain data-room=".9">
+<section class="run" data-gold="both" style="--len: 1.5"><div class="act act--gold act__stage" data-plain data-room=".9">
   <div class="act__say">
     <h2>Kedusha opens the way your shul says it</h2>
     <p>Choose your nusach once, and every service follows.</p>
   </div>
   <div class="tooled">
   <div class="act__see" data-words>
-    <picture class="words"><source media="{TALL}" srcset="assets/film/kedusha-port.avif" type="image/avif" width="880" height="1100" /><img src="assets/film/kedusha-desk.avif" width="1600" height="720" alt="The Ashkenaz opening of Kedusha pressed in gold into green leather. Daven’s Amidah, on the iPhone lying beside it, opens with the same words." loading="lazy" decoding="async" /></picture>
+    <picture class="words"><source media="{TALL}" srcset="assets/film/kedusha-port.avif" type="image/avif" width="880" height="1320" /><img src="assets/film/kedusha-desk.avif" width="1600" height="900" alt="An iPhone lies on a green leather cover with both openings of Kedusha pressed into it in gold. The light is on the Ashkenaz wording, and Daven’s Amidah on the phone opens with the same words." loading="lazy" decoding="async" /></picture>
   </div>
-  <p class="nusach" data-nusach aria-hidden="true"><b class="is-on">Ashkenaz</b><b>Sefard, Edot Mizrach and Chabad</b></p>
   </div>
   <p class="both"><span lang="he" dir="rtl">נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם</span> in nusach Ashkenaz, <span lang="he" dir="rtl">נַקְדִּישָׁךְ וְנַעֲרִיצָךְ</span> in Sefard, Edot Mizrach and Chabad.</p>
 </div></section>

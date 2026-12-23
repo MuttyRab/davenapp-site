@@ -160,7 +160,7 @@ FRI=[341,364,429,525,569,616,709,739,872,930,970,988,1033]
 TALLF='(max-width: 40em), (max-aspect-ratio: 1/1)'
 def window(say,id='zmanim',tag='section',lazy=True,after=''):
     l=' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return f'''<{tag} class="run" id="{id}" data-window style="--len: 1.6"><div class="act act--window act__stage" data-room=".86">
+    return f'''<{tag} class="run" id="{id}" data-window style="--len: 1.6"><div class="act act--window act__stage" data-room=".74">
   <div class="act__say">
     {say}
   </div>
@@ -170,7 +170,7 @@ def window(say,id='zmanim',tag='section',lazy=True,after=''):
   <div class="act__foot"><p class="hour hour--note">New York on 23 December<span data-now></span></p></div>
 </div></{tag}>{after}'''
 DAYZ=[('Alos','5:49 AM'),('Earliest tallis and tefillin','6:14 AM'),('Netz','7:17 AM'),('Latest Shema, Magen Avraham','8:52 AM'),('Latest Shema, Vilna Gaon','9:36 AM'),('Latest Shacharis','10:22 AM'),('Chatzos','11:55 AM'),('Mincha Gedolah','12:25 PM'),('Mincha Ketanah','2:37 PM'),('Plag HaMincha','3:35 PM'),('Shkiah','4:32 PM'),('Tzeis','5:18 PM'),('Alos, tomorrow','5:49 AM')]
-ZMAN='<div class="zman zman--day" data-zman-day aria-hidden="true">'+''.join(f'<p{" class=is-on" if i==0 else ""}><span>{n}</span> <b>{t}</b></p>' for i,(n,t) in enumerate(DAYZ))+'</div><p class="zman zman--now" data-zman hidden><span data-z="name"></span> <b data-z="at"></b> <span data-z="left"></span></p>'
+ZMAN='<div class="zman zman--day" data-zman-day data-stay aria-hidden="true">'+''.join(f'<p{" class=is-on" if i==0 else ""}><span>{n}</span> <b>{t}</b></p>' for i,(n,t) in enumerate(DAYZ))+'</div><p class="zman zman--now" data-zman hidden><span data-z="name"></span> <b data-z="at"></b> <span data-z="left"></span></p>'
 def times():
     return f'''<section class="times" aria-labelledby="times-title"><div class="wrap">
   <h2 id="times-title">Zmanim in New York <span data-z-date>Friday, 11 December 2026</span></h2>

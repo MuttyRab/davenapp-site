@@ -93,23 +93,28 @@
     const act = element.querySelector('.act__stage') || element; const see = element.querySelector('.act__see'); const lay = document.createElement('span'); lay.className = 'shade'; lay.setAttribute('aria-hidden', 'true'); act.append(lay);
     const one = { element, act, see, film, tell, u: -1, top: 0, high: 0, tall: 0, pinned: false };
     one.fit = () => {
-      element.classList.remove('is-pinned'); if (!live()) { one.pinned = false; return; }
+      element.classList.remove('is-pinned', 'is-half'); one.half = false; if (!live()) { one.pinned = false; return; }
       if (hold && hold()) { one.pinned = false; return; }
-      const room = act.dataset.room ? Number(act.dataset.room) : 0; const words = [...act.querySelectorAll(':scope > .act__say, :scope > .act__foot, :scope > .tooled > .nusach')].filter((e) => getComputedStyle(e).position !== 'absolute');
-      const need = words.reduce((sum, e) => sum + e.offsetHeight, 0) + (tall.matches ? Math.max(210, innerWidth * (room || 0.72)) : 0);
-      const screen = Math.min(innerHeight, root.clientHeight); one.pinned = need <= screen; element.classList.toggle('is-pinned', one.pinned);
+      const room = act.dataset.room ? Number(act.dataset.room) : 0; // measured as it would stand when pinned: the words, the line under the picture, and enough picture to be worth looking at
+      element.classList.add('is-pinned'); const words = [...act.querySelectorAll(':scope > .act__say, :scope > .act__foot, :scope > .tooled > .nusach')].filter((e) => getComputedStyle(e).display !== 'none');
+      const need = words.reduce((sum, e) => sum + e.offsetHeight, 0) + 24 + (tall.matches ? Math.max(210, Math.min(innerWidth * (room || 0.72), 420)) : act.matches('.act--gold') ? 220 : -24);
+      one.pinned = need <= Math.min(innerHeight, root.clientHeight); element.classList.toggle('is-pinned', one.pinned);
+      if (one.pinned || !tall.matches) return;
+      // a short screen: the heading goes by first, and then the picture has the screen to itself, with only the words that change
+      element.classList.add('is-half'); const stay = act.querySelector('[data-stay]'); const foot = act.querySelector(':scope > .act__foot'); one.t = stay ? stay.offsetHeight + 24 : 0; const late = foot && 'late' in foot.dataset; one.f = foot && !late && foot.offsetHeight ? foot.offsetHeight + 12 : 0; one.late = late ? foot : null;
+      one.half = one.t + one.f + 200 <= innerHeight; element.classList.toggle('is-half', one.half); element.style.setProperty('--t', one.t + 'px'); element.style.setProperty('--f', one.f + 'px'); element.style.setProperty('--l', (late && foot.offsetHeight ? foot.offsetHeight + 18 : 0) + 'px');
     };
-    one.measure = () => { const r = element.getBoundingClientRect(); one.top = r.top + scrollY; one.high = r.height; one.tall = one.pinned ? act.offsetHeight : 0; const s = see.getBoundingClientRect(); one.seeTop = s.top + scrollY - (one.shift || 0); one.seeHigh = s.height; };
+    one.measure = () => { const r = element.getBoundingClientRect(); one.top = r.top + scrollY; one.high = r.height; one.tall = one.pinned ? act.offsetHeight : 0; one.run = parseFloat(getComputedStyle(act, '::after').height) || 0; one.after = one.late ? one.late.offsetHeight + 12 : 0; if (one.late && !one.late.offsetHeight) one.after = 0; one.screen = one.half ? see.offsetHeight + one.t + one.f : 0; const s = see.getBoundingClientRect(); one.seeTop = s.top + scrollY - (one.shift || 0); one.seeHigh = s.height; };
     one.step = (y, vh, dt) => {
-      const at = one.top - y; const seen = at < vh * 1.05 && at + one.high > -vh * 0.05; const was = one.seen; one.seen = seen;
+      let stuck = false; const at = one.top - y; const seen = at < vh * 1.05 && at + one.high > -vh * 0.05; const was = one.seen; one.seen = seen;
       if (!seen) { if (film) { film.seen = false; if (was) film.sleep(); } if (was === undefined || was) { one.goal = at > 0 ? 0 : 1; tell(one.goal); if (film) film.goal = one.goal; } return false; }
       let a; let b; const own = way && way(y, vh, one);
-      if (own) [a, b] = own; else if (one.pinned) { a = first ? 0 : one.top - vh * from; b = one.top + one.high - one.tall + vh * to; } else { a = first ? 0 : one.seeTop - vh * 0.8; b = one.seeTop + one.seeHigh - vh * 0.25; }
+      if (own) [a, b] = own; else if (one.half) { b = one.top + one.high - one.screen - (one.after || 0); a = first ? 0 : b - one.run - vh * 0.3; stuck = y > b - one.run && y < b; } else if (one.pinned) { a = first ? 0 : one.top - vh * from; b = one.top + one.high - one.tall + vh * to; } else { a = first ? 0 : one.seeTop - vh * 0.8; b = one.seeTop + one.seeHigh - vh * 0.25; }
       const p = clamp((y - a) / Math.max(1, b - a)); one.goal = p;
       // the picture is further away than the words, so it passes more slowly; and the light comes up as the camera comes down to it
       const over = one.pinned ? Math.max(0, at) || Math.min(0, at + one.high - one.tall) : 0; one.shift = Math.round(-over * 0.3 * 10) / 10; see.style.translate = one.shift ? '0 ' + one.shift + 'px' : '';
       const dark = one.pinned && !('plain' in act.dataset) ? ease(Math.abs(over) / vh / 0.42) : 0; if (dark !== one.dark) { one.dark = dark; lay.style.opacity = dark.toFixed(3); }
-      let more = false; let u = p;
+      one.stuck = stuck; let more = false; let u = p;
       if (film) { film.goal = p; film.seen = true; more = film.step(dt); if (film.ready) u = film.x / (film.head.n - 1); }
       if (u !== one.u) { one.u = u; tell(u); }
       return more;
@@ -122,7 +127,7 @@
   let on = 0; let then = 0;
   function frame(now) {
     const dt = Math.min(64, now - then || 16); then = now; const y = scrollY; const vh = innerHeight; let more = false;
-    if (live()) runs.forEach((one) => { if (one.step(y, vh, dt)) more = true; });
+    if (live()) { runs.forEach((one) => { if (one.step(y, vh, dt)) more = true; }); const held = runs.some((one) => one.seen && one.stuck); if (held !== root.classList.contains('in-scene')) root.classList.toggle('in-scene', held); }
     on = more ? requestAnimationFrame(frame) : 0; if (!more) then = 0;
   }
   function wake() { on ||= requestAnimationFrame(frame); }

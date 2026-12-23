@@ -101,7 +101,7 @@ def city(k,lit,haze,ems):
     for i in range(46):  # the avenues behind
         y=rng.uniform(950,2900);x=rng.uniform(-.62,.62)*y;w=rng.uniform(110,240);z=rng.uniform(-135,-62+.012*y);c=brick[rng.integers(7)];bx(x,y,w,rng.uniform(110,200),-420,z,c,1.,28,33)
         if rng.random()<.6:bx(x+rng.uniform(-20,20),y,w*.6,90,z,z+rng.uniform(20,60),c,1.,28,33);z+=30
-        bx(x,y-2,w+6,120,z-8 if z>0 else z-6,z-2 if z>0 else z,tuple(v*.8 for v in c),0.)
+        bx(x,y-2,w+6,120,z-8 if z>0 else z-6,z-2 if z>0 else z+1.5,tuple(v*.8 for v in c),0.)      # never level with the roof itself: two surfaces in one place are shown differently by every processor
         if rng.random()<.45:tank(x+rng.uniform(-.3,.3)*w,y-10,z+20,16,32)
     for i in range(150): # midtown, in the haze
         y=rng.uniform(11000,24000);a=rng.normal(.0,.24);x=a*y;h=rng.gamma(2.4,260)*math.exp(-((a-.02)/.28)**2)+150;h=min(h,1900);w=rng.uniform(220,480);c=[(.30,.26,.22),(.22,.22,.24),(.36,.32,.27),(.17,.18,.20)][rng.integers(4)];bx(x,y,w,w,-420,h*.72,c,1.,40,40);bx(x,y,w*.74,w*.74,h*.72,h*.92,c,1.,40,40);bx(x,y,w*.4,w*.4,h*.92,h,c,0.)
