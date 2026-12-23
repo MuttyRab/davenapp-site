@@ -28,6 +28,7 @@
 /* One Friday */
 .act--open { min-height: clamp(560px, 100svh, 1180px); }
 .act--open .act__say { padding-top: 110px; }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--open .act__say p { max-width: max(17rem, 27vw); text-wrap: balance; } }
 .act--open .act__see { container-type: size; }
 .set { position: absolute; left: auto; right: 0; bottom: 0; --w: min(103cqw, 178cqh); width: var(--w); aspect-ratio: 16 / 9; transform-origin: 66% 60%; }
 .act--open .set::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--night), transparent 26%), linear-gradient(var(--night), transparent 20%); }
@@ -127,7 +128,7 @@
 .shelf-run__more { grid-area: 2 / 1; }
 .shelf-run__cost { grid-area: 3 / 1; }
 .shelf-run__cost dl { width: 100%; max-width: 25.5vw; }
-.shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.97), rgb(13 10 6 / 0.93) 25%, rgb(13 10 6 / 0.4) 33%, transparent 42%), linear-gradient(var(--night), transparent 12%, transparent 90%, var(--night)); }
+.shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.97), rgb(13 10 6 / 0.96) 28%, rgb(13 10 6 / 0.72) 33%, transparent 45%), linear-gradient(var(--night), transparent 12%, transparent 90%, var(--night)); }
 .shelf-run__more ul { max-width: 24.5vw; }
 .shelf-run ul { padding: 0; list-style: none; }
 .shelf-run li { padding-block: 0.5em; font-family: var(--serif); color: var(--ivory); border-bottom: 1px solid var(--rule); }
