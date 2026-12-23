@@ -20,7 +20,7 @@ await g.goto(base);await g.click('.nav__menu');ok('menu opens',await g.isVisible
 await g.click('.nav__menu');await g.click('#nav-sheet a[href="/#premium"]');ok('menu link closes + goes',!(await g.isVisible('#nav-sheet'))&&g.url().endsWith('#premium'));
 await g.locator('.act--window').scrollIntoViewIfNeeded();await g.waitForTimeout(1500);ok('next zman: '+(await g.innerText('[data-zman]')).replace(/\n/g,' '),/\d+:\d\d [AP]M/.test(await g.innerText('[data-z=at]')));
 await g.goto(base+'zmanim-guide.html');await g.waitForTimeout(1200);ok('guide clock live '+(await g.innerText('[data-zman]')).replace(/\n/g,' '),/\d+:\d\d [AP]M/.test(await g.innerText('[data-z=at]'))&&await g.locator('[data-times] .is-next').count()===1);
-await g.goto(base+'daily-tehillim.html');await g.waitForTimeout(300);ok('tehillim today '+(await g.innerText('.portion')).replace(/\n/g,' '),(await g.innerText('.portion a')).startsWith('Psalm'));
+await g.goto(base+'daily-tehillim.html');await g.waitForTimeout(300);ok('tehillim today '+(await g.innerText('.portion')).replace(/\n/g,' '),(await g.innerText('.portion a')).startsWith('Tehillim'));
 await g.goto(base+'faq.html#weekly-parsha');ok('weekly parsha open',await g.evaluate(()=>document.getElementById('weekly-parsha').open));
 await g.goto(base+'contact.html');await g.click('button[type=submit]');ok('empty form error: '+await g.innerText('.form__error'),(await g.innerText('.form__error')).length>3);
 let body;await c.route('**/functions/v1/contact',async r=>{body=r.request().postData();await r.fulfill({status:200,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'},contentType:'application/json',body:'{"ok":true}'})});

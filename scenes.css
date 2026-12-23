@@ -164,7 +164,7 @@
 .board--qr .qr { max-width: 230px; margin-inline: auto; padding: 12px; border: 0; border-radius: 12px; }
 
 /* On a wide screen the reading text of a guide is a size larger */
-@media (min-width: 60em) { .guide-page :is(p, dd, li, figcaption):not(.zman, .fine) { font-size: 1.25rem; } .guide-page .lead { font-size: max(1.3125rem, 1.4vw); } .guide-page :is(li li, li p, dd p) { font-size: inherit; } }
+@media (min-width: 78em) and (min-height: 44em) { .guide-page :is(p, dd, li, figcaption):not(.zman, .fine) { font-size: 1.25rem; } .guide-page .lead { font-size: max(1.3125rem, 1.4vw); } .guide-page :is(li li, li p, dd p) { font-size: inherit; } }
 
 /* Each guide leads on to one other */
 .onward__next { position: relative; display: grid; align-items: end; min-height: min(38vw, 78svh); color: var(--ivory); --focus: var(--ivory); text-decoration: none; overflow: hidden; overflow: clip; }
@@ -233,7 +233,7 @@
 
   .related__grid, .names--big > div { grid-template-columns: minmax(0, 1fr); }
   .month ol { display: block; }
-  .month li a { padding-inline: 6px; }
+  .month li a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding-inline: 6px; } .month li b { min-width: 2.2em; text-align: left; } .month li span { flex: 1 1 auto; } .month li i { margin-inline-start: auto; }
   .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .onward__next { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-top: 84vw; }
   .onward__next img { height: 100vw; }
