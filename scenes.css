@@ -237,7 +237,7 @@ html:not(.is-moving) .flames i::before, html:not(.is-moving) .flames i::after { 
   .month ol { display: block; }
   .month li a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding-inline: 6px; } .month li b { min-width: 2.2em; text-align: left; } .month li span { flex: 1 1 auto; } .month li i { margin-inline-start: auto; }
   .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .onward ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr)); gap: 24px 14px; }
+  .onward ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.8rem), 1fr)); gap: 24px 14px; }
 
 }
 @media (max-width: 38.75em) {

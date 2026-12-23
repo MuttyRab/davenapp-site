@@ -200,6 +200,8 @@
   function wake() { on ||= requestAnimationFrame(frame); }
   let wide = 0;
   const lay = () => {
+    // whoever stands at an ordinary part of the page still stands there after the scenes above it have been measured again
+    const here = scrollY > 2 ? [...document.querySelectorAll('main h2, main h3, main li, main p')].find((e) => { const y = e.getBoundingClientRect().top; return y >= -4 && y < innerHeight * 0.8 && e.offsetHeight && !e.closest('.run, .shelf-run'); }) : null; const stood = here?.getBoundingClientRect().top;
     root.classList.toggle('is-live', live()); runs.forEach((one) => { one.fit(); one.element.classList.remove('is-lift', 'is-under', 'is-moving'); one.lift = one.under = false; one.k = -1; one.go = one.come = 0; ['--go', '--come'].forEach((name) => one.act.style.removeProperty(name)); });
     // where one scene stands directly after another, the next one is already there, lit, behind it: the first is drawn up and away like a blind, and no dark falls between them
     document.querySelectorAll('.shelf-run').forEach((e) => {
@@ -212,6 +214,7 @@
     // the last scene keeps the foot of the page: the visit ends in full light, with the button
     const foot = document.querySelector('.footer'); const last = runs.find((one) => one.element.id === 'start'); const high = foot?.matches('.footer--home') ? foot.offsetHeight : 0; root.style.setProperty('--foot', high + 'px'); root.classList.add('is-final'); if (last) last.last = true;
     root.classList.toggle('is-final', Boolean(last?.pinned && high && (tall.matches ? last.see.offsetHeight > innerWidth * 0.82 : high < innerHeight * 0.24)));
+    if (here) { const by = here.getBoundingClientRect().top - stood; if (Math.abs(by) > 1) scrollBy({ top: by, behavior: 'instant' }); }
     runs.forEach((one) => one.measure());
     if (wide !== innerWidth) { wide = innerWidth; runs.forEach((one) => { if (one.film && one.close) one.film.load(); }); }
     if (!live()) runs.forEach((one) => { one.see.style.translate = ''; one.see.style.removeProperty('--stay'); one.film?.canvas.classList.remove('is-on'); one.tell(null); }); wake();

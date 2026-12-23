@@ -79,6 +79,12 @@
     run(root, { film, tell: (u) => { name(u); aside(u); }, from: 0.5, to: 0.25, first: root.matches('header'), start: root.matches('header') ? 0.25 : 0 });
   })();
 
+  // ---- The eight nights. A candle comes down into its cup, takes light, and the room is brighter by one.
+  (function nights() {
+    const root = document.querySelector('[data-nights]'); if (!root) return; const film = roll(root.querySelector('.reel'), 'nights'); const steps = all(root, '.zman--day p');
+    run(root, { film, tell: words(steps, film, steps.map((_, i) => [i / 8, (i + 1) / 8])), from: 0.5, to: 0.05, first: true });
+  })();
+
   // ---- The phone goes dark in the next room, and the watch turns to you. At the end of the page the day begins again, and the phone wakes.
   [['[data-watch]', 'watch', 0.4, 0.1], ['[data-dawn]', 'dawn', 0.35, 0]].forEach(([where, name, from, to]) => {
     const root = document.querySelector(where); if (root) run(root, { film: roll(root.querySelector('.reel'), name, { rest: 1 }), from, to });

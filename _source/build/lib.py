@@ -150,9 +150,10 @@ BAND={'iphone':('assets/art/lean-desk.avif','assets/art/lean-port.avif','Set up 
 'zmanim':('assets/film/zman-desk.avif','assets/film/zman-port.avif','How to read your local zmanim','Today’s times, what the names mean, and why two calendars differ.','50% 62%'),
 'tehillim':('assets/art/teh-desk.avif','assets/art/teh-port.avif','Daily Tehillim by Hebrew date','Today’s portion, and all thirty days of the month.','70% 60%'),
 'chanukah':('assets/art/menorah-lit-desk.avif','assets/art/menorah-lit-port.avif','Chanukah dates and davening','The candle count for each night, and what is added to davening.','60% 62%')}
+def tile(k,u,n,x=''): return f'<li><a href="{u}"{x}><img src="assets/art/guide-{k}.avif" width="720" height="540" alt="" loading="lazy" decoding="async" /> <b>{n}</b></a></li>'
 def shelf(me=''):
     # the other guides, as four small pictures under one plain heading: plainly a way on, never the start of another page
-    return '<nav class="onward" id="guides" aria-labelledby="guide-title"><div class="wrap"><h2 id="guide-title">More guides</h2><ul>'+''.join(f'<li><a href="{u}"><img src="assets/art/guide-{k}.avif" width="720" height="540" alt="" loading="lazy" decoding="async" /> <b>{n}</b></a></li>' for k,u,n in TILES if u!=me)+'</ul></div></nav>'
+    return '<nav class="onward" id="guides" aria-labelledby="guide-title"><div class="wrap"><h2 id="guide-title">More guides</h2><ul>'+''.join(tile(k,u,n) for k,u,n in TILES if u!=me)+'</ul></div></nav>'
 NY=[('alos','Alos',HE[0],''),('misheyakir','Earliest tallis and tefillin',HE[1],''),('sunrise','Netz',HE[2],''),('shemaMga','Latest Shema',HE[3],'Magen Avraham'),('shemaGra','Latest Shema',HE[4],'Vilna Gaon (Gra)'),('shacharis','Latest Shacharis',HE[5],'Vilna Gaon (Gra)'),('chatzos','Chatzos',HE[6],''),('minchaGedolah','Mincha Gedolah',HE[7],'Vilna Gaon (Gra)'),('minchaKetanah','Mincha Ketanah',HE[8],'Vilna Gaon (Gra)'),('plag','Plag HaMincha',HE[9],'Vilna Gaon (Gra)'),('candleLighting','Candle lighting',HE[10],''),('sunset','Shkiah',HE[11],''),('tzeis','Tzeis',HE[12],'')]
 FRI=[341,364,429,525,569,616,709,739,872,930,970,988,1033]
 TALLF='(max-width: 40em), (max-aspect-ratio: 1/1)'
@@ -167,6 +168,15 @@ def window(say,id='zmanim',tag='section',lazy=True,after='',shot='zman',sees='la
   </div>
   {after}
 </div></{tag}>'''
+def nights(say):
+    return f'''<header class="run" data-nights style="--len: 2.6"><div class="act act--nights act__stage" data-room=".74">
+  <div class="act__say">
+    {say}
+  </div>
+  <div class="act__see reel">
+    <picture><source media="{TALLF}" srcset="assets/film/nights-port.avif" width="880" height="1100" /><img class="reel__still" src="assets/film/nights-desk.avif" width="1600" height="900" alt="A low silver menorah on the first night of Chanukah: the shamash and one candle burn. As the page moves on, a candle is added each night until all eight are lit." fetchpriority="high" /></picture>
+  </div>
+</div></header>'''
 DAYZ=[('Alos','5:49 AM'),('Earliest tallis and tefillin','6:14 AM'),('Netz','7:17 AM'),('Latest Shema, Magen Avraham','8:52 AM'),('Latest Shema, Vilna Gaon','9:36 AM'),('Latest Shacharis','10:22 AM'),('Chatzos','11:55 AM'),('Mincha Gedolah','12:25 PM'),('Mincha Ketanah','2:37 PM'),('Plag HaMincha','3:35 PM'),('Shkiah','4:32 PM'),('Tzeis','5:18 PM'),('Alos, tomorrow','5:49 AM')]
 ZMAN='<div class="when" data-stay><div class="zman zman--day" data-zman-day aria-hidden="true">'+''.join(f'<p{" class=is-on" if i==0 else ""}><span>{n}</span> <b>{t}</b></p>' for i,(n,t) in enumerate(DAYZ))+'</div><p class="zman zman--now" data-zman hidden><span data-z="name"></span> <b data-z="at"></b> <span data-z="left"></span></p><p class="hour hour--note">New York on 23 December<span data-now></span></p></div>'
 def times():

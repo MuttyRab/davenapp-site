@@ -123,9 +123,9 @@ body=f'''
     <p class="fine">Calendar and zmanim calculations vary by method and community custom. Follow your own halachic authority. Apple, iPhone, Apple Watch and the App Store are trademarks of Apple Inc.</p>
   </div>
 </div>
-<nav class="wrap guides" id="guides" aria-labelledby="guide-title">
+<nav class="onward onward--home" id="guides" aria-labelledby="guide-title"><div class="wrap">
   <h2 id="guide-title">Guides</h2>
-  <ul>{''.join(f'<li><a href="{u}">{n}</a></li>' for k,u,n in TILES)}<li><a href="siddur-he.html" lang="he" dir="rtl">מדריך בעברית</a></li></ul>
+  <ul>{''.join(tile(k,u,n) for k,u,n in TILES)}{tile('hebrew','siddur-he.html','מדריך בעברית',' lang="he" dir="rtl"')}</ul></div>
 </nav></section>
 
 <section class="run" id="start" data-dawn style="--len: .7"><div class="act act--last act__stage" data-room=".8">

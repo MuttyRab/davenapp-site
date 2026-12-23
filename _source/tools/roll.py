@@ -154,5 +154,12 @@ def window8():
         def g(j,K=K,w=w,h=h):return crop(np.clip(C.cubic(K,37,j/3),0,1),0,0,w,h)
         pack('window',g,N,cuts(f),cues=[[round((a-.5)/(N-1),4),round((b+.499)/(N-1),4)] for k,a,b in runs_],zman=[k for k,a,b in runs_])
 if 'r8' in A:friday,kedusha,window=friday8,kedusha8,window8
-for n in('friday','days','kedusha','window','watch','shelf','dawn'):
+def nights():
+    import nights as T
+    ns_=[T.when(i)[0] for i in range(T.N)];cu=[]
+    # the words change as each new light takes, not when its candle appears
+    st=[0]+[next(i for i in range(T.N) if ns_[i]==k and T.when(i)[1]>=.6) for k in range(2,9)]+[T.N]
+    cu=[[round(a/(T.N-1),4),round((b-1)/(T.N-1),4)] for a,b in zip(st,st[1:])]
+    for f in both():pack('nights',functools.partial(T.frame,f),T.N,cuts(f),cues=cu)
+for n in('friday','days','kedusha','window','watch','shelf','dawn','nights'):
     if n in A:globals()[n]()
