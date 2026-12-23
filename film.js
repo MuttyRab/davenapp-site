@@ -174,6 +174,8 @@
     if (!away(box)) return false;
     begin(); const see = new IntersectionObserver((entries) => { if (!entries.some((e) => e.isIntersecting)) return; see.disconnect(); film.play(); }, { threshold: share }); see.observe(box); return true;
   };
+  // If the still was already being looked at when the film came, it is left alone, and the film waits until it is out of sight.
+  const later = (box, run) => new IntersectionObserver((entries, eye) => { if (entries[entries.length - 1].isIntersecting) return; eye.disconnect(); run(); }).observe(box);
 
   // ---- The window: the day runs from first light to this hour in New York, then keeps time.
   (function zmanim() {
@@ -232,9 +234,9 @@
   })();
 
   // ---- The phone goes dark in the next room, and the watch turns to you. At the end of the page the day begins again, and the phone wakes.
-  [['[data-watch]', 'watch', 0.45], ['[data-dawn]', 'dawn', 0.5]].forEach(([where, name, share]) => {
+  [['[data-watch]', 'watch', 0.45, '1300px'], ['[data-dawn]', 'dawn', 0.5, '3800px']].forEach(([where, name, share, from]) => {
     const root = document.querySelector(where); if (!root) return; const box = root.querySelector('.reel'); const film = cine(box, name);
-    near(root, '1300px', () => settled(() => film.load().then(() => once(box, film, share)).catch(quiet)));
+    near(root, from, () => settled(() => film.load().then(() => { if (!once(box, film, share)) later(box, () => once(box, film, share)); }).catch(quiet)));
   });
 
   // ---- One camera move along the shelf, there and, on a wide screen, back again when the words change back.
