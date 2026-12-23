@@ -151,12 +151,8 @@ BAND={'iphone':('assets/art/lean-desk.avif','assets/art/lean-port.avif','Set up 
 'tehillim':('assets/art/teh-desk.avif','assets/art/teh-port.avif','Daily Tehillim by Hebrew date','Today’s portion, and all thirty days of the month.','70% 60%'),
 'chanukah':('assets/art/menorah-lit-desk.avif','assets/art/menorah-lit-port.avif','Chanukah dates and davening','The candle count for each night, and what is added to davening.','60% 62%')}
 def shelf(me=''):
-    # each guide leads on to one other, seen large; the rest are a line of links
-    nx=ONWARD.get(me,'iphone');url={k:u for k,u,n in TILES}[nx];d,q,t,l,at=BAND[nx]
-    rest=''.join(f'<li><a href="{u}">{n}</a></li>' for k,u,n in TILES if u not in(me,url))
-    return f'''<nav class="onward onward--{nx}" id="guides" aria-labelledby="guide-title"><h2 class="vh" id="guide-title">More guides</h2>
-<a class="onward__next" href="{url}"><picture><source media="(max-width: 53.75em), (max-aspect-ratio: 1/1)" srcset="{q}" type="image/avif" /><img src="{d}" width="1920" height="1000" alt="" loading="lazy" decoding="async" style="object-position:{at}" /></picture><span class="wrap"><b>{t}</b> <span>{l}</span></span></a>
-<ul class="wrap">{rest}</ul></nav>'''
+    # the other guides, as four small pictures under one plain heading: plainly a way on, never the start of another page
+    return '<nav class="onward" id="guides" aria-labelledby="guide-title"><div class="wrap"><h2 id="guide-title">More guides</h2><ul>'+''.join(f'<li><a href="{u}"><img src="assets/art/guide-{k}.avif" width="720" height="540" alt="" loading="lazy" decoding="async" /> <b>{n}</b></a></li>' for k,u,n in TILES if u!=me)+'</ul></div></nav>'
 NY=[('alos','Alos',HE[0],''),('misheyakir','Earliest tallis and tefillin',HE[1],''),('sunrise','Netz',HE[2],''),('shemaMga','Latest Shema',HE[3],'Magen Avraham'),('shemaGra','Latest Shema',HE[4],'Vilna Gaon (Gra)'),('shacharis','Latest Shacharis',HE[5],'Vilna Gaon (Gra)'),('chatzos','Chatzos',HE[6],''),('minchaGedolah','Mincha Gedolah',HE[7],'Vilna Gaon (Gra)'),('minchaKetanah','Mincha Ketanah',HE[8],'Vilna Gaon (Gra)'),('plag','Plag HaMincha',HE[9],'Vilna Gaon (Gra)'),('candleLighting','Candle lighting',HE[10],''),('sunset','Shkiah',HE[11],''),('tzeis','Tzeis',HE[12],'')]
 FRI=[341,364,429,525,569,616,709,739,872,930,970,988,1033]
 TALLF='(max-width: 40em), (max-aspect-ratio: 1/1)'

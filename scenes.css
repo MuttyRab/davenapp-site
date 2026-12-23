@@ -173,20 +173,13 @@ html:not(.is-moving) .flames i::before, html:not(.is-moving) .flames i::after { 
 @media (min-width: 78em) and (min-height: 44em) { .guide-page :is(p, dd, li, figcaption):not(.zman, .fine) { font-size: 1.25rem; } .guide-page .lead { font-size: max(1.3125rem, 1.4vw); } .guide-page :is(li li, li p, dd p) { font-size: inherit; } }
 
 /* Each guide leads on to one other */
-.onward__next { position: relative; display: grid; align-items: end; min-height: min(38vw, 78svh); color: var(--ivory); --focus: var(--ivory); text-decoration: none; overflow: hidden; overflow: clip; }
-.onward__next img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(transparent, #000 26%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 26%, #000 80%, transparent); transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.onward__next:hover img { transform: scale(1.025); }
-.onward__next::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(12 9 6 / 0.86), rgb(12 9 6 / 0.5) 38%, transparent 62%); }
-.onward__next .wrap { position: relative; z-index: 1; padding-block: 90px clamp(36px, 4.4vw, 84px); }
-.onward b { display: block; max-width: 11em; font: 500 clamp(2rem, 3.6vw, 4.2rem)/1.06 var(--serif); letter-spacing: -0.02em; text-wrap: balance; }
-.onward__next:hover b { text-decoration: underline; text-decoration-color: var(--glow); text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
-.onward__next .wrap span { display: block; max-width: 26em; margin-top: 14px; font-size: 1.1875rem; line-height: 1.45; color: #e6dac4; text-wrap: balance; }
-.onward__next:focus-visible { outline-offset: -6px; }
-.onward ul { display: flex; flex-wrap: wrap; gap: 4px clamp(24px, 3.4vw, 60px); padding-block: 14px clamp(30px, 3vw, 54px); list-style: none; }
-.onward li a { display: block; padding-block: 12px; font: 500 1.1875rem/1.3 var(--serif); text-decoration-color: var(--glow); text-decoration-thickness: 1px; text-underline-offset: 0.24em; }
-/* the window stands on the left of its picture, so its words stand on the right */
-.onward--zmanim .onward__next::after { background: linear-gradient(270deg, rgb(12 9 6 / 0.9), rgb(12 9 6 / 0.5) 42%, transparent 62%); }
-.onward--zmanim .onward__next .wrap { padding-inline-start: 46vw; }
+.onward { padding-block: clamp(56px, 6vw, 110px) clamp(40px, 4.4vw, 80px); color: var(--ivory); --focus: var(--glow); }
+.onward h2 { font-size: clamp(1.7rem, 2.4vw, 2.8rem); }
+.onward ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(14px, 1.7vw, 32px); margin: 26px 0 0; padding: 0; list-style: none; }
+.onward a { display: block; color: inherit; text-decoration: none; }
+.onward img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; filter: brightness(0.86); transition: filter 0.3s; }
+.onward a:is(:hover, :focus-visible) img { filter: none; }
+.onward b { display: block; margin-top: 14px; font: 500 clamp(1.125rem, 1.45vw, 1.6rem)/1.25 var(--serif); text-wrap: balance; text-decoration: underline; text-decoration-color: var(--glow); text-decoration-thickness: 1px; text-underline-offset: 0.24em; }
 .ask h2:not(.big), .ask h3 { color: var(--glow); }
 
 /* The last picture */
@@ -244,14 +237,7 @@ html:not(.is-moving) .flames i::before, html:not(.is-moving) .flames i::after { 
   .month ol { display: block; }
   .month li a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding-inline: 6px; } .month li b { min-width: 2.2em; text-align: left; } .month li span { flex: 1 1 auto; } .month li i { margin-inline-start: auto; }
   .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .onward__next { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-top: 84vw; }
-  .onward__next img { height: 100vw; }
-  .onward__next::after { background: linear-gradient(transparent 40vw, rgb(12 9 6 / 0.86) 84vw) !important; }
-  .onward__next .wrap, .onward--zmanim .onward__next .wrap { padding: 0 var(--m) 24px; }
-  .onward--watch .onward__next img { top: -25vw; height: 125vw; -webkit-mask-image: linear-gradient(transparent 20%, #000 36%, #000 82%, transparent); mask-image: linear-gradient(transparent 20%, #000 36%, #000 82%, transparent); }
-  .onward b { font-size: min(clamp(2rem, 8vw, 3.6rem), 13vw); }
-  .onward ul { display: block; }
-  .onward li a { border-bottom: 1px solid var(--line); text-decoration: none; }
+  .onward ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr)); gap: 24px 14px; }
 
 }
 @media (max-width: 38.75em) {
