@@ -63,11 +63,10 @@ def watch():
     encode('watch-desk',1200,674,(crop(get(p),0,0,1200,674) for p in pos));x=round(.82*(1200-674));encode('watch-port',674,674,(crop(get(p),x,0,674,674) for p in pos),22,32);still('watch-rest',G(N-1),62)
 # ---- along the shelf. Every picture is a real one.
 def shelf():
-    N=118;G=functools.lru_cache(4)(lambda i:ns['glass'](tone(any3('track4',i,1200)),i));W4=540
-    ns['TRACK4']=True;hold=6
-    F=[0]*hold+list(range(N))+[N-1]*hold;encode('shelf-desk',1200,674,(crop(G(i),0,0,1200,674) for i in F+F[::-1]),key='0,%.4f'%(131/30))
-    def port(i):u=i/(N-1);x=round((.68+.24*(u*u*(3-2*u)))*(1200-W4));return crop(G(i),x,0,W4,674)
-    encode('shelf-port',W4,674,(port(i) for i in F),22,32)
+    N=118;W4=540;ns['TRACK4']=True;hold=6;G=lambda i:ns['glass'](tone(any3('track4',i,1200)),i)[:674]
+    F=[0]*hold+list(range(N))+[N-1]*hold;K=list(spread(lambda i:G(i),N));K=[k.astype(np.float16) for k in K]
+    def port(i):u=i/(N-1);x=round((.68+.24*(u*u*(3-2*u)))*(1200-W4));return K[i][:,x:x+W4].astype(np.float32)
+    encode('shelf-desk',1200,674,(K[i].astype(np.float32) for i in F+F[::-1]),22,33,key='0,%.4f'%(131/30));encode('shelf-port',W4,674,(port(i) for i in F),22,32)
 # ---- the window: a day, from first light to dark
 def window():
     N=37;T=5.2;ns['GRAIN']=0;ns['QUAL']=94;ns['A']=S+'v/tmp/nog/'                          # the same pictures without their grain, which a film cannot carry
