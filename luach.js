@@ -126,7 +126,7 @@
     const list = [...day.codes].filter((code) => code !== 'D' || inIsrael).map((code) => ITEMS[code]);
     if (omer(day)) list.unshift(['סְפִירַת הָעוֹמֶר', 'Omer, day ' + omer(day)]);
     if (day.event === 'Purim') list.unshift(['מְגִלַּת אֶסְתֵּר', 'Megillas Esther']);
-    if (list.length < 4) list.push(['שִׁיר שֶׁל יוֹם', 'Shir Shel Yom, Psalm\u00a0' + SHIR[day.weekday]]);
+    if (list.length < 4) list.push(['שִׁיר שֶׁל יוֹם', 'Shir Shel Yom, Tehillim\u00a0' + SHIR[day.weekday]]);
     if (list.length < 4) list.push(['תְּהִלִּים', 'Tehillim ' + day.tehillim]);
     return list;
   }
@@ -157,7 +157,7 @@
       portion.querySelector('[data-portion="number"]').src = 'assets/num/' + day.number + '.avif';
       portion.querySelector('[data-portion="date"]').textContent = (evening ? 'Tonight begins ' : 'Today is ') + day.number + ' ' + day.month[1];
       const link = portion.querySelector('a');
-      link.textContent = 'Psalm' + (day.tehillim.startsWith('119') ? ' ' : 's ') + day.tehillim;
+      link.textContent = 'Tehillim ' + day.tehillim;
       link.href = 'https://www.sefaria.org/Psalms.' + day.tehillim.replace(':', '.').replace('–', '-');
       document.getElementById('day-' + day.number)?.setAttribute('aria-current', 'date');
     });
@@ -174,6 +174,6 @@
     const wish = !rest ? '' : rest.codes === 'S' ? 'Good Shabbos.' + over : /Yom Kippur/.test(rest.event) ? 'Daven rests until Yom Kippur is over.'
       : (rest.weekday === 6 ? 'Good Shabbos and good Yom Tov.' : 'Good Yom Tov.') + over;
     root.firstElementChild.textContent = (evening ? 'Tonight begins ' : 'Today is ') + day.number + ' ' + day.month[1];
-    root.lastElementChild.textContent = wish || items(day).slice(0, 4).map((item) => item[1].replace(/, (Psalm.*)/, ' ($1)')).join(', ');
+    root.lastElementChild.textContent = wish || items(day).slice(0, innerWidth < 640 ? 3 : 4).map((item) => item[1].replace(/, (Tehillim.*)/, ' ($1)')).join(', ');
   });
 })();

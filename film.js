@@ -5,7 +5,7 @@
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
   const saver = Boolean(navigator.connection?.saveData);
   document.documentElement.classList.toggle('is-live', !calm.matches);
-  const V = '85'; const films = [];
+  const V = '86'; const films = [];
 
   // ---- One pause for everything that moves by itself.
   const store = { get: () => { try { return sessionStorage.getItem('still') === '1'; } catch { return false; } }, set: (v) => { try { sessionStorage.setItem('still', v ? '1' : '0'); } catch { /* private window */ } } };
@@ -104,14 +104,17 @@
     const hours = [...root.querySelectorAll('[data-hour] span')];
     const SCREEN = [0, 4.1, 7.9, 11.5]; const LIT = [10.2, 10.9];
     let screen = -1;
+    const sweep = glass.querySelector('.sweep');
     const place = () => {
       const w = set.clientWidth; const h = set.clientHeight; if (!w) return;
       const matrix = onto(402, 874, scale(glass.dataset[cut()].split(' ').map(Number), w, h));
-      screens.forEach((img) => { img.style.transform = matrix + EDGE; }); sheen.style.transform = matrix;
+      screens.forEach((img) => { img.style.transform = matrix + EDGE; }); sheen.style.transform = matrix; sweep.style.transform = matrix;
     };
     const turn = (n) => {
-      if (n === screen) return; screen = n;
+      if (n === screen) return; const on = n > screen && screen >= 0; screen = n;
       screens.forEach((img, i) => { if (i <= n + 1) img.src ||= img.dataset.src; img.classList.toggle('is-on', i <= n); });
+      // a light crosses the glass, and the next screen stands where it has passed
+      if (on) { const how = { duration: 760, easing: 'cubic-bezier(0.45, 0, 0.3, 1)' }; screens[n].animate([{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 -8%)' }], how); sweep.firstElementChild.animate([{ transform: 'translateX(372px)', opacity: 1 }, { transform: 'translateX(-62px)', opacity: 1 }], how); }
       hours.forEach((one, i) => one.classList.toggle('is-on', i === n));
     };
     new ResizeObserver(place).observe(set);
@@ -139,21 +142,11 @@
   // ---- The day changes. One long table: the camera travels along it and the phone travels with the camera, so the year goes by behind it.
   (function days() {
     const root = document.querySelector('[data-days]'); if (!root) return;
-    // one day: a wide look, the camera closes in, time to read, then on along the table. The next day's screen comes in on the way.
-    const takes = [...root.querySelectorAll('[data-take]')]; const DAY = 7.3; const READ = [2.75, 4.85]; const TURN = 6.05;
+    // one day: a wide look, the camera closes in, the day opens to its own prayer, then on along the table. The next day's screen comes in on the way.
+    const takes = [...root.querySelectorAll('[data-take]')]; const DAY = 8.4; const TURN = 7.1;
     const film = cine(root.querySelector('.table__in'), 'days', { loop: true, after: root.querySelector('.table picture') });
-    const glass = [...root.querySelectorAll('.table .glass img')]; const box = root.querySelector('.table__in');
-    const place = () => { const host = glass[0].parentElement; const m = onto(402, 874, scale(host.dataset[cut()].split(' ').map(Number), box.clientWidth, box.clientHeight)) + EDGE; glass.forEach((img) => { img.style.transform = m; }); };
-    new ResizeObserver(place).observe(box);
-    // where the display can show more than the film holds, the app's own screen is laid on while the camera rests
-    const fine = () => box.clientWidth * devicePixelRatio > (tall.matches ? 800 : 1600) * 1.1;
-    let day = 0; let rest = -1;
-    const tell = (t) => {
-      const k = Math.floor(t / DAY); const into = t - k * DAY; const now = (into >= TURN ? k + 1 : k) % 3; const still = into > READ[0] && into < READ[1] ? k % 3 : -1;
-      if (now !== day) { day = now; takes.forEach((take, i) => take.classList.toggle('is-on', i === now)); }
-      if (into > 1 && fine()) glass[k % 3].src ||= glass[k % 3].dataset.src;
-      if (still !== rest) { rest = still; const sharp = fine(); glass.forEach((img, i) => img.classList.toggle('is-on', sharp && i === still)); }
-    };
+    let day = 0;
+    const tell = (t) => { const now = Math.floor((t + DAY - TURN) / DAY) % 3; if (now !== day) { day = now; takes.forEach((take, i) => take.classList.toggle('is-on', i === now)); } };
     follow(film, tell);
     const start = () => film.load().then(() => { film.video.currentTime = 0.64; film.play(); }).catch(quiet); // where the film and its still are the same picture
     near(root, '900px', () => settled(start));
@@ -177,17 +170,17 @@
   // If the still was already being looked at when the film came, it is left alone, and the film waits until it is out of sight.
   const later = (box, run) => new IntersectionObserver((entries, eye) => { if (entries[entries.length - 1].isIntersecting) return; eye.disconnect(); run(); }).observe(box);
 
-  // ---- The window: the day runs from first light to this hour in New York, then keeps time.
+  // ---- The window: it shows this hour's light in New York, lets one whole day go by with its zmanim, and comes back to this hour.
   (function zmanim() {
     const root = document.querySelector('[data-window]'); if (!root) return; const box = root.querySelector('.reel');
-    const still = box.querySelector('.reel__still'); const film = cine(box, 'window'); const LAST = 5.2;
+    const still = box.querySelector('.reel__still'); const film = cine(box, 'window', { loop: true }); const ROUND = 9.2; const STEPS = 41;
     const line = root.querySelector('[data-zman]'); const part = (n) => line.querySelector('[data-z="' + n + '"]');
     const NAMES = ['Alos', 'Earliest tallis and tefillin', 'Netz', 'Latest Shema, Magen Avraham', 'Latest Shema, Vilna Gaon', 'Latest Shacharis', 'Chatzos', 'Mincha Gedolah', 'Mincha Ketanah', 'Plag HaMincha', 'Candle lighting', 'Shkiah', 'Tzeis'];
     const DIGITS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
     const format = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
     const say = (t) => ((Math.floor(t / 60) + 11) % 12) + 1 + ':' + String(t % 60).padStart(2, '0') + ' ' + (t < 720 ? 'AM' : 'PM');
     const rows = [...document.querySelectorAll('[data-times] li')]; const date = document.querySelector('[data-z-date]');
-    let goal = 28; let known = false;
+    let goal = 28; let known = false; let today = null; let rest = 0; let was = 0; let said = -1;
     // where the light stands at a minute of the day: the film's own frames for first light, netz, midday, shkiah and tzeis
     const frame = (m, t) => {
       const keys = [[t[0] - 30, 0], [t[0], 2], [t[2], 8], [t[2] + 150, 13], [t[6], 18], [t[9], 25], [t[11], 30], [t[12], 34], [t[12] + 40, 36]];
@@ -200,10 +193,11 @@
       const index = Math.round((Date.UTC(now.year, now.month - 1, now.day) - Date.parse(data.start + 'T00:00:00Z')) / 86400000);
       if (index < 0 || (index + 2) * 26 > data.d.length) { line.hidden = true; return; }
       const day = (i) => NAMES.map((_, k) => DIGITS.indexOf(data.d[(i * 13 + k) * 2]) * 64 + DIGITS.indexOf(data.d[(i * 13 + k) * 2 + 1]));
-      const m = now.hour * 60 + now.minute; let times = day(index); goal = frame(m, times); let base = 0;
+      const m = now.hour * 60 + now.minute; let times = day(index); if (!rest) goal = Math.round(frame(m, times)); let base = 0;
       if (m >= Math.max(...times)) { times = day(index + 1); base = 1440; }
       const k = times.map((t, i) => [t, i]).filter(([t]) => t && t + base > m).sort((a, b) => a[0] - b[0])[0][1];
       const left = times[k] + base - m; const h = Math.floor(left / 60);
+      today = times; if (rest && !film.video.paused) return; said = -1;
       part('name').textContent = NAMES[k]; part('at').textContent = say(times[k]);
       part('left').textContent = 'in ' + (h ? h + (h > 1 ? ' hours' : ' hour') + (left % 60 ? ' ' : '') : '') + (left % 60 || !h ? (left % 60) + ' min' : '') + ', New York' + (base ? ', tomorrow' : '');
       line.hidden = false; known = true;
@@ -218,18 +212,29 @@
     });
     arrived.then(() => { tick(); setInterval(() => { if (!document.hidden) tick(); }, 5000); });
     // the still is this hour's own light
-    const now = () => { const n = String(Math.round(goal)).padStart(2, '0'); if (n === '28' && !still.dataset.at) return; still.dataset.at = n; box.querySelectorAll('source').forEach((one) => { one.srcset = 'assets/film/window-port/' + n + '.avif'; }); still.src = 'assets/film/window-desk/' + n + '.avif'; };
-    film.refused = now;
-    near(root, '1100px', () => arrived.then(() => {
-      if (!known) return;
-      // the day may only start over while nobody is looking; otherwise the window keeps its still
-      film.load().then(() => { if (!once(box, film, 0.5)) now(); }).catch(now);
-      if (away(box)) now();
-    }));
+    const now = () => { const n = String(goal).padStart(2, '0'); if (n === '28' && !still.dataset.at) return; still.dataset.at = n; box.querySelectorAll('source').forEach((one) => { one.srcset = 'assets/film/window-port/' + n + '.avif'; }); still.src = 'assets/film/window-desk/' + n + '.avif'; };
+    // the zmanim that a day is known by, each shown as the light reaches it
+    const MARKS = [0, 2, 4, 6, 8, 11, 12];
+    const live = () => { said = -1; line.getAnimations({ subtree: true }).forEach((one) => one.cancel()); tick(); };
+    film.refused = () => { rest = 0; now(); live(); };
+    const start = () => arrived.then(() => {
+      if (!known) return; now();
+      film.load().then(() => {
+        const begin = () => { if (rest) return; rest = ROUND; was = (goal / STEPS) * ROUND; film.video.currentTime = was; film.video.playbackRate = 0.35; film.play(); };
+        const see = new IntersectionObserver((entries) => { if (entries[entries.length - 1].intersectionRatio < 0.5) return; see.disconnect(); begin(); }, { threshold: 0.5 }); see.observe(box);
+      }).catch(quiet);
+    });
+    near(root, '1100px', start);
+    tall.addEventListener('change', () => { film.hide(); film.want = false; rest = 0; now(); live(); start(); });
     follow(film, (t) => {
-      const end = Math.max(0.05, (goal / 36) * LAST); if (film.video.ended) return;
-      if (t >= end - 0.02) { film.want = false; film.video.pause(); return; }
-      film.video.playbackRate = Math.max(0.6, Math.min(1, (end - t) / 0.7));
+      if (!rest || !film.want) return;
+      rest -= (t - was + ROUND * 1.5) % ROUND - ROUND / 2; was = t;
+      if (rest <= 0.03) { rest = 0; film.want = false; film.video.pause(); live(); return; }
+      film.video.playbackRate = Math.max(0.35, Math.min(1, rest / 0.9, 0.35 + (ROUND - rest) / 0.9));
+      const at = (t / ROUND) * STEPS; const k = MARKS.findLast((i) => today[i] && frame(today[i], today) <= at + 0.4);
+      if (k === undefined || k === said || rest > ROUND - 0.5 || rest < 0.35) return;
+      said = k; part('name').textContent = NAMES[k]; part('at').textContent = say(today[k]); part('left').textContent = 'New York';
+      line.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
     });
   })();
 
