@@ -21,8 +21,12 @@ tar cf kedusha-gpu.tar -C out kedusha frames.jsonl
 
 The `.json` beside each frame holds the corners of the phone's screen and must come back with the pictures. `run.py` can be stopped and started; finished frames are kept.
 
-## Unattended worker (no log-in, no open port)
+## Unattended worker (no log-in, no open port, no key)
 
-`worker.sh` runs by itself as the instance's entry point. It fetches this public bundle, opens an outbound Cloudflare quick tunnel to a read-only folder, renders the five benchmark frames, and waits. Its log prints `ADDRESS https://….trycloudflare.com   RUN …`. `get.sh` fetches the pictures and checks each one's SHA-256.
+`worker.sh` is the instance's entry point. Before anything is installed it sends a small synthetic file to qurl.sh and reads it back. Then it fetches this bundle, renders the five benchmark frames, prints `compare.py` against `ref` and `floor`, sends them, and waits up to 40 minutes.
 
-`signal` in this folder is the only thing the worker listens to: `go <run>` renders all 720, `done <run>` ends it. It destroys its own instance (Vast's documented `CONTAINER_API_KEY`, which never leaves the machine) when told, after 40 minutes without an answer, or after 150 minutes whatever happens. Everything it handles is public: no key, token or password goes in or out.
+`signal` in this folder is the only thing it listens to. Line 1: `go <run>` renders, `done <run>` ends it. Line 2, if there is one, names frames to leave out (`desk-012 port-007`).
+
+Order: the key views first (`keys.json`), then the widest gaps, so a render that is cut short is still even. Every 42 frames go out as one archive under 95 MB. Each line of the INDEX it prints is: SHA-256, size, name, link. `get.sh <INDEX link> <folder>` fetches, checks and unpacks. Links last 24 hours or 4 downloads. The store allows 50 requests an hour from one address; a whole run needs about 40.
+
+It stops rendering at 136 minutes, sends what is left, and destroys its own instance at 150 minutes, or earlier when told or when nobody answers.

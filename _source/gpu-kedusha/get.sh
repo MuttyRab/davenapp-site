@@ -1,6 +1,6 @@
 #!/bin/bash
-# get.sh <ADDRESS> <bench|full> <folder>: fetch a worker's pictures over https, check every one against its SHA-256, and fetch again what differs
-set -eu; A=${1%/}; K=$2; O=$3; mkdir -p "$O"; cd "$O"; curl -fsS --retry 5 "$A/SHA256-$K" -o SHA256-$K; for f in commit.txt state.txt $K.txt; do curl -fsS --retry 3 "$A/$f" -o $f || true; done
-for try in 1 2 3; do awk '{print $2}' SHA256-$K | while read f; do echo "$(sha256sum "$f" 2>/dev/null | cut -d' ' -f1)  $f"; done | grep -vxFf SHA256-$K | sed 's/^ *[0-9a-f]* *//' > missing || true; [ -s missing ] || break
-  xargs -a missing -P 6 -I{} curl -fsS --retry 5 --create-dirs "$A/{}" -o "{}" || true; done
-sha256sum -c --quiet SHA256-$K && echo "all $(wc -l < SHA256-$K) files are here and match"
+# get.sh <INDEX link> <folder>: fetch every archive the worker listed that is not here yet, check its SHA-256, unpack it
+set -u; mkdir -p "$2"; cd "$2"; curl -fsS --retry 5 "$1" -o INDEX || exit 1; bad=0
+while read -r s n name u; do case "$u" in https://qurl.sh/*) ;; *) echo "not a link of the store: $u"; bad=1; continue;; esac; [[ "$name" =~ ^[a-z0-9-]+$ ]] || { bad=1; continue; }; [ -e "$name.ok" ] && continue
+  curl -fsS --retry 5 --retry-delay 10 "$u" -o "$name.tar"; if echo "$s  $name.tar" | sha256sum -c --quiet; then tar --no-same-owner -xf "$name.tar" && touch "$name.ok" && rm "$name.tar" && echo "$name ok"; else echo "$name DIFFERS"; bad=1; fi; done < INDEX
+echo "$(ls *.ok 2>/dev/null | wc -l) of $(wc -l < INDEX) archives here and checked"; exit $bad
