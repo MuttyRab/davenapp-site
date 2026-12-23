@@ -37,7 +37,7 @@ for q in passes:
     else:
         i,n=map(int,q[1:].split('/'));u=i/(n-1);world((0,0,0),0)
         az=-58+106*u;el=15+20*math.sin(math.pi*min(1,u*1.02))-9*u
-        g,su=gobo(az,el,tgt(u),gw(u),gh);su.data.energy=10;ex+=[g,su]
+        g,su=gobo(az,el,tgt(u),gw(u),gh,(1,1));su.data.energy=10;ex+=[g,su]
     render(S+f'exr/hi-{fmt}-{q.replace("/","of")}.exr',True)
     print('DONE',q,round(time.time()-t0,1),flush=True)
     for o in ex:bpy.data.objects.remove(o,do_unlink=True)

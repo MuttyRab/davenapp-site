@@ -28,4 +28,4 @@ for i in only:
     u=i/(N-1);e=u*u*(3-2*u);z=e**1.6
     c.location=Vector((E0.x+(E1.x-E0.x)*e,E0.y+(E1.y-E0.y)*z,E0.z+(E1.z-E0.z)*z));c.rotation_euler=(R0.x+math.radians(1.5)*z,R0.y,R0.z*(1-z)+math.radians(5*math.sin(2*math.pi*u)*-.6));c.data.shift_x=-.237*(1-z);c.data.dof.focus_distance=(lambda f:(math.hypot(130-c.location.y/M,0)*(1-f)+438*f))(min(1,max(0,(u-.62)/.30))**1.5)*M
     q=min(1,max(0,u*1.18-.06));q=q*q*(3-2*q);d=Vector((q*410*M,0,0));g.location=g0+d;rim.location=r0+d;soft.location=s0+d
-    json.dump({'c':corners(sc),'f':min(1,max(0,(u-.62)/.30))**1.5},open(S+f'track4/{i:03d}.json','w'));render(S+f'track4/{i:03d}.png');print('TRACK',i,flush=True)
+    O=sys.argv[6] if len(sys.argv)>6 else 'track4';json.dump({'c':corners(sc),'f':min(1,max(0,(u-.62)/.30))**1.5},open(S+f'{O}/{i:03d}.json','w'));render(S+f'{O}/{i:03d}.png');print('TRACK',i,flush=True)

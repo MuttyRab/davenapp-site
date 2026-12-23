@@ -67,6 +67,7 @@ def shelf():
     F=[0]*hold+list(range(N))+[N-1]*hold;K=list(spread(lambda i:G(i),N));K=[k.astype(np.float16) for k in K]
     def port(i):u=i/(N-1);x=round((.68+.24*(u*u*(3-2*u)))*(1200-W4));return K[i][:,x:x+W4].astype(np.float32)
     encode('shelf-desk',1200,674,(K[i].astype(np.float32) for i in F+F[::-1]),22,33,key='0,%.4f'%(131/30));encode('shelf-port',W4,674,(port(i) for i in F),22,32)
+    for n,i in(('first',0),('last',N-1)):still('shelf-'+n,ns['glass'](tone(rd(S+f'track4hi/{i:03d}.png')),i),58)            # the same two pictures, larger: track4.py 40 125 4 118 0,117 track4hi
 # ---- the window: a day, from first light to dark
 def window():
     N=37;T=5.2;ns['GRAIN']=0;ns['QUAL']=94;ns['A']=S+'v/tmp/nog/'                          # the same pictures without their grain, which a film cannot carry

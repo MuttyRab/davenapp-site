@@ -7,7 +7,7 @@ w=mat('wall',hexl('#54422d'),.92);noise_bump(w,14,.35,.02,hexl('#413221'),1.1,12
 import things;_he=things.he
 things.he=lambda n:(lambda q:q[0]+'\u00a0'+q[1] if len(q)==2 else q[0])([c for c in _he(n) if c not in '״"׳\''])
 bpy.ops.mesh.primitive_plane_add(size=80,location=(0,130*M,0),rotation=(math.pi/2,0,0));bpy.context.object.data.materials.append(w)
-g=antique();g.node_tree.nodes['Principled BSDF'];world((.95,.82,.66),.22);gb,su=gobo(-46,30,(0,130,66),250,290,(1,3),800);su.data.energy=17;su.data.color=(1,.78,.50)
+g=antique();g.node_tree.nodes['Principled BSDF'];world((.95,.82,.66),.22);gb,su=gobo(-46,30,(0,130,66),250,290,(1,1),800);su.data.energy=17;su.data.color=(1,.78,.50)
 windowcard((-420,-560,300),(0,0,60),420,560,4.5,(1,.90,.70));light('AREA','rim',9,(1,.80,.54),(260,-60,170),size=16,size_y=240,look=(0,100,60));light('AREA','soft',9,(1,.84,.62),(-60,-560,300),size=200,look=(0,120,60))
 c=cam((44,-640,74),(0,120,66),92)
 for n in days:
