@@ -2,6 +2,15 @@
 
 Work in progress on the Daven website redesign. Branch `claude/tender-cannon-8tlfxx`. Nothing here is live, and it must not go to `main` until both release gates below pass. This folder (`_source/`) is for work only: **delete it before the release pull request is merged**, because GitHub Pages serves everything on `main`.
 
+## Release 4, in progress (23 Dec 2026)
+
+Live and rollback point: release 3, main `9b3cf9fcd470f2fc8e3f64d84cfa7c03569800d7`. Review D gave it 8.3; what it asked for is in REVIEW-LOG.md.
+
+New scenes: the year (`b3d/days5.py`, frames in `days5/`), Kedusha with both wordings on one cover (`b3d/slate5.py`, `gold5/`, lettering by `tools/letters5.cjs`), daybreak at the end of the page (`b3d/dawn.py`, `dawn/`, needs the skies in `win/sky-*.npy` from `window.py`'s sky step), Tehillim numerals on the wall (`b3d/num3.py`, `num3/`).
+Queue: `v/tmp/q6.sh` renders the year, then starts `v/tmp/q7.sh` for the rest; both skip what exists. Markers: `state/{days5,num3,dawn,gold5}.done`.
+Then: `tools/cine.py days gold dawn watch`, `tools/assets2.py num`, `tools/assets2.py tiles tehillim`; put the printed glass corners into GD/GP in `build/home.py`; run `build/home.py` and `build/pages.py`; full checks; release as v83.
+Capture for the daybreak screen: `mz-c`, Sunday 17 January 2027, 6:58 AM, New York (`tools/motzei-shots.cjs`).
+
 ## Pick up from this commit
 
 ```bash

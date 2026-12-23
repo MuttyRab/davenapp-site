@@ -8,7 +8,7 @@ mkdir -p $D/{build,b3d,tools,corners,masters,screens,state,shots}
 cp $S/build/{home,lib,pages}.py $D/build/
 cp $S/b3d/*.py $D/b3d/; cp $S/tools/*.{py,cjs,sh} $D/tools/; rm -f $D/tools/img2.py; cp -r $S/badge $D/; cp $S/render.py $S/snapshot.sh $S/restore.sh $D/; cp $S/frank500.ttf $D/
 cp $S/exr/*.json $D/corners/; rm -f $D/state/*; cp $S/state/*.done $D/state/ 2>/dev/null || true
-cp $S/docs/*.md $D/; mkdir -p $D/stone-masks; cp $S/stone/{ash,sef}-desk.png $S/stone/{ash,sef}-port2.png $D/stone-masks/
+cp $S/docs/*.md $D/; mkdir -p $D/stone-masks; cp $S/stone/{ash,sef}-desk.png $S/stone/{ash,sef}-port2.png $S/stone/both-*.png $D/stone-masks/
 $S/bl/bin/python - <<'P'
 # finished renders as near-lossless masters; app captures as they are, only smaller files
 import os,glob
@@ -26,7 +26,8 @@ for p in glob.glob(S+'look/st-*.png')+glob.glob(S+'look/sky2-*.png')+glob.glob(S
     j=n.replace('watch-','watchB-') if n.startswith('watch-') else n
     if os.path.exists(S+f'state/{j}.done'):put(p,D+f'masters/{n}.webp',94)
 for p in glob.glob(S+'num2/*.png'):put(p,D+f'masters/num2-{os.path.basename(p)[:-4]}.webp',92)
-for k in('track3','turn3','gold','turn4','track4','days4','gold4'):                                       # film frames, so a render queue can be picked up where it stopped
+for p in glob.glob(S+'num3/*.png'):put(p,D+f'masters/num3-{os.path.basename(p)[:-4]}.webp',92)
+for k in('track3','turn3','gold','turn4','track4','days5','gold5','dawn'):                                       # film frames, so a render queue can be picked up where it stopped
     if k=='gold' and not os.path.exists(S+'state/gold3.done'):continue
     for p in glob.glob(S+k+'/*.png'):put(p,D+f'masters/{k}-{os.path.basename(p)[:-4]}.webp',92)
     for p in glob.glob(S+k+'/*.json'):open(D+f'corners/{k}-{os.path.basename(p)}','w').write(open(p).read())

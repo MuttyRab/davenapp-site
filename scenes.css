@@ -29,7 +29,7 @@
 /* A picture with a page's title on it */
 .cover, .scene { position: relative; color: var(--ivory); --focus: var(--ivory); background: var(--night); overflow: hidden; overflow: clip; }
 .cover__shot { height: clamp(580px, 51vw, 960px); }
-.cover::after, .scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(13 10 6 / 0.86) 8%, rgb(13 10 6 / 0.62) 34%, transparent 56%), linear-gradient(180deg, rgb(13 10 6 / 0.82), rgb(13 10 6 / 0.3) 11%, transparent 22%), linear-gradient(0deg, var(--night), transparent 15%); }
+.cover::after, .scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(13 10 6 / 0.86) 8%, rgb(13 10 6 / 0.62) 34%, transparent 56%), linear-gradient(180deg, rgb(13 10 6 / 0.82), rgb(13 10 6 / 0.3) 11%, transparent 22%), linear-gradient(0deg, var(--night), transparent 6%); }
 [dir="rtl"] .cover::after, .scene--right::after { background: linear-gradient(-90deg, rgb(13 10 6 / 0.86) 8%, rgb(13 10 6 / 0.62) 34%, transparent 56%), linear-gradient(180deg, rgb(13 10 6 / 0.82), rgb(13 10 6 / 0.3) 11%, transparent 22%), linear-gradient(0deg, var(--night), transparent 15%); }
 .cover__say, .scene__say { position: absolute; z-index: 1; inset: 0; margin-inline: auto; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .cover__say { padding-top: 60px; }

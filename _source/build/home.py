@@ -52,7 +52,7 @@ body=f'''
   </div>
   <div class="act__see">
     <div class="table"><div class="table__in">
-      <picture><source media="{TALL}" srcset="assets/film/day-purim-port.avif" type="image/avif" width="800" height="992" /><source srcset="assets/film/day-purim-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/day-purim-desk.jpg" width="1600" height="1200" alt="Daven’s Today screen on Purim, beside the Hebrew date in gold letters and a megillah, on a long table in window light." loading="lazy" decoding="async" /></picture>
+      <picture><source media="{TALL}" srcset="assets/film/day-purim-port.avif" type="image/avif" width="800" height="900" /><source srcset="assets/film/day-purim-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/day-purim-desk.jpg" width="1600" height="1200" alt="Daven’s Today screen on Purim, beside the Hebrew date in gold letters and a megillah, on a long table in window light." loading="lazy" decoding="async" /></picture>
       <div class="glass" data-desk="{GD}" data-port="{GP}" aria-hidden="true">{''.join(f'<img data-src="assets/screens/{k}.avif" width="408" height="880" alt="" />' for k,*_ in DAYS)}</div>
     </div></div>
   </div>
@@ -65,12 +65,15 @@ body=f'''
     <p>Choose your nusach once, and every service follows.</p>
   </div>
   <div class="act__see" data-words>
-    <picture class="words"><source media="{TALL}" srcset="assets/film/gold-port.avif" type="image/avif" width="800" height="1000" /><img src="assets/film/gold-desk.avif" width="1440" height="690" alt="" loading="lazy" decoding="async" /></picture>
+    <picture class="words"><source media="{TALL}" srcset="assets/film/gold-port.avif" type="image/avif" width="800" height="1000" /><img src="assets/film/gold-desk.avif" width="1440" height="615" alt="" loading="lazy" decoding="async" /></picture>
+    <p class="shul shul--a" aria-hidden="true">Ashkenaz</p>
+    <p class="shul shul--b" aria-hidden="true">Sefard, Edot Mizrach and Chabad</p>
   </div>
-  <div class="act__foot"><p class="both"><span lang="he" dir="rtl">נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם</span> in nusach Ashkenaz, <span lang="he" dir="rtl">נַקְדִּישָׁךְ וְנַעֲרִיצָךְ</span> in the others.</p><p class="shuls" aria-hidden="true"><b data-shul="0" class="is-on">Ashkenaz</b><b data-shul="1">Sefard</b><b data-shul="1">Edot Mizrach</b><b data-shul="1">Chabad</b></p>{HUSH}</div>
+  <p class="both"><span lang="he" dir="rtl">נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם</span> in nusach Ashkenaz, <span lang="he" dir="rtl">נַקְדִּישָׁךְ וְנַעֲרִיצָךְ</span> in Sefard, Edot Mizrach and Chabad.</p>
+  <div class="act__foot">{HUSH}</div>
 </section>
 
-{window('<h2>The next zman, wherever you are</h2>'+ZMAN+'<p>Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p><a href="zmanim-guide.html">See today’s zmanim</a></p>')}
+{window('<h2>Always know the next zman</h2>'+ZMAN+'<p>Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p><a href="zmanim-guide.html">See today’s zmanim</a></p>')}
 
 <section class="act act--watch" id="watch" data-watch>
   <div class="act__say">
@@ -126,13 +129,15 @@ body=f'''
   </nav>
 </div></section>
 
-<section class="act act--last" id="start">
+<section class="act act--last" id="start" data-dawn>
   <div class="act__say">
     <h2>Ready for the next tefillah</h2>
     <div class="get">{badge()} <span>Free for iPhone<br />and Apple Watch</span></div>
     <div class="scan"><img src="assets/daven-app-store-qr.png" width="116" height="116" alt="QR code for Daven on the App Store" loading="lazy" /> <span>Or scan with<br />your iPhone</span></div>
   </div>
-  <div class="act__see">{shot('night','Two Shabbos candles burning on either side of an iPhone that shows Good Shabbos.',True,'',(1600,900),(900,1350),.5,.62,'',lambda f:'fl-'+f).replace('(max-width: 53.75em), (max-aspect-ratio: 1/1)',TALL)}</div>
+  <div class="act__see reel">
+    <picture><source media="{TALL}" srcset="assets/film/dawn-port.avif" type="image/avif" width="800" height="1000" /><source srcset="assets/film/dawn-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/dawn-desk.jpg" width="1600" height="900" alt="Daybreak over the rooftops of New York, seen from a window sill. A siddur lies beside an iPhone that has just woken to Daven: Good morning, Shacharis, and sunrise at 7:17." loading="lazy" decoding="async" /></picture>
+  </div>
 </section>
 <script src="scenes.js?v={V}" defer></script>
 <script src="film.js?v={V}" defer></script>

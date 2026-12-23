@@ -66,3 +66,14 @@ Recorded again in real time on the finished build (`tools/motion.cjs`; time betw
 At 0.4 Mbit/s with the largest text, hardly any film arrives before the visitor has moved on, and the stills stay, whole, without flicker.
 
 This is an emulated small phone, not a real Qin F21, and Chromium, not Safari.
+
+### Release 3 (live, main 9b3cf9f), new blind creative director D, judged from motion: 8.3, not signed off
+
+Desktop home 8.5, phone home 8.1, motion and 3D 8.2, guides 8.0. No stutter seen in the sampled frames.
+
+1. The year: the props are beautiful but the phone is small and its screen looks the same each time; what changed is a tiny chip. Push in until "Remember today" is readable; on a phone roughly double the device.
+2. Changes are weaker than the held shots. Between days the stage is nearly empty for a second and the caption lags. In Kedusha the light swaps letters one by one, so for two seconds the line is a splice of two nuschaos that says nothing.
+3. One composition and one mood throughout, and the ending repeats the opening while its screen says the app is closed for Shabbos.
+
+Smaller: the window plays before it is in view; only New York is named; three nuschaos lit together; ghosted volumes behind the Premium text; status lines overprint in the opening; the watch's glare bar; guides mostly still; Tehillim thumbnails alike; the iPhone tile's text over its phone; the iPhone guide's last line in shadow; the contact address; no hint of the scene on a 320 px first screen.
+

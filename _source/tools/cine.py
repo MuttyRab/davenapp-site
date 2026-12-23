@@ -1,5 +1,5 @@
 # the site's films, 30 pictures a second, each as H.264 (phones and Safari decode it in hardware) and VP9.
-# usage: python cine.py [friday days gold window watch shelf] [draft]
+# usage: python cine.py [friday days gold window watch shelf dawn] [draft]
 import sys,os,subprocess,json,functools;sys.path.insert(0,'/tmp/claude-0/s/286183541315/scratchpad/tools')
 import numpy as np,cv2
 from PIL import Image
@@ -54,7 +54,7 @@ def flow(a,b,t):
 def sheen(a,i):
     # as the glass comes round it mirrors the lamp for a moment; that is brought down from white to a sheen, and thin glints are left alone
     if not 3<=i<=16:return a
-    l=a.mean(2);m=np.clip((l-.30)/.35,0,1);m[:,:700]=0;k=np.ones((17,17),np.uint8);b=cv2.dilate(cv2.erode(m,k),np.ones((23,23),np.uint8));b=cv2.GaussianBlur(b,(0,0),5)[...,None];return a*(1-b*(1-np.array([.27,.215,.15],np.float32)))
+    l=a.mean(2);m=np.clip((l-.30)/.35,0,1);m[:,:700]=0;k=np.ones((17,17),np.uint8);b=cv2.dilate(cv2.erode(m,k),np.ones((23,23),np.uint8));b=cv2.GaussianBlur(b,(0,0),5)[...,None];return a*(1-b*(1-np.array([.13,.103,.072],np.float32)))
 # ---- the watch turns to you. Real pictures, 82 of them; only its first half second is slowed, so it starts from rest.
 def watch():
     G=functools.lru_cache(8)(lambda i:sheen(tone(any3('turn4',i,1200)),i));N=82
@@ -78,29 +78,51 @@ def window():
             a=np.asarray(Image.open(S+f'v/tmp/nog/window-{f}/{i:02d}.avif').convert('RGB'),np.float32)/255
             return a
         encode('window-'+f,w,h,(crop(cubic(G,N,min(N-1,i/FPS/T*(N-1))),0,0,w,h) for i in range(int(T*FPS)+1)),21 if f=='desk' else 22)
-# ---- the two wordings, and the light that passes between them
+# ---- the two wordings of Kedusha on one cover, and a light that goes round them
+def turning(get,n,at):
+    # as cubic(), for pictures that come round again
+    i=int(np.floor(at));t=at-i
+    if t<1e-3:return get(i%n)
+    p=[get(q%n) for q in(i-1,i,i+1,i+2)];return np.clip(.5*(2*p[1]+(p[2]-p[0])*t+(2*p[0]-5*p[1]+4*p[2]-p[3])*t*t+(3*p[1]-p[0]-3*p[2]+p[3])*t**3),0,None)
 def gold():
-    N=25;P=3.6;R=4.8
-    for f,w,h in(('desk',1440,690),('port',800,1000)):
-        def grade(name,i):
-            a=tone(rd(S+f'gold4/{name}-{f}-{i:02d}.png',w));a=np.clip(a,0,1)
-            if f=='port':a=a[-1000:]
-            g=np.clip((a[...,0]-a[...,2]-.12)/.16,0,1)[...,None];l=a**1.42*np.array([.98,.97,.80],np.float32);y=l.mean(2,keepdims=True);l=y+(l-y)*.92;return np.clip(a*g*1.08+(1-g)*l,0,1)[:h].astype(np.float16)
-        K={(n,i):grade(n,i) for n in('ash','sef') for i in range(N)};lit=lambda n,p:cubic(lambda i:K[n,i].astype(np.float32),N,p*3)
-        x=np.linspace(0,100,w,dtype=np.float32)[None,:,None];C=P+R
-        def pose(t):
-            # t from the start of a pass: across, back to rest over the finished line, a slow breath there, and away
-            b,o=ease((t-P*.93)/1.9),ease((t-(C-1.5))/1.5);p=7.7*(t/P if t<P*.0 else ease(t/P)*.35+t/P*.65) if t<P else 7.7
-            return min(8.,p-b*3.1+o*3.4+.35*np.sin(np.clip((t-P-1.2)/(C-P-1.2),0,1)*np.pi)*b)
+    N=64;LEG=[(0,18,4.4),(18,32,2.6),(32,50,4.4),(50,64,2.6)];T=sum(q[2] for q in LEG)      # along one wording, over to the next, along it, and back
+    def light(t):
+        t%=T
+        for a,b,d in LEG:
+            if t<d:u=t/d;return a+(b-a)*(.35*u+.65*u*u*(3-2*u))
+            t-=d
+        return 0.
+    for f,w,h in(('desk',1440,615),('port',800,1000)):
+        if f+'only' not in sys.argv and any(a.endswith('only') for a in sys.argv):continue
+        def grade(i):
+            a=tone(rd(S+f'gold5/{f}-{i:02d}.png',w));a=np.clip(a,0,1);g=np.clip((a[...,0]-a[...,2]-.12)/.16,0,1)[...,None];l=a**1.42*np.array([.98,.97,.80],np.float32);y=l.mean(2,keepdims=True);l=y+(l-y)*.92;return np.clip(a*g*1.08+(1-g)*l,0,1)[:h].astype(np.float16)
+        have=[i for i in range(N) if os.path.exists(S+f'gold5/{f}-{i:02d}.png')];assert DRAFT or len(have)==N;K={i:grade(min(have,key=lambda j:abs(j-i))) for i in range(N)}
         def at(t):
-            t=t%(2*C);n=int(t//C);t-=n*C;now,old=('ash','sef')[::1 if n==0 else -1];p=pose(t);a=lit(now,p)
-            if t<P+.3:
-                seam=110-122*(ease(t/P)*.35+np.clip(t/P,0,1)*.65);m=ease((x-(seam-4))/8);b=lit(old,p)
-                k=ease(t/.55);q=lit(old,8.) if k<1 else 0                                  # the light that leaves on one side fades as the next comes in on the other
-                b=b*k+q*(1-k) if k<1 else b;a=a*m+b*(1-m)
-            return a
-        t0=P+2.6;encode('gold-'+f,w,h,spread(lambda i:at(t0+i/FPS),int(round(2*C*FPS))),26,36);still('gold-'+f,at(t0))
-    print('gold clock',dict(C=C,t0=t0,P=P))
+            a=turning(lambda i:K[i].astype(np.float32),N,light(t));u=2*np.pi*t/T
+            z=.958-.012*np.cos(2*u);x,y=.5+.010*np.sin(u),.5-.012*np.sin(u+.35)                # the camera leans after the light, a little
+            A=np.float32([[1/z,0,w/2-x*w/z],[0,1/z,h/2-y*h/z]]);return np.clip(cv2.warpAffine(a,A,(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT),0,1)
+        encode('gold-'+f,w,h,spread(lambda i:at(1.9+i/FPS),int(round(T*FPS))),25,35);still('gold-'+f,at(1.9))
+# ---- daybreak at the window: the light comes up, and the phone wakes to Shacharis
+def dawn():
+    A0,A1,T=1,7,6.4;scr=ns['screen']('dawn')
+    for f,w,h in(('desk',1600,900),('port',800,1000)):
+        c0=np.array(json.load(open(S+f'dawn/{f}.json')));K={i:tone(np.maximum(cv2.resize(rd(S+f'dawn/{f}-{i:02d}.png'),(w,h),interpolation=cv2.INTER_AREA),0)) for i in range(A0,A1+1)}
+        def at(t):
+            u=min(1,t/T);k=.55*u+.45*ease(u);p=k*(A1-A0);a=cubic(lambda i:K[A0+i],A1-A0+1,p);z=.90+.10*(1-k)**1.6 if f=='desk' else .93+.07*(1-k)**1.6
+            cx,cy=c0[:,0].mean()*.6+.2,c0[:,1].mean()*.7+.15;x,y=(1-z)*cx,(1-z)*cy
+            M_=np.float32([[1/z,0,-x*w/z],[0,1/z,-y*h/z]]);a=np.clip(cv2.warpAffine(a,M_,(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE),0,1);c=[((X-x)/z,(Y-y)/z) for X,Y in c0]
+            wake=float(ease((t-1.5)/1.1))
+            if wake>0:
+                # the screen lights the wood and the room a little as it comes on
+                mk=cv2.warpPerspective(ns['rmask'](1311,603,90),cv2.getPerspectiveTransform(np.float32([[0,0],[603,0],[603,1311],[0,1311]]),np.float32([[X*w,Y*h] for X,Y in c])),(w,h),flags=cv2.INTER_AREA)
+                g=cv2.GaussianBlur(mk,(0,0),w*.030)[...,None]*(1-mk[...,None]);a=1-(1-a)*(1-np.clip(g*.16*wake*np.array([1,.93,.80],np.float32),0,1))
+                a=ns['onto'](a,scr*(.94*wake),c)
+            return np.clip(a,0,1)
+        if 'peek' in sys.argv:
+            for t in(0,2.1,T):Image.fromarray((at(t)*255).astype(np.uint8)).save(S+f'v/tmp/dw-{f}-{t:.0f}.png')
+            continue
+        encode('dawn-'+f,w,h,spread(lambda i:at(i/FPS),int(T*FPS)+1),22 if f=='desk' else 21,32);a=at(T);still('dawn-'+f,a,64)
+        if f=='desk':Image.fromarray((a*255+.5).astype(np.uint8)).save(OUT+'dawn-desk.jpg',quality=82,optimize=True,progressive=True)
 # ---- a flame, drawn from the same shape as the site's others, for any moment
 def flame(t,w,h,k):
     yy,xx=np.mgrid[0:h,0:w].astype(np.float32);v=(h*.88-yy)/(h*.70);x=(xx-w/2)/w;W=2*np.pi
@@ -114,39 +136,69 @@ def halo(o,x,y,r,g):
     H,W=o.shape[:2];x0,x1,y0,y1=[int(v) for v in(max(0,x-r),min(W,x+r),max(0,y-r),min(H,y+r))]
     if x1<=x0 or y1<=y0:return
     yy,xx=np.mgrid[y0:y1,x0:x1].astype(np.float32);d=np.clip(1-np.hypot(xx-x,yy-y)/r,0,1)**2.2;o[y0:y1,x0:x1]=1-(1-o[y0:y1,x0:x1])*(1-d[...,None]*g*np.array([1,.62,.27],np.float32))
-# ---- the year on one table
-LEG,RESTS=78,4.8
+# ---- the year on one table: the camera closes in on the phone, draws back, and travels on to the next day
+SEE,NP,READ,NT=20,61,66,72;DAY=SEE+NP+READ+NT                                              # the day, the way in, time to read, the way on
 def days():
-    WW,HH=1600,1450;REST=int(RESTS*FPS);TOT=3*(LEG+REST);scr=[ns['screen'](n) for n in('purim','av','chan')]
-    @functools.lru_cache(6)
-    def base(l,i):
-        j=json.load(open(S+f'days4/{l}-{i:03d}.json'));p=S+f'days4/{l}-{i:03d}.png';a=rd(p);return np.clip(tone(cv2.resize(a,(WW,HH),interpolation=cv2.INTER_CUBIC if a.shape[1]<WW else cv2.INTER_AREA)),0,1),j
-    def frame(n,flames=True):
-        # the film opens half way through the first rest
-        n=(n+REST//2)%TOT;k,m=divmod(n,LEG+REST);t=n/TOT
-        if m<REST:
-            a,ja=base((k-1)%3,LEG-1);b,jb=base(k,0);q=ease(m/(REST-1));img=a*(1-q)+b*q;j=jb;scrn=scr[k];fl=j['fl'];v=0
-            if k==0 or True:fl=[f for f in fl if -.2<f[0]<1.2]
-        else:
-            i=m-REST;img,j=base(k,i);q=ease((j['e']-.30)/.40);scrn=scr[k]*(1-q)+scr[(k+1)%3]*q;fl=[f for f in j['fl'] if -.3<f[0]<1.3];v=j['v']*WW/1280
-        img=ns['onto'](img,scrn,j['c'])
-        ident=lambda f:int(round((f[0]*1280/437*0+f[1])*1000))
-        for f_i,(x,y,h) in enumerate(fl):
-            fh=max(8,int(round(h/.70*HH)));fw=max(4,int(round(fh*.4)));L=int(round(v*.5));q=flame(t,fw,fh,f_i);r=fh*1.5;halo(img,x*WW,y*HH-fh*.36,r,.17)
-            if L>1:q=cv2.blur(cv2.copyMakeBorder(q,0,0,L,L,cv2.BORDER_CONSTANT),(L,1))
-            x0,y0=int(round(x*WW-q.shape[1]/2)),int(round(y*HH-.88*q.shape[0]));X0,Y0=max(0,x0),max(0,y0);X1,Y1=min(WW,x0+q.shape[1]),min(HH,y0+q.shape[0])
-            if X1>X0 and Y1>Y0:img[Y0:Y1,X0:X1]=1-(1-img[Y0:Y1,X0:X1])*(1-np.clip(q[Y0-y0:Y1-y0,X0-x0:X1-x0],0,1))
+    TOT=3*DAY;scr=[ns['screen'](n) for n in('purim','av','chan')];OPEN=0
+    def raw(l,n):
+        p=S+f'days5/{l}-{n}.png';return rd(p) if os.path.exists(p) else None
+    @functools.lru_cache(8)
+    def get(l,n):
+        a=raw(l,n)
+        if a is None and n[0]=='p':i=int(n[1:]);a=flow(big(raw(l,f'p{i-1:02d}')),big(raw(l,f'p{i+1:02d}')),.5)
+        return np.clip(tone(big(a)),0,1),info(l,n)
+    big=lambda a:a if a.shape[1]==1280 else cv2.resize(a,(1280,960),interpolation=cv2.INTER_CUBIC)
+    def info(l,n):
+        p=S+f'days5/{l}-{n}.json'
+        if os.path.exists(p):return json.load(open(p))
+        i=int(n[1:]);a,b=(json.load(open(S+f'days5/{l}-p{i+o:02d}.json')) for o in(-1,1));return dict(c=((np.array(a['c'])+b['c'])/2).tolist(),fl=[[(x+y)/2 for x,y in zip(f,g)] for f,g in zip(a['fl'],b['fl'])],v=0,e=0,z=(a['z']+b['z'])/2)
+    def win(f,j):
+        # what each cut sees of the picture: a wide screen all of it, a phone the phone
+        if f=='desk':return 0,0,1,1
+        z=j['z'];c=np.array(j['c']);w=.667-.237*z;h=w*1.5;x=(1-w)*(1-z)+(c[:,0].mean()-w/2)*z
+        ty,by=c[:2,1].mean(),c[2:,1].mean();top=ty+(by-ty)*(118/874);return x,(1-h)*(1-z)+top*z,w,h
+    def frame(f,n):
+        n=n%TOT;k,m=divmod(n,DAY);t=n/TOT;W_,H_=(1600,1200) if f=='desk' else (800,900);q=0
+        if m<SEE:nm='p00'
+        elif m<SEE+NP:nm=f'p{m-SEE:02d}'
+        elif m<SEE+NP+READ:nm='p60'
+        else:nm=f't{m-SEE-NP-READ:02d}'
+        a,j=get(k,nm);scrn=scr[k]
+        if nm[0]=='t':
+            # the edge between two days crosses the glass from right to left, and the next day's screen stands where it has passed
+            q=np.clip((int(nm[1:])-27)/15,0,1);q=q*q*(3-2*q)
+            if q>=1:scrn=scr[(k+1)%3]
+            elif q>0:
+                X=np.linspace(0,1,scrn.shape[1],dtype=np.float32)[None,:,None];d=X-(1.12-1.24*q);g=ease(d/.05+.5);scrn=np.clip(scrn*(1-g)+scr[(k+1)%3]*g+.42*np.exp(-(d/.045)**2)*np.array([1,.90,.70],np.float32),0,1)
+        # one leg's last picture and the next one's first are the same place seen with other lamps still burning far off
+        if m<SEE:
+            g=ease((m+1)/SEE)
+            if g<1:b,_=get((k-1)%3,f't{NT-1:02d}');a=b*(1-g)+a*g
+        x,y,w,h=win(f,j);A=np.float32([[W_/(w*1280),0,-x*W_/w],[0,H_/(h*960),-y*H_/h]]);A[:,2]+=(A[0,0]-1)/2,(A[1,1]-1)/2
+        img=np.clip(cv2.warpAffine(a,A,(W_,H_),flags=cv2.INTER_CUBIC if A[0,0]>1 else cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE),0,1)
+        T=lambda X,Y:((X-x)/w,(Y-y)/h);c=[T(*p) for p in j['c']];mk=cv2.warpPerspective(ns['rmask'](1311,603,90),cv2.getPerspectiveTransform(np.float32([[0,0],[603,0],[603,1311],[0,1311]]),np.float32([[X*W_,Y*H_] for X,Y in c])),(W_,H_),flags=cv2.INTER_AREA)[...,None]
+        img=ns['onto'](img*(1-mk*.82),scrn,c);v=j['v']*W_/w/1280
+        for i,(X,Y,hh) in enumerate(j['fl']):
+            X,Y=T(X,Y);hh/=h
+            if not -.2<X<1.2:continue
+            if c[0][0]<X<c[1][0]:continue                                                 # behind the phone
+            fh=max(8,int(round(hh/.70*H_)));fw=max(4,int(round(fh*.4)));L=int(round(v*.5));u=flame(t,fw,fh,i);soft=j['z']*W_/w*.0022;halo(img,X*W_,Y*H_-fh*.36,fh*1.5,.17)
+            if soft>.6:u=cv2.GaussianBlur(cv2.copyMakeBorder(u,8,8,8,8,cv2.BORDER_CONSTANT),(0,0),soft)
+            if L>1:u=cv2.blur(cv2.copyMakeBorder(u,0,0,L,L,cv2.BORDER_CONSTANT),(L,1))
+            x0,y0=int(round(X*W_-u.shape[1]/2)),int(round(Y*H_-.88*fh-(u.shape[0]-fh)/2));X0,Y0=max(0,x0),max(0,y0);X1,Y1=min(W_,x0+u.shape[1]),min(H_,y0+u.shape[0])
+            if X1>X0 and Y1>Y0:img[Y0:Y1,X0:X1]=1-(1-img[Y0:Y1,X0:X1])*(1-np.clip(u[Y0-y0:Y1-y0,X0-x0:X1-x0],0,1)*(1-mk[Y0:Y1,X0:X1]))
         return img
-    DK=lambda a:a[HH-1200:];PX,PW=412,1170;PT=lambda a:cv2.resize(a[:,PX:PX+PW],(800,992),interpolation=cv2.INTER_AREA)
-    if DRAFT and 'one' in sys.argv:
-        for n in(0,):Image.fromarray((frame(n)*255).astype(np.uint8)).save(S+f'v/tmp/dz{n}.png')
+    if 'peek' in sys.argv:
+        for f in('desk','port'):
+            for i in map(int,sys.argv[-1].split(',')):Image.fromarray((np.clip(frame(f,i),0,1)*255).astype(np.uint8)).save(S+f'v/tmp/dz-{f}-{i}.png')
         return
-    c=json.load(open(S+'days4/0-000.json'))['c'];print('glass desk',*(f'{x:.5f} {(y*HH-(HH-1200))/1200:.5f}' for x,y in c));print('glass port',*(f'{(x*WW-PX)/PW:.5f} {y:.5f}' for x,y in c))
-    many([('days-desk',WW,1200,24,34,DK),('days-port',800,992,23,33,PT)],spread(frame,TOT))
-    for k,n in enumerate(('purim','av','chan')):
-        a=frame((k*(LEG+REST)));still(f'day-{n}-desk',DK(a));still(f'day-{n}-port',PT(a))
-        if n=='purim':Image.fromarray((DK(a)*255+.5).astype(np.uint8)).save(OUT+'day-purim-desk.jpg',quality=80,optimize=True,progressive=True)
-    print('days clock',dict(rest=RESTS,leg=LEG/FPS,total=TOT/FPS))
+    for f in('desk','port'):
+        j=info(0,'p60');x,y,w,h=win(f,j);print('glass',f,*(f'{(X-x)/w:.5f} {(Y-y)/h:.5f}' for X,Y in j['c']))
+        if f+'only' not in sys.argv and any(a.endswith('only') for a in sys.argv):continue
+        encode('days-'+f,*((1600,1200) if f=='desk' else (800,900)),spread(functools.partial(frame,f),TOT),24 if f=='desk' else 23,34 if f=='desk' else 33)
+        a=frame(f,SEE-1);still('day-purim-'+f,a)
+        if f=='desk':Image.fromarray((a*255+.5).astype(np.uint8)).save(OUT+'day-purim-desk.jpg',quality=80,optimize=True,progressive=True)
+    print('days clock',dict(see=SEE/FPS,into=NP/FPS,read=READ/FPS,on=NT/FPS,day=DAY/FPS))
 # ---- one Friday, from Shacharis until the candles
 FT=12.4
 def clock(u):return .62*u+.38*(u*u*(3-2*u))                                              # it leaves gently and comes gently to rest
@@ -171,6 +223,6 @@ for p in sorted(glob.glob(S+'sun/*.exr'))+[S+f'exr/{f}-{k}.exr' for f in('desk',
         n=int(FT*FPS);encode('friday-'+f,w,h,spread(lambda i:at(clock(i/(n-1))),n),23,33)
         Image.fromarray((at(0)*255+.5).astype(np.uint8)).save(S+f'v/tmp/fr0-{f}.png')
 def main():
-    for n in('watch','shelf','window','gold','days','friday'):
+    for n in('watch','shelf','window','gold','days','dawn','friday'):
         if n in sys.argv[1:]:globals()[n]()
 if __name__=='__main__':main()

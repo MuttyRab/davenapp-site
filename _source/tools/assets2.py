@@ -121,7 +121,7 @@ if what=='sky':
 if what=='num':
     t=0
     for n in range(1,31):
-        p=S+f'num2/{n}.png'
+        p=S+f'num3/{n}.png'
         if not os.path.exists(p):continue
         a=load(p);a=np.clip(a*1.12,0,1);i=Image.fromarray((a*255+.5).astype(np.uint8));t+=save(a,A+f'num/{n}.avif',56);t+=save(np.asarray(i.resize((400,320),Image.LANCZOS),np.float32)/255,A+f'num/small/{n}.avif',52)
     print('num',t)
@@ -152,8 +152,11 @@ if what=='tiles':
     J=lambda n:json.load(open(S+f'exr/{n}.json'))
     def still(n,scr=None):
         j=J('st-'+n+'-port');a=load(S+f'look/st-{n}-port.png');return onto(a,screen(scr or SCR[n]),j['c'],b=.93)
-    T={'iphone':lambda:crop(still('lean','fri-am'),560,760,.5,.72,1.2),'zmanim':lambda:crop(load(S+'win/port-30.png'),560,760,.5,.62,1.12),
-       'tehillim':lambda:crop(load(S+'num2/1.png'),560,760,.46,.5),
+    def lift(a,h):
+        # the table goes on below the picture and into the dark, where the name of the guide stands
+        n=h-a.shape[0];b=cv2.GaussianBlur(np.repeat(a[-6:].mean(0,keepdims=True),n,0),(0,0),9)*np.linspace(1,.35,n,dtype=np.float32)[:,None,None];return np.concatenate([a,b])
+    T={'iphone':lambda:lift(crop(still('lean','fri-am'),560,600,.56,.98,1.02),760),'zmanim':lambda:crop(load(S+'win/port-30.png'),560,760,.5,.62,1.12),
+       'tehillim':lambda:crop(load(S+'num3/1.png'),560,760,.5,.5),
        'watch':lambda:crop(wonto(np.clip(load(S+'look/watch2-port.png')**1.42*np.array([.94,.82,.66],np.float32),0,1),'now',J('watch2-port')['c']),560,760,.5,.72,1.1),
        'chanukah':lambda:crop(bakeflames(np.clip(film(bloom(compose(exr(S+'exr/menorah-port-fill.exr'),exr(S+'exr/menorah-port-glow.exr'),None,1.0))),0,1),J('menorah-port')['f']),560,760,.5,.6)}
     for k,f in T.items():
