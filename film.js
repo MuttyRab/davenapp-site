@@ -41,13 +41,13 @@
   (function gold() {
     const root = document.querySelector('[data-gold]'); if (!root) return;
     const film = roll(root.querySelector('[data-words]'), 'kedusha', { rest: 0.43, after: root.querySelector('.words') });
-    run(root, { film, tell: words(all(root, '[data-nusach] b'), film, [[0, 0.52], [0.54, 1]]), from: 0.6, to: 0.3 });
+    run(root, { film, tell: words(all(root, '[data-nusach] b'), film, [[0, 0.52], [0.54, 1]]), from: 0.22, to: 0.12 });
   })();
 
   // ---- The sill. One winter day passes over the city as the page goes by; the phone's own list and the words beside it move on with the light.
   (function zmanim() {
     const root = document.querySelector('[data-window]'); if (!root) return; const box = root.querySelector('.reel');
-    const film = roll(box, 'window', { rest: 0.78 }); const line = root.querySelector('[data-zman]'); const part = (n) => line.querySelector('[data-z="' + n + '"]');
+    const film = roll(box, 'window', { rest: root.matches('header') ? 0.25 : 0.78 }); const line = root.querySelector('[data-zman]'); const part = (n) => line.querySelector('[data-z="' + n + '"]');
     const NAMES = ['Alos', 'Earliest tallis and tefillin', 'Netz', 'Latest Shema, Magen Avraham', 'Latest Shema, Vilna Gaon', 'Latest Shacharis', 'Chatzos', 'Mincha Gedolah', 'Mincha Ketanah', 'Plag HaMincha', 'Candle lighting', 'Shkiah', 'Tzeis'];
     const DIGITS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
     const format = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
@@ -73,7 +73,7 @@
     }
     const get = () => { const script = document.createElement('script'); script.src = 'ny-zmanim.js?v=1'; script.onload = () => { tick(); setInterval(() => { if (!document.hidden) tick(); }, 5000); }; document.head.append(script); };
     if (document.readyState === 'complete') get(); else addEventListener('load', get, { once: true });
-    run(root, { film, tell: steps.length ? words(steps, film, steps.map((_, i) => [i / steps.length, (i + 1) / steps.length])) : () => {}, from: 0.5, to: 0.25, first: root.matches('header') });
+    run(root, { film, tell: steps.length ? words(steps, film, steps.map((_, i) => [i / steps.length, (i + 1) / steps.length])) : () => {}, from: 0.5, to: 0.25, first: root.matches('header'), start: root.matches('header') ? 0.25 : 0 });
   })();
 
   // ---- The phone goes dark in the next room, and the watch turns to you. At the end of the page the day begins again, and the phone wakes.

@@ -7,6 +7,7 @@ from concurrent.futures import ProcessPoolExecutor
 import multiprocessing as mp
 R='/home/user/davenapp-site/assets/roll/';os.makedirs(R,exist_ok=True);G9=os.environ.get('R9',S+'gpu/r9/got/full/');DR='draft' in A
 W=dict(desk=1600,port=880,mini=480);Q=dict(desk=(46,6),port=(44,5),mini=(44,4))
+if 'QQ' in os.environ:Q={k:(int(os.environ['QQ']),v[1]) for k,v in Q.items()}
 def order(n):
     o=[];s=1
     while s*2<n:s*=2

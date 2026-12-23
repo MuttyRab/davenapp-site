@@ -158,14 +158,14 @@ def shelf(me=''):
 NY=[('alos','Alos',HE[0],''),('misheyakir','Earliest tallis and tefillin',HE[1],''),('sunrise','Netz',HE[2],''),('shemaMga','Latest Shema',HE[3],'Magen Avraham'),('shemaGra','Latest Shema',HE[4],'Vilna Gaon (Gra)'),('shacharis','Latest Shacharis',HE[5],'Vilna Gaon (Gra)'),('chatzos','Chatzos',HE[6],''),('minchaGedolah','Mincha Gedolah',HE[7],'Vilna Gaon (Gra)'),('minchaKetanah','Mincha Ketanah',HE[8],'Vilna Gaon (Gra)'),('plag','Plag HaMincha',HE[9],'Vilna Gaon (Gra)'),('candleLighting','Candle lighting',HE[10],''),('sunset','Shkiah',HE[11],''),('tzeis','Tzeis',HE[12],'')]
 FRI=[341,364,429,525,569,616,709,739,872,930,970,988,1033]
 TALLF='(max-width: 40em), (max-aspect-ratio: 1/1)'
-def window(say,id='zmanim',tag='section',lazy=True,after=''):
+def window(say,id='zmanim',tag='section',lazy=True,after='',at=28,sees='late sun'):
     l=' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
     return f'''<{tag} class="run" id="{id}" data-window style="--len: 1.6"><div class="act act--window act__stage" data-room=".74">
   <div class="act__say">
     {say}
   </div>
   <div class="act__see reel">
-    <picture><source media="{TALLF}" srcset="assets/film/window-port/28.avif" width="880" height="1100" /><img class="reel__still" src="assets/film/window-desk/28.avif" width="1600" height="900" alt="Daven on an iPhone on a window sill in New York, open to the day’s zmanim, with the next one marked. Behind it the city stands in late sun."{l} /></picture>
+    <picture><source media="{TALLF}" srcset="assets/film/window-port/{at:02d}.avif" width="800" height="944" /><img class="reel__still" src="assets/film/window-desk/{at:02d}.avif" width="1382" height="806" alt="An arched window over the roofs of New York in {sees}, with a siddur on the sill."{l} /></picture>
   </div>
   <div class="act__foot"><p class="hour hour--note">New York on 23 December<span data-now></span></p></div>
 </div></{tag}>{after}'''

@@ -53,7 +53,7 @@
         if (blob === undefined) { film.head = head; canvas.width = head.w; canvas.height = head.h; blobs = new Array(head.n); return; }
         blobs[i] = blob;
         // every second picture is here: enough to follow the hand. It sets out from the still, so nothing jumps.
-        if (!film.ready && count >= head.n / 2) { film.ready = true; film.x = film.seen ? rest * (head.n - 1) : film.goal * (head.n - 1); fresh = film.seen ? performance.now() : 0; wake(); }
+        if (!film.ready && count >= head.n / 2) { film.ready = true; const look = film.seen && !film.near; film.x = look ? rest * (head.n - 1) : film.goal * (head.n - 1); fresh = look ? performance.now() : 0; wake(); }
       }))).catch(() => { if (!film.ready) set = 'none'; });
     };
     const nearest = (i, reach) => { for (let d = 0; d <= reach; d += 1) { if (clear.has(i - d)) return i - d; if (clear.has(i + d)) return i + d; } return -1; };
@@ -80,7 +80,9 @@
       if (i >= 0 && i + mix !== film.drawn) {
         pen.globalAlpha = 1; pen.drawImage(clear.get(i), 0, 0, canvas.width, canvas.height);
         if (mix) { pen.globalAlpha = mix; pen.drawImage(clear.get(i + 1), 0, 0, canvas.width, canvas.height); }
-        film.drawn = i + mix; if (!film.on) { film.on = true; canvas.classList.add('is-on'); }
+        film.drawn = i + mix;
+        // it takes the place of the still in one go if nobody is looking yet; in view it only comes in where it shows what the still shows, so two moments are never seen through each other
+        if (!film.on) { const same = Math.abs(film.drawn / (film.head.n - 1) - rest) < 0.03; film.on = true; canvas.style.transition = film.near || !same ? 'none' : ''; canvas.classList.add('is-on'); }
       }
       return film.x !== to || film.drawn !== to;
     };
@@ -89,7 +91,7 @@
   }
 
   // ---- A run: a scene that stays while the page goes on under it. If its words and its picture do not fit one screen together, it is an ordinary part of the page.
-  function run(element, { film = null, tell = () => {}, from = 0.7, to = 0.45, first = false, way = null, hold = null, watch = element }) {
+  function run(element, { film = null, tell = () => {}, from = 0.7, to = 0.45, first = false, way = null, hold = null, watch = element, start = 0 }) {
     const act = element.querySelector('.act__stage') || element; const see = element.querySelector('.act__see'); const lay = document.createElement('span'); lay.className = 'shade'; lay.setAttribute('aria-hidden', 'true'); act.append(lay);
     const one = { element, act, see, film, tell, u: -1, top: 0, high: 0, tall: 0, pinned: false };
     one.fit = () => {
@@ -106,13 +108,14 @@
     };
     one.measure = () => { const r = element.getBoundingClientRect(); one.top = r.top + scrollY; one.high = r.height; one.tall = one.pinned ? act.offsetHeight : 0; one.run = parseFloat(getComputedStyle(act, '::after').height) || 0; one.after = one.late ? one.late.offsetHeight + 12 : 0; if (one.late && !one.late.offsetHeight) one.after = 0; one.screen = one.half ? see.offsetHeight + one.t + one.f : 0; const s = see.getBoundingClientRect(); one.seeTop = s.top + scrollY - (one.shift || 0); one.seeHigh = s.height; };
     one.step = (y, vh, dt) => {
-      let stuck = false; const at = one.top - y; const seen = at < vh * 1.05 && at + one.high > -vh * 0.05; const was = one.seen; one.seen = seen;
-      if (!seen) { if (film) { film.seen = false; if (was) film.sleep(); } if (was === undefined || was) { one.goal = at > 0 ? 0 : 1; tell(one.goal); if (film) film.goal = one.goal; } return false; }
+      let stuck = false; const at = one.top - y; const seen = at < vh * 1.5 && at + one.high > -vh * 0.3; if (film) film.near = at > vh || at + one.high < 0; const was = one.seen; one.seen = seen;
+      if (!seen) { if (film) { film.seen = false; if (was) film.sleep(); } if (was === undefined || was) { one.goal = at > 0 ? start : 1; tell(one.goal); if (film) film.goal = one.goal; } return false; }
       let a; let b; const own = way && way(y, vh, one);
       if (own) [a, b] = own; else if (one.half) { b = one.top + one.high - one.screen - (one.after || 0); a = first ? 0 : b - one.run - vh * 0.3; stuck = y > b - one.run && y < b; } else if (one.pinned) { a = first ? 0 : one.top - vh * from; b = one.top + one.high - one.tall + vh * to; } else { a = first ? 0 : one.seeTop - vh * 0.8; b = one.seeTop + one.seeHigh - vh * 0.25; }
-      const p = clamp((y - a) / Math.max(1, b - a)); one.goal = p;
+      const p = start + (1 - start) * clamp((y - a) / Math.max(1, b - a)); one.goal = p;
       // the picture is further away than the words, so it passes more slowly; and the light comes up as the camera comes down to it
-      const over = one.pinned ? Math.max(0, at) || Math.min(0, at + one.high - one.tall) : 0; one.shift = Math.round(-over * 0.3 * 10) / 10; see.style.translate = one.shift ? '0 ' + one.shift + 'px' : '';
+      const over = one.pinned ? Math.max(0, at) || Math.min(0, at + one.high - one.tall) : 0; one.shift = tall.matches ? 0 : Math.round(-over * 0.3 * 10) / 10; // on a tall screen the words stand over and under the picture, so it keeps its place
+      see.style.translate = one.shift ? '0 ' + one.shift + 'px' : '';
       const dark = one.pinned && !('plain' in act.dataset) ? ease(Math.abs(over) / vh / 0.42) : 0; if (dark !== one.dark) { one.dark = dark; lay.style.opacity = dark.toFixed(3); }
       one.stuck = stuck; let more = false; let u = p;
       if (film) { film.goal = p; film.seen = true; more = film.step(dt); if (film.ready) u = film.x / (film.head.n - 1); }

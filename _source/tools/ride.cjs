@@ -11,7 +11,7 @@ const t0=Date.now();await p.goto(base,{waitUntil:'commit'});const T=[];const mar
 await p.waitForTimeout(+(process.env.WAIT||4000));console.log(await p.evaluate(()=>innerWidth+'x'+innerHeight+' @'+devicePixelRatio));
 const cdp=await p.context().newCDPSession(p);const room=()=>p.evaluate(()=>document.documentElement.scrollHeight-innerHeight);
 // a finger or a wheel, at a speed in points a second; the browser's own scrolling, nothing set by script
-const go=async(dist,speed)=>{if(m)await cdp.send('Input.synthesizeScrollGesture',{x:W/2,y:H/2,yDistance:-dist,speed,gestureSourceType:'touch',preventFling:false});else{const t=Date.now();for(let d=0;d<Math.abs(dist);d+=60){await p.mouse.wheel(0,Math.sign(dist)*60);const w=t+(d+60)/speed*1000-Date.now();if(w>0)await p.waitForTimeout(w)}}};
+const go=async(dist,speed)=>{if(m)await cdp.send('Input.synthesizeScrollGesture',{x:Math.round(W/2),y:Math.round(H/2),yDistance:-Math.round(dist),speed:Math.round(speed),preventFling:false});else{const t=Date.now();for(let d=0;d<Math.abs(dist);d+=60){await p.mouse.wheel(0,Math.sign(dist)*60);const w=t+(d+60)/speed*1000-Date.now();if(w>0)await p.waitForTimeout(w)}}};
 await p.mouse.move(W/2,H/2);const V=+(process.env.SPEED||H*.85),end=await room();mark('slow down');
 for(let y=0;y<end;){const d=Math.min(H*2.4,end-y);await go(d,V);y+=d;await p.waitForTimeout(500)}mark('foot');await p.waitForTimeout(900);
 mark('fast up');await go(-end-200,H*4.2);await p.waitForTimeout(900);mark('fast down');await go(end*.5,H*4.2);await p.waitForTimeout(900);mark('slow up');await go(-H*3,V);await p.waitForTimeout(900);

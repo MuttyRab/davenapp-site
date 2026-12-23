@@ -71,7 +71,7 @@ page('siddur-for-apple-watch.html','Offline Siddur and Zmanim for Apple Watch �
 {acts(B('Share on WhatsApp',wa('A siddur for Apple Watch that works offline, with the day’s prayers and local zmanim.','siddur-for-apple-watch.html'),True))}</div></section>'''+related('siddur-for-apple-watch.html')+'</div>',head=keep('siddur-for-apple-watch.html'),scripts=SCENES)
 
 # Zmanim guide
-page('zmanim-guide.html','Local Zmanim and Jewish Prayer Times for iPhone — Daven',D['zmanim-guide.html'],'<div class="guide-page">'+window('<h1>How to read your local zmanim</h1>'+ZMAN+'<p>Zmanim are the times that govern davening and much else in Jewish life. They change with your location, the date and the method of calculation.</p><div class="get">'+badge()+'</div>','now','header',False)+times()+f'''<section class="meaning"><div class="wrap">
+page('zmanim-guide.html','Local Zmanim and Jewish Prayer Times for iPhone — Daven',D['zmanim-guide.html'],'<div class="guide-page">'+window('<h1>How to read your local zmanim</h1>'+ZMAN+'<p>Zmanim are the times that govern davening and much else in Jewish life. They change with your location, the date and the method of calculation.</p><div class="get">'+badge()+'</div>','now','header',False,at=9,sees='morning light')+times()+f'''<section class="meaning"><div class="wrap">
 <h2 class="big">What the names mean</h2>
 <dl class="names names--he">
 <div><dt>Latest Shema <span lang="he" dir="rtl">סוף זמן קריאת שמע</span></dt><dd>The morning deadline for saying Shema. Check whether the time shown follows the Gra or a Magen Avraham calculation.</dd></div>
