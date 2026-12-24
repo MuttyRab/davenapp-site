@@ -1,6 +1,6 @@
 # packs the movement between pictures for the page: flowpack.py [names]; mini takes the port's
 import sys,json,zlib,glob,os,numpy as np
-S='/tmp/claude-0/s/286183541315/scratchpad/';R='/home/user/davenapp-site/assets/roll/'
+S='/tmp/claude-0/s/286183541315/scratchpad/';R=os.environ.get('ROLLS','/home/user/davenapp-site/assets/roll/')
 def pack(name,r,unit=.7):
     F=glass(name,thin(name,r));W=1600 if 'desk' in name else 880
     n,gh,gw,_=F.shape;P=F*W;mx=np.abs(P).reshape(n,-1).max(1);sc=np.maximum(unit,mx/127)

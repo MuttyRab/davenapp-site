@@ -2,7 +2,7 @@
 import sys,os,time;H=os.path.dirname(os.path.abspath(__file__))+'/';sys.path.insert(0,H)
 from kit import *
 import kit
-fmt,spp,pct,th,out=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5];N=int(os.environ.get('N','145'));want=sys.argv[6].split(',')
+fmt,spp,pct,th,out=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5];N=int(os.environ.get('N','97'));want=sys.argv[6].split(',')
 D=fmt=='desk';s=reset(spp=spp,w=1920 if D else 1080,h=1080 if D else 1620,threads=th);s.render.resolution_percentage=pct;s.cycles.adaptive_threshold=.012;s.cycles.max_bounces=10
 if os.environ.get('DAVEN_DEVICE','CPU')!='CPU':
     pr=bpy.context.preferences.addons['cycles'].preferences;pr.compute_device_type=os.environ['DAVEN_DEVICE'];pr.get_devices()
@@ -144,8 +144,8 @@ def ss(a,b,x):t=min(1,max(0,(x-a)/(b-a)));return t*t*(3-2*t)
 def lerp(a,b,t):return a+(b-a)*t
 c=cam((0,-300,300),(0,0,0),50,4,(0,0,0));cd=c.data
 # keys: progress, azimuth, height above the glass in degrees, distance, lens, where it looks (mm, on the glass), where that stands in the picture
-KEYS=(dict(desk=[(0,-11,20,122,52,(-6,3),(.80,.56)),(.28,-10,25,134,34,(-3,1),(.755,.56)),(.60,0,30.5,140,18.5,(0,-3),(.71,.70)),(1,0,30,117,18.5,(0,0),(.71,.675))],
- port=[(0,-32,18,120,52,(-8,4),(.50,.62)),(.28,-20,25,150,40,(-3,2),(.50,.65)),(.60,0,32,152,23,(0,-4),(.5,.665)),(1,0,32,140,23,(0,-1),(.5,.64))]))[fmt]
+KEYS=(dict(desk=[(0,-11,20,122,52,(-6,3),(.80,.56)),(.28,-10,25,134,34,(-3,1),(.755,.56)),(.60,0,30.5,140,18.5,(0,-3),(.71,.70)),(1,0,22,90,20,(0,3),(.72,.695))],
+ port=[(0,-32,18,120,52,(-8,4),(.50,.62)),(.28,-20,25,150,40,(-3,2),(.50,.65)),(.60,0,32,152,23,(0,-4),(.5,.665)),(1,0,22.5,106,24,(0,3),(.5,.70))]))[fmt]
 def key(p):
     K=KEYS;i=max(j for j in range(len(K)-1) if K[j][0]<=p) if p>0 else 0
     def at(j,f):
@@ -153,7 +153,7 @@ def key(p):
         return np.array([v[1],v[2],math.log(v[3]),v[4],*v[5],*v[6]],float)
     def slope(j):
         if j==0 or j==len(K)-1:return np.zeros(8)
-        return (at(j+1,0)-at(j-1,0))/(K[j+1][0]-K[j-1][0])*(.75 if j==len(K)-2 else 1)
+        return (at(j+1,0)-at(j-1,0))/(K[j+1][0]-K[j-1][0])*(.6 if j==len(K)-2 else 1)
     a,b=K[i][0],K[i+1][0];h=b-a;t=(p-a)/h;m0,m1=slope(i)*h,slope(i+1)*h;A,B=at(i,0),at(i+1,0)
     return (2*t**3-3*t*t+1)*A+(t**3-2*t*t+t)*m0+(-2*t**3+3*t*t)*B+(t**3-t*t)*m1
 def pose(p):
@@ -164,14 +164,19 @@ def pose(p):
     q=ss(.50,.62,p);ivb.inputs['Base Color'].default_value=(*[lerp(x,y,q) for x,y in zip(hexl('#f7f1e4'),hexl('#120f0b'))],1);ivb.inputs['Subsurface Weight'].default_value=.25*(1-q);ivb.inputs['Emission Color'].default_value=(1,.86,.66,1);ivb.inputs['Emission Strength'].default_value=.17*(1-q)
     bb.inputs['Emission Color'].default_value=(1,lerp(.60,.86,q),lerp(.22,.66,q),1);bb.inputs['Emission Strength'].default_value=lerp(7,15,q);bl.data.energy=lerp(.016,.05,q)
     for i,l in enumerate(floods):l.data.energy=(lerp(26,175,g) if i==0 else lerp(20,40,g))
-    glow.data.energy=lerp(150,300,g);rake.data.energy=lerp(85,230,g);ml.inputs[1].default_value=lerp(1.5,4.2,g);moon.data.energy=lerp(48,36,g);card.data.energy=lerp(5,8,g)
+    glow.data.energy=lerp(150,300,g);rake.data.energy=lerp(210,300,g);ml.inputs[1].default_value=lerp(1.5,4.2,g);moon.data.energy=lerp(620,170,g);card.data.energy=lerp(5,8,g)
     e=math.radians(el);z_=math.radians(az);T=Vector((lx,ly,Z));C=T+Vector((math.sin(z_)*math.cos(e),-math.cos(z_)*math.cos(e),math.sin(e)))*di
     c.location=C*M;c.rotation_euler=(T-C).to_track_quat('-Z','Y').to_euler();cd.lens=le;cd.sensor_fit='HORIZONTAL' if D else 'VERTICAL';ar=1080/1920 if D else 1080/1620;sw=36.
     if D:cd.shift_x=-(mx_-.5);cd.shift_y=(my-.5)*ar
     else:cd.shift_x=-(mx_-.5)*ar;cd.shift_y=(my-.5)
-    cd.dof.aperture_fstop=lerp(5.6,13,ss(.1,.6,p));F=Vector((0,2,Z+2));cd.dof.focus_distance=(F-C).dot((T-C).normalized())*M
+    cd.dof.aperture_fstop=lerp(5.6,13,ss(.1,.6,p))*(1-.45*ss(.75,1,p));F=Vector((0,2,Z+2));cd.dof.focus_distance=(F-C).dot((T-C).normalized())*M
+# where on the path each picture is taken: measured on small pictures (retime.py), so that equal scrolling changes the picture about equally and nothing stands still
+WAY=[0,.1183,.2045,.2882,.3606,.4217,.4816,.5436,.6091,.6989,.794,.8837,1]
+def when(u):
+    n=len(WAY)-1;i=min(n-1,int(u*n));f=u*n-i;sl=lambda j:WAY[1]-WAY[0] if j==0 else WAY[n]-WAY[n-1] if j==n else 2/(1/(WAY[j]-WAY[j-1])+1/(WAY[j+1]-WAY[j]))
+    return (2*f**3-3*f*f+1)*WAY[i]+(f**3-2*f*f+f)*sl(i)+(3*f*f-2*f**3)*WAY[i+1]+(f**3-f*f)*sl(i+1)
 os.makedirs(out,exist_ok=True)
 for w in want:
     f=f'{out}/{fmt}-{int(w):03d}.png'
     if os.path.exists(f):continue
-    t0=time.time();pose(int(w)/(N-1));render(f[:-4]+'.part.png');os.replace(f[:-4]+'.part.png',f);print('PIC',f,round(time.time()-t0,1),flush=True)
+    t0=time.time();pose(when(int(w)/(N-1)));render(f[:-4]+'.part.png');os.replace(f[:-4]+'.part.png',f);print('PIC',f,round(time.time()-t0,1),flush=True)

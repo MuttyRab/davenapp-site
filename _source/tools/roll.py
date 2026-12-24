@@ -5,7 +5,7 @@ S='/tmp/claude-0/s/286183541315/scratchpad/';sys.path.insert(0,S+'tools')
 import cine as C;from cine import *;from noon import noon;ns=C.ns
 from concurrent.futures import ProcessPoolExecutor
 import multiprocessing as mp
-R='/home/user/davenapp-site/assets/roll/';os.makedirs(R,exist_ok=True);G9=os.environ.get('R9',S+'gpu/r9/got/full/');DR='draft' in A
+R=os.environ.get('ROLLS','/home/user/davenapp-site/assets/roll/');os.makedirs(R,exist_ok=True);G9=os.environ.get('R9',S+'gpu/r9/got/full/');DR='draft' in A
 W=dict(desk=1600,port=880,mini=480);Q=dict(desk=(46,6),port=(44,5),mini=(44,4))
 if 'QQ' in os.environ:Q={k:(int(os.environ['QQ']),v[1]) for k,v in Q.items()}
 def order(n):
@@ -210,8 +210,8 @@ def nights():
     cu=[[round(a/(T.N-1),4),round((b-1)/(T.N-1),4)] for a,b in zip(st,st[1:])]
     for f in both():pack('nights',functools.partial(T.frame,f),T.N,cuts(f),cues=cu)
 def compass():
-    # the Prayer Compass, from the card (gpu-compass): every STEP-th picture of 145
-    D=os.environ.get('CMP',S+'cmp/full/');E=os.environ.get('EXT','avif');st=int(os.environ.get('STEP','1'));N=144//st+1
+    # the Prayer Compass, from the card (gpu-compass): every STEP-th picture of 97
+    D=os.environ.get('CMP',S+'cmp/full/');E=os.environ.get('EXT','avif');st=int(os.environ.get('STEP','1'));N=96//st+1
     for f in both():pack('compass',functools.partial(lambda f,i:np.asarray(Image.open(D+f'{f}-{i*st:03d}.{E}').convert('RGB')).astype(np.float32)/255,f),N,cuts(f))
 
 for n in('friday','days','kedusha','window','watch','shelf','dawn','nights','morning','compass'):

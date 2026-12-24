@@ -6,7 +6,7 @@
 #   gate: four pictures at full samples and half size must be the processor's own (gate.py). If not, they are sent and it waits WAIT minutes for a person
 #   hold: if the store lets nothing through the machine is stopped, not destroyed, and every picture stays on its disk in /root/compass/out
 #   end:  destroyed only when everything has been sent and read back; at the time limit it is destroyed if all is sent, otherwise stopped
-set -u -o pipefail; LIMIT=${LIMIT:-45}; WAIT=${WAIT:-10}; BRANCH=claude/tender-cannon-8tlfxx; REPO=https://github.com/MuttyRab/davenapp-site.git; STORE=https://qurl.sh; POLL=${POLL:-15}
+set -u -o pipefail; LIMIT=${LIMIT:-60}; WAIT=${WAIT:-10}; BRANCH=claude/tender-cannon-8tlfxx; REPO=https://github.com/MuttyRab/davenapp-site.git; STORE=https://qurl.sh; POLL=${POLL:-15}
 W=${WORK:-/root/compass}; T0=$(date +%s); RUN=${RUN:-$(od -An -N5 -tx1 /dev/urandom | tr -d ' \n')}; mkdir -p "$W/out"; cd "$W"
 gone(){ echo $(( ($(date +%s)-T0)/60 )); }
 say(){ echo "[daven $(gone)m] $*"; }
@@ -30,14 +30,14 @@ say "four gate pictures on $DEVICE"; $P -B $B/run.py --device $DEVICE --bench ${
 $P $B/gate.py $B/ref out/bench | tee out/gate.txt; PASS=${PIPESTATUS[0]}; ( cd out && ls commit.txt bench.txt gate.txt bench/*.png ) | send || hold "the gate pictures could not be sent"
 if [ "$PASS" != 0 ] && [ -z "${TINY:-}" ]; then say "WAITING for: go $RUN (up to $WAIT minutes)"; T1=$(date +%s); S=
   while [ "$S" != "go $RUN" ]; do [ "$S" = "done $RUN" ] && end "told to"; [ $(( $(date +%s)-T1 )) -gt $((WAIT*60)) ] && hold "the gate failed and nobody answered"; sleep $POLL; S=$(signal | head -1); done; fi
-say "rendering 290 pictures"; $P -B $B/run.py --device $DEVICE ${TINY:+--test} --out "$W/out/png" > out/full.txt 2>&1 & R=$!; N=0
+say "rendering 194 pictures"; $P -B $B/run.py --device $DEVICE ${TINY:+--test} --out "$W/out/png" > out/full.txt 2>&1 & R=$!; N=0
 while :; do
   kill -0 $R 2>/dev/null && busy=1 || busy=0; [ "$(signal | head -1)" = "done $RUN" ] && end "told to"
   [ $(gone) -ge $((LIMIT-10)) ] && [ $busy = 1 ] && { say "stopping the render to send what there is"; pkill -P $R; kill $R; sleep 2; busy=0; }
   $P $B/pack.py out/png out/full | tail -1; c=$(ls out/full/*.avif 2>/dev/null | wc -l); [ $busy = 1 ] && [ $((c-N)) -lt ${EACH:-60} ] && { sleep $POLL; continue; }
-  [ $c -gt $N ] && { ( cd out && ls full/*.avif ) | send || hold "the pictures could not be sent"; N=$c; say "$c of 290 pictures sent"; }
+  [ $c -gt $N ] && { ( cd out && ls full/*.avif ) | send || hold "the pictures could not be sent"; N=$c; say "$c of 194 pictures sent"; }
   [ $busy = 0 ] && break
 done
 grep PIC out/full.txt | tail -3; ( cd out && sha256sum full/*.avif png/*.png > MANIFEST.sha256 && printf 'MANIFEST.sha256\nfull.txt\n' ) | send || hold "the manifest could not be sent"
-[ "$N" -lt "${WANT:-290}" ] && hold "only $N of 290 pictures"
-touch "$W/complete"; say "FINISHED: $N of 290 pictures, all sent and read back. The links last 24 hours"; sleep ${AFTER:-600}; end "finished"
+[ "$N" -lt "${WANT:-194}" ] && hold "only $N of 194 pictures"
+touch "$W/complete"; say "FINISHED: $N of 194 pictures, all sent and read back. The links last 24 hours"; sleep ${AFTER:-600}; end "finished"
