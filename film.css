@@ -374,7 +374,7 @@ body .plans .ask h2 { color: var(--ivory); }
   .shelf-run__stage.is-pinned > .act__stage::before { content: none; }
   .shelf-run__stage.is-pinned .act__see { margin: 0 !important; mask-image: none !important; -webkit-mask-image: none !important; }
   .shelf-run__stage.is-pinned .act__see { height: 100%; aspect-ratio: auto; max-height: none; margin: 0; }
-  .shelf-run__tag { display: block; position: absolute; z-index: 2; inset: auto var(--m) max(24px, 4svh); font: 500 min(clamp(1.4375rem, 6.2vw, 2.4rem), 8.2vw)/1.24 var(--serif); color: var(--ivory); text-shadow: 0 1px 18px rgb(13 10 6 / 0.9); opacity: 0; transition: opacity 0.18s; }
+  .shelf-run__tag { pointer-events: none; display: block; position: absolute; z-index: 2; inset: auto var(--m) max(24px, 4svh); font: 500 min(clamp(1.4375rem, 6.2vw, 2.4rem), 8.2vw)/1.24 var(--serif); color: var(--ivory); text-shadow: 0 1px 18px rgb(13 10 6 / 0.9); opacity: 0; transition: opacity 0.18s; }
   .shelf-run__head { display: block; position: absolute; z-index: 2; inset: 74px var(--m) auto; font: 500 min(clamp(2rem, 8.6vw, 4.4rem), 13vw)/1.04 var(--serif); letter-spacing: -0.022em; color: var(--ivory); opacity: 0; transition: opacity 0.18s; } .shelf-run__head.is-on { opacity: 1; transition: opacity 0.35s 0.12s; }
   html:not(.is-live) :is(.shelf-run__tag, .shelf-run__head), .shelf-run:not(.is-told) :is(.shelf-run__tag, .shelf-run__head) { display: none; }
   /* what the shelf has said in passing is not said again under it, only read out */

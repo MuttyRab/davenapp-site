@@ -16,3 +16,13 @@
 **Privacy:** the store is public to whoever has a link; links live 24 hours. Only pictures that will be on the public site may go this way, never keys or private files. For anything private use the rental company's own copy (`vastai copy`), run by the account's owner.
 
 **Before the next rental:** pin the commit, run `test_xfer.py` and the worker's rehearsal (`TEST=1 TINY=1`), and leave the machine only when its log shows the probe's line.
+
+## When the store refuses (24 December, HTTP 429 after 13 of 48 parts)
+
+qurl.sh limits how much one sender may store. 137 of the 394 pictures arrived; everything it finished is on its disk. A stopped Vast machine need not be started for that:
+
+- `vastai execute 67755009 'ls -R /root/days/out/full'` lists what is there.
+- Cloud Copy (the button on the machine's card, or `vastai cloud copy`) sends a folder to Google Drive, Dropbox, S3, Backblaze or a Hugging Face bucket while the machine stays stopped. Give it a key that opens one bucket only, in Vast's own settings, nowhere else.
+- `fetch18.py <address>` then takes what is missing from the public address, several pictures at a time.
+
+Next time the worker should send to such a bucket from the start, and keep the anonymous store as the second way.

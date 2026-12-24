@@ -1,7 +1,7 @@
 #!/bin/bash
 # r18.sh <INDEX link>: fetch the card's pictures, check them, put them beside the old ones, pack the calendar film
 cd /tmp/claude-0/s/286183541315/scratchpad; set -e; D=/home/user/davenapp-site/_source/gpu-days; G=$PWD/gpu/r18; mkdir -p $G dm track6gpu
-bash $D/get.sh "$1" $G || echo "not everything is here yet"
+[ "$1" = none ] || bash $D/get.sh "$1" $G || echo "not everything is here yet"
 python3 - <<'P'
 # what the card did not send comes from this machine's own frames; with one picture missing nothing is built
 import os,sys,shutil

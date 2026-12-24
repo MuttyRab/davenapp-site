@@ -1,10 +1,11 @@
-# Now (24 Dec 2026, 15:40 UTC): release 18 being put together, release 17 is live
+# Now (24 Dec 2026, 16:10 UTC): release 18 goes out in parts
 
-- Live and rollback: main `1d2f6c8bb5efae416e651563f7deca04f98bcee9` (`?v=104`).
-- Waiting for the rented card's pictures (`_source/gpu-days`, 394, list in `frames.txt`). `tools/r18.sh <INDEX link>` fetches, checks, fills gaps from this machine's own (`dates18/`, by `tools/back18.sh`), refuses if one is missing, packs the calendar film, its stills and movement. Then `tools/roll.py shelf port mini`, `tools/flow.py shelf-port`, `tools/flowpack.py shelf-port`, `tools/stills9.py` (shelf).
-- Do not deploy before that: `film.js` (`stands`, `slim`) already keeps time with the new Premium film for phones, and `assets/room/days.avif` has the new days' light.
+- 18a, the interim (`?v=105`): all that needs no new pictures. The new Kedusha light, short phones, captions that wait. Rollback: release 17, main `1d2f6c8bb5efae416e651563f7deca04f98bcee9`.
+- 18b, the new Premium film for phones: 101 pictures in `track6/`. When all are there: `tools/shelfnew.py on` (brings `stands`, `slim`, `lift` back into `film.js`), `tools/roll.py shelf port mini`, `tools/flow.py shelf-port`, `tools/flowpack.py shelf-port`, `tools/stills9.py` (shelf). Never the half-rate trial.
+- 18c, the calendar: phone 172 pictures (137 from the card), wide screen 172 (none from the card). Then `assets/room/days.avif` from `hold18/`. `tools/r18.sh` packs both and stops while one is missing.
+- `v/tmp/order18.sh` renders Premium first, then `back18.sh` the calendar, phone first. A worker writes the `.json` before the picture: ask for the `.png` when counting.
+- The card's machine (Vast 67755009) is stopped, its disk kept: `/root/days/out/full`. It can be copied while stopped, see `_source/gpu-transfer/README.md`; `tools/fetch18.py <address>` takes only what is missing and checks each picture.
 - `KG` in `tools/roll.py`: the light in Kedusha; `tools/kwall.py`: the leather above it under the same light.
-- Then: V to 105, the whole suite, recordings, release, phone pictures, blind reviewer P.
 
 # Before (24 Dec 2026, 13:35 UTC): release 17
 
