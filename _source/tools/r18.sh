@@ -24,5 +24,5 @@ for p in glob.glob('gpu/r18/full/*/*.png')+glob.glob('own18/*.png'):
 print('pictures with faults',bad);sys.exit(bad>0)
 P
 for f in gpu/dates/full/dates/*;do ln -sf $PWD/$f dm/;done; for f in $G/full/dates/* $PWD/own18/*;do [ -e $f ] && ln -sf $f dm/;done; cp -n $G/full/track6/* track6/ || true
-export DATES=$PWD/dm/; bl/bin/python tools/roll.py days desk; bl/bin/python tools/roll.py days port mini; echo ROLLED $(date +%T)
-bl/bin/python tools/flow.py days-desk days-port; bl/bin/python tools/flowpack.py days-desk days-port; echo R18DONE $(date +%T)
+for f in $(grep ^dates /home/user/davenapp-site/_source/gpu-days/frames.txt | cut -d/ -f2);do readlink dm/$f.png | grep -q "gpu/dates/" && { echo "old picture $f"; exit 1; };done; export DATES=$PWD/dm/; bl/bin/python tools/roll.py days desk; bl/bin/python tools/roll.py days port mini; echo ROLLED $(date +%T)
+bl/bin/python tools/stills18.py; bl/bin/python tools/flow.py days-desk days-port; bl/bin/python tools/flowpack.py days-desk days-port; echo R18DONE $(date +%T)
