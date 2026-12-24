@@ -229,3 +229,15 @@ Smaller: faint edges of the old picture between the opening and Purim on phones;
 Must not be lost: the travelling window light and the candlestick shadows, the headline with the App Store button, the Good Shabbos screen, Al HaNissim into Kedusha, the way past the window frame to the watch, the zmanim sky, the Chanukah guide's nights, restraint, type, no autoplay.
 
 Answered in release 17: a shelf that stays on the screen, with each volume stepping out as it is named and the prices beside the phone; the window's light on the wall behind the parts that are read; one wick and then the other, and the phone going to rest without glare; a Kedusha change in which one wording goes dark before the light finds the other; the compositions in point 3; the edges, the caption, the dark glass and the last line. Left: the two Shacharis screens, titles at 3x, 320 px captions, the rating's small number.
+
+## Blind creative director O, release 17 (24 December 2026): 8.6 / 10
+
+Fresh reviewer, neutral brief, exact live build (main `1d2f6c8b`), true recordings and its own scrolling of the live site. Desktop home 8.8, phone home 8.4, motion and 3D 8.6, answer to scrolling 8.1, guides 8.3.
+
+1. The change of wording in Kedusha is not driven by the scroll: the words drop into a hard black box, the next ones wipe in by themselves, the label lags, and 600 to 800 px around it move nothing. Milder in the day changes.
+2. The Purim and Tisha B'Av date letters are the weakest objects: inflated, the gershayim as large as a yud, cropped on phones; the caption runs ahead of the day.
+3. Premium on the phone: the iPhone covers the Daf Yomi volume as it is named, much empty table, soft at 3x.
+
+Smaller: dark strips at the left edge at Shkiah (7 px) and the right edge at the end (3 px); a bright line under the phone as the opening goes dark; the app screen sliced by the bezel in the Chanukah scene; "Edot Mizrach" beside Ashkenazi spelling; "Today is 14 Teves" under Chanukah; the day name crowding the heading on the way up; the caption shade over the app screen at 320 px; a seam above the device in the iPhone guide; the closing rating line.
+
+Must not be lost: the opening with its travelling shadows and Good Shabbos, the dive from Chanukah into Kedusha, the day passing in the window and the way through the wall to the watch, the sunrise into Modeh Ani, calm type and real screens, the Chanukah guide's opening, the envelope and the mezuzah, the small-phone version.
