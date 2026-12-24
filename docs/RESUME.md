@@ -1,4 +1,13 @@
-# Now (24 Dec 2026, evening UTC): release 19, the shorter journey
+# Now (24 December 2026, evening): the compass
+
+- Release 20, v107: what blind reviewer P (8.6 on v106) named and needs no new pictures. Its rollback: release 19, v106, main `6717c831577a241e580384e4a51a98b725915fa1`.
+- The compass pictures are being made on a rented card since 19:34 UTC (instance 67796372, 60 minutes at most). When its last INDEX link comes: `cmp/take.sh <INDEX>` fetches, checks and packs.
+- Next: release 21, v108: the app's Prayer Compass as a rendered scene in place of the watch film. `gpu-compass/` holds the scene, the gate pictures and the worker; its README says what to render and how to fetch it. The page around it is built in the scratch copy `w21` with `build20/home.py`; `tools/roll.py compass`, `tools/flow.py`, `tools/flowpack.py` pack the pictures.
+- The card's job is pinned at commit `6c5035c2da70e1205b1c92cdb55cbccd60b4e9c7` (194 pictures, rehearsed at tiny size from that commit). `gpu-compass/get.sh <INDEX> <folder>` fetches; put `full/` at `cmp/full/`, then `roll.py compass`, `flow.py compass-desk compass-port`, `flowpack.py` the same. `cmp/corners-*.json` say where the glass stands (`corners.py`).
+- `next20/`: the page files for the compass release as they stand.
+- Held: the upright Premium film (needs a long pinned stretch, which the owner has ruled out); the calendar film for Purim and Tisha B'Av (about 200 pictures missing).
+
+# Before (24 Dec 2026, evening UTC): release 19, the shorter journey
 
 - Owner on v105: long pinned stretches where only the words change are unacceptable, and motion shook. Release 19 (`?v=106`) answers that before anything else. Rollback: release 18a, main `68d4c36313cc77b578511cb4aaef585caae5fb63`.
 - Lengths in screens, v105 to v106: 390x844 21.0 to about 12, 1440x900 23.6 to about 13, 320x427 30.2 to 19. `tools/journey.cjs` measures them and takes a picture every quarter screen; `tools/swipe.cjs` swipes with a real finger and writes frame times; `tools/lag2.cjs` tells how far each film is behind the page; `tools/cls.cjs` finds layout shifts.
