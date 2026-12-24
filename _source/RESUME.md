@@ -5,6 +5,8 @@
 - 18c, the calendar: phone 172 pictures (137 from the card), wide screen 172 (none from the card). Then `assets/room/days.avif` from `hold18/`. `tools/r18.sh` packs both and stops while one is missing.
 - `v/tmp/order18.sh` renders Premium first, then `back18.sh` the calendar, phone first. A worker writes the `.json` before the picture: ask for the `.png` when counting.
 - The card's machine (Vast 67755009) is stopped, its disk kept: `/root/days/out/full`. It can be copied while stopped, see `_source/gpu-transfer/README.md`; `tools/fetch18.py <address>` takes only what is missing and checks each picture.
+- The machine goes down a few minutes after a turn ends: run `tools/night.sh` and `back18.sh` as a tracked background task, not with setsid. Both make only what is missing.
+- Google Drive (tested 24 Dec, one picture there and back, the same to the byte): private folder `daven-r18`; the connector gives one picture per call. The `.json` files need not travel: `tools/dates2j.py` makes them here in 2 s each, the same as the card's.
 - `KG` in `tools/roll.py`: the light in Kedusha; `tools/kwall.py`: the leather above it under the same light.
 
 # Before (24 Dec 2026, 13:35 UTC): release 17
