@@ -25,8 +25,8 @@ def places(name):
     if k=='shelf' and f=='port':return [get(G+f'shelf/port-{i:03d}.json') for i in range(109)]
     if k=='shelf':
         from PIL import Image
-        w,h=Image.open(S+'track4/000.png').size;y=h/w*1200/674
-        return [[[a,b*y] for a,b in get(S+f'track4/{i:03d}.json')] for i in range(118)]
+        w,h=Image.open(S+'track5/000.png').size;y=h/w*1200/674
+        return [[[a,b*y] for a,b in get(S+f'track5/{i:03d}.json')] for i in range(133)]
     if k!='days':return None
     src=open(S+'tools/roll.py').read();cine=open(S+'tools/cine.py').read();DAY=252;ns={'np':np}
     exec(re.search(r'def even_by.*?(?=\ndef )',src,re.S).group(0),ns);exec(re.search(r'def pch.*?(?=\ndef )',src+'\n'+cine,re.S).group(0),ns)

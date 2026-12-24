@@ -45,6 +45,14 @@ def watch():
     G=functools.lru_cache(4)(lambda i:C.sheen(tone(any3('turn4',i,1200)),i))
     for f in both():pack('watch',lambda i:crop(G(i),0 if f=='desk' else round(.82*526),0,1200 if f=='desk' else 674,674),82,cuts(f))
 def shelf():
+    if cuts('desk'):
+        n=lambda i:json.load(open(S+f'track5/{i:03d}.json'));ns['TRACK4']=True
+        pack('shelf',lambda i:ns['glass'](tone(rd(S+f'track5/{i:03d}.png')),0,n(i))[:674],133,['desk'])
+    if cuts('port'):
+        M=109;n=DRAWN('shelf/port',M)                                                      # the phone's own camera move, tall
+        def t(i):j=n(i);u=j/(M-1);return ns['glass'](tone(rd(G9+f'shelf/port-{j:03d}.png')),0,dict(c=json.load(open(G9+f'shelf/port-{j:03d}.json'))['c'],f=min(1,max(0,(u-.60)/.30))**1.4))
+        pack('shelf',t,M,cuts('port'))
+def shelf8():
     N=118;ns['TRACK4']=True;G=lambda i:ns['glass'](tone(any3('track4',i,1200)),i)[:674]
     def g(f,i):u=i/(N-1);x=round((.52+.40*(u*u*(3-2*u)))*(1200-540));return G(i) if f=='desk' else G(i)[:,x:x+540]
     if cuts('desk'):pack('shelf',functools.partial(g,'desk'),N,cuts('desk'))
@@ -68,7 +76,7 @@ def window():
             # the list on the glass moves on over three pictures, with the light
             for z in e:
                 if 0<=j-z<3:
-                    p=at(z-1);X=np.linspace(0,1,1206,dtype=np.float32)[None,:,None];v=1.16-1.32*(j-z+1)/4;m=ease((X-v)/.10+.5);s=np.clip(SC[p]*(1-m)+s*m+.4*np.exp(-((X-v)/.05)**2)*np.array([1,.92,.76],np.float32),0,1)
+                    p=at(z-1);m=float(ease((j-z+1)/4));s=SC[p]*(1-m)+s*m      # the app moves its own mark on; the light of the window is enough of a show
             d=float(np.interp(q,[0,6,9,27,32,36],[.74,.80,.93,.93,.80,.74]));return np.clip(ns['onto'](a,s,c(j)['c'],b=d),0,1)
         ks=[at(max(0,i-1)) for i in range(N)]     # the words change when the light is half way over the glass
         runs_=[];z=0
@@ -91,11 +99,19 @@ def kedusha():
             mk=cv2.warpPerspective(ns['rmask'](1311,603,90),cv2.getPerspectiveTransform(np.float32([[0,0],[603,0],[603,1311],[0,1311]]),np.float32([[x*w,y*h] for x,y in c])),(w,h),flags=cv2.INTER_AREA)[...,None]
             return np.clip(ns['onto'](a*(1-mk*.85),pages[k]*.94,c),0,1),o['light']
         def g(i):
+            # the gold goes out in the leather, and the light that comes over strikes the other words out of the dark
             if i<=36:return side(0,i)[0]
             if i>=66:return side(1,i)[0]
-            u=np.clip((i-40)/22,0,1);a,x=side(0,i);b,_=side(1,i);X=(np.arange(a.shape[1],dtype=np.float32)/a.shape[1])[None,:,None];m=ease((X-LIGHTX(f,u))/.09+.5);return a*(1-m)+b*m
+            u=float(np.clip((i-40)/22,0,1));w0,w1=side(0,i)[0],side(1,i)[0];h,w=w0.shape[:2];X=(np.arange(w,dtype=np.float32)/w)[None,:,None];x0=LIGHTX(f,u)
+            j=min(have,key=lambda z:abs(z-i));c=json.load(open(G9+f'ked2/{f}-s-{j:03d}.json'))['c'];z=2;B=np.zeros((900*z,430*z),np.float32);R=66*z
+            for a0,b0,a1,b1 in((R,0,424*z-R,896*z),(0,R,424*z,896*z-R)):cv2.rectangle(B,(a0,b0),(a1-1,b1-1),1,-1)
+            for x_,y_ in((R,R),(424*z-R,R),(R,896*z-R),(424*z-R,896*z-R)):cv2.circle(B,(x_,y_),R,1,-1)
+            P=np.float32([[x*w,y*h] for x,y in c]);ph=cv2.warpPerspective(B,cv2.getPerspectiveTransform(np.float32([[11,11],[413,11],[413,885],[11,885]])*z,P),(w,h),flags=cv2.INTER_AREA);ph=cv2.GaussianBlur(ph,(0,0),1.1)[...,None]        # the phone itself, with its frame, keeps its own light
+            e=float(np.clip((i-36)/10,0,1));out=1-.985*ease(np.clip(e*1.7-.7*(1-X),0,1));m=ease((X-x0)/.16+.62);calm=1-.42*np.exp(-((X-x0)/.13)**2)*float(np.clip((66-i)/6,0,1))
+            wall=np.maximum(w0*out*(1-m),0)+w1*calm*(m+(1-m)*.0)
+            x1,x2=min(p[0] for p in c),max(p[0] for p in c);s=ease(((X-x1)/(x2-x1)-(1.12-1.24*float(np.clip((i-40)/8,0,1))))/.10+.5);return wall*(1-ph)+ph*(w0*(1-s)+w1*s)
         G=g if f=='desk' else (lambda i:g(i)[:940])                               # upright, the picture ends above the line with the Name (never higher than .862 of the full height), so that no part of it ever shows
-        pack('kedusha',G,N,cuts(f),cues=[[0,50/95],[51.5/95,1]])
+        pack('kedusha',G,N,cuts(f),cues=[[0,45/95],[47/95,1]])
 LIGHTX=lambda f,u:1.12-1.24*u
 def friday():
     from grade import bloom,film,exr
@@ -109,7 +125,7 @@ def friday():
         def g(i,f=f):
             j=n(i);t=j/(N-1);a=np.clip(film(bloom(np.load(S+f'fri9/{f}-{j:03d}{"-dr" if DR else ""}.npy').astype(np.float32))),0,1).astype(np.float32);h,w=a.shape[:2]
             for k,(x,y,l) in enumerate(J_[i]['f']):
-                on=float(ease((t-(.855+.02*k))/.035))
+                on=float(ease((t-(.84+.045*k))/.045))
                 if on<=0:continue
                 fh=max(8,int(round(l*h*1.12*(.55+.45*on))));fw=max(4,int(round(fh*.4)));u=C.flame(i/9.1%1,fw,fh,k)*on;C.halo(a,x*w,y*h-fh*.36,fh*2.1,.16*on);x0,y0=int(round(x*w-fw/2)),int(round(y*h-.88*fh))
                 X0,Y0=max(0,x0),max(0,y0);X1,Y1=min(w,x0+fw),min(h,y0+fh)

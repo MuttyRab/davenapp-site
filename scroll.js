@@ -206,7 +206,7 @@
       if (!seen) { if (film) { film.seen = false; if (was) film.sleep(); } if (was === undefined || was) { one.goal = at > 0 ? start : 1; tell(one.goal); if (film) film.goal = one.goal; } return false; }
       let a; let b; const own = way && way(y, vh, one);
       if (own) [a, b] = own; else if (one.half) { b = one.top + one.high - one.screen - (one.after || 0); a = first ? 0 : b - one.run - vh * 0.3; stuck = y > b - one.run && y < b; } else if (one.pinned) { a = first ? 0 : one.before ? one.top + one.before.long * (one.before.exact ? 0.97 : 0.62) : one.top - vh * from; b = one.after_ ? one.after_.two.top + (one.after_.exact ? -vh * 0.02 : one.after_.long * 0.1) : one.top + one.high - one.tall + vh * to; } else { a = first ? 0 : one.seeTop - vh * 0.8; b = one.seeTop + one.seeHigh - vh * 0.25; }
-      const p = one.after_?.exact && one.after_.q > 0 && one.after_.q < 1 ? 1 : one.before?.exact && one.before.q > 0 && one.before.q < 1 ? 0 : start + (1 - start) * (pace && one.pinned ? pace(clamp((y - a) / Math.max(1, b - a))) : clamp((y - a) / Math.max(1, b - a))); one.goal = p;
+      const p = one.after_?.exact && one.after_.q > 0 && one.after_.q < 1 ? 1 : one.before?.exact && one.before.q > 0 && one.before.q < 1 ? 0 : start + (1 - start) * (pace && (one.pinned || one.held) ? pace(clamp((y - a) / Math.max(1, b - a))) : clamp((y - a) / Math.max(1, b - a))); one.goal = p;
       // the picture is further away than the words, so it passes more slowly; and the light comes up as the camera comes down to it
       const over = one.pinned && !kept && !(one.after_ && at < 0) ? Math.max(0, at) || Math.min(0, at + one.high - one.tall) : 0; one.shift = tall.matches || act.matches('.act--gold, .act--morning') ? 0 : Math.round(-over * 0.3 * 10) / 10; // on a tall screen the words stand over and under the picture, so it keeps its place; so do the gold letters, which carry their own caption
       see.style.translate = one.shift ? '0 ' + one.shift + 'px' : ''; see.style.setProperty('--stay', -one.shift + 'px'); // the shade at the edges stays with the page while the picture slides under it
@@ -219,7 +219,7 @@
       if (u !== one.u || film?.drawn !== one.shows) { one.u = u; one.shows = film?.drawn; tell(u); } // what lies on the picture goes by the picture that is really there
       camera(one, u);
       // what goes on after the last picture, on the same screen
-      if (after && one.pinned) { const raw = clamp((y - a) / Math.max(1, b - a)); one.on = one.on === undefined || !film.on ? raw : one.on + Math.max(-dt / 900, Math.min(dt / 900, (raw - one.on) * (1 - Math.exp(-dt / 95)))); if (Math.abs(raw - one.on) < 0.0008) one.on = raw; after(film.on && film.x >= film.head.n - 1.01 ? one.on : 0, one); if (one.on !== raw) more = true; }
+      if (after && one.pinned) { const raw = clamp((y - a) / Math.max(1, b - a)); one.on = one.on === undefined || !film.on ? raw : one.on + Math.max(-dt / 900, Math.min(dt / 900, (raw - one.on) * (1 - Math.exp(-dt / 95)))); if (Math.abs(raw - one.on) < 0.0008) one.on = raw; after(film.on && film.x >= film.head.n - 1.01 ? one.on : 0, one); if (one.lens) camera(one, u); if (one.on !== raw) more = true; }
       return more;
     };
     runs.push(one); if (film) near(watch, first ? '0px' : '2600px', () => { one.close = true; settled(film.load); });
@@ -245,7 +245,7 @@
   const zoom = (one, [cx, cy], [tx, ty], k) => { const { x, y } = one.frame; one.layers.forEach((e) => { e.style.transformOrigin = '0 0'; e.style.transform = 'translate(' + (tx - x - (cx - x) * k).toFixed(2) + 'px,' + (ty - y - (cy - y) * k).toFixed(2) + 'px) scale(' + k.toFixed(5) + ')'; }); follow(one, [k, 0, tx - x - (cx - x) * k, 0, k, ty - y - (cy - y) * k, 0, 0, 1]); };
   // where a scene has a camera of its own, it is there whenever no passage has the scene in hand
   const camera = (one, u) => { if (!one.lens || !one.layers || one.before?.q < 1 || one.after_?.q > 0) { one.z = -1; return; } const [px, py, z] = one.pinned ? one.lens(one, u) : [0, 0, 1]; if (z !== one.z) { one.z = z; if (z > 1) zoom(one, [px, py], [px, py], z); else loose(one); } };
-  const loose = (one) => { const room = one.film?.wall(); if (room) { room.style.transform = ''; one.film.along = null; } one.layers?.forEach((e) => { e.style.transform = ''; e.style.transformOrigin = ''; e.style.opacity = ''; }); one.asleep?.(0); one.act.classList.remove('is-open', 'is-soft'); one.act.style.clipPath = one.act.style.opacity = one.act.style.transform = one.see.style.opacity = ''; };
+  const loose = (one) => { const room = one.film?.wall(); if (room) { room.style.transform = ''; one.film.along = null; } one.layers?.forEach((e) => { e.style.transform = ''; e.style.transformOrigin = ''; e.style.opacity = ''; e.style.removeProperty('--e'); }); one.asleep?.(0); one.act.classList.remove('is-open', 'is-soft'); one.act.style.clipPath = one.act.style.opacity = one.act.style.transform = one.see.style.opacity = ''; };
   const night = (v) => { dusk.style.opacity = v.toFixed(3); dusk.style.background = ''; };
   // the outline of a phone's glass on four corners, or of the whole phone when it is let out by a part of its width
   const outline = (q, out = 0) => { const N = [0, 1, 2, 3]; const unit = (i, k) => { const dx = q[k * 2] - q[i * 2]; const dy = q[k * 2 + 1] - q[i * 2 + 1]; const l = Math.hypot(dx, dy); return [dx / l, dy / l]; }; const wide_ = Math.hypot(q[2] - q[0], q[3] - q[1]); const g = wide_ * out; const r = wide_ * (0.145 + out);
@@ -253,7 +253,7 @@
   const PASS = {
     // Shabbos goes out: the candles burn low, the night passes over the room, and behind it stands a weekday morning. The phone stays where it is and only its glass takes the light
     night(j, q, { one, two, a, b, W, H }) {
-      const here = mix(a, b, ease((q - 0.1) / 0.44)); carry(one, a, here); carry(two, b, here); const l = Math.min(here[0], here[6]); const r = Math.max(here[2], here[4]);
+      const here = mix(a, b, ease((q - 0.1) / 0.44)); carry(one, a, here); carry(two, b, here); one.layers.forEach((e) => e.style.setProperty('--e', (1 - ease(q / 0.16)).toFixed(3))); const l = Math.min(here[0], here[6]); const r = Math.max(here[2], here[4]);
       const k = clamp((q - 0.35) / 0.32); const x = q < 0.35 ? W * 1.6 + (r + (r - l) * 0.08 - W * 1.6) * (q / 0.35) : q > 0.67 ? l - (r - l) * 0.08 + (-W * 0.6 - l) * ((q - 0.67) / 0.33) : r - (r - l) * (k * 1.16 - 0.08);
       const low = ease(q / 0.34) * 0.66; const day = (1 - ease((q - 0.38) / 0.46)) * 0.8; const p = (d) => ((x / W + d) * 100).toFixed(2) + '%'; const dark = (v) => 'rgb(8 6 4 / ' + v.toFixed(3) + ')';
       dusk.style.opacity = 1; dusk.style.background = 'linear-gradient(97deg,' + (q < 0.35 ? dark(low * 1.5) + ' 2%,' + dark(low) + ' 16%,' : '') + dark(low) + ' ' + p(-0.4) + ',' + dark(0.94) + ' ' + p(-0.08) + ',' + dark(0.94) + ' ' + p(0.04) + ',' + dark(day) + ' ' + p(0.3) + ')'; dusk.style.clipPath = 'path(evenodd,"M-9 -9H' + (W + 9) + 'V' + (H + 9) + 'H-9Z' + outline(here, 0.05) + '")';
@@ -276,7 +276,7 @@
     // past the wall and into the next room
     wall(j, q, { one, two, W }) { if (one.lens) { const [px, py, z] = one.lens(one, one.u ?? 1); zoom(one, [px, py], [px, py], z); } const thick = W * (tall.matches ? 0.42 : 0.3); const x = ease((q - 0.03) / 0.94) * (W + thick); one.act.style.transform = 'translateX(' + (-x).toFixed(1) + 'px)'; two.act.style.transform = 'translateX(' + (W + thick - x).toFixed(1) + 'px)'; jamb.classList.add('is-on'); jamb.style.width = (thick + 2).toFixed(1) + 'px'; jamb.style.transform = 'translateX(' + (W - x - 1).toFixed(1) + 'px)'; night(0); },
     // the camera lets go of the focus, and finds it again on the books
-    focus(j, q, { one, two }) { [one, two].forEach((e) => e.act.classList.add('is-soft')); [[one, 1 - ease(q / 0.36)], [two, ease((q - 0.62) / 0.36)]].forEach(([e, v]) => { (e.inside ? e.layers : [e.see]).forEach((x) => { x.style.opacity = v.toFixed(3); }); }); one.act.style.opacity = (1 - ease((q - 0.34) / 0.3)).toFixed(3); night(0); },
+    focus(j, q, { one, two }) { if (one.lens) { const [px, py, z] = one.lens(one, one.u ?? 1); zoom(one, [px, py], [px, py], z); } [one, two].forEach((e) => e.act.classList.add('is-soft')); [[one, 1 - ease(q / 0.36)], [two, ease((q - 0.62) / 0.36)]].forEach(([e, v]) => { (e.inside ? e.layers : [e.see]).forEach((x) => { x.style.opacity = v.toFixed(3); }); }); one.act.style.opacity = (1 - ease((q - 0.34) / 0.3)).toFixed(3); night(0); },
   };
   const STILL = 0.0004; // a passage that has taken hold of both scenes and has not yet moved
   const join = (j, y, dt, leap) => {
@@ -328,7 +328,10 @@
     root.classList.toggle('is-live', live()); runs.forEach((one) => { one.fit(); one.element.classList.remove('is-lift', 'is-under', 'is-moving'); one.lift = one.under = false; one.before = one.after_ = null; loose(one); one.act.classList.remove('is-joining'); one.element.classList.remove('is-gone', 'is-past'); (one.root || one.element).style.removeProperty('--say'); one.act.style.removeProperty('--say'); one.k = -1; one.go = one.come = 0; ['--go', '--come'].forEach((name) => one.act.style.removeProperty(name)); });
     // where one scene stands directly after another, the next one is already there, lit, behind it: the first is drawn up and away like a blind, and no dark falls between them
     document.querySelectorAll('.shelf-run').forEach((e) => {
-      e.classList.remove('is-under', 'is-over', 'is-told'); const own = runs.find((one) => e.contains(one.element)); if (!own?.pinned) return; e.classList.add('is-told');
+      e.classList.remove('is-under', 'is-over', 'is-told', 'is-held'); const own = runs.find((one) => e.contains(one.element)); if (!own) return; own.held = false;
+      // on a wide screen the shelf holds its place and each of its three sayings has the screen to itself, if every one of them fits
+      if (live() && !tall.matches && !own.pinned) { e.classList.add('is-held'); own.held = [...e.querySelectorAll(':scope > .act__say')].every((say) => { const all = [...say.children]; return all.at(-1).getBoundingClientRect().bottom - all[0].getBoundingClientRect().top < innerHeight - 110; }); e.classList.toggle('is-held', own.held); }
+      if (!own.pinned) return; e.classList.add('is-told');
       // on a tall screen the words on what is free stand above and below the books, if there is room for both; if not, they come before the shelf
       const said = e.querySelector('.shelf-run__in'); const need = [...said.children].reduce((sum, one) => sum + one.offsetHeight, 0); own.apart = need + 90 > innerHeight * 0.58; e.classList.toggle('is-over', !own.apart);
     });

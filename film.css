@@ -71,7 +71,7 @@
 .is-final #start { margin-bottom: calc(-1 * var(--foot)); }
 .is-final .footer { position: relative; z-index: 30; background: #0b0805; border: 0; }
 /* it comes up as the shade of the evening, not as a bar: the phone goes down into it */
-.is-final .footer::before { content: ""; position: absolute; inset: auto 0 100%; height: clamp(72px, 17vh, 170px); pointer-events: none; background: linear-gradient(0deg, #0b0805, rgb(11 8 5 / 0.93) 12%, rgb(11 8 5 / 0.74) 30%, rgb(11 8 5 / 0.45) 52%, rgb(11 8 5 / 0.18) 74%, rgb(11 8 5 / 0.05) 89%, transparent); }
+.is-final .footer::before { content: ""; position: absolute; inset: auto 0 100%; height: clamp(60px, 10vh, 96px); pointer-events: none; background: linear-gradient(0deg, #0b0805, rgb(11 8 5 / 0.93) 12%, rgb(11 8 5 / 0.74) 30%, rgb(11 8 5 / 0.45) 52%, rgb(11 8 5 / 0.18) 74%, rgb(11 8 5 / 0.05) 89%, transparent); }
 .is-final #start.is-pinned > .act__stage .act__see { inset: 0; }
 
 /* One Friday */
@@ -92,6 +92,7 @@
 .set .sheen { position: absolute; left: 0; top: 0; width: 402px; height: 874px; transform-origin: 0 0; border-radius: 56px; background: linear-gradient(112deg, rgb(255 240 214 / 0.1), transparent 32%); }
 .set .sweep { position: absolute; left: 0; top: 0; width: 402px; height: 874px; transform-origin: 0 0; border-radius: 56px; overflow: hidden; }
 .set .sweep i { position: absolute; inset: 0 auto 0 0; width: 62px; opacity: 0; background: linear-gradient(90deg, transparent, rgb(255 238 204 / 0.5) 42%, rgb(255 246 226 / 0.95) 50%, rgb(255 238 204 / 0.5) 58%, transparent); }
+.set .dim { position: absolute; left: 0; top: 0; width: 402px; height: 874px; transform-origin: 0 0; border-radius: 56px; background: #040303; opacity: 0; }
 .hour { display: grid; margin-right: auto; font-size: clamp(1.0625rem, 1.35vw, 1.5rem); color: #eadfca; }
 .hour span { grid-area: 1 / 1; opacity: 0; transition: opacity 0.12s; }
 .hour .is-on { opacity: 1; transition: opacity 0.22s 0.1s; }
@@ -107,7 +108,7 @@
 .table__in::after { content: ""; position: absolute; inset: -1px; pointer-events: none; background: linear-gradient(90deg, var(--night), transparent 7%), linear-gradient(var(--night), transparent 11%), linear-gradient(0deg, var(--night), transparent 9%); }
 .act--days .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.88), rgb(13 10 6 / 0.74) 24%, transparent 37%), linear-gradient(var(--night), transparent 12%, transparent 88%, var(--night)); }
 .act--days .act__say { width: min(27vw, 34rem); }
-@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--days .act__say h2 { font-size: clamp(1.9rem, 3.05vw, 3.9rem); } }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .takes span:last-child { display: block; max-width: 20.5vw; } .act--days .act__say h2 { font-size: clamp(1.9rem, 3.05vw, 3.9rem); } }
 .takes { display: grid; }
 .takes p { grid-area: 1 / 1; opacity: 0; transition: opacity 0.14s; }
 .takes .is-on { opacity: 1; transition: opacity 0.28s 0.12s; }
@@ -200,6 +201,21 @@
 :is(.shelf-run__tag, .shelf-run__head) { display: none; }
 .shelf-run li { padding-block: 0.5em; font-family: var(--serif); color: var(--ivory); border-bottom: 1px solid var(--rule); }
 
+/* where the shelf holds its place, what is free, what Premium adds and what it costs take turns beside it, each with the screen to itself */
+.shelf-run.is-held { grid-template-rows: minmax(0, 1fr); height: calc(100vh + 380vh); height: calc(100svh + 380svh); }
+.shelf-run.is-held.is-under { height: calc(100vh + var(--join) + 380vh); height: calc(100svh + var(--join) + 380svh); }
+.is-held .act__see { grid-area: 1 / 1; }
+.is-held > .act__say { grid-area: 1 / 1; align-self: start; position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; margin-block: 0; padding-block: 72px 24px; opacity: 0; pointer-events: none; transition: opacity 0.22s; }
+.is-held > .is-on { opacity: 1; pointer-events: auto; transition: opacity 0.4s 0.16s; }
+.is-held > .shelf-run__free:not(.is-on) .get { visibility: hidden; transition: visibility 0s 0.22s; }
+.is-held .shelf-run__free h2 { max-width: 33vw; font-size: clamp(2.6rem, 4.3vw, 5.4rem); line-height: 1.04; }
+.is-held .shelf-run__free p { max-width: 27vw; }
+.is-held .shelf-run__more ul { max-width: 29vw; }
+.is-held .shelf-run__more li { padding-block: 0.62em; font-size: clamp(1.25rem, 1.62vw, 1.9rem); line-height: 1.3; color: #bcae95; transition: color 0.3s; }
+.is-held .shelf-run__more li.is-on { color: var(--glow); }
+.is-under.is-held .act__say { opacity: 0; }
+.is-under.is-held > .is-on { opacity: var(--say, 1); }
+
 /* The plain facts, side by side, then on to the last scene */
 .plans { padding-block: clamp(56px, 6vw, 110px); }
 body .plans h2 { font-size: clamp(2rem, 3vw, 3.4rem); color: var(--ivory); }
@@ -260,6 +276,7 @@ body .plans .ask h2 { color: var(--ivory); }
   .is-pinned > .act__stage:has(> .act__foot:not([hidden])) .act__see { margin-bottom: max(0px, var(--under, 0px) - 16px); -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 93%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 93%, transparent); }
   /* the picture fills the screen: its room goes on behind the words, and the caption stands on its foreground */
   .is-pinned > .act__stage .wall { display: block; }
+  .is-joining .set { -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / var(--e, 1)), #000 20%); mask-image: linear-gradient(90deg, rgb(0 0 0 / var(--e, 1)), #000 20%); } /* as the camera steps back, the picture goes over into its own room without an edge */
   /* one shade for the words, over the room and the head of the picture alike, so there is no line where the picture begins */
   .is-pinned > .act__stage::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; pointer-events: none; opacity: var(--say, 1); height: calc(var(--room, 0px) + 17vh); --s: var(--shade, 0.7); background: linear-gradient(rgb(13 10 6 / calc(var(--s) + 0.1)), rgb(13 10 6 / var(--s)) calc(var(--room, 0px) - 60px), rgb(13 10 6 / calc(var(--s) * 0.55)) var(--room, 0px), rgb(13 10 6 / calc(var(--s) * 0.18)) calc(var(--room, 0px) + 9vh), transparent); }
   .is-pinned > .act__stage .act__foot { position: absolute; inset: auto 0 calc(100lvh - 100svh); }

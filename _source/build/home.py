@@ -23,7 +23,7 @@ def room(k,t,h,line,what,first):
     s=s.replace('(max-width: 53.75em), (max-aspect-ratio: 1/1)',TALL)
     return s.replace('class="shot room"',f'class="shot room{" is-on" if first else ""}" data-room="{k}"')
 body=f'''
-<section class="run" id="friday" data-friday style="--len: 1.9" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-room=".7">
+<section class="run" id="friday" data-friday style="--len: 2.3" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-room=".7">
   <div class="act__say">
     <h1>The siddur that knows what today is</h1>
     <p>Open it and today’s davening is ready in your nusach, with every addition already in its place.</p>
@@ -32,7 +32,7 @@ body=f'''
   <div class="act__see">
     <div class="set">
       {hero()}
-      <div class="glass" data-desk="{pts(HJ[0]['c'])}" data-port="{pts(HJ[1]['c'])}" aria-hidden="true">{''.join(f'<img data-src="assets/screens/{n}.avif" width="408" height="880" alt="" />' for n in SCREENS)}<span class="sheen"></span><span class="sweep"><i></i></span></div>
+      <div class="glass" data-desk="{pts(HJ[0]['c'])}" data-port="{pts(HJ[1]['c'])}" aria-hidden="true">{''.join(f'<img data-src="assets/screens/{n}.avif" width="408" height="880" alt="" />' for n in SCREENS)}<span class="sheen"></span><div class="dim"></div><span class="sweep"><i></i></span></div>
     </div>
   </div>
   <div class="act__foot">
@@ -71,7 +71,7 @@ body=f'''
 
 {window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__foot" data-late><p>Worked out on your phone, offline, wherever you travel. <a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
 
-<section class="run" id="watch" data-watch style="--len: 1.7"><div class="act act--watch act__stage" data-room=".8">
+<section class="run" id="watch" data-watch style="--len: 1.35"><div class="act act--watch act__stage" data-room=".8">
   <div class="act__say">
     <h2>Your phone can stay in the other room</h2>
     <p>Daven on Apple Watch keeps its own siddur, brachos and zmanim, and works offline.</p>
@@ -89,7 +89,7 @@ body=f'''
     <picture class="reel__first"><source media="{TALLF}" srcset="assets/film/shelf-first-port.avif" width="880" height="1400" /><img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" /></picture>
     <picture class="reel__end"><source media="{TALLF}" srcset="assets/film/shelf-last-port.avif" width="880" height="1400" /><img class="reel__still reel__last" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="Further along the same shelf: a Machzor, Selichos, Kinnos, Haggadah, Megillos and Daf Yomi, and in front of them an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" /></picture>
     <p class="shelf-run__head" aria-hidden="true">Premium benefits</p>
-    <p class="shelf-run__tag" aria-hidden="true">Machzorim, Selichos and Kinnos</p><p class="shelf-run__tag" aria-hidden="true">Haggadah and megillos</p><p class="shelf-run__tag" aria-hidden="true">Daf Yomi, in beta, with English line by line</p><p class="shelf-run__tag" aria-hidden="true">English beside the Hebrew, with full transliteration</p>
+    <p class="shelf-run__tag" aria-hidden="true">Machzorim, Selichos and Kinnos</p><p class="shelf-run__tag" aria-hidden="true">Haggadah and megillos</p><p class="shelf-run__tag" aria-hidden="true">Daf Yomi, in beta, with English line by line</p><p class="shelf-run__tag" aria-hidden="true">English with the Hebrew, and full transliteration</p>
   </div>
   </div></div>
   <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
@@ -100,12 +100,12 @@ body=f'''
   <div class="act__say shelf-run__more">
     <h2>Premium benefits</h2>
     <ul>
-      <li data-told>English beside the Hebrew, with full transliteration</li>
-      <li data-told>Machzorim, Selichos, Kinnos, Haggadah and megillos</li>
+      <li data-told>Machzorim, Selichos and Kinnos</li>
+      <li data-told>Haggadah and megillos</li>
       <li data-told>Daf Yomi, in beta, with English line by line</li>
-      <li>Six zmanim opinions, side by side</li>
+      <li data-told>English with the Hebrew, and full transliteration</li>
     </ul>
-    <p>Also Prayer Direction, yahrzeits and Hebrew birthdays in your calendar, Tehillim cycles with a cholim list, printing, and sync between your devices.</p>
+    <p>Also six zmanim opinions side by side, Prayer Direction, yahrzeits and Hebrew birthdays in your calendar, Tehillim cycles with a cholim list, printing, and sync between your devices.</p>
   </div>
   <div class="act__say shelf-run__cost plan">
     <h2>What Premium costs</h2>
