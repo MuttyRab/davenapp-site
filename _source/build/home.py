@@ -136,7 +136,7 @@ body=f'''
     <h2>Ready for the next tefillah</h2>
     <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch</span>
     <div class="scan"><img src="assets/daven-app-store-qr.png" width="116" height="116" alt="QR code for Daven on the App Store" loading="lazy" /> <span>Or scan with<br />your iPhone</span></div></div>
-    <p class="rated">Rated 5.0 on the US App Store, from 16 ratings</p>
+    <p class="rated"><i aria-hidden="true"></i><span>Rated 5.0 on the US App Store, from 16 ratings</span></p>
   </div>
   <div class="act__see reel">
     <picture><source media="{TALL}" srcset="assets/film/dawn-port.avif" type="image/avif" width="800" height="1000" /><source srcset="assets/film/dawn-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/dawn-desk.jpg" width="1600" height="900" alt="Daybreak over the rooftops of New York, seen from a window sill. A siddur lies beside an iPhone that has just woken to Daven: Good morning, Shacharis, and sunrise at 7:17. One tap opens Shacharis at Modeh Ani." loading="lazy" decoding="async" /></picture>
