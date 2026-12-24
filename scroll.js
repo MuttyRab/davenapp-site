@@ -4,7 +4,7 @@
 (function scroll() {
   const { calm, near, onto, scale, EDGE } = window.DAVEN;
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
-  const V = '109'; const link = navigator.connection;
+  const V = '110'; const link = navigator.connection;
   const thin = () => Boolean(link?.saveData) || /2g/.test(link?.effectiveType || '');
   const small = () => tall.matches && innerWidth * devicePixelRatio <= 640; // the smallest phones have a cut of their own, a third of the weight
   const cut = () => (tall.matches ? (small() ? 'mini' : 'port') : 'desk');
@@ -251,7 +251,7 @@
     // into the page, along it as a thumb would move it, and out of it again
     page(j, q, { one, two, a, b, W, H }) {
       const wide_ = tall.matches ? Math.max(W, H * 0.4614) : W * 0.5; const high = wide_ * 2.1741; const x = (W - wide_) / 2; const y = tall.matches ? (H - high) / 2 : -high * 0.1; const full = [x, y, x + wide_, y, x + wide_, y + high, x, y + high]; const into = ease(q / 0.42); const out = ease((q - 0.58) / 0.42);
-      const here = q < 0.5 ? mix(a, full, into) : mix(full, b, out); carry(one, a, mix(a, full, into)); carry(two, b, mix(full, b, out)); one.act.style.opacity = q < 0.5 ? 1 : 0; two.see.style.setProperty('--foot-off', ease((1 - q) / 0.12).toFixed(3)); /* the lower edge of its picture is soft for as long as it can be seen */ night(0.94 * Math.min(ease(q / 0.4), 1 - ease((q - 0.6) / 0.38))); dusk.style.clipPath = '';
+      const here = q < 0.5 ? mix(a, full, into) : mix(full, b, out); carry(one, a, mix(a, full, into)); carry(two, b, mix(full, b, out)); one.act.style.opacity = q < 0.5 ? 1 : 0; two.see.style.setProperty('--foot-off', ease((1 - q) / 0.12).toFixed(3)); /* the lower edge of its picture is soft for as long as it can be seen */ night(0.8 * Math.min(ease(q / 0.4), 1 - ease((q - 0.6) / 0.38))); dusk.style.clipPath = '';
       leaf.classList.add('is-on'); const m = square(here); lay3(leaf, [m[0] / 402, m[1] / 874, m[2], m[3] / 402, m[4] / 874, m[5], m[6] / 402, m[7] / 874, 1]); leaf.style.opacity = Math.min(1, q / 0.05, (1 - q) / 0.09).toFixed(3); const p = ease((q - 0.3) / 0.4); leaf.style.setProperty('--p', p.toFixed(4));
       // the line with the Name comes in whole or not at all, never over an edge
       leaf.classList.toggle('is-hush', p < 0.86 || Math.max(here[1] + (here[7] - here[1]) * 0.79, here[3] + (here[5] - here[3]) * 0.79) > H);

@@ -16,7 +16,6 @@ DAYS=[('purim','Purim','14 Adar II','Al HaNissim is in its place. Tachanun is go
 ('chan','Rosh Chodesh on Chanukah','1 Teves','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim, all there.','a silver menorah with seven lights and the shamash burning')]
 faq=[('Does it work offline?','Yes: the prayers, the calendar, your bookmarks and core zmanim.'),
 ('Do I need an account?','No, only if you want to sync between your own devices.'),
-('Why is my shul’s zman different?','Methods and locations differ. Check your city and the Israel or Diaspora setting, then follow your own halachic authority.'),
 ('Where do the texts come from?','The app names every edition, with its source and license.')]
 def room(k,t,h,line,what,first):
     s=shot('day-'+k,f'Daven’s Today screen on {t}, beside {what}.',True,'room',(1920,1440),(1000,1240),1,.7)
@@ -75,6 +74,7 @@ body=f'''
   <div class="act__say">
     <h2>Face the right way from anywhere</h2>
     <p>Hold your iPhone flat and turn with the arrow. The moment you face the Western Wall, the whole screen goes gold.</p>
+    <p class="facing" data-facing aria-hidden="true"><b>The Western Wall is to your left</b><b class="is-on">You are facing the Western Wall</b></p>
     <p class="act__note">The Prayer Compass is part of Daven Premium.<span class="turns"> Here, your scrolling does the turning.</span></p>
   </div>
   <div class="act__see reel">
