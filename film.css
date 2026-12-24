@@ -187,7 +187,7 @@
 .shelf-run .act__see { position: sticky; top: 0; grid-area: 1 / 1 / 4 / 2; align-self: start; height: 100vh; height: 100svh; min-height: 520px; }
 .shelf-run .act__say { min-height: clamp(520px, 100svh, 1080px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: min(34vw, 40rem); }
 .shelf-run .reel > *, .shelf-run .reel__still { object-position: 60% 50%; }
-.shelf-run .reel__last { opacity: 0; }
+.shelf-run .reel__last { opacity: 0; } .is-live .shelf-run .reel__last { opacity: 0 !important; } /* also while a passage sets how clearly the pictures are seen */ .is-live .shelf-run .act__see:has(.cine.is-on) .reel__still { opacity: 0 !important; transition: opacity 0s 0.3s; }
 .shelf-run .act__say p { max-width: 24vw; }
 .shelf-run__more h2, .shelf-run__cost h2 { max-width: 28vw; font-size: clamp(2rem, 3.2vw, 3.8rem); }
 .shelf-run__free { grid-area: 1 / 1; margin-bottom: 12vh; }

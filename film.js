@@ -162,9 +162,9 @@
     const name = words([root.querySelector('.shelf-run__in'), ...all(root, '.shelf-run__tag')], {}, [[0, 0.32], [0.38, 0.59], [0.6, 0.69], [0.7, 0.83], [0.84, 1]]);
     // on a wide screen the shelf stays, and three sayings take turns beside it; the line of a benefit lights while its volume is out of the row
     const say = cues(all(root, ':scope > .act__say'), [[0, 0.25], [0.31, 0.885], [0.905, 1]]); const line = cues([null, ...all(root, '[data-told]')].map((e) => e || document.createElement('i')), [[0, 0.355], [0.37, 0.5], [0.51, 0.625], [0.65, 0.735], [0.76, 1]]); const own = () => runs.find((one) => one.element === stage); const head = root.querySelector('.shelf-run__head'); // each benefit is named as its book goes by
-    const slim = pacer([[0, 0], [0.16, 0.12], [0.32, 0.42], [1, 1]]); const wide_ = pacer([[0, 0], [0.2, 0.2], [0.3, 0.37], [0.8, 0.88], [0.86, 0.96], [1, 1]]);
+    const slim = pacer([[0, 0], [0.16, 0.12], [0.32, 0.42], [1, 1]]); const low = pacer([[0, 0], [0.4, 0.2], [0.56, 0.4], [0.84, 0.88], [1, 1]]); const wide_ = pacer([[0, 0], [0.2, 0.2], [0.3, 0.37], [0.8, 0.88], [0.86, 0.96], [1, 1]]);
     const mid = (e, y) => { const r = e.getBoundingClientRect(); return r.top + y + r.height / 2; };
-    run(stage, { watch: root, film, tell: (u) => { if (own()?.held) { say(u); line(u); return; } name(u); head.classList.toggle('is-on', u > 0.37); }, pace: (p) => (own()?.held ? wide_ : slim)(p), from: 0.35, to: 0.1, pics: AT.shelf, hold: () => !tall.matches,
+    run(stage, { watch: root, film, tell: (u) => { if (own()?.held) { say(u); line(u); return; } name(u); head.classList.toggle('is-on', u > 0.37); }, pace: (p) => (own()?.held ? wide_ : tall.matches ? slim : low)(p), from: 0.35, to: 0.1, pics: AT.shelf, hold: () => !tall.matches,
       way: (y, vh, one) => { if (one.pinned) return null; const r = root.getBoundingClientRect(); one.top = r.top + y; one.high = r.height; if (one.held) return [r.top + y + (root.matches('.is-under') ? vh * 0.9 : -vh * 0.1), r.top + y + r.height - vh * 1.02]; return tall.matches ? null : [r.top + y + (root.matches('.is-under') ? vh * 0.4 : -vh * 0.1), mid(more, y) - vh * 0.42]; } });
   })();
   lay();

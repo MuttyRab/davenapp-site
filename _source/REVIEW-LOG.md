@@ -215,3 +215,17 @@ Desktop home 8.7, phone home 8.2 (much lower at 320 px), motion and 3D 8.6, answ
 Smaller: one picture jumps wide on arrival at zmanim; empty top over Kedusha on phones; small dates on phones; Premium small; watch long; seam beside the Chanukah picture; guides plain below their openings; raw link in the share message.
 
 Done: the black scene at 320 px and the line with the Name at once in release 15b; points 1 to 3, the jump, Kedusha's top, Premium's names and the seam in release 16. Left: dates on phones, watch, guides below their openings, share link (kept, it carries the owner's campaign tags).
+
+## Blind creative director N, release 16 (24 December 2026): 8.4 / 10
+
+Fresh reviewer, neutral brief, exact live build (main `5575fdd8`), true recordings and its own scrolling of the live site. Desktop home 8.3, phone home 8.7, motion and 3D 8.5, answer to scrolling 9.0, guides 7.8.
+
+1. After the watch the desktop film turns into a web page: a narrow free line, a long Premium column, books out of focus, questions and thumbnails on flat black.
+2. The great moments are wiped, not performed: the candles light too fast behind a bar of glare, the two Kedusha wordings are seen through each other under a pale green band, and the same glare changes every screen.
+3. Words, objects and app are not composed together: the days text runs into the metal letters, the zmanim phone starts too small, the phone's Kedusha has an empty black top, the watch barely moves.
+
+Smaller: faint edges of the old picture between the opening and Purim on phones; the Tisha B'Av caption over Purim on the way up; the phone in Kedusha suddenly black, and after a flick its dark glass beside the phone; the last line of Modeh Ani sinking into the footer's shade; soft book titles at 3x; "English beside the Hebrew"; the same Shacharis screen twice; 5.0 from 16 ratings; captions only at 320 px; guides sparse.
+
+Must not be lost: the travelling window light and the candlestick shadows, the headline with the App Store button, the Good Shabbos screen, Al HaNissim into Kedusha, the way past the window frame to the watch, the zmanim sky, the Chanukah guide's nights, restraint, type, no autoplay.
+
+Answered in release 17: a shelf that stays on the screen, with each volume stepping out as it is named and the prices beside the phone; the window's light on the wall behind the parts that are read; one wick and then the other, and the phone going to rest without glare; a Kedusha change in which one wording goes dark before the light finds the other; the compositions in point 3; the edges, the caption, the dark glass and the last line. Left: the two Shacharis screens, titles at 3x, 320 px captions, the rating's small number.
