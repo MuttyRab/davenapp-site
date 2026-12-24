@@ -4,7 +4,7 @@
   const { roll, run, runs, carry, lay3, square, spot, pacer, cues, clamp, ease, cut, tall, lay, onto, scale, EDGE } = window.DAVEN.roll;
   const all = (root, what) => [...root.querySelectorAll(what)];
   // a film may carry the stretches its words belong to; until it is here, these stand in for them
-  const words = (list, film, spans) => { let mine = null; let of = null; return (u) => { const now = film.head?.cues || spans; if (now !== of) { of = now; mine = cues(list, now); } mine(u); }; };
+  const words = (list, film, spans, quiet) => { let mine = null; let of = null; return (u) => { const now = film.head?.cues || spans; if (now !== of) { of = now; mine = cues(list, now, quiet); } mine(u); }; };
 
   // where a light changes the page on the phone it goes the whole way across: nobody can stop with half of one page beside half of the next
   const across = (film, gaps) => { film.whole_ = (p) => { const g = gaps.find(([a, b]) => p > a && p < b); return !g ? p : p < (g[0] + g[1]) / 2 ? g[0] : g[1]; }; };
@@ -48,7 +48,7 @@
   (function days() {
     const root = document.querySelector('[data-days]'); if (!root) return;
     const film = roll(root.querySelector('.table__in'), 'days', { after: root.querySelector('.table picture') }); across(film, [[0.111, 0.128], [0.276, 0.318], [0.527, 0.544], [0.69, 0.734], [0.943, 0.96]]);
-    const name = words(all(root, '[data-take]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]]); const foot = root.querySelector('.hour--today'); // after three days of the year, the visitor's own
+    const name = words(all(root, '[data-take]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]], [[0.276, 0.318], [0.69, 0.734]]); const foot = root.querySelector('.hour--today'); // after three days of the year, the visitor's own
     run(root, { film, tell: (u) => { name(u); foot?.classList.toggle('is-on', u === null || u > 0.82); }, from: 0.2, to: 0.05, pics: AT.days, pace: pacer([[0, 0], [0.34, 0.34], [0.52, 0.6], [1, 1]]) }).onward = 'page';
   })();
 
@@ -57,11 +57,17 @@
     const root = document.querySelector('[data-gold]'); if (!root) return;
     const film = roll(root.querySelector('[data-words]'), 'kedusha', { rest: 0.379, after: root.querySelector('.words') });
     across(film, [[0.379, 0.7]]); film.gentle = 0.06;
-    const one = run(root, { film, tell: words(all(root, '[data-nusach] b'), {}, [[0, 0.52], [0.54, 1]]), from: 0.22, to: 0.12, pics: AT.kedusha }); one.onward = 'cover';
+    // on a tall screen the leather goes on above the picture, and the window's light goes along it behind the words
+    const lay = document.createElement('div'); lay.className = 'lay'; lay.setAttribute('aria-hidden', 'true'); root.querySelector('.act--gold').prepend(lay);
+    const then = (p) => { if (tall.matches) lay.style.transform = 'translate3d(' + (14 - 30 * p).toFixed(2) + '%,' + (-6 + 10 * p).toFixed(2) + '%,0)'; };
+    let one; const name = words(all(root, '[data-nusach] b'), {}, [[0, 0.52], [0.54, 1]]);
+    one = run(root, { film, tell: (p) => { name(p); one?.asleep?.(); }, from: 0.22, to: 0.12, pics: AT.kedusha, then }); one.onward = 'cover';
     // on a wide screen the line with the Name is in the picture: before the camera leaves, the phone is put to sleep, so it is never cut by the edge or darkened. On a tall one it never shows
+    const LID = [[0, 0.6396, 0.1144, 0.8116, 0.0757, 0.9602, 0.7089, 0.749, 0.768], [20, 0.6625, 0.0893, 0.8439, 0.0604, 0.9682, 0.7994, 0.7478, 0.8421], [36, 0.694, 0.0692, 0.8877, 0.0604, 0.9731, 0.9301, 0.7433, 0.9425], [50, 0.7176, 0.0652, 0.9199, 0.0758, 0.9721, 1.0285, 0.7377, 1.0144], [66, 0.7271, 0.0662, 0.9327, 0.0857, 0.9706, 1.0677, 0.735, 1.0423], [95, 0.7365, 0.0687, 0.9452, 0.0975, 0.9685, 1.1057, 0.7321, 1.069]];
     const lid = document.createElement('div'); lid.className = 'lid'; lid.setAttribute('aria-hidden', 'true'); one.see.append(lid);
-    one.asleep = (q) => { const on = q > 0 && !tall.matches; lid.classList.toggle('is-on', on); if (!on) return; const { x, y } = one.frame;
-      const m = square(spot(one, [0.7365, 0.0687, 0.9452, 0.0975, 0.9685, 1.1057, 0.7321, 1.069]).map((v, k) => v - (k % 2 ? y : x))); lay3(lid, [m[0] / 402, m[1] / 874, m[2], m[3] / 402, m[4] / 874, m[5], m[6] / 402, m[7] / 874, 1]); };
+    one.asleep = (q = one.gone || 0) => { one.gone = q; const on = q > 0 && !tall.matches; lid.classList.toggle('is-on', on); if (!on) return; const { x, y } = one.frame;
+      const at = Math.max(0, film.drawn >= 0 ? film.drawn : 95); const n = Math.min(LID.length - 2, Math.max(0, LID.findIndex((l) => l[0] >= at) - 1)); const t = clamp((at - LID[n][0]) / (LID[n + 1][0] - LID[n][0])); /* it lies on the phone of the picture that is shown, also while a flick is still being caught up with */
+      const m = square(spot(one, LID[n].slice(1).map((v, k) => v + (LID[n + 1][k + 1] - v) * t)).map((v, k) => v - (k % 2 ? y : x))); lay3(lid, [m[0] / 402, m[1] / 874, m[2], m[3] / 402, m[4] / 874, m[5], m[6] / 402, m[7] / 874, 1]); };
   })();
 
   // ---- The sill. One winter day passes over the city as the page goes by; the phone's own list and the words beside it move on with the light.
@@ -155,7 +161,7 @@
     const stage = root.querySelector('.shelf-run__stage'); const more = root.querySelector('.shelf-run__more'); const film = roll(root.querySelector('.act__see'), 'shelf');
     const name = words([root.querySelector('.shelf-run__in'), ...all(root, '.shelf-run__tag')], {}, [[0, 0.32], [0.38, 0.59], [0.6, 0.69], [0.7, 0.83], [0.84, 1]]);
     // on a wide screen the shelf stays, and three sayings take turns beside it; the line of a benefit lights while its volume is out of the row
-    const say = cues(all(root, ':scope > .act__say'), [[0, 0.25], [0.31, 0.885], [0.905, 1]]); const line = cues([null, ...all(root, '[data-told]')].map((e) => e || document.createElement('i')), [[0, 0.355], [0.37, 0.5], [0.51, 0.62], [0.63, 0.735], [0.76, 1]]); const own = () => runs.find((one) => one.element === stage); const head = root.querySelector('.shelf-run__head'); // each benefit is named as its book goes by
+    const say = cues(all(root, ':scope > .act__say'), [[0, 0.25], [0.31, 0.885], [0.905, 1]]); const line = cues([null, ...all(root, '[data-told]')].map((e) => e || document.createElement('i')), [[0, 0.355], [0.37, 0.5], [0.51, 0.625], [0.65, 0.735], [0.76, 1]]); const own = () => runs.find((one) => one.element === stage); const head = root.querySelector('.shelf-run__head'); // each benefit is named as its book goes by
     const slim = pacer([[0, 0], [0.16, 0.12], [0.32, 0.42], [1, 1]]); const wide_ = pacer([[0, 0], [0.2, 0.2], [0.3, 0.37], [0.8, 0.88], [0.86, 0.96], [1, 1]]);
     const mid = (e, y) => { const r = e.getBoundingClientRect(); return r.top + y + r.height / 2; };
     run(stage, { watch: root, film, tell: (u) => { if (own()?.held) { say(u); line(u); return; } name(u); head.classList.toggle('is-on', u > 0.37); }, pace: (p) => (own()?.held ? wide_ : slim)(p), from: 0.35, to: 0.1, pics: AT.shelf, hold: () => !tall.matches,

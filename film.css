@@ -111,7 +111,7 @@
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .takes span:last-child { display: block; max-width: 20.5vw; } .act--days .act__say h2 { font-size: clamp(1.9rem, 3.05vw, 3.9rem); } }
 .takes { display: grid; }
 .takes p { grid-area: 1 / 1; opacity: 0; transition: opacity 0.14s; }
-.takes .is-on { opacity: 1; transition: opacity 0.28s 0.12s; }
+.takes .is-on { opacity: 1; transition: opacity 0.26s 0.04s; }
 .takes b { display: block; font: 500 clamp(1.5rem, 2.1vw, 2.3rem)/1.2 var(--serif); color: var(--glow); }
 .takes__date { display: block; margin-bottom: 0.5em; }
 
@@ -213,6 +213,8 @@
 .is-held .shelf-run__more ul { max-width: 29vw; }
 .is-held .shelf-run__more li { padding-block: 0.62em; font-size: clamp(1.25rem, 1.62vw, 1.9rem); line-height: 1.3; color: #bcae95; transition: color 0.3s; }
 .is-held .shelf-run__more li.is-on { color: var(--glow); }
+.is-held > .act__say :is(h2, h3) { font-size: clamp(2.2rem, 3.5vw, 4.4rem); line-height: 1.08; } .is-held > .shelf-run__free h2 { font-size: clamp(2.6rem, 4.3vw, 5.4rem); }
+.is-held .shelf-run__more li, .is-held .act__say p { text-wrap: pretty; } .is-held .shelf-run__more li { text-wrap: balance; }
 .is-under.is-held .act__say { opacity: 0; }
 .is-under.is-held > .is-on { opacity: var(--say, 1); }
 
@@ -243,7 +245,7 @@ body .plans .ask h2 { color: var(--ivory); }
 .wake img { position: absolute; inset: 0; width: 402px; height: 874px; max-width: none; } .wake s { position: absolute; left: 0; top: 636px; width: 402px; height: 150px; background: #f6f4e8; visibility: hidden; } .is-pinned .wake.is-on.is-hush s { visibility: visible; }
 .wake img:last-of-type { transform: translateX(101%); box-shadow: -14px 0 40px rgb(0 0 0 / 0.16); }
 .wake i { position: absolute; left: 44px; top: 341px; width: 314px; height: 55px; border-radius: 15px; background: rgb(60 36 0 / 0.34); opacity: 0; }
-.lid { position: absolute; top: 0; left: 0; z-index: 3; width: 402px; height: 874px; border-radius: 58px; background: linear-gradient(115deg, #0b0d0a 20%, #1b2219 44%, #0c0f0b 58%, #070807); visibility: hidden; pointer-events: none; } .is-joining .lid.is-on { visibility: visible; }
+.lid { position: absolute; top: 0; left: 0; z-index: 3; width: 402px; height: 874px; border-radius: 58px; box-shadow: 0 0 0 5px #0a0c09; background: linear-gradient(115deg, #0b0d0a 20%, #1b2219 44%, #0c0f0b 58%, #070807); visibility: hidden; pointer-events: none; } .is-joining .lid.is-on { visibility: visible; }
 .crown { position: absolute; top: 0; left: 0; z-index: 3; width: 396px; height: 484px; overflow: hidden; border-radius: 74px; background: #050505; visibility: hidden; pointer-events: none; } .is-pinned .crown.is-on { visibility: visible; will-change: transform; }
 .crown > div { display: grid; gap: 16px; } .crown img { display: block; width: 396px; height: 484px; max-width: none; margin: 0; }
 /* the sun itself, behind the roofs */
@@ -417,6 +419,8 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   .shelf-run__free h2 { max-width: 25vw; }
 }
 .is-pinned > .act--gold { --shade: 0.34; }
+.lay { display: none; }
+@media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-pinned > .act--gold { --shade: 0.12; } .is-pinned > .act--gold .lay { display: block; position: absolute; z-index: -2; inset: 0 auto auto -20%; width: 140%; height: 56%; margin: 0 !important; pointer-events: none; opacity: calc(var(--say, 1) * 0.8); background: url(assets/room/green.avif) 50% 40% / cover no-repeat; -webkit-mask-image: linear-gradient(#000 60%, transparent 96%); mask-image: linear-gradient(#000 60%, transparent 96%); } }
 /* where the picture reaches the top and the bottom of the window, it runs to the edges, without a dark band above and below */
 @media (min-width: 40.01em) and (min-aspect-ratio: 154/100) {
   .act--days .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.9), rgb(13 10 6 / 0.76) 24%, transparent 38%); }
