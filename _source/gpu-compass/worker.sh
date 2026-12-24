@@ -2,11 +2,11 @@
 # The Prayer Compass: an unattended render worker for one rented machine. Nothing can log in to it, and it is given no password, key or token.
 #   in:   this public repository, over https
 #   out:  the pictures as near-lossless AVIF masters, in parts of 5 MB at most, over qurl.sh (a public store that deletes them after 24 hours); see ../gpu-transfer. The log prints INDEX links; the last one lists them all
-#   say:  it reads one public file, _source/gpu-compass/signal, from the branch. "done <run>" ends it; "go <run>" renders although the gate said no
-#   gate: seven pictures at full samples and half size must be the processor's own (gate.py). If not, they are sent and it waits WAIT minutes for a person
+#   say:  it reads one public file, _source/gpu-compass/signal, from the branch. "done <run>" ends it. Nothing in it can overrule the gate
+#   gate: ten pictures at full samples and half size, five along each film, must be the processor's own (gate.py). If only the opening is refused, the card makes the stretch that passed, to the end; if more is refused, the pictures are sent and the machine stops at once
 #   hold: if the store lets nothing through the machine is stopped, not destroyed, and every picture stays on its disk in /root/compass/out
 #   end:  destroyed only when everything has been sent and read back; at the time limit it is destroyed if all is sent, otherwise stopped
-set -u -o pipefail; LIMIT=${LIMIT:-60}; WAIT=${WAIT:-20}; BRANCH=claude/tender-cannon-8tlfxx; REPO=https://github.com/MuttyRab/davenapp-site.git; STORE=https://qurl.sh; POLL=${POLL:-15}
+set -u -o pipefail; LIMIT=${LIMIT:-60}; BRANCH=claude/tender-cannon-8tlfxx; REPO=https://github.com/MuttyRab/davenapp-site.git; STORE=https://qurl.sh; POLL=${POLL:-15}
 W=${WORK:-/root/compass}; T0=$(date +%s); RUN=${RUN:-$(od -An -N5 -tx1 /dev/urandom | tr -d ' \n')}; mkdir -p "$W/out"; cd "$W"
 gone(){ echo $(( ($(date +%s)-T0)/60 )); }
 say(){ echo "[daven $(gone)m] $*"; }
@@ -26,18 +26,19 @@ STORES="${STORES:-$STORE}" CUT=120 python3 -B src/_source/gpu-transfer/xfer.py p
 B=$W/src/_source/gpu-compass; git -C src rev-parse HEAD > out/commit.txt
 if [ -z "${TEST:-}" ]; then say "installing Blender"; bash $B/setup.sh 2>&1 | tee out/setup.txt || hold "set-up"; fi
 P=${PY:-$B/venv/bin/python}
-say "seven gate pictures on $DEVICE"; $P -B $B/run.py --device $DEVICE --bench ${TINY:+--test} --out "$W/out/bench" 2>&1 | grep --line-buffered 'PIC\|rror\|missing' | tee out/bench.txt
-$P $B/gate.py $B/ref out/bench | tee out/gate.txt; PASS=${PIPESTATUS[0]}; ( cd out && ls commit.txt bench.txt gate.txt bench/*.png ) | send || hold "the gate pictures could not be sent"
-if [ "$PASS" != 0 ] && [ -z "${TINY:-}" ]; then say "WAITING for: go $RUN (up to $WAIT minutes)"; T1=$(date +%s); S=
-  while [ "$S" != "go $RUN" ]; do [ "$S" = "done $RUN" ] && end "told to"; [ $(( $(date +%s)-T1 )) -gt $((WAIT*60)) ] && hold "the gate failed and nobody answered"; sleep $POLL; S=$(signal | head -1); done; fi
-say "rendering 194 pictures"; $P -B $B/run.py --device $DEVICE ${TINY:+--test} --out "$W/out/png" > out/full.txt 2>&1 & R=$!; N=0
+say "ten gate pictures on $DEVICE"; $P -B $B/run.py --device $DEVICE --bench ${TINY:+--test} --out "$W/out/bench" 2>&1 | grep --line-buffered 'PIC\|rror\|missing' | tee out/bench.txt
+rm -f out/from.txt; $P $B/gate.py $B/ref out/bench out/from.txt | tee out/gate.txt; PASS=${PIPESTATUS[0]}; ( cd out && ls commit.txt bench.txt gate.txt bench/*.png ) | send || hold "the gate pictures could not be sent"
+# a refusal cannot be answered with a yes: the machine stops, and nothing more is paid for
+[ "$PASS" != 0 ] && [ -z "${TINY:-}" ] && hold "the gate refused the card"
+FROM=desk=0,port=0; ALL=194; [ -f out/from.txt ] && read -r FROM ALL < out/from.txt
+say "rendering $ALL pictures: $FROM to 096"; $P -B $B/run.py --device $DEVICE ${TINY:+--test} --from "$FROM" --out "$W/out/png" > out/full.txt 2>&1 & R=$!; N=0
 while :; do
   kill -0 $R 2>/dev/null && busy=1 || busy=0; [ "$(signal | head -1)" = "done $RUN" ] && end "told to"
   [ $(gone) -ge $((LIMIT-10)) ] && [ $busy = 1 ] && { say "stopping the render to send what there is"; pkill -P $R; kill $R; sleep 2; busy=0; }
   $P $B/pack.py out/png out/full | tail -1; c=$(ls out/full/*.avif 2>/dev/null | wc -l); [ $busy = 1 ] && [ $((c-N)) -lt ${EACH:-60} ] && { sleep $POLL; continue; }
-  [ $c -gt $N ] && { ( cd out && ls full/*.avif ) | send || hold "the pictures could not be sent"; N=$c; say "$c of 194 pictures sent"; }
+  [ $c -gt $N ] && { ( cd out && ls full/*.avif ) | send || hold "the pictures could not be sent"; N=$c; say "$c of $ALL pictures sent"; }
   [ $busy = 0 ] && break
 done
 grep PIC out/full.txt | tail -3; ( cd out && sha256sum full/*.avif png/*.png > MANIFEST.sha256 && printf 'MANIFEST.sha256\nfull.txt\n' ) | send || hold "the manifest could not be sent"
-[ "$N" -lt "${WANT:-194}" ] && hold "only $N of 194 pictures"
-touch "$W/complete"; say "FINISHED: $N of 194 pictures, all sent and read back. The links last 24 hours"; sleep ${AFTER:-600}; end "finished"
+[ "$N" -lt "${WANT:-$ALL}" ] && hold "only $N of $ALL pictures"
+touch "$W/complete"; say "FINISHED: $N of $ALL pictures, all sent and read back. The links last 24 hours"; sleep ${AFTER:-600}; end "finished"

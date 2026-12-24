@@ -60,18 +60,20 @@ def hand(name,inset,z0,z1,ridge,m,k=.89*PT):
         c=len(P);bev=.42;ctr=(a+b)/2
         def near(p):
             w=max(0,min((b-a).length,(p-a).dot(u)));return a+u*w
-        L=[(1,z0),(1,z1),(1-bev/r*.55,z1+bev*.8)] ;V=[]
-        for f,z in L:V+=[tuple((near(p)+(p-near(p))*f)[:2])+(z,) for p in P]
-        V+=[tuple(near(p)[:2])+(z1+bev*.8+ridge,) for p in P];F=[]
+        L=[(1,z0),(1,z1),(1-bev/r*.55,z1+bev*.8)] ;V=[];side=bool(obs)
+        def tuck(i):return .05*math.sin(math.pi*(i-n-1)/n) if side and i>n else 0   # nothing at the two tangents, most in the middle of the shared end
+        for j,(f,z) in enumerate(L):V+=[tuple((near(p)+(p-near(p))*f*(1-tuck(i)))[:2])+(z+(.03*(1+len(obs)) if side and j==0 else 0)-tuck(i)*(j>0),) for i,p in enumerate(P)]
+        V+=[tuple(near(p)[:2])+(z1+bev*.8+ridge,) for i,p in enumerate(P)];F=[]
         for j in range(3):
             for i in range(c):F.append((j*c+i,j*c+(i+1)%c,(j+1)*c+(i+1)%c,(j+1)*c+i))
-        F.append(tuple(reversed(range(c))));o=obj(name,[(x*M,y*M,zz*M) for x,y,zz in V],F,m,True,12);obs.append(o)
+        F.append(tuple(reversed(range(c))));o=obj(name,V,F,m,True,12);bm=__import__('bmesh').new();bm.from_mesh(o.data);__import__('bmesh').ops.remove_doubles(bm,verts=bm.verts,dist=1e-5);__import__('bmesh').ops.recalc_face_normals(bm,faces=bm.faces);print('limb closed:',all(e.is_manifold for e in bm.edges));bm.to_mesh(o.data);bm.free();obs.append(o)
     bpy.context.view_layer.objects.active=obs[0]
     for o in obs[1:]:
-        q=obs[0].modifiers.new('u','BOOLEAN');q.operation='UNION';q.solver='EXACT';q.object=o
+        q=obs[0].modifiers.new('u','BOOLEAN');q.operation='UNION';q.solver='MANIFOLD';q.object=o
     dg=bpy.context.evaluated_depsgraph_get();me=bpy.data.meshes.new_from_object(obs[0].evaluated_get(dg));
     for o in obs[1:]:bpy.data.objects.remove(o)
     obs[0].modifiers.clear();obs[0].data=me
+    me.transform(__import__('mathutils').Matrix.Scale(M,4))
     for f in me.polygons:f.use_smooth=True
     me.set_sharp_from_angle(angle=math.radians(14));return obs[0]
 edge=mat('edge',hexl('#dcae66'),.16,1.0)

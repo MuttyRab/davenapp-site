@@ -36,6 +36,10 @@ What we added around them: the phone itself, the light falling on it, and the iP
 
 In the Kedusha film one screen gives way to the other as the light passes. From “Congregation says and Chazzan repeats” down, both nusachim have the same words, and the two captures set them three pixels or less apart. The film keeps the first capture's lines there throughout, so that the line with Hashem's Name stands still and whole while the rest of the page changes. On a phone the picture ends above that line.
 
+### The Prayer Compass
+
+The homepage's compass is not a screenshot. It is a rendered scene (Blender, Cycles) built from the app's own measures: the size and place of the ring, the mark, the slot and the arrow, the colours, the typefaces and the wording come from the app's compass screen in version 1.0.11, and the result was checked against a real capture from an iPhone of 12 August 2026. What the app draws flat is made here in metal, ivory and glass. The turn, the gold that comes when the arrow is in line, and the change of words follow the app; the app turns gold within 10 degrees. The paving and the lit wall are artwork, not a photograph of the Kosel and not a view in the app. The visitor's scrolling turns the phone in the picture: the page asks for no location and shows no real heading. The Prayer Compass is part of Daven Premium, and the page says so.
+
 ### The rating
 
 "Rated 5.0 on the US App Store, from 16 ratings" was looked up on 24 December 2026 in Apple's public listing for app 6791022012 (United States: average 5, 16 ratings). It is typed into the page, so it must be looked up again whenever the site is edited.
