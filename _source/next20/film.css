@@ -430,7 +430,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 /* The Prayer Compass: the words stand on the dark paving beside the phone */
 .act--compass { background: var(--night); color: var(--ivory); --focus: var(--glow); }
 .act--compass .act__say { width: min(33vw, 36rem); } .act--compass .act__say p { color: #eadfca; text-wrap: pretty; } .act--compass .act__note { font-size: 1rem; } #compass:not(.is-pinned, .is-flow) .turns { display: none; }
-.act--compass .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.82), rgb(13 10 6 / 0.62) 30%, transparent 52%), linear-gradient(var(--night), transparent 13%, transparent 90%, var(--night)); }
+.act--compass .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.92), rgb(13 10 6 / 0.82) 24%, rgb(13 10 6 / 0.5) 37%, transparent 54%), linear-gradient(var(--night), transparent 13%, transparent 90%, var(--night)); }
 .act--compass .reel > *, .act--compass .reel__still { object-position: 100% 60%; }
 /* the watch: one picture and three lines */
 .beside { --edge: max(var(--m), calc((100vw - 1680px) / 2)); position: relative; display: grid; align-items: center; min-height: min(56vw, 78svh); padding: 48px var(--edge); overflow: hidden; background: var(--night); color: var(--ivory); }
