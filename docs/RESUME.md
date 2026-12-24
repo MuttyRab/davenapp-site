@@ -1,10 +1,20 @@
-# Now (24 Dec 2026, 16:10 UTC): release 18 goes out in parts
+# Now (24 Dec 2026, evening UTC): release 19, the shorter journey
 
-- 18a, the interim (`?v=105`): all that needs no new pictures. The new Kedusha light, short phones, captions that wait. Rollback: release 17, main `1d2f6c8bb5efae416e651563f7deca04f98bcee9`.
+- Owner on v105: long pinned stretches where only the words change are unacceptable, and motion shook. Release 19 (`?v=106`) answers that before anything else. Rollback: release 18a, main `68d4c36313cc77b578511cb4aaef585caae5fb63`.
+- Lengths in screens, v105 to v106: 390x844 21.0 to about 12, 1440x900 23.6 to about 13, 320x427 30.2 to 19. `tools/journey.cjs` measures them and takes a picture every quarter screen; `tools/swipe.cjs` swipes with a real finger and writes frame times; `tools/lag2.cjs` tells how far each film is behind the page; `tools/cls.cjs` finds layout shifts.
+- `scroll.js`: a scene is pinned only if its words and its picture fit the screen. Otherwise it is `.is-flow`: it moves with the page and its film follows the same scroll (`pass` in `film.js` says between which places). Watch and Premium always flow. Gone: script parallax, masks redrawn while scrolling, wall painting, the watch's crown, the shelf's sayings in turn.
+- Films load their first half first; the second half comes with a `Range` request when no nearer film waits. GitHub Pages answers 206. Local tests need `tools/serve.py`, not `http.server`.
+- The held Premium film for phones (`track6/`) needs a long pinned stretch, so it is not to be shipped as it was planned. The new calendar pictures can still replace `days-*` when complete.
+
+# Before (24 Dec 2026, 16:10 UTC): release 18 goes out in parts
+
+- 18a, the interim, is live (`?v=105`, main `68d4c36313cc77b578511cb4aaef585caae5fb63`, pull request 26): all that needs no new pictures. The new Kedusha light, short phones, captions that wait. It is the rollback for 18b. Its own: release 17, main `1d2f6c8bb5efae416e651563f7deca04f98bcee9`.
 - 18b, the new Premium film for phones: 101 pictures in `track6/`. When all are there: `tools/shelfnew.py on` (brings `stands`, `slim`, `lift` back into `film.js`), `tools/roll.py shelf port mini`, `tools/flow.py shelf-port`, `tools/flowpack.py shelf-port`, `tools/stills9.py` (shelf). Never the half-rate trial.
 - 18c, the calendar: phone 172 pictures (137 from the card), wide screen 172 (none from the card). Then `assets/room/days.avif` from `hold18/`. `tools/r18.sh` packs both and stops while one is missing.
 - `v/tmp/order18.sh` renders Premium first, then `back18.sh` the calendar, phone first. A worker writes the `.json` before the picture: ask for the `.png` when counting.
 - The card's machine (Vast 67755009) is stopped, its disk kept: `/root/days/out/full`. It can be copied while stopped, see `_source/gpu-transfer/README.md`; `tools/fetch18.py <address>` takes only what is missing and checks each picture.
+- The machine goes down a few minutes after a turn ends: run `tools/night.sh` and `back18.sh` as a tracked background task, not with setsid. Both make only what is missing.
+- Google Drive (tested 24 Dec, one picture there and back, the same to the byte): private folder `daven-r18`; the connector gives one picture per call. The `.json` files need not travel: `tools/dates2j.py` makes them here in 2 s each, the same as the card's.
 - `KG` in `tools/roll.py`: the light in Kedusha; `tools/kwall.py`: the leather above it under the same light.
 
 # Before (24 Dec 2026, 13:35 UTC): release 17
