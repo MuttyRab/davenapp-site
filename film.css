@@ -196,7 +196,7 @@
 /* without motion: the two free books stand beside what is free, and the whole shelf with the phone beside what is Premium */
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) {
   html:not(.is-live) .shelf-run .act__see { position: relative; align-self: stretch; height: auto; }
-  html:not(.is-live) .shelf-run .reel { position: absolute; inset: 0; overflow: visible; }
+  html:not(.is-live) .shelf-run .reel { position: absolute; inset: 0; overflow: clip; }
   html:not(.is-live) .shelf-run .reel .reel__still { position: relative; display: block; inset: auto; height: 100vh; height: 100svh; min-height: 520px; opacity: 1; }
   html:not(.is-live) .shelf-run .reel__first .reel__still { margin-bottom: 12vh; }
   html:not(.is-live) .shelf-run .reel .reel__last { position: sticky; top: 0; }
