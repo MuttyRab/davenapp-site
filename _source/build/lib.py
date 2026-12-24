@@ -1,7 +1,7 @@
 import math,re,json
 OUT='/home/user/davenapp-site/'
 APP='https://apps.apple.com/app/id6791022012'
-V='102'
+V='103'
 WALT={'now':'Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button.','siddur':'Siddur on the watch: Shacharis, Mincha, marked now, and Maariv.','zmanim':'Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52.','brachos':'Brachos on the watch: Birchas Hamazon, blessings before eating and blessings after eating.'}
 def watch(n): return f'<img src="assets/app/watch-{n}.webp" width="396" height="484" alt="{WALT[n]}" loading="lazy" decoding="async" />'
 def pic(n,w,h,alt,lazy=True,sizes='(max-width: 53.75em) 90vw, 32vw',cls=''):
@@ -180,7 +180,7 @@ def opening(k,say,alt,len_):
 </div></header>'''
 def nights(say): return opening('nights',say,'A low silver menorah on the first night of Chanukah: the shamash and one candle burn. As the page moves on, a candle is added each night until all eight are lit.',2.6)
 def morning(say): return opening('morning',say,'Daven’s reader at the start of Shacharis on an iPhone, leaning on three leather-bound seforim as the morning light comes round.',1.3)
-DAYZ=[('Alos','5:49 AM'),('Earliest tallis and tefillin','6:14 AM'),('Netz','7:17 AM'),('Latest Shema, Magen Avraham','8:52 AM'),('Latest Shema, Vilna Gaon','9:36 AM'),('Latest Shacharis','10:22 AM'),('Chatzos','11:55 AM'),('Mincha Gedolah','12:25 PM'),('Mincha Ketanah','2:37 PM'),('Plag HaMincha','3:35 PM'),('Shkiah','4:32 PM'),('Tzeis','5:18 PM'),('Alos, tomorrow','5:49 AM')]
+DAYZ=[('Alos','5:49 AM'),('Netz','7:17 AM'),('Latest Shema, Vilna Gaon','9:36 AM'),('Mincha Ketanah','2:37 PM'),('Shkiah','4:32 PM'),('Tzeis','5:18 PM'),('Alos, tomorrow','5:49 AM')]
 ZMAN='<div class="when" data-stay><div class="zman zman--day" data-zman-day aria-hidden="true">'+''.join(f'<p{" class=is-on" if i==0 else ""}><span>{n}</span> <b>{t}</b></p>' for i,(n,t) in enumerate(DAYZ))+'</div><p class="zman zman--now" data-zman hidden><span data-z="name"></span> <b data-z="at"></b> <span data-z="left"></span></p><p class="hour hour--note">The phone shows New York on 23 December</p></div>'
 def times():
     return f'''<section class="times" aria-labelledby="times-title"><div class="wrap">

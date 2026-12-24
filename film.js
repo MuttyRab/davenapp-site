@@ -6,6 +6,9 @@
   // a film may carry the stretches its words belong to; until it is here, these stand in for them
   const words = (list, film, spans) => { let mine = null; let of = null; return (u) => { const now = film.head?.cues || spans; if (now !== of) { of = now; mine = cues(list, now); } mine(u); }; };
 
+  // where a light changes the page on the phone it goes the whole way across: nobody can stop with half of one page beside half of the next
+  const across = (film, gaps) => { film.whole_ = (p) => { const g = gaps.find(([a, b]) => p > a && p < b); return !g ? p : p < (g[0] + g[1]) / 2 ? g[0] : g[1]; }; };
+
   // The shape of each picture, and the four corners of the phone's glass in the first and in the last one of a scene, in parts of the picture
   const AT = {
     friday: { desk: [1.7778, null, [0.5274, 0.2396, 0.7047, 0.2348, 0.6889, 0.9723, 0.5074, 0.959]], port: [0.6667, null, [0.306, 0.293, 0.7162, 0.2904, 0.6884, 0.9153, 0.267, 0.9076]] },
@@ -18,7 +21,7 @@
   (function friday() {
     const root = document.querySelector('[data-friday]'); if (!root) return;
     const set = root.querySelector('.set'); const glass = set.querySelector('.glass'); const screens = all(glass, 'img'); const sheen = glass.querySelector('.sheen'); const sweep = glass.querySelector('.sweep');
-    const TURN = [0, 0.33, 0.68, 0.93]; const WIDE = 0.05; const film = roll(set, 'friday', { after: set.querySelector('.set__still') });
+    const TURN = [0, 0.33, 0.68, 0.93]; const WIDE = 0.05; const film = roll(set, 'friday', { after: set.querySelector('.set__still') }); across(film, TURN.slice(1).map((v) => [v, v + WIDE]));
     const hour = words(all(root, '[data-hour] span'), film, [[0, 0.345], [0.345, 0.69], [0.69, 0.86], [0.86, 0.95], [0.95, 1]]);
     let w = 0; let h = 0; let put = '';
     const size = () => { w = set.clientWidth; h = set.clientHeight; put = ''; };
@@ -42,7 +45,7 @@
   // ---- The day changes. One long table: the camera travels along it, and the year goes by behind the phone.
   (function days() {
     const root = document.querySelector('[data-days]'); if (!root) return;
-    const film = roll(root.querySelector('.table__in'), 'days', { after: root.querySelector('.table picture') });
+    const film = roll(root.querySelector('.table__in'), 'days', { after: root.querySelector('.table picture') }); across(film, [[0.111, 0.128], [0.276, 0.318], [0.527, 0.544], [0.69, 0.734], [0.943, 0.96]]);
     const name = words(all(root, '[data-take]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]]); const foot = root.querySelector('.hour--today'); // after three days of the year, the visitor's own
     run(root, { film, tell: (u) => { name(u); foot?.classList.toggle('is-on', u === null || u > 0.82); }, from: 0.2, to: 0.05, pics: AT.days, pace: pacer([[0, 0], [0.34, 0.34], [0.52, 0.6], [1, 1]]) }).onward = 'page';
   })();
@@ -51,8 +54,7 @@
   (function gold() {
     const root = document.querySelector('[data-gold]'); if (!root) return;
     const film = roll(root.querySelector('[data-words]'), 'kedusha', { rest: 0.379, after: root.querySelector('.words') });
-    // the light always goes the whole way across: nobody can stop where half of one wording stands beside half of the other
-    film.whole_ = (p) => (p <= 0.379 || p >= 0.7 ? p : p < 0.53 ? 0.379 : 0.7); film.gentle = 0.06;
+    across(film, [[0.379, 0.7]]); film.gentle = 0.06;
     const one = run(root, { film, tell: words(all(root, '[data-nusach] b'), {}, [[0, 0.52], [0.54, 1]]), from: 0.22, to: 0.12, pics: AT.kedusha }); one.onward = 'cover';
     // on a wide screen the line with the Name is in the picture: before the camera leaves, the phone is put to sleep, so it is never cut by the edge or darkened. On a tall one it never shows
     const lid = document.createElement('div'); lid.className = 'lid'; lid.setAttribute('aria-hidden', 'true'); one.see.append(lid);
@@ -88,12 +90,15 @@
     }
     const get = () => { const script = document.createElement('script'); script.src = 'ny-zmanim.js?v=1'; script.onload = () => { tick(); setInterval(() => { if (!document.hidden) tick(); }, 5000); }; document.head.append(script); };
     if (document.readyState === 'complete') get(); else addEventListener('load', get, { once: true });
-    const name = steps.length ? words(steps, film, steps.map((_, i) => [i / steps.length, (i + 1) / steps.length])) : () => {}; let put = '';
+    const TURNS = [9, 29, 49, 74, 91, 103].map((v) => v / 108); const name = steps.length ? words(steps, film, [0, ...TURNS].map((v, i) => [v, TURNS[i] ?? 1])) : () => {}; let put = '';
+    across(film, TURNS.map((v) => [v - 0.0186, v + 0.0186]));
     // on a wide screen the phone starts where the words are, so the picture stands aside until the camera has come round
     const aside = (u) => { const v = u === null ? '' : Math.max(0, 1 - u / 0.65) ** 1.3; const now = v === '' ? '' : v.toFixed(3); if (now !== put) { put = now; box.style.setProperty('--aside', now); } };
     run(root, { film, tell: (u) => { name(u); aside(u); }, from: 0.5, to: 0.25, first: root.matches('header'), start: root.matches('header') ? 0.25 : 0, pics: AT.window }).onward = 'wall';
     // on a phone the camera is nearer at first, so the phone on the sill is never a small thing
-    if (!root.matches('header')) runs.at(-1).lens = (one, u) => (tall.matches ? [...spot(one, [0.24, 0.9]), 1 + 0.42 * (1 - ease(u / 0.8))] : [0, 0, 1]);
+    // it never comes so near that the head of the phone goes up behind the words
+    const HEAD = [0.485, 0.452, 0.379, 0.282, 0.241]; const head = (u) => { const v = clamp(u) * 3.6; const i = Math.min(3, Math.floor(v)); return HEAD[i] + (HEAD[i + 1] - HEAD[i]) * Math.min(1, v - i); };
+    if (!root.matches('header')) runs.at(-1).lens = (one, u) => { if (!tall.matches) return [0, 0, 1]; const k = ease(u / 0.8); const [x, y, , top] = spot(one, [0.24 + 0.74 * k, 0.9, 0, head(u)]); const most = (y - one.frame.y - 6) / (y - top); return [x, y, Math.max(1, Math.min(1.7 - 0.46 * k, most))]; };
   })();
 
   // ---- The eight nights. A candle comes down into its cup, takes light, and the room is brighter by one.
@@ -128,12 +133,12 @@
       const on = p > 0.36; wake.classList.toggle('is-on', on); sun.style.opacity = ease((p - 0.3) / 0.55).toFixed(3); sun.style.setProperty('--up', ease((p - 0.3) / 0.6).toFixed(3)); if (!one.layers) return;
       if (!on) { if (one.moved) { one.moved = false; one.layers.forEach((e) => { e.style.transform = e.style.transformOrigin = ''; }); const room = film.wall?.(); if (room) { room.style.transform = ''; film.along = null; } } return; } one.moved = true;
       const { x, y, w, h } = one.frame; const c = getComputedStyle(film.canvas).objectPosition.split(' ').map((v) => parseFloat(v) / 100); const ratio = tall.matches ? 0.8 : 1.7778; const high = Math.max(h, w / ratio); const wide = high * ratio; const from = GLASS[tall.matches ? 'port' : 'desk'].map((v, i) => (i % 2 ? y + (h - high) * c[1] + v * high : x + (w - wide) * c[0] + v * wide));
-      const under = document.documentElement.classList.contains('is-final') ? document.querySelector('.footer--home').offsetHeight + Math.max(0, one.act.offsetHeight - innerHeight) : 0; const top = tall.matches ? 10 : h * 0.12; const W = Math.min(w * (tall.matches ? 0.9 : 0.38), (h - under - top) / (SHOWN * 2.1741)); const H = W * 2.1741; const left = x + w * (tall.matches ? 0.5 : 0.715) - W / 2; const to = [left, y + top, left + W, y + top, left + W, y + top + H, left, y + top + H];
+      const under = document.documentElement.classList.contains('is-final') ? document.querySelector('.footer--home').offsetHeight + Math.max(0, one.act.offsetHeight - innerHeight) : 0; const top = tall.matches ? 10 : h * 0.12; const W = Math.max(wide * (tall.matches ? 0.425 : 0.218), Math.min(w * (tall.matches ? 0.9 : 0.38), (h - under - top) / (SHOWN * 2.1741))); /* and never so far off that the room ends inside the screen */ const H = W * 2.1741; const left = x + w * (tall.matches ? 0.5 : 0.715) - W / 2; const to = [left, y + top, left + W, y + top, left + W, y + top + H, left, y + top + H];
       const k = ease((p - 0.36) / 0.36); const here = from.map((v, i) => v + (to[i] - v) * k); carry(one, from, here); const m = square(here.map((v, i) => v - (i % 2 ? y : x))); lay3(wake, [m[0] / 402, m[1] / 874, m[2], m[3] / 402, m[4] / 874, m[5], m[6] / 402, m[7] / 874, 1]);
       wake.style.opacity = clamp((p - 0.36) / 0.04).toFixed(3); press.style.opacity = (clamp((p - 0.68) / 0.03) * (1 - clamp((p - 0.74) / 0.04))).toFixed(3); const s = ease((p - 0.72) / 0.18); page.style.transform = 'translateX(' + ((1 - s) * 101).toFixed(2) + '%)'; home.style.transform = 'translateX(' + (-s * 28).toFixed(2) + '%)'; come = s; whole();
     };
     // the line with the Name is there whole or not at all: not while the page is still coming in, and not once the foot of the site would run over it
-    const hush = document.createElement('s'); wake.append(hush); let come = 0; const foot = document.querySelector('.footer--home'); const whole = () => { if (!wake.classList.contains('is-on')) return; hush.style.transform = 'translateX(' + ((1 - come) * 101).toFixed(2) + '%)'; const r = wake.getBoundingClientRect(); wake.classList.toggle('is-hush', come < 1 || r.top + r.height * 0.806 > Math.min(innerHeight, foot ? foot.getBoundingClientRect().top - 4 : innerHeight)); };
+    const hush = document.createElement('s'); wake.append(hush); let come = 0; const foot = document.querySelector('.footer--home'); const whole = () => { if (!wake.classList.contains('is-on')) return; hush.style.transform = 'translateX(' + ((1 - come) * 101).toFixed(2) + '%)'; const r = wake.getBoundingClientRect(); wake.classList.toggle('is-hush', come < 1 || r.top + r.height * 0.806 > Math.min(innerHeight, foot ? foot.getBoundingClientRect().top - Math.min(170, Math.max(72, innerHeight * 0.17)) : innerHeight)); };
     addEventListener('scroll', whole, { passive: true });
     const soon = () => [home, page].forEach((img) => { img.src ||= img.dataset.src; });
     run(root, { film, from: 0.35, to: 0, then, soon, pace: pacer([[0, 0], [0.36, 1], [1, 1]]) });

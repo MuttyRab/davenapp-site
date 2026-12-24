@@ -59,20 +59,18 @@ def dawn():
         pack('dawn',lambda i:g(round(i*(n-1)/(N-1))),N,cuts(f))
 SCREENS=None
 def window():
-    SC=C.sillscreens();N=109;KEYS='abcdefghijkl'
+    SC=C.sillscreens();N=109;TURN=[(0,'a'),(8,'c'),(28,'e'),(48,'i'),(73,'k'),(90,'l'),(102,'a')];at=lambda j:[k for z,k in TURN if z<=j][-1]     # six clean changes, so there is time to read each
     names=['Alos','Earliest tallis and tefillin','Netz','Latest Shema, Magen Avraham','Latest Shema, Vilna Gaon','Latest Shacharis','Chatzos','Mincha Gedolah','Mincha Ketanah','Plag HaMincha','Shkiah','Tzeis']
     for f in both():
         n=DRAWN(f'sill/{f}',N);c=lambda i,f=f:(lambda o:o if isinstance(o,dict) else dict(c=o))(json.load(open(G9+f'sill/{f}-{i:03d}.json')))
         def g(i,f=f):
-            j=n(i);q=j/3;a=noon(np.clip(tone(rd(G9+f'sill/{f}-{j:03d}.png')),0,1),j);k=C.nextat(q);e=[z for z in range(1,N) if C.nextat(z/3)!=C.nextat((z-1)/3)];s=SC[k]
+            j=n(i);q=j/3;a=noon(np.clip(tone(rd(G9+f'sill/{f}-{j:03d}.png')),0,1),j);k=at(j);e=[z for z,_ in TURN[1:]];s=SC[k]
             # the list on the glass moves on over three pictures, with the light
             for z in e:
                 if 0<=j-z<3:
-                    p=C.nextat((z-1)/3);X=np.linspace(0,1,1206,dtype=np.float32)[None,:,None];v=1.16-1.32*(j-z+1)/4;m=ease((X-v)/.10+.5);s=np.clip(SC[p]*(1-m)+s*m+.4*np.exp(-((X-v)/.05)**2)*np.array([1,.92,.76],np.float32),0,1)
+                    p=at(z-1);X=np.linspace(0,1,1206,dtype=np.float32)[None,:,None];v=1.16-1.32*(j-z+1)/4;m=ease((X-v)/.10+.5);s=np.clip(SC[p]*(1-m)+s*m+.4*np.exp(-((X-v)/.05)**2)*np.array([1,.92,.76],np.float32),0,1)
             d=float(np.interp(q,[0,6,9,27,32,36],[.74,.80,.93,.93,.80,.74]));return np.clip(ns['onto'](a,s,c(j)['c'],b=d),0,1)
-        ks=[C.nextat(i/3) for i in range(N)];cu=[]
-        for k in KEYS+'a':
-            pass
+        ks=[at(max(0,i-1)) for i in range(N)]     # the words change when the light is half way over the glass
         runs_=[];z=0
         while z<N:
             y=z
