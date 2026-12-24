@@ -31,7 +31,7 @@
       if (own) { const i = Math.min(c.length - 1, Math.floor(film.drawn)); const f = film.drawn - i; const next = c[Math.min(c.length - 1, i + 1)]; points = c[i].map((v, k) => v + (next[k] - v) * f); } else points = glass.dataset[tall.matches ? 'port' : 'desk'].split(' ').map(Number);
       const matrix = onto(402, 874, scale(points, w, h)); if (matrix !== put) { put = matrix; screens.forEach((img) => { img.style.transform = matrix + EDGE; }); sheen.style.transform = matrix; sweep.style.transform = matrix; }
       // a light crosses the glass with the scroll, and the next screen stands where it has passed
-      let q = 1; screens.forEach((img, i) => { const last = i === screens.length - 1; const k = i ? ease((u - TURN[i]) / WIDE) : 1; const here = (last ? k >= 0.5 : k > 0) && (i === 0 || img.complete && img.naturalWidth); if (here && (k >= 1 || last)) screens.slice(0, i).forEach((under) => under.classList.remove('is-on')); /* nothing light may show at the rim of the one that covers it */ img.classList.toggle('is-on', Boolean(here)); img.style.clipPath = here && k < 1 && !last ? 'inset(0 0 0 ' + (100 - k * 108).toFixed(2) + '%)' : ''; if (here && k < 1 && !last) q = k; });
+      let q = 1; screens.forEach((img, i) => { const last = i === screens.length - 1; const k = i ? ease((u - TURN[i]) / WIDE) : 1; const here = (last ? k >= 0.5 : k > 0) && (i === 0 || img.complete && img.naturalWidth); if (here && (k >= 1 || last)) screens.slice(0, i).forEach((under) => under.classList.remove('is-on')); /* nothing light may show at the rim of the one that covers it */ img.classList.toggle('is-on', Boolean(here)); img.style.clipPath = here && k < 1 && !last ? 'inset(0 0 0 ' + (100 - k * 108).toFixed(2) + '%)' : ''; if (here && k < 1 && !last) { q = k; if (i) screens[i - 1].style.clipPath = 'inset(0 ' + Math.max(0, k * 108 - 1).toFixed(2) + '% 0 0)'; } });
       // the last change has no such light: when both flames stand, the phone goes dark, and wakes to Shabbos
       const s = ease((u - TURN[3]) / WIDE); dim.style.opacity = (1 - Math.abs(s * 2 - 1)).toFixed(3); dim.style.transform = matrix + EDGE;
       sweep.firstElementChild.style.opacity = q < 1 ? 1 : 0; if (q < 1) sweep.firstElementChild.style.transform = 'translateX(' + (372 - q * 434).toFixed(1) + 'px)';
@@ -47,21 +47,21 @@
   // ---- The day changes. One long table: the camera travels along it, and the year goes by behind the phone.
   (function days() {
     const root = document.querySelector('[data-days]'); if (!root) return;
-    const film = roll(root.querySelector('.table__in'), 'days', { after: root.querySelector('.table picture') }); across(film, [[0.111, 0.128], [0.276, 0.318], [0.527, 0.544], [0.69, 0.734], [0.943, 0.96]]);
+    const film = roll(root.querySelector('.table__in'), 'days', { after: root.querySelector('.table picture') }); across(film, [[0.111, 0.128], [0.276, 0.318], [0.527, 0.544], [0.69, 0.734], [0.943, 0.96]]); film.holds = true;
     const name = words(all(root, '[data-take]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]], [[0.276, 0.318], [0.69, 0.734]]); const foot = root.querySelector('.hour--today'); // after three days of the year, the visitor's own
     run(root, { film, tell: (u) => { name(u); foot?.classList.toggle('is-on', u === null || u > 0.82); }, from: 0.2, to: 0.05, pics: AT.days, pace: pacer([[0, 0], [0.34, 0.34], [0.52, 0.6], [1, 1]]) }).onward = 'page';
   })();
 
-  // ---- Kedusha. The camera comes down to the leather; a light crosses it, and where it has passed, the gold and the page on the phone carry the other opening.
+  // ---- Kedusha. The camera comes down to the leather; a light crosses it with the scroll: ahead of it lie the first words, and behind it the others catch.
   (function gold() {
     const root = document.querySelector('[data-gold]'); if (!root) return;
     const film = roll(root.querySelector('[data-words]'), 'kedusha', { rest: 0.379, after: root.querySelector('.words') });
-    across(film, [[0.379, 0.7]]); film.gentle = 0.06;
+    film.whole_ = (p) => { const c = film.head?.cues; const [a, b] = c ? [c[0][1], c[1][0]] : [0, 0]; return p > a && p < b ? (p < (a + b) / 2 ? a : b) : p; }; // the page on the phone is always one of the two
     // on a tall screen the leather goes on above the picture, and the window's light goes along it behind the words
     const lay = document.createElement('div'); lay.className = 'lay'; lay.setAttribute('aria-hidden', 'true'); root.querySelector('.act--gold').prepend(lay);
     const then = (p) => { if (tall.matches) lay.style.transform = 'translate3d(' + (14 - 30 * p).toFixed(2) + '%,' + (-6 + 10 * p).toFixed(2) + '%,0)'; };
-    let one; const name = words(all(root, '[data-nusach] b'), {}, [[0, 0.52], [0.54, 1]]);
-    one = run(root, { film, tell: (p) => { name(p); one?.asleep?.(); }, from: 0.22, to: 0.12, pics: AT.kedusha, then }); one.onward = 'cover';
+    let one; const name = cues(all(root, '[data-nusach] b'), [[0, 0.56], [0.58, 1]]);
+    one = run(root, { film, tell: (p) => { name(p); one?.asleep?.(); }, from: 0.22, to: 0.12, pics: AT.kedusha, then, pace: pacer([[0, 0], [0.16, 0.36], [0.84, 0.71], [1, 1]]) }); one.onward = 'cover';
     // on a wide screen the line with the Name is in the picture: before the camera leaves, the phone is put to sleep, so it is never cut by the edge or darkened. On a tall one it never shows
     const LID = [[0, 0.6396, 0.1144, 0.8116, 0.0757, 0.9602, 0.7089, 0.749, 0.768], [20, 0.6625, 0.0893, 0.8439, 0.0604, 0.9682, 0.7994, 0.7478, 0.8421], [36, 0.694, 0.0692, 0.8877, 0.0604, 0.9731, 0.9301, 0.7433, 0.9425], [50, 0.7176, 0.0652, 0.9199, 0.0758, 0.9721, 1.0285, 0.7377, 1.0144], [66, 0.7271, 0.0662, 0.9327, 0.0857, 0.9706, 1.0677, 0.735, 1.0423], [95, 0.7365, 0.0687, 0.9452, 0.0975, 0.9685, 1.1057, 0.7321, 1.069]];
     const lid = document.createElement('div'); lid.className = 'lid'; lid.setAttribute('aria-hidden', 'true'); one.see.append(lid);
@@ -98,11 +98,9 @@
     }
     const get = () => { const script = document.createElement('script'); script.src = 'ny-zmanim.js?v=1'; script.onload = () => { tick(); setInterval(() => { if (!document.hidden) tick(); }, 5000); }; document.head.append(script); };
     if (document.readyState === 'complete') get(); else addEventListener('load', get, { once: true });
-    const TURNS = [9, 29, 49, 74, 91, 103].map((v) => v / 108); const name = steps.length ? words(steps, film, [0, ...TURNS].map((v, i) => [v, TURNS[i] ?? 1])) : () => {}; let put = '';
+    const TURNS = [9, 29, 49, 74, 91, 103].map((v) => v / 108); const name = steps.length ? words(steps, film, [0, ...TURNS].map((v, i) => [v, TURNS[i] ?? 1])) : () => {};
     across(film, TURNS.map((v) => [v - 0.0186, v + 0.0186]));
-    // on a wide screen the phone starts where the words are, so the picture stands aside until the camera has come round
-    const aside = (u) => { const v = u === null ? '' : Math.max(0, 1 - u / 0.65) ** 1.3; const now = v === '' ? '' : v.toFixed(3); if (now !== put) { put = now; box.style.setProperty('--aside', now); } };
-    run(root, { film, tell: (u) => { name(u); aside(u); }, from: 0.5, to: 0.25, first: root.matches('header'), start: root.matches('header') ? 0.25 : 0, pics: AT.window }).onward = 'wall';
+    run(root, { film, tell: name, from: 0.5, to: 0.25, first: root.matches('header'), start: root.matches('header') ? 0.25 : 0, pics: AT.window }).onward = 'wall';
     // on a phone the camera is nearer at first, so the phone on the sill is never a small thing
     // it never comes so near that the head of the phone goes up behind the words
     const HEAD = [0.485, 0.452, 0.379, 0.282, 0.241]; const head = (u) => { const v = clamp(u) * 3.6; const i = Math.min(3, Math.floor(v)); return HEAD[i] + (HEAD[i + 1] - HEAD[i]) * Math.min(1, v - i); };
@@ -144,8 +142,8 @@
       const on = p > 0.36; wake.classList.toggle('is-on', on); sun.style.opacity = ease((p - 0.3) / 0.55).toFixed(3); sun.style.setProperty('--up', ease((p - 0.3) / 0.6).toFixed(3)); if (!one.layers) return;
       if (!on) { if (one.moved) { one.moved = false; one.layers.forEach((e) => { e.style.transform = e.style.transformOrigin = ''; }); const room = film.wall?.(); if (room) { room.style.transform = ''; film.along = null; } } return; } one.moved = true;
       const { x, y, w, h } = one.frame; const c = getComputedStyle(film.canvas).objectPosition.split(' ').map((v) => parseFloat(v) / 100); const ratio = tall.matches ? 0.8 : 1.7778; const high = Math.max(h, w / ratio); const wide = high * ratio; const from = GLASS[tall.matches ? 'port' : 'desk'].map((v, i) => (i % 2 ? y + (h - high) * c[1] + v * high : x + (w - wide) * c[0] + v * wide));
-      const under = document.documentElement.classList.contains('is-final') ? document.querySelector('.footer--home').offsetHeight + Math.max(0, one.act.offsetHeight - innerHeight) : 0; const top = tall.matches ? 10 : h * 0.12; const W = Math.max(wide * (tall.matches ? 0.425 : 0.218), Math.min(w * (tall.matches ? 0.9 : 0.38), (h - under - top) / (SHOWN * 2.1741))); /* and never so far off that the room ends inside the screen */ const H = W * 2.1741; const left = x + w * (tall.matches ? 0.5 : 0.715) - W / 2; const to = [left, y + top, left + W, y + top, left + W, y + top + H, left, y + top + H];
-      const k = ease((p - 0.36) / 0.36); const here = from.map((v, i) => v + (to[i] - v) * k); carry(one, from, here); const m = square(here.map((v, i) => v - (i % 2 ? y : x))); lay3(wake, [m[0] / 402, m[1] / 874, m[2], m[3] / 402, m[4] / 874, m[5], m[6] / 402, m[7] / 874, 1]);
+      const under = document.documentElement.classList.contains('is-final') ? document.querySelector('.footer--home').offsetHeight + Math.max(0, one.act.offsetHeight - innerHeight) : 0; const top = tall.matches ? 10 : h * 0.12; const W = Math.max(wide * (tall.matches ? 0.425 : 0.223), Math.min(w * (tall.matches ? 0.9 : 0.38), (h - under - top) / (SHOWN * 2.1741))); /* and never so far off that the room ends inside the screen */ const H = W * 2.1741; const left = x + w * (tall.matches ? 0.5 : 0.715) - W / 2; const to = [left, y + top, left + W, y + top, left + W, y + top + H, left, y + top + H];
+      const k = ease((p - 0.36) / 0.36); const here = from.map((v, i) => v + (to[i] - v) * k); carry(one, from, here, !tall.matches); const m = square(here.map((v, i) => v - (i % 2 ? y : x))); lay3(wake, [m[0] / 402, m[1] / 874, m[2], m[3] / 402, m[4] / 874, m[5], m[6] / 402, m[7] / 874, 1]);
       wake.style.opacity = clamp((p - 0.36) / 0.04).toFixed(3); press.style.opacity = (clamp((p - 0.68) / 0.03) * (1 - clamp((p - 0.74) / 0.04))).toFixed(3); const s = ease((p - 0.72) / 0.18); page.style.transform = 'translateX(' + ((1 - s) * 101).toFixed(2) + '%)'; home.style.transform = 'translateX(' + (-s * 28).toFixed(2) + '%)'; come = s; whole();
     };
     // the line with the Name is there whole or not at all: not while the page is still coming in, and not once the foot of the site would run over it
@@ -159,12 +157,12 @@
   (function shelf() {
     const root = document.querySelector('[data-shelf]'); if (!root) return;
     const stage = root.querySelector('.shelf-run__stage'); const more = root.querySelector('.shelf-run__more'); const film = roll(root.querySelector('.act__see'), 'shelf');
-    const name = words([root.querySelector('.shelf-run__in'), ...all(root, '.shelf-run__tag')], {}, [[0, 0.32], [0.38, 0.59], [0.6, 0.69], [0.7, 0.83], [0.84, 1]]);
+    const tags = [root.querySelector('.shelf-run__in'), ...all(root, '.shelf-run__tag')]; const lies = cues(tags, [[0, 0.32], [0.38, 0.59], [0.6, 0.69], [0.7, 0.83], [0.84, 1]]);
     // on a wide screen the shelf stays, and three sayings take turns beside it; the line of a benefit lights while its volume is out of the row
     const say = cues(all(root, ':scope > .act__say'), [[0, 0.25], [0.31, 0.885], [0.905, 1]]); const line = cues([null, ...all(root, '[data-told]')].map((e) => e || document.createElement('i')), [[0, 0.355], [0.37, 0.5], [0.51, 0.625], [0.65, 0.735], [0.76, 1]]); const own = () => runs.find((one) => one.element === stage); const head = root.querySelector('.shelf-run__head'); // each benefit is named as its book goes by
     const slim = pacer([[0, 0], [0.16, 0.12], [0.32, 0.42], [1, 1]]); const low = pacer([[0, 0], [0.4, 0.2], [0.56, 0.4], [0.84, 0.88], [1, 1]]); const wide_ = pacer([[0, 0], [0.2, 0.2], [0.3, 0.37], [0.8, 0.88], [0.86, 0.96], [1, 1]]);
     const mid = (e, y) => { const r = e.getBoundingClientRect(); return r.top + y + r.height / 2; };
-    run(stage, { watch: root, film, tell: (u) => { if (own()?.held) { say(u); line(u); return; } name(u); head.classList.toggle('is-on', u > 0.37); }, pace: (p) => (own()?.held ? wide_ : tall.matches ? slim : low)(p), from: 0.35, to: 0.1, pics: AT.shelf, hold: () => !tall.matches,
+    run(stage, { watch: root, film, tell: (u) => { if (own()?.held) { say(u); line(u); return; } lies(u); head.classList.toggle('is-on', u > 0.37); }, pace: (p) => (own()?.held ? wide_ : tall.matches ? slim : low)(p), from: 0.35, to: 0.1, pics: AT.shelf, hold: () => !tall.matches,
       way: (y, vh, one) => { if (one.pinned) return null; const r = root.getBoundingClientRect(); one.top = r.top + y; one.high = r.height; if (one.held) return [r.top + y + (root.matches('.is-under') ? vh * 0.9 : -vh * 0.1), r.top + y + r.height - vh * 1.02]; return tall.matches ? null : [r.top + y + (root.matches('.is-under') ? vh * 0.4 : -vh * 0.1), mid(more, y) - vh * 0.42]; } });
   })();
   lay();

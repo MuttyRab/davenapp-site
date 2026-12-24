@@ -4,7 +4,7 @@
 (function scroll() {
   const { calm, near, onto, scale, EDGE } = window.DAVEN;
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
-  const V = '104'; const link = navigator.connection;
+  const V = '105'; const link = navigator.connection;
   const thin = () => Boolean(link?.saveData) || /2g/.test(link?.effectiveType || '');
   const small = () => tall.matches && innerWidth * devicePixelRatio <= 640; // the smallest phones have a cut of their own, a third of the weight
   const cut = () => (tall.matches ? (small() ? 'mini' : 'port') : 'desk');
@@ -87,9 +87,10 @@
     const film = { name, canvas, head: null, on: false, x: 0, goal: 0, drawn: -1, ready: false, seen: false };
     let blobs = []; let clear = new Map(); let busy = new Set(); let set = ''; let way = 1; let fresh = 0; const KEEP = modest ? 10 : 22; const HANDS = modest ? 2 : 3;
     const drop = (i) => { clear.get(i)?.close?.(); clear.delete(i); };
+    film.due = () => set !== '' && set !== 'none' && performance.now() - sought < 8000; let sought = 0; // its pictures are on their way: until they are here the words stay with the still
     film.load = () => {
       const mine = cut(); if (set === mine) return; set = mine; film.stop?.abort(); const stop = film.stop = new AbortController();
-      [...clear.keys()].forEach(drop); blobs = []; busy = new Set(); film.ready = false; film.head = null; film.drawn = -1; film.on = false; film.flow = null; pane?.forget(); canvas.classList.remove('is-on');
+      [...clear.keys()].forEach(drop); blobs = []; busy = new Set(); film.ready = false; film.head = null; film.drawn = -1; film.on = false; film.flow = null; pane?.forget(); canvas.classList.remove('is-on'); sought = performance.now();
       if (thin() || !live()) { set = ''; return; }
       higher(); inTurn(canvas, () => Promise.resolve(set !== mine || stop.signal.aborted ? null : bring('assets/roll/' + name + '-' + mine + '.roll?v=' + V, stop, (head, i, blob, count) => {
         if (set !== mine) return;
@@ -195,7 +196,7 @@
       }
       if (one.pinned || !tall.matches) return;
       // a short screen: the heading goes by first, and then the picture has the screen to itself, with only the words that change
-      element.classList.add('is-half'); const stay = act.querySelector('[data-stay]'); const foot = act.querySelector(':scope > .act__foot'); one.t = stay ? stay.offsetHeight + 24 : 0; const late = foot && 'late' in foot.dataset; one.f = foot && !late && foot.offsetHeight ? foot.offsetHeight + 12 : 0; one.late = late ? foot : null;
+      element.classList.add('is-half'); const stay = act.querySelector('[data-stay]'); const foot = act.querySelector(':scope > .act__foot'); one.t = stay ? Math.round((stay.offsetHeight + 24) * devicePixelRatio) / devicePixelRatio : 0; const late = foot && 'late' in foot.dataset; one.f = foot && !late && foot.offsetHeight ? foot.offsetHeight + 12 : 0; one.late = late ? foot : null;
       if (film) film.home(true);
       one.half = one.t + one.f + 200 <= innerHeight; element.classList.toggle('is-half', one.half); element.style.setProperty('--t', one.t + 'px'); element.style.setProperty('--f', one.f + 'px'); element.style.setProperty('--l', (late && foot.offsetHeight ? foot.offsetHeight + 18 : 0) + 'px');
     };
@@ -215,7 +216,7 @@
       if (go !== one.go || come !== one.come) { one.go = go; one.come = come; element.classList.toggle('is-moving', go > 0 || come > 0); act.style.setProperty('--go', go.toFixed(3)); act.style.setProperty('--come', come.toFixed(3)); }
       if (one.slide) { const k = clamp((y - one.top - (one.before ? one.before.long : 0)) / one.slide); if (k !== one.k) { one.k = k; act.style.setProperty('--k', k.toFixed(4)); } }
       one.stuck = stuck; let more = false; let u = p;
-      if (film) { film.goal = film.whole_ ? film.whole_(p) : p; film.seen = true; more = film.step(dt); if (film.ready) u = film.x / (film.head.n - 1); }
+      if (film) { film.goal = film.whole_ ? film.whole_(p) : p; film.seen = true; more = film.step(dt); if (film.ready) u = film.x / (film.head.n - 1); else if (film.holds && film.due()) u = 0; }
       if (u !== one.u || film?.drawn !== one.shows) { one.u = u; one.shows = film?.drawn; tell(u); } // what lies on the picture goes by the picture that is really there
       camera(one, u);
       // what goes on after the last picture, on the same screen
@@ -239,12 +240,12 @@
   const back = ([a, b, c, d, e, f, g, h, i]) => [e * i - f * h, c * h - b * i, b * f - c * e, f * g - d * i, a * i - c * g, c * d - a * f, d * h - e * g, b * g - a * h, a * e - b * d];
   const times = (m, n) => [0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => m[r * 3] * n[c] + m[r * 3 + 1] * n[c + 3] + m[r * 3 + 2] * n[c + 6]));
   const lay3 = (e, m) => { const [a, b, c, d, f, g, h, i, k] = m.map((v) => v / m[8]); e.style.transformOrigin = '0 0'; e.style.transform = 'matrix3d(' + [a, d, 0, h, b, f, 0, i, 0, 0, 1, 0, c, g, 0, k].map((v) => v.toFixed(8)).join(',') + ')'; };
-  const carry = (one, from, here) => { const shift = (q) => q.map((v, i) => v - (i % 2 ? one.frame.y : one.frame.x)); const m = times(square(shift(here)), back(square(shift(from)))); one.layers.forEach((e) => lay3(e, m)); follow(one, m); }; // brings what stands on one set of corners onto another, and the room with it
+  const carry = (one, from, here, full) => { const shift = (q) => q.map((v, i) => v - (i % 2 ? one.frame.y : one.frame.x)); let m = times(square(shift(here)), back(square(shift(from)))); if (full) { /* the right edge of the picture never comes into the screen: it moves over by what is missing */ const { w, h } = one.frame; const miss = w + 1 - Math.min(...[0, h].map((y) => (m[0] * w + m[1] * y + m[2]) / (m[6] * w + m[7] * y + m[8]))); if (miss > 0) { here.forEach((v, i) => { if (i % 2 === 0) here[i] = v + miss; }); m = times([1, 0, miss, 0, 1, 0, 0, 0, 1], m); } } one.layers.forEach((e) => lay3(e, m)); follow(one, m); }; // brings what stands on one set of corners onto another, and the room with it
   // the room above goes with the picture, about the same point; its box is 1.02 of the stage, which its drawing allows for
   const follow = (one, m) => { if (!one.film) return; one.film.along = () => follow(one, m); const wall = one.film.above && one.film.wall(); if (!wall) return; const { x, y } = one.frame; const S = 1.02; const put = (a, b, z) => [z, 0, a, 0, z, b, 0, 0, 1]; lay3(wall, times(put(0, 0, 1 / S), times(put(x, y, 1), times(m, times(put(-x, -y, 1), put(0, 0, S)))))); };
   const zoom = (one, [cx, cy], [tx, ty], k) => { const { x, y } = one.frame; one.layers.forEach((e) => { e.style.transformOrigin = '0 0'; e.style.transform = 'translate(' + (tx - x - (cx - x) * k).toFixed(2) + 'px,' + (ty - y - (cy - y) * k).toFixed(2) + 'px) scale(' + k.toFixed(5) + ')'; }); follow(one, [k, 0, tx - x - (cx - x) * k, 0, k, ty - y - (cy - y) * k, 0, 0, 1]); };
   // where a scene has a camera of its own, it is there whenever no passage has the scene in hand
-  const camera = (one, u) => { if (!one.lens || !one.layers || one.before?.q < 1 || one.after_?.q > 0) { one.z = -1; return; } const [px, py, z] = one.pinned ? one.lens(one, u) : [0, 0, 1]; if (z !== one.z) { one.z = z; if (z > 1) zoom(one, [px, py], [px, py], z); else loose(one); } };
+  const camera = (one, u) => { if (!one.lens || !one.layers || one.before?.q < 1 || one.after_?.q > 0) { one.z = -1; return; } const [px_, py, z] = one.pinned ? one.lens(one, u) : [0, 0, 1]; const px = Math.min(one.frame.x + one.frame.w, Math.max(one.frame.x, px_)); /* a point outside the picture would draw its edge into the screen */ if (z !== one.z) { one.z = z; if (z > 1) zoom(one, [px, py], [px, py], z); else loose(one); } };
   const loose = (one) => { const room = one.film?.wall(); if (room) { room.style.transform = ''; one.film.along = null; } one.layers?.forEach((e) => { e.style.transform = ''; e.style.transformOrigin = ''; e.style.opacity = ''; e.style.removeProperty('--e'); }); one.asleep?.(0); one.act.classList.remove('is-open', 'is-soft'); one.act.style.clipPath = one.act.style.opacity = one.act.style.transform = one.see.style.opacity = ''; };
   const night = (v) => { dusk.style.opacity = v.toFixed(3); dusk.style.background = ''; };
   // the outline of a phone's glass on four corners, or of the whole phone when it is let out by a part of its width

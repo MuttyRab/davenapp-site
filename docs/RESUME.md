@@ -1,7 +1,21 @@
-# Now (24 Dec 2026, 11:45 UTC): release 17 being made
+# Now (24 Dec 2026, 16:10 UTC): release 18 goes out in parts
 
-- Answers blind reviewer N (8.4). Will be `?v=104`; rollback is release 16, main `5575fdd8e8166e49a550d36213d84bc027506c27`.
-- `b3d/track5.py`: the wide-screen Premium film, 133 pictures 1200x675. The processor makes every fourth; the other 99 come from `gpu-shelf/` (pinned at `1d3036cb46adc4ac9401d11bc941224e0104563a`; `get.sh <INDEX> <folder>`, then copy `full/track5/*` to `track5/`). Then `tools/roll.py shelf desk`, `tools/flow.py shelf-desk`, `tools/flowpack.py`. Until then `assets/roll/shelf-desk.roll` holds repeated pictures, for layout only: do not ship it.
+- 18a, the interim (`?v=105`): all that needs no new pictures. The new Kedusha light, short phones, captions that wait. Rollback: release 17, main `1d2f6c8bb5efae416e651563f7deca04f98bcee9`.
+- 18b, the new Premium film for phones: 101 pictures in `track6/`. When all are there: `tools/shelfnew.py on` (brings `stands`, `slim`, `lift` back into `film.js`), `tools/roll.py shelf port mini`, `tools/flow.py shelf-port`, `tools/flowpack.py shelf-port`, `tools/stills9.py` (shelf). Never the half-rate trial.
+- 18c, the calendar: phone 172 pictures (137 from the card), wide screen 172 (none from the card). Then `assets/room/days.avif` from `hold18/`. `tools/r18.sh` packs both and stops while one is missing.
+- `v/tmp/order18.sh` renders Premium first, then `back18.sh` the calendar, phone first. A worker writes the `.json` before the picture: ask for the `.png` when counting.
+- The card's machine (Vast 67755009) is stopped, its disk kept: `/root/days/out/full`. It can be copied while stopped, see `_source/gpu-transfer/README.md`; `tools/fetch18.py <address>` takes only what is missing and checks each picture.
+- `KG` in `tools/roll.py`: the light in Kedusha; `tools/kwall.py`: the leather above it under the same light.
+
+# Before (24 Dec 2026, 13:35 UTC): release 17
+
+- Release 17 (`?v=104`), live as main `1d2f6c8bb5efae416e651563f7deca04f98bcee9`, pull request 25, answers blind reviewer N (8.4). Rollback: release 16, main `5575fdd8e8166e49a550d36213d84bc027506c27`.
+- All 133 Premium pictures are the processor's own. The rented card's 99 could not be sent; `gpu-transfer/README.md` says why and how it is done from now on. Nothing waits to render.
+- `tools/kflow.py` and `tools/kfix.py`: Kedusha's movement comes from fully lit pictures, so that letters do not double beside the light.
+- With reduced motion the wide Premium part shows `assets/film/shelf-first.avif` and `shelf-last.avif`. `@media print` in `film.css` makes the home page plain text.
+- The whole suite in two parts: `v/tmp/s17a.sh` side by side (4 minutes), then lit, half, pip, left, jump, both stalls and `v/tmp/loc.sh` one by one (15 minutes).
+- Next: blind reviewer O judges from `critic-o/`.
+- `b3d/track5.py`: the wide-screen Premium film, 133 pictures 1200x675; `tools/roll.py shelf desk`, `tools/flow.py` and `tools/flowpack.py shelf-desk` pack it.
 - `.is-held` (`lay()` in `scroll.js`): on a wide screen the shelf stays and three sayings take turns; if one does not fit the height, the old flowing layout is used.
 - `b3d/lit.py` and `b3d/green.py`: the window's light on the plain wall (`assets/room/lit.avif`, `styles.css` end) and on the leather over Kedusha on phones (`green.avif`, `.lay`).
 - Kedusha in `tools/roll.py`: the first wording goes dark, then a light from the right finds the second; the phone's page changes by a soft edge. `one.asleep()` follows the picture that is shown.
