@@ -39,14 +39,14 @@
 /* the shade under the words comes and goes with them */
 .is-joining .act__see::after { opacity: var(--say, 1); }
 /* while the light crosses, both scenes are held on the screen itself: a fast hand may be past the place before the light is */
-.is-pinned > .act__stage.is-joining { position: fixed; inset: 0 0 auto; }
+.is-pinned > .act__stage.is-joining { position: fixed; inset: var(--off, 0px) 0 auto; }
 .is-rolling .reel__still { opacity: 0 !important; }
 /* a scene that is over, or half gone, does not stand between the hand and the next one */
 .is-lift, .is-past > .act__stage, .is-past > .act__stage * { pointer-events: none; } .is-lift:not(.is-past) > .act__stage { pointer-events: auto; }
 /* a scene that has been passed stays standing behind the next: a hand faster than the script uncovers it, never the dark */
 .is-gone { z-index: 0 !important; } .is-gone > .act__stage { pointer-events: none; }
 /* what the passages from scene to scene are made of: a dark, a light on the glass, the wall between two rooms, the page */
-:is(.dusk, .gleam, .jamb, .leaf) { position: fixed; top: 0; left: 0; z-index: 24; margin: 0 !important; pointer-events: none; visibility: hidden; } :is(.dusk, .gleam, .jamb, .leaf).is-on { visibility: visible; }
+:is(.dusk, .gleam, .jamb, .leaf) { position: fixed; top: var(--off, 0px); left: 0; z-index: 24; margin: 0 !important; pointer-events: none; visibility: hidden; } :is(.dusk, .gleam, .jamb, .leaf).is-on { visibility: visible; }
 .dusk { width: 100%; height: 100vh; height: 100lvh; background: #080604; opacity: 0; }
 .gleam { z-index: 25; width: 100%; height: 100vh; height: 100lvh; } .gleam i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, transparent, rgb(255 214 150 / 0.5) 38%, rgb(255 244 220 / 0.95) 50%, rgb(255 214 150 / 0.5) 62%, transparent); }
 .jamb { height: 100vh; height: 100lvh; background: linear-gradient(90deg, rgb(0 0 0 / 0.6), transparent 9%, transparent 97%, rgb(255 206 134 / 0.42)), linear-gradient(rgb(0 0 0 / 0.55), transparent 30%, transparent 58%, rgb(0 0 0 / 0.7)), linear-gradient(90deg, #17110c, #1b130d 40%, #2b1d10 78%, #46301a); box-shadow: 0 0 60px 10px rgb(0 0 0 / 0.5); will-change: transform; }

@@ -1,0 +1,177 @@
+# Design review log
+
+An independent creative director reviewed each build from its own renders and running pages, and scored it from 1 to 10. The person building the site never scored it. Anything under 10 was sent back.
+
+| Round | Score | Verdict | Main reasons | What changed next |
+|---|---|---|---|---|
+| Concepts | – | Direction chosen | Several routes compared. The date page won: it shows what the app does before you install it | Built around the date page, the two Fridays and the sun |
+| 1 | 7.5 | Rejected | Date page ended Shabbos at sunset; Morid HaTal shown outside Israel; no Omer; collapsed word spaces; clipped labels on the zmanim guide; English screen on the Hebrew page; weak Watch section | Calendar rules corrected and tested on 38 dates and places; type fixed; real Watch captures; new layouts for the Hebrew, Chanukah, FAQ and policy pages |
+| 2 | 8.6 | Rejected | Zmanim section broke between 861 and 1180 px and at 200% text; prices wrapped; the Fridays table said the Amidah was unchanged; crowded day 30; Free and Premium flat; iPhone guide weakest | Sections sized by their own width; Amidah row added; page turn, dark Shabbos page, large Watch face, larger free list and phone Kedusha; iPhone guide rebuilt |
+| 3 | 9.1 | Rejected | On phones, tapping "Tomorrow" twice led back to today; a large hole beside the Fridays table on tablets; two prayers ran together at 200% text; soft Watch captures; stray single words on phones; date page caption wrong on Shabbos | Back and forward can no longer move; sections recomposed for tablets; lists balanced; Watch captures shown at a sharper size; captions follow the page being shown; Watch and Chanukah guides tidied |
+| 4 | 9.4 | Rejected | "Back to today" printed over the heading on narrow phones and at larger text; screenshot started too low beside the Fridays table on tablets; empty corner in the homepage Watch section | Control bar rebuilt to follow text size and tested in 550 combinations; screenshot level with the table; Watch section recomposed; Chanukah screenshot stays in view |
+| 5 | 9.7 | Rejected | Homepage Watch section squeezed its text between 561 and 679px; "Al HaNissim" split over two lines on large iPhones | Watch section stacks at those widths; the name stays together; every page swept at 12px steps from 320 to 1500, which also led to stacking the Watch install steps below 1020px |
+| 6 | 9.7 | Rejected | "Rosh Chodesh" control past the margin at 357 to 372px; a time touching the curve on the zmanim guide on tablets; table type shrinking as the screen widened; two dates split over lines | All four fixed; new automatic checks for margins, split dates, type size and the distance from every label to the curve |
+| 7 | 9.9 | Rejected | Two lists on the Support page started at slightly different places on wide screens | Lists share one edge; curve ends brought onto the margin on very wide screens; new check for edges that nearly line up |
+| 8 | 9.9 | Rejected | On phones "Message sent" could appear off screen after sending the contact form; dragging the sun to the end widened the page by up to 4px on narrow phones | Both fixed. A new test of 158 actions at 9 screen sizes also led to clearer form errors, a plain offline message, a steady "Show fewer" button, a visible copy result and correct focus after closing the menu |
+| 9 | 9.9 | Rejected | On a first visit, a link straight to a homepage section could land too far down, with the heading cut off | Gliding now starts only after the first click; 1,455 test landings across every section link had no faults |
+| 10 | 9.9 | Rejected | A Tehillim tab left open overnight still showed the day before | Dates refresh when a tab is reopened and at sunset; 100 comparisons against fresh page loads |
+| Owner | – | **Direction rejected** | The bare gold sun line with dots on the zmanim guide; no wow factor; not agency quality. A separate assessment put the wow standard at 5.5 out of 10: an outsized date and ivory newspaper look instead of a product reveal, long beige text blocks, loose Watch strips | Whole visual direction retired. "Time, illuminated" started from zero: a modelled room, phone, watch and candlesticks, lit by a real sun path |
+
+## Time, illuminated
+
+New rule for release: a new creative director, told nothing about earlier rounds, must reach a genuine 10. Then a second reviewer, given only the brand brief, screenshots and user journey of that exact build, must independently reach 10 as well. Any change after that restarts both. Functional, accessibility and performance checks must also pass on the same build.
+
+| Round | Reviewer | Score | Verdict | Main reasons | What changed next |
+|---|---|---|---|---|---|
+| 1 | Creative director A (new, no earlier context) | 8.5 | Rejected | Watch page strap does not join; screen edges step on the 3D phones; the hero ends on morning instead of the lit candles; inner pages thinner than the homepage; leather tile looks like mud; banding in the dark renders; menu lost over the light; plain App Store button; gold letters look like plastic; the zmanim sky is only a gradient; the same scenes reused too often | In progress: see commits after `d73df95` |
+| 2 | Creative director B (new, no earlier context), on interim release 1, live | 8.3 | Rejected | (1) The zmanim skyline is a tier below the rest: boxy towers, murky day sky, towers cutting the numerals. (2) Hero cropped at 1920, moves like four slides, and the phone says "Good Shabbos" before both candles are lit. (3) After the hero it becomes still lifes: weak opening day, ghosted day change, one repeated layout for Watch, free and Premium. Smaller: old floating numerals, heading over a book title, prayer text sinking into a fade, Kedusha phrases dissolving through each other, flat candles on the eight nights, shofar unreadable, repeated caption, mezuzah under the menu | In progress |
+
+
+### Release 2 (live, main 1189d78), new blind creative director: 8.5, not signed off
+
+Desktop home 8.6, phone home 8.4, motion and 3D 8.4, guides 8.6. "The opening is award-level. The rest is a handsome run of vignettes that never tops it."
+
+1. Shelf: the phone is the smallest, blurriest thing in the scene, its prayer page fades and slides off, the middle of the move is an empty table.
+2. Kedusha: dim lettering that goes black between wordings, and nothing names the nusach.
+3. After the opening the scenes become separate slides: soft-edged boxes, a ghost phone in the day change, a watch that turns and then does nothing.
+
+Smaller: ד under the headline, Tisha B'Av letters too dark, block-model city, two different Plag times in neighbouring scenes, late first paint, phone prices too long, menu button wording.
+
+### Owner on the live site (22 Dec 2026): rejected for motion
+
+"None of the transitions are smooth; it's just flicking through 2 images and it's jarring."
+
+Recorded in real time before changing anything (`tools/motion.cjs`), the cause was plain: 44 pictures spread over 15.5 seconds and dissolved into each other, day changes that were two stills behind a wipe, and pictures decoded in software. On a slowed 320 px phone the gap between pictures was 64 to 206 ms, with 46 to 149 long tasks.
+
+Release 3 replaces every picture sequence with one real film each, 30 pictures a second:
+
+- The year is one unbroken camera move along a long table: Purim, Tisha B'Av, Rosh Chodesh on Chanukah, and round again. 234 newly rendered pictures; the join measures 0.4 out of 255.
+- The watch turn, the shelf, the hero's sunlight and the gold lettering are rendered three to four times more densely.
+- A film is fetched whole before it starts and lies exactly over its still. If it is late, broken, refused, or the connection is slow, the still stays.
+- Flames lean and stretch on the graphics chip instead of swapping sixteen pictures.
+
+Recorded again in real time on the finished build (`tools/motion.cjs`; time between new pictures, median / 95th percentile, and waits over 100 ms while a film plays):
+
+| | Live before, 320 px slowed | Now, 320 px slowed | Now, phone 390 px | Now, desktop 1280 px |
+|---|---|---|---|---|
+| Opening | 23 / 48 ms, 1 | 33 / 50 ms, 0 | 33 / 34 ms, 0 | 33 / 50 ms, 0 |
+| The year | two stills and a wipe | 33 / 50 ms, 0 | 33 / 34 ms, 0 | 33 / 50 ms, 0 |
+| Gold lettering | not measured | 33 / 50 ms, 0 | 33 / 34 ms, 0 | 33 / 67 ms, 0 |
+| Window | 24 / 87 ms, 3 | 33 / 50 ms, 0 | 33 / 50 ms, 0 | 33 / 66 ms, 0 |
+| Watch | 29 / 94 ms, 12 | 33 / 50 ms, 0 | 33 / 34 ms, 0 | 33 / 50 ms, 0 |
+| Shelf | 64 / 206 ms, 12 | 33 / 50 ms, 0 | 33 / 34 ms, 0 | 33 / 50 ms, 0 |
+
+"Slowed" is a 320 by 427 screen, processor six times slower, 1.6 Mbit/s, nothing cached. A film runs at 30 pictures a second, so 33 ms is every picture on time. Long tasks fell from 46 to 2. The opening of the slowed run shows only 29 pictures because the visitor scrolls on before that film has arrived: it holds its still until then.
+
+At 0.4 Mbit/s with the largest text, hardly any film arrives before the visitor has moved on, and the stills stay, whole, without flicker.
+
+This is an emulated small phone, not a real Qin F21, and Chromium, not Safari.
+
+### Release 3 (live, main 9b3cf9f), new blind creative director D, judged from motion: 8.3, not signed off
+
+Desktop home 8.5, phone home 8.1, motion and 3D 8.2, guides 8.0. No stutter seen in the sampled frames.
+
+1. The year: the props are beautiful but the phone is small and its screen looks the same each time; what changed is a tiny chip. Push in until "Remember today" is readable; on a phone roughly double the device.
+2. Changes are weaker than the held shots. Between days the stage is nearly empty for a second and the caption lags. In Kedusha the light swaps letters one by one, so for two seconds the line is a splice of two nuschaos that says nothing.
+3. One composition and one mood throughout, and the ending repeats the opening while its screen says the app is closed for Shabbos.
+
+Smaller: the window plays before it is in view; only New York is named; three nuschaos lit together; ghosted volumes behind the Premium text; status lines overprint in the opening; the watch's glare bar; guides mostly still; Tehillim thumbnails alike; the iPhone tile's text over its phone; the iPhone guide's last line in shadow; the contact address; no hint of the scene on a 320 px first screen.
+
+### Release 4, first part (interim, 23 December): answering D
+
+- **The year** is filmed again: on every day the camera now closes in until "Remember today" can be read, and the words change with the picture instead of after it.
+- **Window light.** We found ourselves that the window's upright crossed its rails and threw a cross on walls and covers. The guide pictures, the numerals and the shelf are rendered again without it. The opening film has lost the upright too, but for about a second one candle's shadow still crosses a rail; that light is being rendered again.
+- **Films that stop arriving.** Films load one after another, and one that stalled held back all the rest. On the live build with the first film stalled, no other film had started after 80 seconds. Now a film that has sent nothing for 8 seconds gives up its place and its still stays (`tools/stall.cjs`).
+- **On a very short phone screen** the opening film waits until its picture is in view, instead of playing under the edge.
+- Left for the second part: Kedusha, the ending and the window.
+
+### Release 4, second part (23 December): answering D
+
+- **Kedusha** is one leather cover with both wordings pressed into it, each named beneath, always whole. A light travels along one and over to the other. No letter ever changes, so there is no moment that says nothing.
+- **The ending** is a new scene and a new mood: a city before sunrise, a siddur on the sill, and a phone that wakes to Shacharis. It replaces the night candles, which repeated the opening.
+- **The opening** has a plain arch of sun with no bars, so nothing crosses the candles' shadows. The social image is made from it.
+- A hairline at the top edge of some pictures on phones with fractional pixel sizes is gone.
+- The zmanim window has two rails and no upright (release 5, v85).
+
+## Blind creative director E, release 5 (23 December 2026): 8.1 / 10
+
+Fresh reviewer, no history, neutral brief, live site, three recordings, 74 stills. Desktop home 8.4, phone home 8.0, motion and 3D 8.2, guides 7.4.
+
+1. After the hero, the film stops selling the siddur. Kedusha is a light on words with no app; the window has no app and then stands still; no daily prayer page is ever shown.
+2. "The day changes" hides its own idea: three near-identical Shacharit cards, the difference in small chips; headline runs over the props on desktop; props pushed out on the phone; two seconds dead still at each hold.
+3. The spectacle thins out: one recipe repeated, long plain lists after Premium, guides from one template, watch guide stops at four of seven states, Tehillim letters like stock effects.
+
+Smaller: 320 px first screen shows only candle tips; muddy dissolve from Mincha to Good Shabbos; black phone for 1.5 s in the last scene, Latin D on the sefer's spine, QR code over the book; captions behind the sticky watch on a phone; "Psalms" beside "Tehillim"; small desktop body text; a personal Gmail address on the contact page.
+
+Must not be lost: the hero, headline and one calm download action, the shelf move, real light on leather, silver and gold, the serif, restraint, live zmanim and Hebrew date, eight nights, wax seal, 404 shelf.
+
+
+### Release 6 (23 December): answering E
+
+- **The day changes.** The camera never stands still. Each day starts at its Today card and opens to its own prayers: Al HaNissim on Purim and Chanukah, Kinnos on Tisha B'Av, all real app pages. The words no longer lie over the props.
+- **The window** runs through one whole day while the clock steps through its zmanim, then rests on the next real one.
+- **The opening** changes screens with a moving edge of light instead of a muddy dissolve.
+- **After Premium:** prices beside the questions, and guides in one line, instead of long lists.
+- **Guides:** each leads to one other guide, seen large. The Tehillim month is plain type. The watch tour covers only its real screens. Reading text on wide screens is larger.
+- **The ending:** the phone wakes sooner, the letters on the spine are gone, the code sits beside the button.
+- Left for the next release: Kedusha with the app in the scene.
+
+## Blind creative director F, release 6 (23 December 2026): 8.3 / 10
+
+Fresh reviewer, no history, neutral brief, exact live build (main `19870d01`), three true screen recordings, 76 stills. Desktop home 8.4, phone home 8.4, motion and 3D 8.2, guides 7.7. No stutter or loop jump seen.
+
+1. **Kedusha has no payoff.** A light drifts over two phrases that never change; no app. Wanted: light finds the nusach, the words are tooled in, the same words resolve on the real app screen; let visitors choose.
+2. **"The day changes" is the best idea, badly staged.** Desktop: letters slide under the headline's dark fade, the phone covers part of the yud. Phone: in the close hold the date shrinks to a letter or two and the menorah loses half its lights. Both: in the fast pans a torn outline flickers down the phone's edge (desktop 21.4 to 21.9 s, 30.0, 38.2; phone 21.8).
+3. **A stack of similar dark vignettes that fades out before the end.** Scenes do not hand over; feathered rectangles; after the shelf only plain benefits, prices, questions, links; guides repeat a formula with stills.
+
+Smaller: the watch freezes after its turn, its screen is small and dim and never shows a prayer; no download button between the opening and "The daily siddur is free"; on a small phone the first screen shows only the phone's tip and the shelf journey does not play; the green siddur ghosts behind the Premium list and the titles blur away; desktop opening's lit wall behind the end of the intro; Kedusha's lamed dims into the fade; a murky phone in the iPhone guide; the Tehillim oval; personal Gmail; a long tracking link in the share message.
+
+Must not be lost: the opening, the zmanim window, free books leading to Premium, real screens, calm type, plain copy, honest prices, uncluttered phone, the dawn, the candle count.
+
+## Blind creative director G, release 8 (23 December 2026): 8.6 / 10
+
+Fresh reviewer, no history, neutral brief, exact live build (main `8ffdced8`), three true screen recordings, 77 stills. Desktop home 8.9, phone home 8.3, motion and 3D 8.8, guides 8.2. No jump seen at the loop points.
+
+1. **Kedusha**, most of all on a phone: the device squeezes the two openings to the edges, the nusach names are tiny and break up, the camera tilts away just when the words should be compared. Wanted: one opening at a time, large, with its nusach as live type; light, cover and screen change together; the camera holds still while there is something to read.
+2. **The zman window:** the weakest render, boxy buildings, a black stub of a siddur, no app; seven zmanim in ten seconds under "next zman". Wanted: a view to hero standard, the real zmanim screen on the sill in the changing light, the true next zman dominant, the day's others as a quiet track.
+3. **Free to Premium:** the pan is not tied to the words. Prices arrive beside free books; on a phone the shelf scrolls away before it is composed; scrolling back shows "free" beside Premium volumes.
+
+Smaller: gold letters and menorah slide behind the caption on desktop; candles burn while the caption still says eight minutes to lighting; 320 px opening shows only the phone's top; price notes wrap on 320; the Hebrew guide link alone on a line at 1280; a bad heading break on the iPhone guide; small watch in a dark void on the watch guide; guides mostly still with thin text below.
+
+Must not be lost: the opening and its Shabbos ending, the gold, pewter and menorah sequence, the pan between days, the band of light, the watch waking, the dawn, restrained type, plain copy, early App Store button, the live "Today is" line, Tehillim letters, eight nights, mezuzah, wax seal.
+
+## Blind creative director H, release 10a (23 December 2026): 8.3 / 10
+
+Fresh reviewer, neutral brief, exact live build (main `c769a19c`), true recordings, and its own scrolling of the live site at both sizes. Desktop home 8.6, phone home 8.1, motion and 3D 8.2, response to scrolling 8.8, guides 7.7.
+
+1. **Moving pictures double-expose:** neighbouring pictures are laid over each other while objects travel (bookshelf, holiday change), so lettering doubles; seen once at rest on the menorah. Wanted: true in-between pictures, crisp lettering, always a clean picture at rest.
+2. **Scenes stop and start through darkness, and the ending fades out:** captions float in the gap, most scenes share one layout, and the last screen has no headline and a dimmed phone. Wanted: one light or move carried from scene to scene, one full-frame spectacle, a fully lit ending with headline, badge and product.
+3. **On a phone the pictures are boxed and trimmed:** the holiday phone grows out of the top, the Kedusha phone is cut at the foot, the film is a strip under black, captions go blank. Wanted: shots composed upright, the whole device or a deliberate close view, full-bleed, a label always there.
+
+Smaller: the Purim gershayim on posts read like extra yuds; the hero caption lags the screen; captions small on desktop; the holiday caption is empty mid-change; the zmanim picture enters narrower than the screen; three plain screens after Premium on a phone; the 320 px shelf caption on the phone; guides repeat other heroes and mostly stand still; the share message shows a raw link.
+
+Must not be lost: the Friday opening, Kedusha under the passing light ("the best moment on the site"), the zmanim window, the watch waking, free beside Premium, restrained type and palette, honest prices, scroll that obeys the visitor.
+
+## Blind creative director I, release 11 (24 December 2026): 8.2 / 10
+
+Fresh reviewer, neutral brief, exact live build (main `d1f82100`), true recordings and its own scrolling of the live site. Desktop home 8.5, phone home 8.2, motion and 3D 8.2, response to scrolling 8.4, guides 7.6.
+
+1. **Hand-overs look like two pages colliding:** overlapping sheets, two phones at once, text over devices. Wanted: one move or one light that carries the visitor from scene to scene.
+2. **The peaks are under-staged:** candle lighting and Good Shabbos last about a second, Tisha B'Av is held longer; one composition (a leaning phone and a prop) repeats. Wanted: a held beat for Shabbos, a shorter Tisha B'Av, one radical change of scale.
+3. **The second half stops being cinema:** plain text from Premium benefits to Guides, and in the guides' lower halves. Wanted: benefits tied to the books, legal and questions folded down, one scroll idea a guide.
+
+Smaller: the Kedusha caption changes before the letters on desktop; broken Hebrew mid-change; a black gap on the Kedusha phone; date letters cropped on phones; "Today is 14 Teves" under other dates; "1 Teves" indent; hard picture edges at 320 px; a personal Gmail on the contact page; black pictures on very fast upward flicks.
+
+Must not be lost: headline and first screen, the moving window light, candles that light, gold letters on green leather, the day turning behind the large zman, the bookshelf from free to Premium, restraint, real screens, halachic precision, true scroll control.
+
+## Blind creative director J, release 12 (24 December 2026): 8.4 / 10
+
+Fresh reviewer, neutral brief, exact live build (main `3e49d196`), true recordings and its own scrolling of the live site. Desktop home 8.6, phone home 8.1, motion and 3D 8.4, response to scrolling 9.0, guides 8.2.
+
+1. **Five joins, one trick:** the same slanted light at every change, with two pictures seen through each other (two phones, two prayer texts, a watch through a book). Wanted: one phone matched in place and angle, and a physical cause of its own for each join.
+2. **On a phone the picture is a strip under a text panel:** near-black top with streaks and a seam, "Ashkenaz" stranded, a small first phrase, a 95 px zmanim phone, the crown cut. Wanted: portrait first, the room filling the height, the object dominant.
+3. **The peak is early:** the last third repeats one layout, the ending is a quieter window. Wanted: a climax of its own, a moment of davening in the app, one verifiable sign of trust.
+
+Smaller: hard edges on the desktop zmanim picture; the returning header crowds headlines; the phone clock ahead of the device; "Right now" under a changing clock; 23 and 24 December on one guide; the eighth-night title touches a candle; a seam on the iPhone guide; 22 Av on the watch; the personal Gmail.
+
+Must not be lost: the opening and its Shabbos rest, Purim to Tisha B'Av to Chanukah, the gold Kedusha leather and its light, the shelf, the Chanukah guide, calm type, plain copy, honest prices, no autoplay.
