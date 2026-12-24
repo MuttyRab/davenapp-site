@@ -1,4 +1,11 @@
-# Now (24 Dec 2026, 01:00 UTC): release 11
+# Now (24 Dec 2026, 02:00 UTC): release 12
+
+- Release 12 (`?v=94`): joins between scenes (`join()` in `scroll.js`, phone edges in `AT` in `film.js`, `.is-joining`, `.is-past`, `.beam`, `--join`, `--rim` in `film.css`), `pace` per scene, captions that go by with the books, Chanukah scene `nights` in its guide. Rollback: release 11, main `d1f82100f218a7f60d70fecb762f93cc23973387`.
+- `tools/tap.cjs` checks that every visible link is the thing under the finger; `v/tmp/land12.cjs` that every section link lands on a lit scene.
+- Still rendering: the iPhone guide's `morning` scene (`v/tmp/after.sh`), then the Purim date patch (`v/tmp/dfix.sh`).
+- Scores so far: A 8.5, B 8.3, C 8.5, D 8.3, E 8.1, F 8.3, G 8.6, H 8.3, I 8.2 (release 11). No 10 yet.
+
+# Before (24 Dec 2026, 01:00 UTC): release 11
 
 - Release 11 (`?v=93`): true in-between pictures (`.flow` beside every `.roll`), scenes that hand over to each other, full-width pictures on phones, an ending in full light, picture tiles for the guides. Rollback: release 10a, main `c769a19c08fdb35018dea048f0560e9b2fe429e3`.
 - Movement files: `tools/flow.py <scene-size>` measures, `tools/flowpack.py` thins and packs. Inside a phone the movement comes from the render's own corners (`tools/flowthin.py`, `places`).
