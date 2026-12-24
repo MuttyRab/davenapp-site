@@ -185,7 +185,7 @@ figcaption { text-wrap: balance; }
 .form__error:empty { display: none; }
 .field .form__error { margin-top: 10px; }
 .form .field [aria-invalid="true"] { border-color: #ffb39c; }
-.form__error, .field > *, .sent, #share-status { scroll-margin-block: 24px; }
+.form__error, .field > *, .sent, #share-status { scroll-margin-block: 84px 24px; }
 .sent:focus { outline: none; }
 .hp { position: absolute; left: -9999px; }
 .sent h2 { font-size: clamp(2rem, 3vw, 3rem); }
