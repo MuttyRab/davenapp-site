@@ -2,7 +2,9 @@
 
 - Release 13 (`?v=95`) answers blind reviewer J (8.4): five different passages between scenes (`PASS` in `scroll.js`: `night`, `page`, `cover`, `wall`, `focus`), rooms that fill the whole phone screen (`.wall`), an ending with sunrise and Modeh Ani (`dawn()` in `film.js`). Rollback: release 12, main `3e49d196ab98bb3c0050c65241cd61c31df8e88d`.
 - `STILL` in `join()`: a passage holds both scenes while the one it leaves comes to its end, 1.1 seconds at most.
-- Rendering paused, resumable: `b3d/lean5.py` (iPhone guide `morning`, two desktop pictures missing), then `v/tmp/dfix.sh` (Purim date).
+- Release 13 is live: main `cc7154c9ea4340707d8fae9d9db963623b43dac2`, pull request 16.
+- Release 13b (`?v=96`): the iPhone guide's `morning` scene, 25 pictures a size. Rollback: `cc7154c9`.
+- Left to render, optional: `v/tmp/dfix.sh` (a smaller mark in the Purim date letters).
 
 # Before (24 Dec 2026, 02:00 UTC): release 12
 
