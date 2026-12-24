@@ -1,4 +1,12 @@
-# Now (24 Dec 2026, 13:35 UTC): release 17 is live
+# Now (24 Dec 2026, 15:40 UTC): release 18 being put together, release 17 is live
+
+- Live and rollback: main `1d2f6c8bb5efae416e651563f7deca04f98bcee9` (`?v=104`).
+- Waiting for the rented card's pictures (`_source/gpu-days`, 394, list in `frames.txt`). `tools/r18.sh <INDEX link>` fetches, checks, fills gaps from this machine's own (`dates18/`, by `tools/back18.sh`), refuses if one is missing, packs the calendar film, its stills and movement. Then `tools/roll.py shelf port mini`, `tools/flow.py shelf-port`, `tools/flowpack.py shelf-port`, `tools/stills9.py` (shelf).
+- Do not deploy before that: `film.js` (`stands`, `slim`) already keeps time with the new Premium film for phones, and `assets/room/days.avif` has the new days' light.
+- `KG` in `tools/roll.py`: the light in Kedusha; `tools/kwall.py`: the leather above it under the same light.
+- Then: V to 105, the whole suite, recordings, release, phone pictures, blind reviewer P.
+
+# Before (24 Dec 2026, 13:35 UTC): release 17
 
 - Release 17 (`?v=104`), live as main `1d2f6c8bb5efae416e651563f7deca04f98bcee9`, pull request 25, answers blind reviewer N (8.4). Rollback: release 16, main `5575fdd8e8166e49a550d36213d84bc027506c27`.
 - All 133 Premium pictures are the processor's own. The rented card's 99 could not be sent; `gpu-transfer/README.md` says why and how it is done from now on. Nothing waits to render.
