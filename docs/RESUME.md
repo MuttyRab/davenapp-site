@@ -1,8 +1,17 @@
-# Now (23 Dec 2026, 22:40 UTC): release 10 being tested
+# Now (24 Dec 2026, 01:00 UTC): release 11
 
-- Live: release 9, main `98fdbf3fd1e5d58c99886a04d8ce939c278e4d54`, `?v=90`, pull request 11: every scene runs on the visitor's scroll (`scroll.js`, `film.js`, `assets/roll/*.roll`), no autoplay, no pause button. It is the rollback for release 10.
-- Release 10 (`?v=91`): the 823 pictures from the owner's graphics card are in (`S/gpu/r9/got/full`, manifest checked), packed by `tools/roll.py friday|kedusha|window|shelf`, stills by `tools/stills9.py`. Kedusha shows one opening at a time (`QQ=40`; upright cut at 940 rows, above the line with the Name). The zmanim window has the real list on the phone. New opening, new shelf for phones.
-- Then: gates `v/tmp/g9.sh`, `match`, `ghost`, `stall`, `scrub`, `through`; pull request 12; live check; blind reviewer H with `critic-h/BRIEF.md`.
+- Release 11 (`?v=93`): true in-between pictures (`.flow` beside every `.roll`), scenes that hand over to each other, full-width pictures on phones, an ending in full light, picture tiles for the guides. Rollback: release 10a, main `c769a19c08fdb35018dea048f0560e9b2fe429e3`.
+- Movement files: `tools/flow.py <scene-size>` measures, `tools/flowpack.py` thins and packs. Inside a phone the movement comes from the render's own corners (`tools/flowthin.py`, `places`).
+- Rendering, all resumable: `b3d/nights.py` (Chanukah guide), `b3d/lean5.py` (iPhone guide, queue `v/tmp/after.sh`), `dfix/` (the 14 Adar II letters with a smaller mark, queue `v/tmp/dfix.sh`). The guides switch to their scenes by themselves once `assets/roll/nights-*.roll` and `morning-*.roll` exist and the pages are rebuilt.
+- To release: `v/tmp/full11.sh`, `v/tmp/m12.sh`, `tools/stall.cjs`, then `v/tmp/ship.sh "<title>" <body file>` and `v/tmp/files8.py`.
+- Blind reviewer H gave release 10a 8.3. The next one (I) judges from `critic-i/`.
+
+# Before (23 Dec 2026, 23:05 UTC), release 10a was live
+
+- Live: release 10a, main `c769a19c08fdb35018dea048f0560e9b2fe429e3`, `?v=92`, pull requests 12 and 13. Rollback: `98fdbf3fd1e5d58c99886a04d8ce939c278e4d54` (release 9, `?v=90`).
+- All 823 pictures from the owner's graphics card are in use; nothing waits to render.
+- Blind reviewer H is judging the live build from `critic-h/`. Next: fix its top three, then two independent 10/10 on one build.
+- To release: gates `v/tmp/g10.sh` and `v/tmp/move10.sh`, look at `v/tmp/hand.cjs W H` (hand-over between scenes), then `v/tmp/ship.sh "<title>" <body file>`.
 
 ## Release 8 is live (23 Dec 2026, 20:05 UTC)
 

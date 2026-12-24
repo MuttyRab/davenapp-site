@@ -10,7 +10,7 @@
     const root = document.querySelector('[data-friday]'); if (!root) return;
     const set = root.querySelector('.set'); const glass = set.querySelector('.glass'); const screens = all(glass, 'img'); const sheen = glass.querySelector('.sheen'); const sweep = glass.querySelector('.sweep');
     const TURN = [0, 0.33, 0.68, 0.93]; const WIDE = 0.05; const film = roll(set, 'friday', { after: set.querySelector('.set__still') });
-    const hour = words(all(root, '[data-hour] span'), film, [[0, 0.35], [0.35, 0.7], [0.7, 0.86], [0.86, 0.95], [0.95, 1]]);
+    const hour = words(all(root, '[data-hour] span'), film, [[0, 0.345], [0.345, 0.69], [0.69, 0.86], [0.86, 0.95], [0.95, 1]]);
     let w = 0; let h = 0; let put = '';
     const size = () => { w = set.clientWidth; h = set.clientHeight; put = ''; };
     const place = (u) => {
@@ -79,6 +79,15 @@
     run(root, { film, tell: (u) => { name(u); aside(u); }, from: 0.5, to: 0.25, first: root.matches('header'), start: root.matches('header') ? 0.25 : 0 });
   })();
 
+  // ---- The eight nights. A candle comes down into its cup, takes light, and the room is brighter by one.
+  (function nights() {
+    const root = document.querySelector('[data-nights]'); if (!root) return; const film = roll(root.querySelector('.reel'), 'nights'); const steps = all(root, '.zman--day p');
+    run(root, { film, tell: words(steps, film, steps.map((_, i) => [i / 8, (i + 1) / 8])), from: 0.5, to: 0.05, first: true });
+  })();
+
+  // ---- The morning comes round over the seforim on the iPhone guide.
+  (function morning() { const root = document.querySelector('[data-morning]'); if (root) run(root, { film: roll(root.querySelector('.reel'), 'morning'), from: 0.5, to: 0.1, first: true }); })();
+
   // ---- The phone goes dark in the next room, and the watch turns to you. At the end of the page the day begins again, and the phone wakes.
   [['[data-watch]', 'watch', 0.4, 0.1], ['[data-dawn]', 'dawn', 0.35, 0]].forEach(([where, name, from, to]) => {
     const root = document.querySelector(where); if (root) run(root, { film: roll(root.querySelector('.reel'), name, { rest: 1 }), from, to });
@@ -89,8 +98,8 @@
     const root = document.querySelector('[data-shelf]'); if (!root) return;
     const stage = root.querySelector('.shelf-run__stage'); const more = root.querySelector('.shelf-run__more'); const film = roll(root.querySelector('.act__see'), 'shelf');
     const mid = (e, y) => { const r = e.getBoundingClientRect(); return r.top + y + r.height / 2; };
-    run(stage, { watch: root, film, tell: words(all(root, '.shelf-run__tag'), film, [[0, 0.4], [0.62, 1]]), from: 0.35, to: 0.1, hold: () => !tall.matches,
-      way: (y, vh, one) => { if (one.pinned) return null; const r = root.getBoundingClientRect(); one.top = r.top + y; one.high = r.height; return tall.matches ? null : [r.top + y - vh * 0.1, mid(more, y) - vh * 0.42]; } });
+    run(stage, { watch: root, film, tell: words([root.querySelector('.shelf-run__in'), root.querySelector('.shelf-run__tag')], film, [[0, 0.4], [0.62, 1]]), from: 0.35, to: 0.1, hold: () => !tall.matches,
+      way: (y, vh, one) => { if (one.pinned) return null; const r = root.getBoundingClientRect(); one.top = r.top + y; one.high = r.height; return tall.matches ? null : [r.top + y + (root.matches('.is-under') ? vh * 0.4 : -vh * 0.1), mid(more, y) - vh * 0.42]; } });
   })();
   lay();
 })();
