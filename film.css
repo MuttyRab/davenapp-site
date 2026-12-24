@@ -234,7 +234,8 @@ body .plans .ask h2 { color: var(--ivory); }
   .is-half .act__see { overflow: visible; clip-path: inset(calc(-1 * var(--t)) 0 0); } .is-half .act__see .wall { display: block; inset: calc(-1 * var(--t)) 0 auto; height: calc(var(--t) + 16%); }
   .is-half .act__see::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--t)) 0 auto; height: calc(var(--t) + 16%); background: linear-gradient(rgb(13 10 6 / 0.86), rgb(13 10 6 / 0.66) 62%, transparent); }
   .is-half .act__see { isolation: isolate; } .is-half .act__see::after { inset: 0; background: none !important; box-shadow: none; }
-  .is-half .act__see > :is(picture, .cine, .reel__still, .set, .table) { -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
+  .is-half .act__see > :is(.cine, .reel__still, .set, .table) { -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
+  .is-half .act__see > picture > img { -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
   .is-half .act--open .set::after { background: none; }
   .is-half .act__see > .table { -webkit-mask-image: linear-gradient(transparent, #000 6%); mask-image: linear-gradient(transparent, #000 6%); }
   .is-half .takes b { font-size: 1.25rem; } .is-half .takes__date { display: none; } .is-half .takes span { font-size: 1rem; line-height: 1.3; }

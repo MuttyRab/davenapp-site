@@ -19,9 +19,12 @@
   // and never two laid over each other. Without WebGL, or before the companion is here, the two are mixed, as film does.
   const SHADER = ['attribute vec2 p; varying vec2 u; void main(){ u = vec2(p.x, 1.0 - p.y); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }',
     'precision highp float; varying vec2 u; uniform sampler2D a, b, m; uniform float t; uniform vec2 s; void main(){ vec2 v = (texture2D(m, u).ra - 0.50196) * s; gl_FragColor = vec4(mix(texture2D(a, u - v * t), texture2D(b, u + v * (1.0 - t)), t).rgb, 1.0); }'];
+  // A device that cannot keep up at full size, or has no graphics chip at all, draws smaller while the page moves, where nobody can tell, and at full size the moment it rests.
+  let pace = 16; let heavy = false; const keepsUp = (dt) => { if (dt < 250 && !('chip' in root.dataset)) pace += (dt - pace) * 0.08; if (pace > 29) heavy = true; };
+  const chipless = (gl) => { const more = gl.getExtension('WEBGL_debug_renderer_info'); return !!more && /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(more.UNMASKED_RENDERER_WEBGL)); };
   function lens(canvas) {
     const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, desynchronized: false }); if (!gl) return null;
-    const pane = { gl, held: [-1, -1], pair: -1, lost: false }; let at;
+    const pane = { gl, held: [-1, -1], pair: -1, lost: false }; let at; heavy ||= !('chip' in root.dataset) && chipless(gl);
     pane.set = () => {
       const program = gl.createProgram(); SHADER.forEach((text, i) => { const one = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER); gl.shaderSource(one, text); gl.compileShader(one); gl.attachShader(program, one); }); gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false; gl.useProgram(program); at = (name) => gl.getUniformLocation(program, name);
@@ -30,9 +33,9 @@
       pane.where = { a: at('a'), b: at('b'), m: at('m'), t: at('t'), s: at('s') }; gl.uniform1i(pane.where.m, 2); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE_ALPHA, 1, 1, 0, gl.LUMINANCE_ALPHA, gl.UNSIGNED_BYTE, new Uint8Array([128, 128])); pane.held = [-1, -1]; pane.pair = -1; return true;
     };
     // the picture goes to whichever of the two places does not hold the other one
-    const hold = (i, map, keep) => { let k = pane.held.indexOf(i); if (k >= 0) return k; k = pane.held[0] === keep ? 1 : 0; gl.activeTexture(gl.TEXTURE0 + k); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, map); pane.held[k] = i; return k; };
+    const hold = (i, map, keep) => { let k = pane.held.indexOf(i); if (k >= 0) return k; k = pane.held[0] === keep ? 1 : 0; gl.activeTexture(gl.TEXTURE0 + k); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, map); pane.held[k] = i; return k; };
     pane.draw = (i, one, two, t, flow) => {
-      if (gl.isContextLost()) return false; gl.viewport(0, 0, canvas.width, canvas.height);
+      if (gl.isContextLost()) return false; if (canvas.width !== one.width) { canvas.width = one.width; canvas.height = one.height; } gl.viewport(0, 0, canvas.width, canvas.height);
       const a = hold(i, one, two ? i + 1 : -1); const b = two ? hold(i + 1, two, i) : a;
       if (two && flow && pane.pair !== i) { gl.activeTexture(gl.TEXTURE2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE_ALPHA, flow.w, flow.h, 0, gl.LUMINANCE_ALPHA, gl.UNSIGNED_BYTE, flow.map(i)); pane.pair = i; }
       const w = pane.where; gl.uniform1i(w.a, a); gl.uniform1i(w.b, b); gl.uniform1f(w.t, two ? t : 0); const k = two && flow ? flow.s[i] : 0; gl.uniform2f(w.s, k, k * canvas.width / canvas.height); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return true;
@@ -66,11 +69,15 @@
       if (!head || next < head.n) throw new Error('short');
     } finally { clearTimeout(timer); }
   }
-  const sharp = async (blob) => {
-    if (window.createImageBitmap) { try { return await createImageBitmap(blob); } catch { /* an older Safari: by way of an image */ } }
+  const sharp = async (blob, less) => {
+    if (window.createImageBitmap) { try { return await (less ? createImageBitmap(blob, { resizeWidth: less[0], resizeHeight: less[1], resizeQuality: 'low' }) : createImageBitmap(blob)); } catch { /* an older Safari: by way of an image */ } }
     const img = new Image(); img.src = URL.createObjectURL(blob); try { await img.decode(); } finally { URL.revokeObjectURL(img.src); } return img;
   };
-  let line = Promise.resolve(); // one roll after another, in the order the page needs them
+  // one roll after another, and always the one nearest to where the visitor is
+  const waiting = []; let going = false; const inTurn = async (canvas, go) => {
+    waiting.push({ go, far: () => { const q = canvas.parentElement.getBoundingClientRect(); return q.bottom < 0 ? -2 * q.bottom : Math.max(0, q.top); } }); if (going) return; going = true; await new Promise((ok) => { setTimeout(ok, 120); });
+    while (waiting.length) { waiting.sort((a, b) => a.far() - b.far()); try { await waiting.shift().go(); } catch { /* the next one all the same */ } } going = false;
+  };
 
   function roll(box, name, { after = null, rest = 0 } = {}) {
     const canvas = document.createElement('canvas'); canvas.className = 'cine'; canvas.setAttribute('aria-hidden', 'true');
@@ -84,14 +91,14 @@
       const mine = cut(); if (set === mine) return; set = mine; film.stop?.abort(); const stop = film.stop = new AbortController();
       [...clear.keys()].forEach(drop); blobs = []; busy = new Set(); film.ready = false; film.head = null; film.drawn = -1; film.on = false; film.flow = null; pane?.forget(); canvas.classList.remove('is-on');
       if (thin() || !live()) { set = ''; return; }
-      line = line.then(() => (set !== mine || stop.signal.aborted ? null : bring('assets/roll/' + name + '-' + mine + '.roll?v=' + V, stop, (head, i, blob, count) => {
+      inTurn(canvas, () => Promise.resolve(set !== mine || stop.signal.aborted ? null : bring('assets/roll/' + name + '-' + mine + '.roll?v=' + V, stop, (head, i, blob, count) => {
         if (set !== mine) return;
         if (blob === undefined) { film.head = head; canvas.width = head.w; canvas.height = head.h; blobs = new Array(head.n); return; }
         blobs[i] = blob;
         // every second picture is here: enough to follow the hand. It sets out from the still, so nothing jumps.
         if (!film.ready && count >= head.n / 2) { film.ready = true; const look = film.seen && !film.near; film.x = look ? rest * (head.n - 1) : film.goal * (head.n - 1); fresh = look ? performance.now() : 0; wake();
           if (pane) movement('assets/roll/' + name + '-' + mine + '.flow?v=' + V, stop).then((flow) => { if (set === mine && flow) { film.flow = flow; wake(); } }).catch(() => {}); }
-      }))).catch(() => { if (!film.ready) set = 'none'; });
+      })).catch(() => { if (!film.ready) set = 'none'; }));
     };
     // On a tall screen the picture ends below the words. The room does not: what stands along the picture's upper edge goes on behind them, soft and out of the light.
     let wall = null; let wallAt = -9; const paint = (map, wide_, high) => { if (!wall) return; const ink = wall.getContext('2d'); ink.setTransform(1, 0, 0, -1, 0, wall.height); ink.drawImage(map, 0, 0, wide_, high * 0.035, 0, 0, wall.width, wall.height); };
@@ -109,7 +116,7 @@
       const step = Math.max(1, Math.min(4, Math.floor(Math.abs(to - film.x) / 8)));
       add(a); if (step === 1) add(a + 1); const side = Math.sign(to - a); if (side) for (let i = a + side, d = 0; d < 9 && i >= 0 && i <= last; i += side, d += 1) if (blobs[i] && d + 1 >= step) { add(i); break; } for (let i = 1; i <= KEEP * 0.6; i += 1) add(a + (way > 0 ? 1 : 0) + way * i * step); add(to); for (let i = 1; i <= 3; i += 1) add(a - way * i);
       for (const i of want) { if (busy.size >= HANDS) break; if (clear.has(i) || busy.has(i)) continue; busy.add(i); const mine = set; const of = blobs;
-        sharp(blobs[i]).then((map) => { if (mine !== set || of !== blobs) { map.close?.(); return; } busy.delete(i); clear.set(i, map); wake(); }).catch(() => { busy.delete(i); }); }
+        sharp(blobs[i], pane && heavy && film.head.w > 600 && [Math.round(film.head.w * 0.5), Math.round(film.head.h * 0.5)]).then((map) => { if (mine !== set || of !== blobs) { map.close?.(); return; } busy.delete(i); clear.set(i, map); wake(); }).catch(() => { busy.delete(i); }); }
       if (clear.size > KEEP) [...clear.keys()].filter((i) => !want.includes(i)).sort((p, q) => Math.abs(q - film.x) - Math.abs(p - film.x)).slice(0, clear.size - KEEP).forEach(drop);
     };
     // a slow phone cannot open every picture a fast hand passes. Then the scene follows a little later, through the pictures it has, and never leaps.
@@ -121,9 +128,14 @@
       if (best === from) { let next = Infinity; for (const k of clear.keys()) { const d = (k - from) * side; if (d > 0 && d < next) next = d; } if (next < 10 && next <= Math.abs(x - from) + 1) best = from + side * next; }
       return best;
     };
+    // where the moving pictures are small ones, the picture it comes to rest on is opened once more, whole
+    let asked = -1; const whole = (i) => {
+      if (asked === i || !blobs[i]) return; asked = i; const mine = set;
+      sharp(blobs[i]).then((map) => { if (mine === set && film.drawn === i && Math.round(film.goal * (film.head.n - 1)) === i) pane.draw(i + 0.5, map, null, 0, null); else asked = -1; map.close?.(); }).catch(() => {});
+    };
     // one step towards where the page stands. It rests on a whole picture, so a still page is a sharp page.
     film.step = (dt) => {
-      if (!film.ready) return false;
+      if (!film.ready) return false; if (film.on && !film.near && film.x !== Math.round(film.goal * (film.head.n - 1))) keepsUp(dt);
       // the still is on screen and the scene is about to take over from it: it always sets out from the picture that matches the still, and waits for that one if it has to
       const from = Math.round(rest * (film.head.n - 1)); const wait = !film.on && film.seen && !film.near;
       if (wait && !clear.has(have(from))) { film.x = from; work(); return true; }
@@ -136,10 +148,11 @@
       if (clear.has(a) && (f < 0.02 || clear.has(a + 1))) mix = f < 0.02 ? 0 : f; else i = nearest(Math.round(film.x), 10);
       if (i >= 0 && i + mix !== film.drawn) {
         if (!pane) { pen.globalAlpha = 1; pen.drawImage(clear.get(i), 0, 0, canvas.width, canvas.height); if (mix) { pen.globalAlpha = mix; pen.drawImage(clear.get(i + 1), 0, 0, canvas.width, canvas.height); } } else if (!pane.draw(i, clear.get(i), mix ? clear.get(i + 1) : null, mix, film.flow)) return false;
-        film.drawn = i + mix; if (Math.abs(film.drawn - wallAt) >= 1) { wallAt = film.drawn; paint(clear.get(i), film.head.w, film.head.h); }
+        film.drawn = i + mix; asked = -1; if (Math.abs(film.drawn - wallAt) >= 1) { wallAt = film.drawn; paint(clear.get(i), film.head.w, film.head.h); }
         // it takes the place of the still in one go if nobody is looking yet; in view it only comes in where it shows what the still shows, so two moments are never seen through each other
         if (!film.on) { film.on = true; canvas.style.transition = film.near ? 'none' : ''; canvas.classList.add('is-on'); }
       }
+      if (film.x === to && film.drawn === to && clear.get(to)?.width < film.head.w) whole(to);
       return film.x !== to || film.drawn !== to;
     };
     film.sleep = () => { [...clear.keys()].forEach(drop); film.drawn = -1; pane?.forget(); };
