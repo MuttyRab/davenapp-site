@@ -59,7 +59,7 @@
 /* where a line with the Name stands on a screen, before or behind the edge, the edge is a clean one: such a line is there or it is not, never half faded */
 .is-lift:is([data-days], [data-gold]) { --soft: 1.5vh; }
 .shelf-run__in { display: contents; } .shelf-run__in > * + * { margin-top: clamp(16px, 1.6vw, 28px); }
-.wall { display: none; position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; margin: 0 !important; pointer-events: none; scale: 1.02; } .is-joining .wall { will-change: transform; } .is-soft .wall { display: block; }
+.wall { display: none; position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; margin: 0 !important; pointer-events: none; scale: 1.02; transform-origin: 0 0; } .is-joining .wall { will-change: transform; } .is-soft .wall { display: block; }
 .is-pinned > .act--gold .wall { display: block; }
 .is-pinned > .act--gold .table__in { -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); } .is-pinned > .act--gold .table__in::after { background: linear-gradient(90deg, var(--night), transparent 7%), linear-gradient(0deg, var(--night), transparent 9%); }
 .is-pinned > .act--gold::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: calc(var(--room, 0px) + 12vh); background: linear-gradient(rgb(13 10 6 / 0.86), rgb(13 10 6 / 0.62) 45%, transparent); }
@@ -67,9 +67,10 @@
 
 /* The end of the page: the footer stands under the last scene, on the same screen, so the visit ends in full light with the button */
 .footer--home { padding-block: 16px 18px; } .footer--home .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 32px; } .footer--home :is(p, a) { margin: 0 !important; }
+.footer--home .footer__get { order: -2; display: inline-flex; align-items: center; min-height: 48px; margin: 10px 0 12px !important; padding: 6px 20px 7px; border-radius: 10px; background: var(--glow); color: #1a130a; font-weight: 600; text-decoration: none; } .is-final .footer__get { display: none !important; }
 .is-final #start { margin-bottom: calc(-1 * var(--foot)); }
-.is-final .footer { position: relative; z-index: 30; background: none; border: 0; }
-.is-final #start.is-pinned > .act__stage .act__see { inset: 0 0 calc(var(--foot) + 100lvh - 100svh); --foot-cut: linear-gradient(#000 97%, transparent); -webkit-mask-image: var(--foot-cut); mask-image: var(--foot-cut); }
+.is-final .footer { position: relative; z-index: 30; background: #0f0c08; border: 0; box-shadow: 0 -6px 18px rgb(8 6 3 / 0.5); }
+.is-final #start.is-pinned > .act__stage .act__see { inset: 0; }
 
 /* One Friday */
 .act--open { min-height: clamp(560px, 100svh, 1180px); }
@@ -225,11 +226,13 @@ body .plans .ask h2 { color: var(--ivory); }
 .wake { position: absolute; top: 0; left: 0; z-index: 3; width: 402px; height: 874px; overflow: hidden; border-radius: 58px; background: #faf6ef; opacity: 0; visibility: hidden; pointer-events: none; } .is-pinned .wake.is-on { visibility: visible; will-change: transform; }
 .wake img { position: absolute; inset: 0; width: 402px; height: 874px; max-width: none; } .wake img:last-child { transform: translateX(101%); box-shadow: -14px 0 40px rgb(0 0 0 / 0.16); }
 .wake i { position: absolute; left: 44px; top: 341px; width: 314px; height: 55px; border-radius: 15px; background: rgb(60 36 0 / 0.34); opacity: 0; }
+.crown { position: absolute; top: 0; left: 0; z-index: 3; width: 396px; height: 484px; overflow: hidden; border-radius: 74px; background: #050505; visibility: hidden; pointer-events: none; } .is-pinned .crown.is-on { visibility: visible; will-change: transform; }
+.crown > div { display: grid; gap: 16px; } .crown img { display: block; width: 396px; height: 484px; max-width: none; margin: 0; }
 /* the sun itself, behind the roofs */
 .sunup { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; mix-blend-mode: screen; --y: calc(56% - var(--up, 0) * 14%); --x: 49%; background: radial-gradient(9% 15% at var(--x) var(--y), rgb(255 248 226), rgb(255 232 184 / 0.82) 34%, rgb(255 204 130 / 0.3) 70%, transparent), radial-gradient(60% 9% at var(--x) var(--y), rgb(255 214 150 / 0.5), transparent), radial-gradient(58% 80% at var(--x) var(--y), rgb(255 200 124 / 0.8), rgb(246 150 84 / 0.46) 34%, rgb(214 110 66 / 0.2) 66%, transparent); -webkit-mask-image: linear-gradient(#000 58%, rgb(0 0 0 / 0.34) 70%); mask-image: linear-gradient(#000 58%, rgb(0 0 0 / 0.34) 70%); }
 @media (hover: hover) { .act--last .get__free { display: none; } }
-@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--last .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.86), rgb(13 10 6 / 0.7) 26%, transparent 52%), linear-gradient(rgb(13 10 6 / 0.5), transparent 15%); } }
-.act--last .scan { display: flex; align-items: center; gap: 16px; color: #e6dac4; line-height: 1.35; }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--last .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.86), rgb(13 10 6 / 0.74) 30%, rgb(13 10 6 / 0.44) 41%, transparent 56%), linear-gradient(rgb(13 10 6 / 0.5), transparent 15%); } }
+.act--last .scan { display: flex; align-items: center; gap: 16px; color: #fbf3e2; line-height: 1.35; text-shadow: 0 0 14px rgb(13 10 6 / 0.9), 0 1px 3px rgb(13 10 6 / 0.7); }
 .act--last .scan img { padding: 7px; background: #fff; border-radius: 8px; }
 @media (hover: none) { .act--last .scan { display: none; } }
 
@@ -260,19 +263,23 @@ body .plans .ask h2 { color: var(--ivory); }
   .is-pinned > .act__stage .act__foot { position: absolute; inset: auto 0 calc(100lvh - 100svh); }
   .is-pinned > .act__stage .act__see::after { background: none; box-shadow: none; }
   .is-pinned > .act__stage:has(> .act__foot:not([hidden])) .act__see::after { background: linear-gradient(0deg, rgb(13 10 6 / 0.8), transparent 15%); }
+  .is-pinned > .act--window.act__stage:has(> .act__foot:not([hidden])) .act__see::after { background: linear-gradient(0deg, rgb(13 10 6 / 0.96), rgb(13 10 6 / 0.86) 9%, rgb(13 10 6 / 0.62) 16%, transparent 27%); }
   .is-slide .act__say { translate: 0 calc(var(--k, 0) * var(--slide) * -1); } .is-slide .act__say > :not([data-stay]) { opacity: calc(1 - var(--k, 0) * 1.4); }
   .is-pinned > .is-slide.act__stage .act__see { margin-top: calc(clamp(8px, 2svh, 24px) - var(--slide)); translate: 0 calc((1 - var(--k, 0)) * var(--slide)) !important; }
-  .is-half .act__see { overflow: visible; clip-path: inset(calc(-1 * var(--t)) 0 0); } .is-half .act__see .wall { display: block; --rise: linear-gradient(transparent, #000 max(1px, 84px - var(--t))); -webkit-mask-image: var(--rise); mask-image: var(--rise); inset: calc(-1 * var(--t)) 0 auto; height: calc(var(--t) + 16%); }
+  .is-half .act__see { overflow: visible; clip-path: inset(calc(-1 * var(--t)) 0 0); } .is-half .act__see .wall { display: block; --rise: linear-gradient(transparent, #000 max(1px, 84px - var(--t))); -webkit-mask-image: var(--rise); mask-image: var(--rise); inset: calc(-1 * var(--t)) 0 auto; height: calc(var(--t) + 100%); }
   .is-half .act__see::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--t)) 0 auto; height: calc(var(--t) + 16%); background: linear-gradient(rgb(13 10 6 / 0.86), rgb(13 10 6 / 0.66) 62%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 max(1px, 84px - var(--t))); mask-image: linear-gradient(transparent, #000 max(1px, 84px - var(--t))); }
   .is-half .act__see { isolation: isolate; } .run.is-half { overflow-x: clip; } .is-half .act__see::after { inset: 0; background: none !important; box-shadow: none; }
   .is-half .act__see > :is(.cine, .reel__still, .set, .table) { -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
+  .is-half .act__see:has(.cine.is-on) :is(.reel__still, picture > img) { opacity: 0; transition: opacity 0s 0.4s; } /* the film's own upper edge is soft; the still must not show through it at another moment */
   .is-half .act__see > picture > img { -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
+  .is-half :is(.act--window, .act--last) .act__see > .cine.is-on { --melt: linear-gradient(transparent 1.5%, rgb(0 0 0 / 0.14) 7%, rgb(0 0 0 / 0.5) 14%, rgb(0 0 0 / 0.86) 21%, #000 28%); -webkit-mask-image: var(--melt); mask-image: var(--melt); }
   .is-half .act--open .set::after { background: none; }
   .is-half .act__see > .table { -webkit-mask-image: linear-gradient(transparent, #000 6%); mask-image: linear-gradient(transparent, #000 6%); }
   .is-half .takes b { font-size: 1.25rem; } .is-half .takes__date { display: none; } .is-half .takes span { font-size: 1rem; line-height: 1.3; }
-  .is-final #start.is-pinned > .act__stage .act__see { inset: auto; margin-bottom: calc(var(--foot) + 100svh - 100lvh); --foot-cut: linear-gradient(transparent, #000 2%, #000 97%, transparent); }
+  .is-final #start.is-pinned > .act__stage .act__see { inset: auto; margin-bottom: 0; -webkit-mask-image: none; mask-image: none; }
   .is-pinned > .act--last .act__say { padding-top: 66px; } .footer--home .wrap { gap: 0; } .footer--home nav { order: -1; }
   .is-pinned > .act--open .set::after { background: none; } .is-pinned > .act--open.act__stage .act__see { margin-bottom: calc(var(--under, 0px) + 2px) !important; }
+  .is-pinned > .act__stage .act__say > :not([data-stay]) { transition: transform 0.3s cubic-bezier(0.3, 0, 0.2, 1); } html:has(.nav.is-stuck) .is-pinned > .act__stage .act__say > :not([data-stay]) { transform: translateY(12px); } /* the headline makes room for the returning header */
   /* a short screen: the heading goes by, then the picture stands alone with the words that change */
   .is-half > .act__stage { min-height: 0; }
   .is-half > .act__stage > *, .is-half .act__say > *, .is-half .tooled > * { flex: none; }

@@ -1,4 +1,11 @@
-# Now (24 Dec 2026, 03:20 UTC): release 13
+# Now (24 Dec 2026, 06:20 UTC): release 14
+
+- Release 14 (`?v=99`) answers blind reviewer K (8.2). Rollback: release 13d, main `bda001a34364de12cc0972a01affa31461617bb0`.
+- `assets/room/<scene>.avif`: the room above each upright picture, rendered from the same scene and camera in a taller frame (`TALL=2.3` in `tall/*/kit.py`), packed by `tall/pack.py`, drawn by `paint()` in `scroll.js` (`UP`, `IN`, `rooms`). `follow()` moves it with the camera's own moves.
+- The ending: `.is-final` lets the footer pass over the pinned scene; `then` in `dawn()` leaves its height free. The last moves run at no more than the whole way in 0.9 seconds.
+- The watch: `.crown` in `film.js` `watch()` lays three real captures into the glass of the last picture.
+
+# Before (24 Dec 2026, 03:20 UTC): release 13
 
 - Release 13 (`?v=95`) answers blind reviewer J (8.4): five different passages between scenes (`PASS` in `scroll.js`: `night`, `page`, `cover`, `wall`, `focus`), rooms that fill the whole phone screen (`.wall`), an ending with sunrise and Modeh Ani (`dawn()` in `film.js`). Rollback: release 12, main `3e49d196ab98bb3c0050c65241cd61c31df8e88d`.
 - `STILL` in `join()`: a passage holds both scenes while the one it leaves comes to its end, 1.1 seconds at most.

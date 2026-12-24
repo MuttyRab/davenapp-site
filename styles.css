@@ -249,4 +249,5 @@ html[dir="rtl"] body { font-family: var(--sans); }
 }
 @media (max-width: 13em) { .nav__brand img { display: none; } .nav__inner { gap: 6px; } .nav__menu { padding-inline-start: 6px; } .nav__brand, .nav__menu { font-size: 12.5vw; } h1, h2, .big { font-size: 12vw !important; } }
 h1, h2, h3, dt, dd, li, p { overflow-wrap: break-word; }
-@media (max-width: 21.5625em) { .is-stuck .nav__cta--bar { display: none; } }
+@media (max-width: 21.5625em) { .is-stuck .nav__cta--bar { padding-inline: 11px; } }
+@media (max-width: 17.5em) { .is-stuck .nav__cta--bar { display: none; } }
