@@ -69,7 +69,7 @@ page('siddur-for-apple-watch.html','Offline Siddur and Zmanim for Apple Watch �
 <div><h3>From your iPhone</h3><p>If Daven is already installed, open the Watch app, go to My Watch, find Daven under Available Apps and tap Install.</p></div>
 </div>
 <p class="install__note">Daven needs watchOS 10 or later. Once it’s installed, the watch loads its prayers and works out zmanim on its own. If it doesn’t appear, see <a href="https://support.apple.com/en-us/109023">Apple’s installation instructions</a>.</p>
-{acts(B('Share on WhatsApp',wa('A siddur for Apple Watch that works offline, with the day’s prayers and local zmanim.','siddur-for-apple-watch.html'),True))}</div></section>'''+related('siddur-for-apple-watch.html')+'</div>',head=keep('siddur-for-apple-watch.html'),scripts=SCENES)
+{acts(B('',APP+'?platform=watch'),B('Share on WhatsApp',wa('A siddur for Apple Watch that works offline, with the day’s prayers and local zmanim.','siddur-for-apple-watch.html'),True))}</div></section>'''+related('siddur-for-apple-watch.html')+'</div>',head=keep('siddur-for-apple-watch.html'),scripts=SCENES)
 
 # Zmanim guide
 page('zmanim-guide.html','Local Zmanim and Jewish Prayer Times for iPhone — Daven',D['zmanim-guide.html'],'<div class="guide-page">'+window('<h1>How to read your local zmanim</h1>'+ZMAN+'<p>Zmanim are the times that govern davening and much else in Jewish life. They change with your location, the date and the method of calculation.</p><div class="get">'+badge()+'</div>','now','header',False,shot='zman-am',sees='morning light')+times()+f'''<section class="meaning"><div class="wrap">

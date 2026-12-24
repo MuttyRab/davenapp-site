@@ -263,3 +263,11 @@ Smaller: the metal gershayim behind the words on the way out of Tisha B'Av; the 
 Must not be lost: the Friday opening, the gold Kedusha letters, the way through the Amidah, the exact, reversible, silent scroll control, restrained type, real screens, the early App Store button, the menorah night by night, the live Tehillim date.
 
 Answered in release 20: the way from Kedusha to zmanim goes through the gold of the letters into the lit windows across the street, and is no longer black; the calendar's headline comes with the light; a brighter app screen on the sill; the nusach's name larger and in gold; the app on the first screen of the smallest phone; shorter questions and small print. The new spectacle for the second half is the Prayer Compass, in the release after it. Checked: the zmanim screen is at its full sharpness 150 ms after a stop at a phone's own resolution.
+
+## Reviewer Q, blind, live v108 (24 December 2026): 8.4
+
+Desktop home 8.8, phone home 8.2, motion and 3D 8.7, answer to scrolling 8.7, guides 7.9, dynamic wow 8.6, information per screen 8.2, smoothness 8.0, mobile and conversion 8.4.
+
+Holding it back: (1) phone Kedusha: the film ends above the foot of the screen, with a grey smear and a white block below, and on a fast flick a blurred slab over the compass headline; (2) the nusach caption lags behind the gold words, so "Ashkenaz" stands beside another wording; (3) little invention after the compass: the watch hardly changes, the phone is mostly text from Premium down, the three holidays share one layout.
+
+Smaller: nearly black between the first two scenes; the shade under the phone in the hero; candle lighting caption 4:12 PM against the phone's clock 4:04; the compass's own words cut at the foot and faint on gold; wall not clearly the Kosel; header over the phones on the way up; small zmanim rows; rating thin and late; watch guide sparse, no App Store button near its end; iPhone guide's steps without pictures; Chanukah guide's long opening on phones; App Store badge does not grow with 200% text; on the very small phone the holidays' words come after the picture.

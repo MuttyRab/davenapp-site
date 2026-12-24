@@ -17,5 +17,5 @@ const go=async(dist,speed)=>{if(m)await cdp.send('Input.synthesizeScrollGesture'
 await p.mouse.move(W/2,H/2);const sel=only||'#compass';
 // one scene only: come to it, then slowly through it, a flick back, a flick on, slowly back
 const [t,hh]=await p.evaluate(s=>{const r=document.querySelector(s).getBoundingClientRect();return[r.top+scrollY,r.height]},sel);await go(t-H*1.1-await p.evaluate(()=>scrollY),H*6);await p.waitForTimeout(3500);
-const at=()=>p.evaluate(()=>scrollY),to=async(y,v)=>go(y-await at(),v);mark('slow down');await to(t+hh-H*.7,H*.6);await p.waitForTimeout(700);mark('fast up');await to(t-H*.8,H*4);await p.waitForTimeout(700);mark('fast down');await to(t+hh-H*.95,H*4);await p.waitForTimeout(700);mark('slow up');await to(t-H*.3,H*.6);await p.waitForTimeout(700);mark('end');
+const at=()=>p.evaluate(()=>scrollY),to=async(y,v)=>go(y-await at(),v);mark('slow down');await to(t+hh-H*.7,H*.6);await p.waitForTimeout(700);mark('fast up');await to(t-H*(+process.env.FAR||.8),H*4);await p.waitForTimeout(700);mark('fast down');await to(t+hh-H*.95,H*4);await p.waitForTimeout(700);mark('slow up');await to(t-H*.3,H*.6);await p.waitForTimeout(700);mark('end');
 f.stdin.write('q');await new Promise(r=>f.on('close',r));console.log(T.join(', '));await b.close();x.kill()})()

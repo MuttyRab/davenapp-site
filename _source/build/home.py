@@ -10,7 +10,7 @@ def pic2(n,alt,w,p,lazy=True,cls='',port=True,x=''):
 # the phone's corners in the first picture of the opening scene
 HJ=[dict(c=[[x,y] for x,y in zip(v[::2],v[1::2])]) for v in([0.59941,0.27064,0.77299,0.26793,0.76437,0.96145,0.58749,0.94816],[0.31831,0.35458,0.69516,0.35307,0.6811,0.91522,0.2958,0.90843])]
 SCREENS=['fri-am','fri-pm','fri-late','fri-gate']
-BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','Eight minutes to candle lighting'),('4:12 PM','Candle lighting'),('4:20 PM','Resting for Shabbos')]
+BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','Eight minutes to candle lighting'),('Candle lighting','is at 4:12 PM'),('4:20 PM','Resting for Shabbos')]
 DAYS=[('purim','Purim','14 Adar II','Al HaNissim is in its place. Tachanun is gone.','the Hebrew date in gold letters and a megillah'),
 ('av','Tisha B’Av','9 Av','Kinnos, Aneinu and Nachem, each where it belongs.','the Hebrew date in dark letters and one low candle on the floor'),
 ('chan','Rosh Chodesh on Chanukah','1 Teves','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim, all there.','a silver menorah with seven lights and the shamash burning')]
@@ -82,8 +82,8 @@ body=f'''
   </div>
 </div></section>
 
-<section class="beside" id="watch">
-  <picture><source media="{TALL}" srcset="assets/film/watch-rest.avif" width="1600" height="900" /><img src="assets/film/watch-rest.avif" width="1600" height="900" alt="An iPhone has gone dark in the next room. In front, a gold Apple Watch is open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" /></picture>
+<section class="beside" id="watch" data-watch>
+  <div class="act__see reel"><picture><source media="{TALL}" srcset="assets/film/watch-rest-port.avif" width="674" height="674" /><img class="reel__still" src="assets/film/watch-rest.avif" width="1600" height="900" alt="An iPhone has gone dark in the next room. In front, a gold Apple Watch is open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" /></picture></div>
   <div>
     <h2>Your phone can stay in the other room</h2>
     <p>Daven on Apple Watch keeps its own siddur, brachos and zmanim, and works offline.</p>
