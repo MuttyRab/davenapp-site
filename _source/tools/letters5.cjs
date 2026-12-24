@@ -1,6 +1,0 @@
-// both wordings of Kedusha, white on black, for one leather cover. Room is left under each for its name.
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
-for(const [f,w,h,rows] of [['desk',1920,820,[[205,212,'נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם'],[205,572,'נַקְדִּישָׁךְ וְנַעֲרִיצָךְ']]],['port',1000,1250,[[158,165,'נְקַדֵּשׁ אֶת־שִׁמְךָ'],[158,365,'בָּעוֹלָם'],[158,735,'נַקְדִּישָׁךְ'],[158,935,'וְנַעֲרִיצָךְ']]]]){
-const g=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:1.5});await g.goto('file:///home/user/davenapp-site/index.html');
-await g.setContent(`<style>@font-face{font-family:F;src:url(file:///home/user/davenapp-site/assets/fonts/frank-hebrew.woff2);font-weight:300 900}body{margin:0;background:#000;width:${w}px;height:${h}px;position:relative;overflow:hidden;direction:rtl;font-weight:500;font-family:F;color:#fff}div{position:absolute;inset-inline:0;text-align:center;white-space:nowrap;line-height:1}</style>`+rows.map(([s,y,t])=>`<div style="font-size:${s}px;top:${y-s*.55}px">${t}</div>`).join(''));
-await g.evaluate(async()=>{await document.fonts.load('500 100px F','א');await document.fonts.ready});await g.waitForTimeout(300);await g.screenshot({path:`stone/both-${f}.png`});await g.close()}await b.close()})()
