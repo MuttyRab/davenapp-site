@@ -333,7 +333,7 @@ body .plans .ask h2 { color: var(--ivory); }
   .act--open .act__foot { margin-bottom: 14px; }
   .act--days .act__say { width: auto; } .is-pinned > .act__stage .act__say { padding-top: 66px; } .is-pinned > .act--days h2 { font-size: min(1.9rem, 7.7vw); }
   .is-pinned > .act--days .act__say > * + * { margin-top: 12px; } .takes b { display: inline; margin-right: 0.4em; } .takes__date { display: inline-block; margin: 0; } .takes__date + span { display: block; margin-top: 0.25em; }
-  .hour--today { max-width: none; line-height: 1.35; }
+  .hour--today { max-width: none; line-height: 1.35; } .hour--today b { display: block; } .hour--today span { display: block; margin: 0; text-wrap: balance; }
   .act--days .act__see::after { background: linear-gradient(var(--night), transparent 9%, transparent 92%, var(--night)); }
   .act--days .act__see { aspect-ratio: 880 / 1100; }
   .table__in { --w: max(100cqw, 74cqh); right: calc((100cqw - var(--w)) / 2); top: auto; bottom: 0; aspect-ratio: 880 / 1100; }

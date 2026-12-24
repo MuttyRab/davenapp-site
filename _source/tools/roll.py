@@ -49,9 +49,8 @@ def shelf():
         n=lambda i:json.load(open(S+f'track5/{i:03d}.json'));ns['TRACK4']=True
         pack('shelf',lambda i:ns['glass'](tone(rd(S+f'track5/{i:03d}.png')),0,n(i))[:674],133,['desk'])
     if cuts('port'):
-        M=109;n=DRAWN('shelf/port',M)                                                      # the phone's own camera move, tall
-        def t(i):j=n(i);u=j/(M-1);return ns['glass'](tone(rd(G9+f'shelf/port-{j:03d}.png')),0,dict(c=json.load(open(G9+f'shelf/port-{j:03d}.json'))['c'],f=min(1,max(0,(u-.60)/.30))**1.4))
-        pack('shelf',t,M,cuts('port'))
+        n=lambda i:json.load(open(S+f'track6/{i:03d}.json'))                                # held upright: one volume at a time, and the phone last
+        pack('shelf',lambda i:ns['glass'](tone(rd(S+f'track6/{i:03d}.png')),0,n(i)),101,cuts('port'))
 def shelf8():
     N=118;ns['TRACK4']=True;G=lambda i:ns['glass'](tone(any3('track4',i,1200)),i)[:674]
     def g(f,i):u=i/(N-1);x=round((.52+.40*(u*u*(3-2*u)))*(1200-540));return G(i) if f=='desk' else G(i)[:,x:x+540]
@@ -88,31 +87,61 @@ def window():
 def DRAWN(stem,N,ext='png'):
     have=[i for i in range(N) if os.path.exists(G9+f'{stem}-{i:03d}.{ext}') and os.path.exists(G9+f'{stem}-{i:03d}.json')]
     assert DR or len(have)==N,(stem,len(have),'of',N);return lambda i:min(have,key=lambda j:abs(j-i))
-def kedusha():
-    N=96;pages=[ns['screen']('kedusha-'+k) for k in 'as'];Y=np.linspace(0,1,2622,dtype=np.float32)[:,None,None];top=np.clip((1745/2622-Y)/.012,0,1);pages[1]=pages[0]*(1-top)+pages[1]*top
+TURN=dict(desk=44,port=51)                                                            # the page on the phone turns in the picture after this one, as the light comes over it
+def KG(f):
+    pages=[ns['screen']('kedusha-'+k) for k in 'as'];Y=np.linspace(0,1,2622,dtype=np.float32)[:,None,None];top=np.clip((1745/2622-Y)/.012,0,1);pages[1]=pages[0]*(1-top)+pages[1]*top
     def grade(a):
         a=np.clip(tone(a),0,1);g=cv2.GaussianBlur(np.clip((a[...,0]-a[...,2]-.10)/.18,0,1),(0,0),.6)[...,None];l=a**1.16*np.array([.97,1.,.88],np.float32);y=l.mean(2,keepdims=True);l=y+(l-y)*1.12;return np.clip(a*np.array([1.05,.985,.86],np.float32)*g+(1-g)*l,0,1)
+    na=DRAWN(f'ked2/{f}-a',67);have=[i for i in range(36,96) if os.path.exists(G9+f'ked2/{f}-s-{i:03d}.json')];near=lambda i:min(have,key=lambda z:abs(z-i))
+    path=lambda k,i:G9+f'ked2/{f}-{"as"[k]}-{(na(i) if k==0 else near(i)):03d}'
+    @functools.lru_cache(4)
+    def pic(k,i):return grade(rd(path(k,i)+'.png'))
+    at=lambda k,i:json.load(open(path(k,i)+'.json'))['c']
+    def phone(c,w,h,by,soft):
+        ph=np.zeros((h,w),np.float32);q=np.float32([[x*w,y*h] for x,y in c]);cv2.fillConvexPoly(ph,((q-q.mean(0))*by+q.mean(0)).astype(np.int32),1.0);return cv2.GaussianBlur(ph,(0,0),soft)
+    def put(a,k,c):
+        h,w=a.shape[:2];mk=cv2.warpPerspective(ns['rmask'](1311,603,90),cv2.getPerspectiveTransform(np.float32([[0,0],[603,0],[603,1311],[0,1311]]),np.float32([[x*w,y*h] for x,y in c])),(w,h),flags=cv2.INTER_AREA)[...,None]
+        return np.clip(ns['onto'](a*(1-mk*.85),(pages[0]*(1-k)+pages[1]*k)*.94,c),0,1)
+    @functools.lru_cache(None)
+    def way(i,j):
+        # how the leather, a flat thing, moves from picture i to picture j
+        if i==j:return np.eye(3)
+        A,B=pic(1,i),pic(1,j);h,w=A.shape[:2];gr=lambda a:cv2.createCLAHE(3,(8,8)).apply((np.clip(a.mean(2)*1.6,0,1)*255).astype(np.uint8));sift=cv2.SIFT_create(5000)
+        ma,mb=[((1-phone(at(1,z),w,h,1.12,1))*255).astype(np.uint8) for z in(i,j)];ka,da=sift.detectAndCompute(gr(A),ma);kb,db=sift.detectAndCompute(gr(B),mb)
+        m=[p for p,q in cv2.BFMatcher().knnMatch(da,db,k=2) if p.distance<.75*q.distance];H,ok=cv2.findHomography(np.float32([ka[p.queryIdx].pt for p in m]),np.float32([kb[p.trainIdx].pt for p in m]),cv2.RANSAC,1.2);assert ok.sum()>60,(i,j,ok.sum());return H
+    def lay(a,i,j):return cv2.warpPerspective(a,way(i,j),(a.shape[1],a.shape[0]),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    @functools.lru_cache(None)
+    def foil(k):
+        # where the letters are, whole: from the pictures in which they are fully lit
+        i=36 if k==0 else 66;p=np.clip(tone(rd(path(k,i)+'.png')),0,1);h,w=p.shape[:2];m=np.clip((p[...,0]-p[...,1]*.98-.02)/.05,0,1)*(p.max(2)>.10);y=cv2.GaussianBlur(p[...,0],(0,0),1.2);K=int(w*(.034 if f=='desk' else .055))|1;hat=y-cv2.GaussianBlur(cv2.morphologyEx(y,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(K,K))),(0,0),6);m=np.maximum(m*np.clip((hat-.03)/.04,0,1),np.clip((hat-.13)/.06,0,1));m=cv2.morphologyEx(m.astype(np.float32),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(13,13)));m=cv2.dilate(m,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11)));return i,cv2.GaussianBlur(m,(0,0),1.2)*(1-phone(at(k,i),w,h,1.045,1))
+    A0,A1=37,65                                                                         # the light sets out and arrives
+    def g(i):
+        i=int(i)
+        if i<A0:return put(pic(0,i),0,at(0,i))
+        if i>A1:return put(pic(1,i),1,at(1,i))
+        j=near(i);new=pic(1,i);h,w=new.shape[:2];X=(np.arange(w,dtype=np.float32)/w)[None,:];old=lay(pic(0,36),36,j)
+        i0,m0=foil(0);i1,m1=foil(1);m0=np.clip(lay(m0,i0,j),0,1);m1=np.clip(lay(m1,i1,j),0,1);ph=phone(at(1,i),w,h,1.0,1);out=1-phone(at(1,i),w,h,1.045,1);m0*=out;m1*=out;both=np.minimum(m0,m1)
+        low=lambda a:cv2.GaussianBlur(a*(1-np.maximum(m0,m1))[...,None],(0,0),28)/(cv2.GaussianBlur(1-np.maximum(m0,m1),(0,0),28)[...,None]+1e-3)+.004
+        u=(i-A0)/(A1-A0);x0=1.20-1.42*u;d=X-x0                                           # the edge of the light, from the right to the left, as the words are read
+        s=ease(np.clip((d+.10)/.24,0,1))[...,None]          # ahead of it the light of the first words, behind it that of the second
+        M0,M1,BO=m0[...,None],m1[...,None],both[...,None];r2=np.clip(low(old)/low(new),.05,20)
+        smooth=lambda z:cv2.GaussianBlur(z*(1-np.maximum(m0,m1))[...,None],(0,0),16)/(cv2.GaussianBlur(1-np.maximum(m0,m1),(0,0),16)[...,None]+1e-3)
+        so,sn=smooth(old),smooth(new)                                                    # where both words cover the leather, its light without its grain
+        lo=old*(1-M0)+np.minimum(new*r2,so*1.6)*M0;lo=lo*(1-BO)+so*BO                   # the leather of the first words, without them
+        ln=new*(1-M1)+np.minimum(old/r2,sn*1.6)*M1;ln=ln*(1-BO)+sn*BO                   # the leather of the second, without them
+        L=lo*(1-s)+ln*s
+        on0=1-ease(np.clip((d+.19)/.17,0,1));on1=ease(np.clip((d-.02)/.13,0,1))           # the first foil goes out in the grain, the second catches
+        W=L+(old-lo)*(m0*on0)[...,None]+(new-ln)*(m1*on1)[...,None]
+        b=ease(np.clip(u/.15,0,1))*ease(np.clip((1-u)/.15,0,1));lit=1-.42*b*np.exp(-((d+.05)/.15)**2)+.20*b*np.exp(-((d-.17)/.10)**2)
+        lit=lit*(1-b*.8*(1-ease(np.clip(np.arange(h,dtype=np.float32)/h/.20,0,1)))[:,None])    # the light keeps to the leather: what lies above the picture goes on from its top edge
+        W=W*(lit*(1-ph)+ph)[...,None]
+        return put(np.clip(W,0,1),float(i>TURN[f]),at(1,i))
+    return g
+def kedusha():
+    # one light crosses the leather: ahead of it the first words, behind it the second (see KG)
     for f in both():
-        na=DRAWN(f'ked2/{f}-a',67);have=[i for i in range(36,96) if os.path.exists(G9+f'ked2/{f}-s-{i:03d}.json')];assert DR or len(have)==60
-        def side(k,i,f=f):
-            j=na(i) if k==0 else min(have,key=lambda z:abs(z-i));p=G9+f'ked2/{f}-{"as"[k]}-{j:03d}';a=grade(rd(p+'.png'));h,w=a.shape[:2];o=json.load(open(p+'.json'));c=o['c']
-            mk=cv2.warpPerspective(ns['rmask'](1311,603,90),cv2.getPerspectiveTransform(np.float32([[0,0],[603,0],[603,1311],[0,1311]]),np.float32([[x*w,y*h] for x,y in c])),(w,h),flags=cv2.INTER_AREA)[...,None]
-            return np.clip(ns['onto'](a*(1-mk*.85),pages[k]*.94,c),0,1),o['light']
-        def g(i):
-            # the gold goes out in the leather, and the light that comes over strikes the other words out of the dark
-            if i<=36:return side(0,i)[0]
-            if i>=66:return side(1,i)[0]
-            u=float(np.clip((i-40)/22,0,1));w0,w1=side(0,i)[0],side(1,i)[0];h,w=w0.shape[:2];X=(np.arange(w,dtype=np.float32)/w)[None,:,None];x0=LIGHTX(f,u)
-            j=min(have,key=lambda z:abs(z-i));c=json.load(open(G9+f'ked2/{f}-s-{j:03d}.json'))['c'];z=2;B=np.zeros((900*z,430*z),np.float32);R=66*z
-            for a0,b0,a1,b1 in((R,0,424*z-R,896*z),(0,R,424*z,896*z-R)):cv2.rectangle(B,(a0,b0),(a1-1,b1-1),1,-1)
-            for x_,y_ in((R,R),(424*z-R,R),(R,896*z-R),(424*z-R,896*z-R)):cv2.circle(B,(x_,y_),R,1,-1)
-            P=np.float32([[x*w,y*h] for x,y in c]);ph=cv2.warpPerspective(B,cv2.getPerspectiveTransform(np.float32([[11,11],[413,11],[413,885],[11,885]])*z,P),(w,h),flags=cv2.INTER_AREA);ph=cv2.GaussianBlur(ph,(0,0),1.1)[...,None]        # the phone itself, with its frame, keeps its own light
-            e=float(np.clip((i-36)/10,0,1));out=1-.985*ease(np.clip(e*1.7-.7*(1-X),0,1));m=ease((X-x0)/.16+.62);calm=1-.42*np.exp(-((X-x0)/.13)**2)*float(np.clip((66-i)/6,0,1))
-            wall=np.maximum(w0*out*(1-m),0)+w1*calm*(m+(1-m)*.0)
-            x1,x2=min(p[0] for p in c),max(p[0] for p in c);s=ease(((X-x1)/(x2-x1)-(1.12-1.24*float(np.clip((i-40)/8,0,1))))/.10+.5);return wall*(1-ph)+ph*(w0*(1-s)+w1*s)
-        G=g if f=='desk' else (lambda i:g(i)[:940])                               # upright, the picture ends above the line with the Name (never higher than .862 of the full height), so that no part of it ever shows
-        pack('kedusha',G,N,cuts(f),cues=[[0,45/95],[47/95,1]])
-LIGHTX=lambda f,u:1.12-1.24*u
+        g=KG(f);G=g if f=='desk' else (lambda i:g(i)[:940])                               # upright, the picture ends above the line with the Name (never higher than .862 of the full height), so that no part of it ever shows
+        pack('kedusha',G,96,cuts(f),cues=[[0,TURN[f]/95],[(TURN[f]+1)/95,1]])
 def friday():
     from grade import bloom,film,exr
     N=121
