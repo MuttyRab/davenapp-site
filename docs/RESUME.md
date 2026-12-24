@@ -1,4 +1,23 @@
-# Now (24 Dec 2026, 08:10 UTC): release 15
+# Now (24 Dec 2026, 11:45 UTC): release 17 being made
+
+- Answers blind reviewer N (8.4). Will be `?v=104`; rollback is release 16, main `5575fdd8e8166e49a550d36213d84bc027506c27`.
+- `b3d/track5.py`: the wide-screen Premium film, 133 pictures 1200x675. The processor makes every fourth; the other 99 come from `gpu-shelf/` (pinned at `1d3036cb46adc4ac9401d11bc941224e0104563a`; `get.sh <INDEX> <folder>`, then copy `full/track5/*` to `track5/`). Then `tools/roll.py shelf desk`, `tools/flow.py shelf-desk`, `tools/flowpack.py`. Until then `assets/roll/shelf-desk.roll` holds repeated pictures, for layout only: do not ship it.
+- `.is-held` (`lay()` in `scroll.js`): on a wide screen the shelf stays and three sayings take turns; if one does not fit the height, the old flowing layout is used.
+- `b3d/lit.py` and `b3d/green.py`: the window's light on the plain wall (`assets/room/lit.avif`, `styles.css` end) and on the leather over Kedusha on phones (`green.avif`, `.lay`).
+- Kedusha in `tools/roll.py`: the first wording goes dark, then a light from the right finds the second; the phone's page changes by a soft edge. `one.asleep()` follows the picture that is shown.
+- `.dim` in the opening: the phone's screen goes dark and wakes to Good Shabbos. `quiet` in `cues()`: no caption while one day gives way to the next.
+
+# Before (24 Dec 2026, 10:50 UTC): release 16
+
+- Release 16 (`?v=103`), live as main `5575fdd8e8166e49a550d36213d84bc027506c27`, answers blind reviewer M (8.3). Rollback: release 15b, main `5a7a8a622f036ef30559423e307bb500c14eaaaf`.
+- `night` in `PASS` (`scroll.js`): `outline()` gives the rounded glass or, let out by .05, the whole phone; the dark is a gradient that goes with the light; `join()` never lets it rest between .33 and .69.
+- `camera()` in `scroll.js` puts a scene's own camera (`lens`) on; `join()` calls it in the same picture in which a passage lets go. `across()` in `film.js` lists the stretches where no film may rest.
+- The sill film has six changes (`TURN` in `tools/roll.py window`, `TURNS` in `film.js`, the names in `DAYZ` in `lib.py`: keep the three in step).
+- `.is-final .footer::before` is the shade at the end; `whole()` puts the line with the Name away before the shade reaches it.
+- New checks: `tools/lit.cjs` (brightness), `tools/half.cjs` (resting places), `tools/jumps.py <film>` (single pictures that jump).
+- Release 15b (`?v=102`): the caption shade of the sill scene covered it all at 320 px (`[data-late]`); closing line with the Name (`.wake.is-hush`). Do not go back to release 15 itself.
+
+# Before (24 Dec 2026, 08:10 UTC): release 15
 
 - Release 15 (`?v=101`), live as main `49813ab61443fffac16dab984c7d4b7bb9556d17`, answers blind reviewer L (8.3). Rollback: release 14b, main `84890140e2bdcf6cc84718763e765fa4abf1eeff`.
 - `tools/noon.py`: warm winter grade of the sill scene's middle of the day, used by `tools/roll.py window` and `tall/pack.py`. The film's pictures changed, their `.flow` files did not.

@@ -185,7 +185,7 @@ figcaption { text-wrap: balance; }
 .form__error:empty { display: none; }
 .field .form__error { margin-top: 10px; }
 .form .field [aria-invalid="true"] { border-color: #ffb39c; }
-.form__error, .field > *, .sent, #share-status { scroll-margin-block: 24px; }
+.form__error, .field > *, .sent, #share-status { scroll-margin-block: 84px 24px; }
 .sent:focus { outline: none; }
 .hp { position: absolute; left: -9999px; }
 .sent h2 { font-size: clamp(2rem, 3vw, 3rem); }
@@ -251,3 +251,15 @@ html[dir="rtl"] body { font-family: var(--sans); }
 h1, h2, h3, dt, dd, li, p { overflow-wrap: break-word; }
 @media (min-width: 17.55em) and (max-width: 21.5625em) { .is-stuck .nav__brand { gap: 0; font-size: 0; } } /* the mark alone, so the button keeps its one line */
 @media (max-width: 17.5em) { .is-stuck .nav__cta--bar { display: none; } }
+
+/* The parts that are only read stand in the same room: the window's light lies on the wall behind them, and goes along it as the page goes by */
+.plans, .steps, .meaning, .install, .order, .month, main:has(.groups, .fixes), section.ask { position: relative; isolation: isolate; }
+:is(.plans, .steps, .meaning, .install, .order, .month, main:has(.groups, .fixes), section.ask)::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: url("assets/room/lit.avif") no-repeat 78% 40% / max(100%, 72rem) auto; opacity: 0.42; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 74%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 74%, transparent); }
+main:has(.groups, .fixes)::before { inset-block-start: 60vh; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.plans, .steps, .meaning, .install, .order, .month, main:has(.groups, .fixes), section.ask)::before { animation: along linear both; animation-timeline: view(); }
+    @keyframes along { from { background-position: 30% 62%; } to { background-position: 96% 26%; } }
+  }
+}
+@media (forced-colors: active), print { :is(.plans, .steps, .meaning, .install, .order, .month, main:has(.groups, .fixes), section.ask)::before { content: none; } }
