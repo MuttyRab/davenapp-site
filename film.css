@@ -43,7 +43,8 @@
 .is-rolling .reel__still { opacity: 0 !important; }
 /* a scene that is over, or half gone, does not stand between the hand and the next one */
 .is-lift, .is-past > .act__stage, .is-past > .act__stage * { pointer-events: none; } .is-lift:not(.is-past) > .act__stage { pointer-events: auto; }
-.is-gone > .act__stage { opacity: 0; pointer-events: none; }
+/* a scene that has been passed stays standing behind the next: a hand faster than the script uncovers it, never the dark */
+.is-gone { z-index: 0 !important; } .is-gone > .act__stage { pointer-events: none; }
 /* what the passages from scene to scene are made of: a dark, a light on the glass, the wall between two rooms, the page */
 :is(.dusk, .gleam, .jamb, .leaf) { position: fixed; top: 0; left: 0; z-index: 24; margin: 0 !important; pointer-events: none; visibility: hidden; } :is(.dusk, .gleam, .jamb, .leaf).is-on { visibility: visible; }
 .dusk { width: 100%; height: 100vh; height: 100lvh; background: #080604; opacity: 0; }
@@ -58,7 +59,7 @@
 /* where a line with the Name stands on a screen, before or behind the edge, the edge is a clean one: such a line is there or it is not, never half faded */
 .is-lift:is([data-days], [data-gold]) { --soft: 1.5vh; }
 .shelf-run__in { display: contents; } .shelf-run__in > * + * { margin-top: clamp(16px, 1.6vw, 28px); }
-.wall { display: none; position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; margin: 0 !important; pointer-events: none; filter: blur(14px); scale: 1.06; } .is-joining .wall { will-change: transform; } .is-soft .wall { display: block; } .act--gold .wall { filter: blur(14px) brightness(1.7); }
+.wall { display: none; position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; margin: 0 !important; pointer-events: none; scale: 1.02; } .is-joining .wall { will-change: transform; } .is-soft .wall { display: block; }
 .is-pinned > .act--gold .wall { display: block; }
 .is-pinned > .act--gold .table__in { -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); } .is-pinned > .act--gold .table__in::after { background: linear-gradient(90deg, var(--night), transparent 7%), linear-gradient(0deg, var(--night), transparent 9%); }
 .is-pinned > .act--gold::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: calc(var(--room, 0px) + 12vh); background: linear-gradient(rgb(13 10 6 / 0.86), rgb(13 10 6 / 0.62) 45%, transparent); }
