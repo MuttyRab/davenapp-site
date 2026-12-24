@@ -2,6 +2,8 @@
 
 - Live: release 19, v106, main `6717c831577a241e580384e4a51a98b725915fa1`. Back to that commit if release 20 has to be undone.
 - Next: release 20, v107: the app's Prayer Compass as a rendered scene in place of the watch film. `gpu-compass/` holds the scene, the gate pictures and the worker; its README says what to render and how to fetch it. The page around it is built in the scratch copy `w21` with `build20/home.py`; `tools/roll.py compass`, `tools/flow.py`, `tools/flowpack.py` pack the pictures.
+- The card's job is pinned at commit `6c5035c2da70e1205b1c92cdb55cbccd60b4e9c7` (194 pictures, rehearsed at tiny size from that commit). `gpu-compass/get.sh <INDEX> <folder>` fetches; put `full/` at `cmp/full/`, then `roll.py compass`, `flow.py compass-desk compass-port`, `flowpack.py` the same. `cmp/corners-*.json` say where the glass stands (`corners.py`).
+- `next20/`: the page files for release 20 as they stand. Blind reviewer P is judging v106 from `critic-p/`.
 - Held: the upright Premium film (needs a long pinned stretch, which the owner has ruled out); the calendar film for Purim and Tisha B'Av (about 200 pictures missing).
 
 # Before (24 Dec 2026, evening UTC): release 19, the shorter journey

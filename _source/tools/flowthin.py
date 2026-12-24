@@ -17,6 +17,7 @@ def places(name):
     import re,json
     k,f=name.split('-')
     G=S+'gpu/r9/got/full/';get=lambda q:(lambda o:o['c'] if isinstance(o,dict) else o)(json.load(open(q)))
+    if k=='compass':return json.load(open(S+f'cmp/corners-{f}.json'))[::int(__import__('os').environ.get('STEP','1'))]
     if k=='friday':return [get(G+f'fri/{f}-{i:03d}.json') for i in range(121)]
     if k=='window':return [get(G+f'sill/{f}-{i:03d}.json') for i in range(109)]
     if k=='kedusha':

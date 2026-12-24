@@ -111,7 +111,7 @@ body=f'''
       <li>Daf Yomi, in beta, with English line by line</li>
       <li>English with the Hebrew, and full transliteration</li>
     </ul>
-    <p>Also six zmanim opinions side by side, Prayer Direction, yahrzeits and Hebrew birthdays in your calendar, Tehillim cycles with a cholim list, printing, and sync between your devices.</p>
+    <p>Also six zmanim opinions side by side, the Prayer Compass, yahrzeits and Hebrew birthdays in your calendar, Tehillim cycles with a cholim list, printing, and sync between your devices.</p>
   </div>
   <div class="act__say shelf-run__cost plan">
     <h2>What Premium costs</h2>
