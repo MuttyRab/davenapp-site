@@ -100,7 +100,18 @@
   (function morning() { const root = document.querySelector('[data-morning]'); if (root) run(root, { film: roll(root.querySelector('.reel'), 'morning'), from: 0.5, to: 0.1, first: true }); })();
 
   // ---- The phone goes dark in the next room, and the watch turns to you.
-  (function watch() { const root = document.querySelector('[data-watch]'); if (root) run(root, { film: roll(root.querySelector('.reel'), 'watch', { rest: 1 }), from: 0.4, to: 0.1, pics: AT.watch }); })();
+  (function watch() {
+    const root = document.querySelector('[data-watch]'); if (!root) return; const film = roll(root.querySelector('.reel'), 'watch', { rest: 1 }); const wrist = root.querySelector('.crown'); const strip = wrist.firstElementChild; const screens = all(strip, 'img');
+    // once it faces you, the scroll turns its pages as the crown would: siddur, brachos, zmanim. Where its glass is in the last picture:
+    const GLASS = { desk: [0.6798, 0.2953, 0.8656, 0.2933, 0.8778, 0.708, 0.6917, 0.7233], port: [0.5716, 0.2963, 0.9015, 0.2935, 0.9246, 0.7096, 0.5919, 0.7228] };
+    const then = (p, one) => {
+      const on = p > 0.42 && screens.every((img) => img.complete && img.naturalWidth); wrist.classList.toggle('is-on', on); if (!on) return; const { x, y } = one.frame;
+      const m = square(spot(one, GLASS[tall.matches ? 'port' : 'desk']).map((v, i) => v - (i % 2 ? y : x))); lay3(wrist, [m[0] / 396, m[1] / 484, m[2], m[3] / 396, m[4] / 484, m[5], m[6] / 396, m[7] / 484, 1]);
+      strip.style.transform = 'translateY(' + (-(ease((p - 0.46) / 0.14) + ease((p - 0.68) / 0.14)) * 500).toFixed(1) + 'px)';
+    };
+    const soon = () => screens.forEach((img) => { img.src ||= img.dataset.src; });
+    run(root, { film, from: 0.4, to: 0, then, soon, pace: pacer([[0, 0], [0.4, 1], [1, 1]]), pics: AT.watch });
+  })();
 
   // ---- At the end of the page the day begins again. The phone wakes, the sun comes over the roofs, Shacharis is opened as a thumb would open it, and the camera comes down to the first words of the day.
   (function dawn() {
@@ -109,14 +120,14 @@
     const SHOWN = 0.735; // how much of the page is in the picture at the end: Modeh Ani, whole, and nothing cut
     const then = (p, one) => {
       const on = p > 0.36; wake.classList.toggle('is-on', on); sun.style.opacity = ease((p - 0.3) / 0.55).toFixed(3); sun.style.setProperty('--up', ease((p - 0.3) / 0.6).toFixed(3)); if (!one.layers) return;
-      if (!on) { if (one.moved) { one.moved = false; one.layers.forEach((e) => { e.style.transform = e.style.transformOrigin = ''; }); } return; } one.moved = true;
+      if (!on) { if (one.moved) { one.moved = false; one.layers.forEach((e) => { e.style.transform = e.style.transformOrigin = ''; }); const room = film.wall?.(); if (room) { room.style.transform = ''; film.along = null; } } return; } one.moved = true;
       const { x, y, w, h } = one.frame; const c = getComputedStyle(film.canvas).objectPosition.split(' ').map((v) => parseFloat(v) / 100); const ratio = tall.matches ? 0.8 : 1.7778; const high = Math.max(h, w / ratio); const wide = high * ratio; const from = GLASS[tall.matches ? 'port' : 'desk'].map((v, i) => (i % 2 ? y + (h - high) * c[1] + v * high : x + (w - wide) * c[0] + v * wide));
-      const top = tall.matches ? 10 : h * 0.12; const W = Math.min(w * (tall.matches ? 0.9 : 0.38), (h - top) / (SHOWN * 2.1741)); const H = W * 2.1741; const left = x + w * (tall.matches ? 0.5 : 0.715) - W / 2; const to = [left, y + top, left + W, y + top, left + W, y + top + H, left, y + top + H];
-      const k = ease((p - 0.38) / 0.36); const here = from.map((v, i) => v + (to[i] - v) * k); carry(one, from, here); const m = square(here.map((v, i) => v - (i % 2 ? y : x))); lay3(wake, [m[0] / 402, m[1] / 874, m[2], m[3] / 402, m[4] / 874, m[5], m[6] / 402, m[7] / 874, 1]);
+      const under = document.documentElement.classList.contains('is-final') ? document.querySelector('.footer--home').offsetHeight + Math.max(0, one.act.offsetHeight - innerHeight) : 0; const top = tall.matches ? 10 : h * 0.12; const W = Math.min(w * (tall.matches ? 0.9 : 0.38), (h - under - top) / (SHOWN * 2.1741)); const H = W * 2.1741; const left = x + w * (tall.matches ? 0.5 : 0.715) - W / 2; const to = [left, y + top, left + W, y + top, left + W, y + top + H, left, y + top + H];
+      const k = ease((p - 0.36) / 0.36); const here = from.map((v, i) => v + (to[i] - v) * k); carry(one, from, here); const m = square(here.map((v, i) => v - (i % 2 ? y : x))); lay3(wake, [m[0] / 402, m[1] / 874, m[2], m[3] / 402, m[4] / 874, m[5], m[6] / 402, m[7] / 874, 1]);
       wake.style.opacity = clamp((p - 0.36) / 0.04).toFixed(3); press.style.opacity = (clamp((p - 0.68) / 0.03) * (1 - clamp((p - 0.74) / 0.04))).toFixed(3); const s = ease((p - 0.72) / 0.18); page.style.transform = 'translateX(' + ((1 - s) * 101).toFixed(2) + '%)'; home.style.transform = 'translateX(' + (-s * 28).toFixed(2) + '%)';
     };
-    near(root, '1400px', () => [home, page].forEach((img) => { img.src ||= img.dataset.src; }));
-    run(root, { film, from: 0.35, to: 0, then, pace: pacer([[0, 0], [0.36, 1], [1, 1]]) });
+    const soon = () => [home, page].forEach((img) => { img.src ||= img.dataset.src; });
+    run(root, { film, from: 0.35, to: 0, then, soon, pace: pacer([[0, 0], [0.36, 1], [1, 1]]) });
   })();
 
   // ---- Along the shelf: the camera is beside the siddur and Tehillim while the page says what is free, and has come to the other books when it says Premium.
