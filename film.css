@@ -193,6 +193,15 @@
 .shelf-run__free { grid-area: 1 / 1; margin-bottom: 12vh; }
 .shelf-run__more { grid-area: 2 / 1; }
 .shelf-run__cost { grid-area: 3 / 1; }
+/* without motion: the two free books stand beside what is free, and the whole shelf with the phone beside what is Premium */
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) {
+  html:not(.is-live) .shelf-run .act__see { position: relative; align-self: stretch; height: auto; }
+  html:not(.is-live) .shelf-run .reel { position: absolute; inset: 0; overflow: visible; }
+  html:not(.is-live) .shelf-run .reel .reel__still { position: relative; display: block; inset: auto; height: 100vh; height: 100svh; min-height: 520px; opacity: 1; }
+  html:not(.is-live) .shelf-run .reel__first .reel__still { margin-bottom: 12vh; }
+  html:not(.is-live) .shelf-run .reel .reel__last { position: sticky; top: 0; }
+  html:not(.is-live) .shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.97), rgb(13 10 6 / 0.96) 28%, rgb(13 10 6 / 0.72) 33%, transparent 45%), linear-gradient(var(--night), transparent 4%, transparent 98%, var(--night)); }
+}
 .shelf-run__cost dl { width: 100%; max-width: 25.5vw; }
 .shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.97), rgb(13 10 6 / 0.96) 28%, rgb(13 10 6 / 0.72) 33%, transparent 45%), linear-gradient(var(--night), transparent 12%, transparent 90%, var(--night)); }
 .shelf-run__more ul { max-width: 24.5vw; }
