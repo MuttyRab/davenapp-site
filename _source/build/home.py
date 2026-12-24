@@ -23,7 +23,7 @@ def room(k,t,h,line,what,first):
     s=s.replace('(max-width: 53.75em), (max-aspect-ratio: 1/1)',TALL)
     return s.replace('class="shot room"',f'class="shot room{" is-on" if first else ""}" data-room="{k}"')
 body=f'''
-<section class="run" id="friday" data-friday style="--len: 2.3" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-room=".7">
+<section class="run" id="friday" data-friday style="--len: 0.95" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-room=".7">
   <div class="act__say">
     <h1>The siddur that knows what today is</h1>
     <p>Open it and today’s davening is ready in your nusach, with every addition already in its place.</p>
@@ -40,7 +40,7 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" id="features" data-days style="--len: 2.5"><div class="act act--days act__stage" data-room=".7" data-full="1.22">
+<section class="run" id="features" data-days style="--len: 1.3"><div class="act act--days act__stage" data-room=".7" data-full="1.22">
   <div class="act__say">
     <h2>The day changes, and the siddur changes with it</h2>
     <div class="takes" data-stay>
@@ -55,7 +55,7 @@ body=f'''
   <div class="act__foot" data-late><p class="hour hour--today" data-luach-today hidden><b></b> <span></span></p></div>
 </div></section>
 
-<section class="run" data-gold style="--len: 1.5"><div class="act act--gold act__stage" data-plain data-room=".9">
+<section class="run" data-gold style="--len: 0.5"><div class="act act--gold act__stage" data-plain data-room=".9">
   <div class="act__say">
     <h2>Kedusha opens the way your shul says it</h2>
     <p>Choose your nusach once, and every service follows.</p>
@@ -71,7 +71,7 @@ body=f'''
 
 {window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__foot" data-late><p>Worked out on your phone, offline, wherever you travel. <a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
 
-<section class="run" id="watch" data-watch style="--len: 1.35"><div class="act act--watch act__stage" data-room=".8">
+<section class="run" id="watch" data-watch><div class="act act--watch act__stage" data-room=".8">
   <div class="act__say">
     <h2>Your phone can stay in the other room</h2>
     <p>Daven on Apple Watch keeps its own siddur, brachos and zmanim, and works offline.</p>
@@ -79,17 +79,14 @@ body=f'''
   </div>
   <div class="act__see reel">
     <img class="reel__still" src="assets/film/watch-rest.avif" width="1600" height="900" alt="An iPhone has gone dark in the next room. In front, a gold Apple Watch is open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" />
-    <div class="crown" aria-hidden="true"><div><img data-src="assets/app/watch-siddur.webp" width="396" height="484" alt="" /><img data-src="assets/app/watch-brachos.webp" width="396" height="484" alt="" /><img data-src="assets/app/watch-zmanim.webp" width="396" height="484" alt="" /></div></div>
   </div>
 </div></section>
 
-<section class="shelf-run" id="premium" data-shelf style="--len: 2.5">
+<section class="shelf-run" id="premium" data-shelf>
   <div class="run shelf-run__stage"><div class="act__stage">
   <div class="act__see reel">
     <picture class="reel__first"><source media="{TALLF}" srcset="assets/film/shelf-first-port.avif" width="880" height="1400" /><img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" /></picture>
     <picture class="reel__end"><source media="{TALLF}" srcset="assets/film/shelf-last-port.avif" width="880" height="1400" /><img class="reel__still reel__last" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="Further along the same shelf: a Machzor, Selichos, Kinnos, Haggadah, Megillos and Daf Yomi, and in front of them an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" /></picture>
-    <p class="shelf-run__head" aria-hidden="true">Premium benefits</p>
-    <p class="shelf-run__tag" aria-hidden="true">Machzorim, Selichos and Kinnos</p><p class="shelf-run__tag" aria-hidden="true">Haggadah and megillos</p><p class="shelf-run__tag" aria-hidden="true">Daf Yomi, in beta, with English line by line</p><p class="shelf-run__tag" aria-hidden="true">English with the Hebrew, and full transliteration</p>
   </div>
   </div></div>
   <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
@@ -100,10 +97,10 @@ body=f'''
   <div class="act__say shelf-run__more">
     <h2>Premium benefits</h2>
     <ul>
-      <li data-told>Machzorim, Selichos and Kinnos</li>
-      <li data-told>Haggadah and megillos</li>
-      <li data-told>Daf Yomi, in beta, with English line by line</li>
-      <li data-told>English with the Hebrew, and full transliteration</li>
+      <li>Machzorim, Selichos and Kinnos</li>
+      <li>Haggadah and megillos</li>
+      <li>Daf Yomi, in beta, with English line by line</li>
+      <li>English with the Hebrew, and full transliteration</li>
     </ul>
     <p>Also six zmanim opinions side by side, Prayer Direction, yahrzeits and Hebrew birthdays in your calendar, Tehillim cycles with a cholim list, printing, and sync between your devices.</p>
   </div>
@@ -131,7 +128,7 @@ body=f'''
   <ul>{''.join(tile(k,u,n) for k,u,n in TILES)}{tile('hebrew','siddur-he.html','מדריך בעברית',' lang="he" dir="rtl"')}</ul></div>
 </nav></section>
 
-<section class="run" id="start" data-dawn style="--len: 2.8"><div class="act act--last act__stage" data-room=".8">
+<section class="run" id="start" data-dawn style="--len: 1"><div class="act act--last act__stage" data-room=".8">
   <div class="act__say">
     <h2>Ready for the next tefillah</h2>
     <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch</span>
