@@ -296,7 +296,7 @@
       // it waits for a moment only: a picture that is late never holds the page
       if (j.wait) { j.held = (j.held || 0) + dt; if (j.held > (line ? 500 : 1100)) { j.wait = false; goal = goal === STILL ? 0.01 : 0.99; } } else j.held = 0;
     }
-    if (leap || j.q === undefined) j.q = goal; else { const gap = goal - j.q; const by = Math.min(0.26, Math.max(Math.abs(gap) * (1 - Math.exp((-dt * (1 + line * 0.6)) / 60)), (dt * (1 + line)) / 1200)); // never less than four pictures
+    if (leap || j.q === undefined) j.q = goal; else { const gap = goal - j.q; const by = Math.min(0.26, (dt * (1 + line * 0.5)) / 240, Math.max(Math.abs(gap) * (1 - Math.exp((-dt * (1 + line * 0.6)) / 60)), (dt * (1 + line)) / 1200)); // never less than four pictures, and on a quick phone some fifteen: a flick is a quick move, not a flash
       const go = j.kind === 'night' && j.q > 0.32 && j.q < 0.7 && !line ? Math.min(by, dt / 1000) : by; j.q = Math.abs(gap) <= go ? goal : j.q + Math.sign(gap) * go; }
     const q = j.q; if (q === j.was) return Boolean(j.wait); const moving = q > 0 && q < 1; const had = j.was === -1 || (j.was > 0 && j.was < 1); j.was = q;
     one.element.classList.toggle('is-gone', q >= 1); one.element.classList.toggle('is-past', q > 0.6); j.moving = moving; const held = (e) => joins.some((x) => (x.moving || x.due) && (x.one === e || x.two === e)); // a scene may be in the hands of two passages at once, when the page is flung
