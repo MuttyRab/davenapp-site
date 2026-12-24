@@ -222,7 +222,8 @@ body .plans .ask h2 { color: var(--ivory); }
 .act--last .act__say { align-self: start; padding-top: clamp(76px, 13svh, 170px); }
 .act--last .get { gap: 18px 28px; } .rated { font-size: 1.0625rem !important; }
 .wake { position: absolute; top: 0; left: 0; z-index: 3; width: 402px; height: 874px; overflow: hidden; border-radius: 58px; background: #faf6ef; opacity: 0; visibility: hidden; pointer-events: none; } .is-pinned .wake.is-on { visibility: visible; will-change: transform; }
-.wake img { position: absolute; inset: 0; width: 402px; height: 874px; max-width: none; } .wake img:last-child { transform: translateX(101%); box-shadow: -14px 0 40px rgb(0 0 0 / 0.16); }
+.wake img { position: absolute; inset: 0; width: 402px; height: 874px; max-width: none; } .wake s { position: absolute; left: 0; top: 636px; width: 402px; height: 150px; background: #f6f4e8; visibility: hidden; } .is-pinned .wake.is-on.is-hush s { visibility: visible; }
+.wake img:last-of-type { transform: translateX(101%); box-shadow: -14px 0 40px rgb(0 0 0 / 0.16); }
 .wake i { position: absolute; left: 44px; top: 341px; width: 314px; height: 55px; border-radius: 15px; background: rgb(60 36 0 / 0.34); opacity: 0; }
 .lid { position: absolute; top: 0; left: 0; z-index: 3; width: 402px; height: 874px; border-radius: 58px; background: linear-gradient(115deg, #0b0d0a 20%, #1b2219 44%, #0c0f0b 58%, #070807); visibility: hidden; pointer-events: none; } .is-joining .lid.is-on { visibility: visible; }
 .crown { position: absolute; top: 0; left: 0; z-index: 3; width: 396px; height: 484px; overflow: hidden; border-radius: 74px; background: #050505; visibility: hidden; pointer-events: none; } .is-pinned .crown.is-on { visibility: visible; will-change: transform; }
@@ -271,7 +272,7 @@ body .plans .ask h2 { color: var(--ivory); }
   .is-half .act__see > :is(.cine, .reel__still, .set, .table) { -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
   .is-half .act__see:has(.cine.is-on) :is(.reel__still, picture > img) { opacity: 0; transition: opacity 0s 0.4s; } /* the film's own upper edge is soft; the still must not show through it at another moment */
   .is-half .act__see > picture > img { -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
-  .is-half .act--window > .act__foot:not([hidden])::before { content: ""; position: absolute; z-index: -1; inset: -34px calc(-1 * var(--m)) -60px; background: linear-gradient(transparent, rgb(13 10 6 / 0.8) 34px, rgb(13 10 6 / 0.94)); }
+  .is-half .act--window > .act__foot:not([hidden], [data-late])::before { content: ""; position: absolute; z-index: -1; inset: -34px calc(-1 * var(--m)) -60px; background: linear-gradient(transparent, rgb(13 10 6 / 0.8) 34px, rgb(13 10 6 / 0.94)); }
   .is-half :is(.act--window, .act--last) .act__see > .cine.is-on { --melt: linear-gradient(transparent 1.5%, rgb(0 0 0 / 0.14) 7%, rgb(0 0 0 / 0.5) 14%, rgb(0 0 0 / 0.86) 21%, #000 28%); -webkit-mask-image: var(--melt); mask-image: var(--melt); }
   .is-half .act--open .set::after { background: none; }
   .is-half .act__see > .table { -webkit-mask-image: linear-gradient(transparent, #000 6%); mask-image: linear-gradient(transparent, #000 6%); }
