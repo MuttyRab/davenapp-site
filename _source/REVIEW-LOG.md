@@ -189,3 +189,17 @@ Smaller: a ghost phone at 320 px; no "Get the app" at 320 px; a pale caption ove
 Must not be lost: Friday light, candles and the Shabbos rest; the phone alone in the dark; Al HaNissim into Kedusha and gold letters in leather; the doorway to the watch; books named for Premium; the Chanukah candles; calm type, plain copy, real screens, no autoplay.
 
 Answered in release 14: rooms rendered from the same cameras above every tall picture (`assets/room/`), a whole phone at the end with the footer passing over the scene, a longer and capped last move, the watch paging through its real siddur, brachos and zmanim screens, and all the smaller points except the Purim letters.
+
+## Blind creative director L, release 14b (24 December 2026): 8.3 / 10
+
+Fresh reviewer, neutral brief, exact live build (main `84890140`), true recordings and its own scrolling of the live site. Desktop home 8.4, phone home 7.9, motion and 3D 8.4, response to scrolling 8.7, guides 7.9.
+
+1. **Two broken joins on a phone:** the last scene arrives with a pink panel over the blue sky; going back into the opening shows a phone within a phone.
+2. **Desktop Kedusha:** the phone leaves over the right edge, greyed, so the Name is cut and dimmed; the light sweep is a pale smear and can rest with half of each wording; a grey smudge above the phone.
+3. **Desktop zmanim is the weakest picture:** grey at midday, an oblong with soft black edges, a small dull phone; the same at the top of the zmanim guide.
+
+Smaller: mid-change between the watch and the books is a blur; the phone alone on black after the opening; the midday caption on a phone crosses the bright sill; the Tisha B'Av caption touches the metal letter; the watch holds a little long; long plain text after Premium; the Chanukah words run into the menorah; similar guide endings.
+
+Must not be lost: the Friday opening, three holiday climates, into the page and out into Kedusha, the doorway to the watch, dawn into Modeh Ani, type, copy, honest prices, the early App Store button.
+
+Answered in release 15: both joins; the phone goes dark before the camera leaves Kedusha, and the light always crosses the whole way; real leather above the desktop picture; the zmanim, holiday and watch pictures fill the whole desktop screen, with winter sun at midday; the midday caption; the menorah set clear of the words.

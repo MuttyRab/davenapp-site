@@ -2,7 +2,7 @@
 # file: 4 bytes heading length, heading (JSON), then the pictures as AVIF, a few first and then the ones between (see scroll.js)
 import sys,os,json,struct,io,functools,time;A=sys.argv[1:];sys.argv=['cine']+(['draft'] if 'draft' in A else [])
 S='/tmp/claude-0/s/286183541315/scratchpad/';sys.path.insert(0,S+'tools')
-import cine as C;from cine import *;ns=C.ns
+import cine as C;from cine import *;from noon import noon;ns=C.ns
 from concurrent.futures import ProcessPoolExecutor
 import multiprocessing as mp
 R='/home/user/davenapp-site/assets/roll/';os.makedirs(R,exist_ok=True);G9=os.environ.get('R9',S+'gpu/r9/got/full/');DR='draft' in A
@@ -64,7 +64,7 @@ def window():
     for f in both():
         n=DRAWN(f'sill/{f}',N);c=lambda i,f=f:(lambda o:o if isinstance(o,dict) else dict(c=o))(json.load(open(G9+f'sill/{f}-{i:03d}.json')))
         def g(i,f=f):
-            j=n(i);q=j/3;a=np.clip(tone(rd(G9+f'sill/{f}-{j:03d}.png')),0,1);k=C.nextat(q);e=[z for z in range(1,N) if C.nextat(z/3)!=C.nextat((z-1)/3)];s=SC[k]
+            j=n(i);q=j/3;a=noon(np.clip(tone(rd(G9+f'sill/{f}-{j:03d}.png')),0,1),j);k=C.nextat(q);e=[z for z in range(1,N) if C.nextat(z/3)!=C.nextat((z-1)/3)];s=SC[k]
             # the list on the glass moves on over three pictures, with the light
             for z in e:
                 if 0<=j-z<3:
