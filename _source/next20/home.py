@@ -75,7 +75,7 @@ body=f'''
   <div class="act__say">
     <h2>Face the right way from anywhere</h2>
     <p>Hold your iPhone flat and turn with the arrow. The moment you face the Western Wall, the whole screen goes gold.</p>
-    <p class="act__note">The Prayer Compass is part of Daven Premium. Here, your scrolling does the turning.</p>
+    <p class="act__note">The Prayer Compass is part of Daven Premium.<span class="turns"> Here, your scrolling does the turning.</span></p>
   </div>
   <div class="act__see reel">
     <picture><source media="{TALL}" srcset="assets/film/compass-port.avif" type="image/avif" width="880" height="1320" /><img class="reel__still" src="assets/film/compass-desk.avif" width="1600" height="900" alt="An iPhone lies on Jerusalem stone with Daven’s Prayer Compass open. The arrow points straight ahead, to the Western Wall, and the screen has turned gold: Facing the Western Wall." loading="lazy" decoding="async" /></picture>
