@@ -4,7 +4,7 @@
 (function scroll() {
   const { calm, near, onto, scale, EDGE } = window.DAVEN;
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
-  const V = '106'; const link = navigator.connection;
+  const V = '107'; const link = navigator.connection;
   const thin = () => Boolean(link?.saveData) || /2g/.test(link?.effectiveType || '');
   const small = () => tall.matches && innerWidth * devicePixelRatio <= 640; // the smallest phones have a cut of their own, a third of the weight
   const cut = () => (tall.matches ? (small() ? 'mini' : 'port') : 'desk');
@@ -256,10 +256,10 @@
       // the line with the Name comes in whole or not at all, never over an edge
       leaf.classList.toggle('is-hush', p < 0.86 || Math.max(here[1] + (here[7] - here[1]) * 0.79, here[3] + (here[5] - here[3]) * 0.79) > H);
     },
-    // the lamp over the leather goes out while the camera leans into it; it comes away again, and the leather was the siddur on the sill
+    // the camera goes into the gold of the letters and comes out of the gold of the lit windows across the street
     cover(j, q, { one, two, W, H }) {
-      const book = tall.matches ? [0.066, 0.62, 9] : [0.2, 0.57, 5]; const mid = [W * 0.5, H * 0.5]; const lean = spot(one, tall.matches ? [0.5, 0.3] : [0.42, 0.48]); const k = ease(q / 0.5); zoom(one, lean, mix(lean, mid, k), 3.4 ** k);
-      const c = spot(two, book.slice(0, 2)); const [px, py, z] = two.lens ? two.lens(two, two.u) : [0, 0, 1]; const v = 1 - ease((q - 0.34) / 0.52); const s = z * (book[2] / z) ** v; zoom(two, c, mix([px + (c[0] - px) * z, py + (c[1] - py) * z], mid, clamp((s - z) / (book[2] - z))), s); [one, two].forEach((e) => e.act.classList.add('is-open')); one.asleep?.(q); one.act.style.opacity = (1 - ease((q - 0.4) / 0.16)).toFixed(3); night(0.42 * ease(q / 0.42) * (1 - ease((q - 0.48) / 0.34))); dusk.style.clipPath = '';
+      const book = tall.matches ? [0.452, 0.545, 6.5] : [0.318, 0.55, 6]; const mid = [W * 0.5, H * 0.5]; const lean = spot(one, tall.matches ? [0.5, 0.3] : [0.42, 0.48]); const k = ease(q / 0.5); zoom(one, lean, mix(lean, mid, k), 3.4 ** k);
+      const c = spot(two, book.slice(0, 2)); const [px, py, z] = two.lens ? two.lens(two, two.u) : [0, 0, 1]; const v = 1 - ease((q - 0.34) / 0.52); const s = z * (book[2] / z) ** v; zoom(two, c, mix([px + (c[0] - px) * z, py + (c[1] - py) * z], mid, clamp((s - z) / (book[2] - z))), s); [one, two].forEach((e) => e.act.classList.add('is-open')); one.asleep?.(q); one.act.style.opacity = (1 - ease((q - 0.4) / 0.16)).toFixed(3); night(0.14 * ease(q / 0.42) * (1 - ease((q - 0.48) / 0.34))); dusk.style.clipPath = '';
     },
   };
   const STILL = 0.0004; // a passage that has taken hold of both scenes and has not yet moved
@@ -312,7 +312,7 @@
     root.classList.toggle('is-live', live()); runs.forEach((one) => { one.fit(); one.element.classList.remove('is-lift', 'is-under'); one.lift = one.under = false; one.before = one.after_ = null; loose(one); one.act.classList.remove('is-joining'); one.element.classList.remove('is-gone', 'is-past', 'is-below'); (one.root || one.element).style.removeProperty('--say'); one.act.style.removeProperty('--say'); });
     joins.length = 0; [dusk, gleam, leaf].forEach((e) => { e.classList.remove('is-on'); if (!e.parentElement) document.querySelector('main')?.append(e); }); const pages = [...leaf.querySelectorAll('img')]; if (runs.some((one) => one.onward === 'page')) near(document.querySelector('[data-days]'), '1200px', () => pages.forEach((img) => { img.src ||= img.dataset.src; }));
     runs.forEach((one, i) => { one.element.style.zIndex = 20 - i; const next = one.element.nextElementSibling; const two = runs.find((other) => other.element === next); if (!one.onward || !one.pinned || !two?.pinned) return;
-      two.under = one.lift = true; two.element.classList.add('is-under'); if (scrollY < 2) two.element.classList.add('is-below'); one.element.classList.add('is-lift'); two.root = next; const j = { one, two, fresh: true, kind: one.onward, exact: one.onward === 'night' || one.onward === 'page', late: one.onward === 'page' || one.onward === 'cover' ? 0.87 : 0.78, lead: one.lead || 0.14 }; one.after_ = two.before = j; joins.push(j); });
+      two.under = one.lift = true; two.element.classList.add('is-under'); if (scrollY < 2) two.element.classList.add('is-below'); one.element.classList.add('is-lift'); two.root = next; const j = { one, two, fresh: true, kind: one.onward, exact: one.onward === 'night' || one.onward === 'page', late: one.onward === 'page' ? 0.87 : one.onward === 'cover' ? (tall.matches ? 0.7 : 0.84) : 0.6, lead: one.lead || 0.14 }; one.after_ = two.before = j; joins.push(j); });
     // the last scene keeps the foot of the page: the visit ends in full light, with the button
     const foot = document.querySelector('.footer'); const last = runs.find((one) => one.element.id === 'start'); const high = foot?.matches('.footer--home') ? foot.offsetHeight : 0; root.style.setProperty('--foot', high + 'px'); root.classList.add('is-final'); if (last) last.last = true;
     root.classList.toggle('is-final', Boolean(last?.pinned && high && (tall.matches ? last.see.offsetHeight > innerWidth * 0.82 : high < innerHeight * 0.24)));

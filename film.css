@@ -36,6 +36,7 @@
 .is-pinned:is(.is-lift, .is-under) { height: calc(100vh + var(--more) + var(--len) * 100vh); height: calc(100lvh + var(--more) + var(--len) * 100svh); }
 /* the join itself: the words go first and come last, a shaft of light goes across, and the scene it has passed is gone */
 :is(.is-lift, .is-under) :is(.act__say, .act__foot, .nusach, .shelf-run__free) { opacity: var(--say, 1); }
+.is-lift .nusach { opacity: calc(var(--say, 1) * 4 - 3); } /* gone before the letters grow into it */
 .is-joining .act__see > :is(.cine, .set, .table), .is-joining .cine { will-change: transform; }
 /* the shade under the words comes and goes with them */
 .is-joining .act__see::after { opacity: var(--say, 1); }
@@ -128,7 +129,7 @@
 .is-pinned > .act--gold .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.7), transparent 5%, transparent 95%, rgb(13 10 6 / 0.7)); box-shadow: none; }
 .is-pinned > .act--gold .act__see { -webkit-mask-image: linear-gradient(transparent, #000 9%); mask-image: linear-gradient(transparent, #000 9%); }
 .act--gold .cine, .words img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.nusach { position: absolute; z-index: 2; left: 5%; width: 59%; bottom: 5.6%; display: grid; margin: 0; text-align: center; font: 500 clamp(1.375rem, 2.2vw, 2.75rem)/1.2 var(--serif); color: var(--ivory); text-shadow: 0 1px 14px rgb(6 14 9 / 0.8); }
+.nusach { position: absolute; z-index: 2; left: 5%; width: 59%; bottom: 5.6%; display: grid; margin: 0; text-align: center; font: 500 clamp(1.375rem, 3vw, 3.5rem)/1.15 var(--serif); color: var(--glow); text-shadow: 0 1px 14px rgb(6 14 9 / 0.8); }
 .nusach b { grid-area: 1 / 1; align-self: end; font-weight: 500; opacity: 0; transition: opacity 0.3s; }
 .nusach .is-on { opacity: 1; transition: opacity 0.5s 0.3s; }
 /* The same is said in words for a screen reader, and in print. */
@@ -426,3 +427,6 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   .is-flow > .act--days .act__foot { position: static; margin: 12px var(--edge) 0; }
   .is-flow > .act--gold .act__say { padding-top: 48px; }
 }
+
+/* on a very short phone the picture comes up close under the App Store button, so the app itself is on the first screen */
+@media (max-width: 40em) and (max-height: 520px) { .is-flow > .act--open .act__see { margin-top: -84px; } .is-flow > .act--open .act__say { position: relative; z-index: 2; } }

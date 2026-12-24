@@ -249,3 +249,17 @@ Answered in release 18: one light that crosses the leather with the scroll and l
 "Some sections are genuinely cool", but: motion shakes, above all while scrolling; several animations are not worth their effort; and, most important, long pinned stretches where almost the same picture stays and only the words change, up to five times in a row, are unacceptable. Later the same day: the Prayer Compass, the part of the app the owner likes best, is missing.
 
 Answered in release 19: the page is about 40% shorter, a scene holds the page only while its picture moves, the watch and Premium flow, no more script parallax or masks redrawn per frame. The Premium film of its own for phones is held back: it would need the long pinned stretch that is refused here. The compass comes next, as a rendered scene.
+
+## Blind creative director P, release 19 (24 December 2026): 8.6 / 10
+
+Fresh reviewer, neutral brief, exact live build (`?v=106`, main `6717c831`), true recordings and its own scrolling of the live site. Desktop home 8.7, phone home 8.5, motion and 3D 8.8, answer to scrolling 9.0, guides 8.3, dynamic visual wow 8.5, information per viewport 8.3, motion smoothness 8.7, mobile and conversion 8.5.
+
+1. The spectacle peaks early, then the page becomes a document: from "Premium benefits" to the end there are more than two phone screens of lists, prices, small print and questions. The second half needs one new spectacle as strong as Kedusha.
+2. The hand-overs go empty, and a visitor can stop inside them: Kedusha to zmanim is almost black at 3300 px, Shabbos to Purim has about 300 px without a word.
+3. The product is the softest, smallest thing in several scenes: the zmanim screen is grey, the "remember today" chips cannot be read, the props change more than the app does.
+
+Smaller: the metal gershayim behind the words on the way out of Tisha B'Av; the menorah under fading words; date letters cropped on phones; "Ashkenaz" tiny on wide screens; the "Purim" caption late on the small phone; the small phone's first screen without the app; the Chanukah guide after Chanukah; two like watches in a row in the watch guide; "from 16 ratings".
+
+Must not be lost: the Friday opening, the gold Kedusha letters, the way through the Amidah, the exact, reversible, silent scroll control, restrained type, real screens, the early App Store button, the menorah night by night, the live Tehillim date.
+
+Answered in release 20: the way from Kedusha to zmanim goes through the gold of the letters into the lit windows across the street, and is no longer black; the calendar's headline comes with the light; a brighter app screen on the sill; the nusach's name larger and in gold; the app on the first screen of the smallest phone; shorter questions and small print. The new spectacle for the second half is the Prayer Compass, in the release after it. Checked: the zmanim screen is at its full sharpness 150 ms after a stop at a phone's own resolution.

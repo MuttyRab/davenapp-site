@@ -76,7 +76,7 @@ def window():
             for z in e:
                 if 0<=j-z<3:
                     p=at(z-1);m=float(ease((j-z+1)/4));s=SC[p]*(1-m)+s*m      # the app moves its own mark on; the light of the window is enough of a show
-            d=float(np.interp(q,[0,6,9,27,32,36],[.74,.80,.93,.93,.80,.74]));return np.clip(ns['onto'](a,s,c(j)['c'],b=d),0,1)
+            d=float(np.interp(q,[0,6,9,27,32,36],[.86,.92,1.03,1.03,.94,.88]));return np.clip(ns['onto'](a,s,c(j)['c'],b=d),0,1)
         ks=[at(max(0,i-1)) for i in range(N)]     # the words change when the light is half way over the glass
         runs_=[];z=0
         while z<N:

@@ -14,10 +14,10 @@ BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM',
 DAYS=[('purim','Purim','14 Adar II','Al HaNissim is in its place. Tachanun is gone.','the Hebrew date in gold letters and a megillah'),
 ('av','Tisha B’Av','9 Av','Kinnos, Aneinu and Nachem, each where it belongs.','the Hebrew date in dark letters and one low candle on the floor'),
 ('chan','Rosh Chodesh on Chanukah','1 Teves','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim, all there.','a silver menorah with seven lights and the shamash burning')]
-faq=[('Does it work offline?','Yes. The prayers, the calendar, your bookmarks and core zmanim all work without a connection.'),
-('Do I need an account?','No. An account is only there if you want to sync between your own devices.'),
-('Why is my shul’s zman different?','Methods and locations differ. Check the city and the Israel or Diaspora setting, then follow your community and your own halachic authority.'),
-('Where do the texts come from?','Every edition in the siddur is named in the app, with its source and its license. In Settings, open “Sources, licenses &amp; methodology”.')]
+faq=[('Does it work offline?','Yes: the prayers, the calendar, your bookmarks and core zmanim.'),
+('Do I need an account?','No, only if you want to sync between your own devices.'),
+('Why is my shul’s zman different?','Methods and locations differ. Check your city and the Israel or Diaspora setting, then follow your own halachic authority.'),
+('Where do the texts come from?','The app names every edition, with its source and license.')]
 def room(k,t,h,line,what,first):
     s=shot('day-'+k,f'Daven’s Today screen on {t}, beside {what}.',True,'room',(1920,1440),(1000,1240),1,.7)
     s=s.replace('(max-width: 53.75em), (max-aspect-ratio: 1/1)',TALL)
@@ -110,8 +110,9 @@ body=f'''
       <li>Haggadah and megillos</li>
       <li>Daf Yomi, in beta, with English line by line</li>
       <li>English with the Hebrew, and full transliteration</li>
+      <li>The Prayer Compass</li>
     </ul>
-    <p>Also six zmanim opinions side by side, the Prayer Compass, yahrzeits and Hebrew birthdays in your calendar, Tehillim cycles with a cholim list, printing, and sync between your devices.</p>
+    <p>Also six zmanim opinions side by side, yahrzeits and Hebrew birthdays in your calendar, Tehillim cycles with a cholim list, printing, and sync between your devices.</p>
   </div>
   <div class="act__say shelf-run__cost plan">
     <h2>What Premium costs</h2>
@@ -120,7 +121,7 @@ body=f'''
       <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7 days free</span></dd></div>
       <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
     </dl>
-    <p class="fine">Premium is optional. US prices; your local price and trial eligibility appear in the app before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically; cancel in your Apple Account settings at least 24 hours before the trial or billing period ends. Lifetime has no trial and nothing to renew.</p>
+    <p class="fine">US prices; the app shows your local price and trial eligibility before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically unless you cancel in your Apple Account settings at least 24 hours before the trial or billing period ends.</p>
   </div>
 </section>
 
@@ -129,7 +130,7 @@ body=f'''
     <h2>Before you download</h2>
     <div class="ask__all">{''.join(f'<div><h3>{q}</h3><p>{a}</p></div>' for q,a in faq)}</div>
     <p><a href="faq.html">All questions and answers</a></p>
-    <p class="fine">Calendar and zmanim calculations vary by method and community custom. Follow your own halachic authority. Apple, iPhone, Apple Watch and the App Store are trademarks of Apple Inc.</p>
+    <p class="fine">Calendar and zmanim calculations vary by method and community custom. Apple, iPhone, Apple Watch and the App Store are trademarks of Apple Inc.</p>
   </div>
 </div>
 <nav class="onward onward--home" id="guides" aria-labelledby="guide-title"><div class="wrap">
