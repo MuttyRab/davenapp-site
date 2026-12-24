@@ -69,7 +69,9 @@
 .footer--home { padding-block: 16px 18px; } .footer--home .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 32px; } .footer--home :is(p, a) { margin: 0 !important; }
 .footer--home .footer__get { order: -2; display: inline-flex; align-items: center; min-height: 48px; margin: 10px 0 12px !important; padding: 6px 20px 7px; border-radius: 10px; background: var(--glow); color: #1a130a; font-weight: 600; text-decoration: none; } .is-final .footer__get { display: none !important; }
 .is-final #start { margin-bottom: calc(-1 * var(--foot)); }
-.is-final .footer { position: relative; z-index: 30; background: #0f0c08; border: 0; box-shadow: 0 -6px 18px rgb(8 6 3 / 0.5); }
+.is-final .footer { position: relative; z-index: 30; background: #0b0805; border: 0; }
+/* it comes up as the shade of the evening, not as a bar: the phone goes down into it */
+.is-final .footer::before { content: ""; position: absolute; inset: auto 0 100%; height: clamp(72px, 17vh, 170px); pointer-events: none; background: linear-gradient(0deg, #0b0805, rgb(11 8 5 / 0.93) 12%, rgb(11 8 5 / 0.74) 30%, rgb(11 8 5 / 0.45) 52%, rgb(11 8 5 / 0.18) 74%, rgb(11 8 5 / 0.05) 89%, transparent); }
 .is-final #start.is-pinned > .act__stage .act__see { inset: 0; }
 
 /* One Friday */
@@ -263,7 +265,7 @@ body .plans .ask h2 { color: var(--ivory); }
   .is-pinned > .act__stage .act__foot { position: absolute; inset: auto 0 calc(100lvh - 100svh); }
   .is-pinned > .act__stage .act__see::after { background: none; box-shadow: none; }
   .is-pinned > .act__stage:has(> .act__foot:not([hidden])) .act__see::after { background: linear-gradient(0deg, rgb(13 10 6 / 0.8), transparent 15%); }
-  .is-pinned > .act--window.act__stage:has(> .act__foot:not([hidden])) .act__see::after { background: linear-gradient(0deg, rgb(13 10 6 / 0.96), rgb(13 10 6 / 0.86) 9%, rgb(13 10 6 / 0.62) 16%, transparent 27%); }
+  .is-pinned > .act--window.act__stage:has(> .act__foot:not([hidden])) .act__see::after { background: none; }
   .is-slide .act__say { translate: 0 calc(var(--k, 0) * var(--slide) * -1); } .is-slide .act__say > :not([data-stay]) { opacity: calc(1 - var(--k, 0) * 1.4); }
   .is-pinned > .is-slide.act__stage .act__see { margin-top: calc(clamp(8px, 2svh, 24px) - var(--slide)); translate: 0 calc((1 - var(--k, 0)) * var(--slide)) !important; }
   .is-half .act__see { overflow: visible; clip-path: inset(calc(-1 * var(--t)) 0 0); } .is-half .act__see .wall { display: block; --rise: linear-gradient(transparent, #000 max(1px, 84px - var(--t))); -webkit-mask-image: var(--rise); mask-image: var(--rise); inset: calc(-1 * var(--t)) 0 auto; height: calc(var(--t) + 100%); }
@@ -272,6 +274,7 @@ body .plans .ask h2 { color: var(--ivory); }
   .is-half .act__see > :is(.cine, .reel__still, .set, .table) { -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
   .is-half .act__see:has(.cine.is-on) :is(.reel__still, picture > img) { opacity: 0; transition: opacity 0s 0.4s; } /* the film's own upper edge is soft; the still must not show through it at another moment */
   .is-half .act__see > picture > img { -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
+  .is-pinned > .act--window.act__stage .act__foot:not([hidden])::before { content: ""; position: absolute; z-index: -1; inset: -40px calc(-1 * var(--m)) -160px; pointer-events: none; background: linear-gradient(transparent, rgb(13 10 6 / 0.74) 40px, rgb(13 10 6 / 0.92) 90px); }
   .is-half .act--window > .act__foot:not([hidden], [data-late])::before { content: ""; position: absolute; z-index: -1; inset: -34px calc(-1 * var(--m)) -60px; background: linear-gradient(transparent, rgb(13 10 6 / 0.8) 34px, rgb(13 10 6 / 0.94)); }
   .is-half :is(.act--window, .act--last) .act__see > .cine.is-on { --melt: linear-gradient(transparent 1.5%, rgb(0 0 0 / 0.14) 7%, rgb(0 0 0 / 0.5) 14%, rgb(0 0 0 / 0.86) 21%, #000 28%); -webkit-mask-image: var(--melt); mask-image: var(--melt); }
   .is-half .act--open .set::after { background: none; }
@@ -341,7 +344,7 @@ body .plans .ask h2 { color: var(--ivory); }
   .shelf-run__stage.is-pinned > .act__stage::before { content: none; }
   .shelf-run__stage.is-pinned .act__see { margin: 0 !important; mask-image: none !important; -webkit-mask-image: none !important; }
   .shelf-run__stage.is-pinned .act__see { height: 100%; aspect-ratio: auto; max-height: none; margin: 0; }
-  .shelf-run__tag { display: block; position: absolute; z-index: 2; inset: auto var(--m) max(24px, 4svh); font: 500 clamp(1.1875rem, 4.8vw, 2rem)/1.32 var(--serif); color: var(--ivory); text-shadow: 0 1px 18px rgb(13 10 6 / 0.9); opacity: 0; transition: opacity 0.18s; }
+  .shelf-run__tag { display: block; position: absolute; z-index: 2; inset: auto var(--m) max(24px, 4svh); font: 500 min(clamp(1.4375rem, 6.2vw, 2.4rem), 8.2vw)/1.24 var(--serif); color: var(--ivory); text-shadow: 0 1px 18px rgb(13 10 6 / 0.9); opacity: 0; transition: opacity 0.18s; }
   .shelf-run__head { display: block; position: absolute; z-index: 2; inset: 74px var(--m) auto; font: 500 min(clamp(2rem, 8.6vw, 4.4rem), 13vw)/1.04 var(--serif); letter-spacing: -0.022em; color: var(--ivory); opacity: 0; transition: opacity 0.18s; } .shelf-run__head.is-on { opacity: 1; transition: opacity 0.35s 0.12s; }
   html:not(.is-live) :is(.shelf-run__tag, .shelf-run__head), .shelf-run:not(.is-told) :is(.shelf-run__tag, .shelf-run__head) { display: none; }
   /* what the shelf has said in passing is not said again under it, only read out */
@@ -408,10 +411,17 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   :is(.act--nights, .act--morning) h1 { font-size: clamp(2.3rem, 3.7vw, 4.5rem); }
   :is(.act--nights, .act--morning) .act__say { width: min(29vw, 34rem); }
   .act--nights .zman b { font-size: clamp(1.7rem, 2.7vw, 3.4rem); }
-  .act--nights .act__say { width: min(26vw, 32rem); } .act--nights .reel :is(img, canvas) { scale: 0.92; transform-origin: 100% 62%; -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 88%, transparent); }
+  .act--nights .act__say { width: min(26vw, 32rem); } .act--nights .reel :is(img, canvas) { scale: 0.92; transform-origin: 100% 62%; -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(transparent, #000 16%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 30%); -webkit-mask-composite: source-in; mask-composite: intersect; }
   .act--nights .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.94), rgb(13 10 6 / 0.88) 27%, transparent 46%); }
 }
 /* on the smallest phones the opening words stand from the start where the scene will hold them */
 @media (max-width: 40em) and (max-height: 32em) { html:not(.is-live) .run .act--open .act__say { padding-top: 0; } html:not(.is-live) .run .act--open h1 { padding-top: 84px; } html:not(.is-live) .run .act--open .act__see { flex: none; height: calc(100svh - 67px); min-height: 0; } }
 /* the page on this phone has the Name on it, so the soft edge of a leaving scene stops short of the glass */
 .is-moving > .act--morning { --soft: 3vh; }
+/* the page is first drawn with the opening scene already in the place it will keep, so nothing hops when the scene comes to life */
+@media (min-width: 22em) and (max-width: 40em) and (min-height: 37em) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:not(.is-live) .run > .act--open { min-height: 100svh; height: 100svh; }
+  html:not(.is-live) .run > .act--open .act__say { padding-top: 66px; }
+  html:not(.is-live) .run > .act--open .act__see { min-height: 0; margin: clamp(8px, 2svh, 24px) 0 30px; }
+  html:not(.is-live) .run > .act--open .act__foot { position: absolute; inset: auto 0 calc(100lvh - 100svh); min-height: 0; margin-block: 2px 10px; }
+}
