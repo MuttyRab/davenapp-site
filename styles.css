@@ -209,7 +209,7 @@ html[dir="rtl"] body { font-family: var(--sans); }
   .routes { grid-template-columns: minmax(0, 1fr); }
   .nav__links { display: none; }
   .nav__menu { display: inline-flex; align-items: center; }
-  .is-stuck .nav__cta--bar { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: auto; padding: 6px 15px 7px; border-radius: 9px; background: var(--glow); color: #1a130a; font-weight: 600; text-decoration: none; }
+  .is-stuck .nav__cta--bar { display: inline-flex; flex: none; white-space: nowrap; align-items: center; min-height: 44px; margin-inline-start: auto; padding: 6px 15px 7px; border-radius: 9px; background: var(--glow); color: #1a130a; font-weight: 600; text-decoration: none; }
   .is-stuck .nav__inner { gap: 10px; }
   .nav__sheet:not([hidden]) { display: block; position: absolute; inset: 100% 0 auto; background: var(--page); border-block: 1px solid var(--line); padding: 8px var(--m) 20px; }
   .nav__sheet a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); font: 400 1.375rem/1.2 var(--serif); text-decoration: none; }
@@ -249,5 +249,5 @@ html[dir="rtl"] body { font-family: var(--sans); }
 }
 @media (max-width: 13em) { .nav__brand img { display: none; } .nav__inner { gap: 6px; } .nav__menu { padding-inline-start: 6px; } .nav__brand, .nav__menu { font-size: 12.5vw; } h1, h2, .big { font-size: 12vw !important; } }
 h1, h2, h3, dt, dd, li, p { overflow-wrap: break-word; }
-@media (max-width: 21.5625em) { .is-stuck .nav__cta--bar { padding-inline: 11px; } }
+@media (min-width: 17.55em) and (max-width: 21.5625em) { .is-stuck .nav__brand { gap: 0; font-size: 0; } } /* the mark alone, so the button keeps its one line */
 @media (max-width: 17.5em) { .is-stuck .nav__cta--bar { display: none; } }
