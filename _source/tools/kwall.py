@@ -20,5 +20,7 @@ for f,UP,HW,name in(('port',1.05,1.25,'kedusha'),('desk',.6,.45,'kedusha-desk'))
         u=(i-37)/28;x0=1.20-1.42*u;d=X-x0;s=ease(np.clip((d+.10)/.24,0,1))[...,None];b=ease(np.clip(u/.15,0,1))*ease(np.clip((1-u)/.15,0,1))
         lit=(1-.42*b*np.exp(-((d+.05)/.15)**2)+.20*b*np.exp(-((d-.17)/.10)**2))*(1-b*.8*(1-ease(np.clip(Y/HW/.20,0,1))))
         L.append((at('a',36)*(1-s)+at('s',max(54,i))*s)*far*lit[...,None])
+    if f=='port':
+        Q=(UP-np.linspace(0,UP+IN,PH,dtype=np.float32))[:,None,None];s_=lambda x:np.clip(x,0,1)**2*(3-2*np.clip(x,0,1));gain=1+4.2*s_((Q-.10)/.30);L=[np.clip(a*gain,0,.30+.7*(1-s_((Q-.02)/.12))) for a in L]   # the lamp reaches further up the cover, so the leather is there behind the words
     a=np.concatenate(L,1);d=np.random.default_rng(5).random((*a.shape[:2],1),np.float32)-.5
     Image.fromarray(np.clip(a*255+d+.5,0,255).astype(np.uint8)).save(O+name+'.avif','AVIF',quality=52,speed=4);print(name,a.shape,os.path.getsize(O+name+'.avif')//1024,'KB');Image.fromarray(np.clip(a*255,0,255).astype(np.uint8)).resize((1920,round(PH*.3))).save(S+f'v/tmp/room-{name}.png')
