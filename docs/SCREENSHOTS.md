@@ -20,6 +20,8 @@ What we added around them: the phone itself, the light falling on it, and the iP
 | `av-page` | Shacharis on Tisha B'Av: the start of the Kinnos | 12 Aug 2027 (9 Av), 8:02 AM; Ashkenaz, text size 1.5, Hebrew only | Home, the year along the table |
 | `kedusha-a`, `kedusha-s` | Shacharis with a minyan: Kedusha in nusach Ashkenaz and nusach Sefard | Wed 23 Dec 2026, 8:10 AM; text size 1.5 | Home page, the Kedusha scene |
 | `w-a` to `w-l`, twelve captures | Zmanim list, once for every zman that can be next, from Alos to Tzeis; dark theme before sunrise and after sunset | Wed 23 Dec 2026, 5:20 AM to 4:52 PM | Home, the zmanim window; zmanim guide; the picture linking to that guide |
+| `app/page-chan`, `app/page-kedusha` | The same captures as `chan-page` and `kedusha-a`, flat: the camera goes into the page between those two scenes | as above | Home, the way from Chanukah into Kedusha |
+| `app/page-morning`, `app/page-modeh` | Today before sunrise (`dawn`), and the first page of Shacharis, opened from it: Modeh Ani | Sun 17 Jan 2027 (9 Shevat), 6:58 AM; Ashkenaz, text size 1.5, Hebrew only | Home, last scene. The page is shown down to the end of Modeh Ani; the next line, which has the Name, is left out whole |
 | `reader` | Start of Shacharis, Hebrew only (free) | 8:05 AM | iPhone guide, Hebrew page, Share |
 | `zlist`, `zlist-dark` | Zmanim list, light and dark | Fri 11 Dec 2026, 8:50 AM | Zmanim guide, iPhone guide |
 | `shalom` | Shabbos at Home, page 3 of 6: Shalom Aleichem with English (Premium) | Fri 18 Dec 2026, 3:40 PM | Home, the shelf (Premium benefits) |
@@ -33,6 +35,10 @@ What we added around them: the phone itself, the light falling on it, and the iP
 ### The two Kedusha pages
 
 In the Kedusha film one screen gives way to the other as the light passes. From “Congregation says and Chazzan repeats” down, both nusachim have the same words, and the two captures set them three pixels or less apart. The film keeps the first capture's lines there throughout, so that the line with Hashem's Name stands still and whole while the rest of the page changes. On a phone the picture ends above that line.
+
+### The rating
+
+"Rated 5.0 on the US App Store, from 16 ratings" was looked up on 24 December 2026 in Apple's public listing for app 6791022012 (United States: average 5, 16 ratings). It is typed into the page, so it must be looked up again whenever the site is edited.
 
 ## Apple Watch screens
 
