@@ -1,6 +1,6 @@
 # Now (24 December 2026, late evening): the compass is in
 
-- **Live: release 21, v108, main `e4213980df7c16b4d634c6a8943ee65000b8ca30`** (pull request 29). The app's Prayer Compass is a rendered scene in place of the watch film. Its rollback: release 20, v107, main `adfbfa79cafea2257449d47ed5758cfeee5a7032`.
+- **Live: release 22, v109, main `6652927ead1bec4af5ce73a57d32e5e0287f0583`** (pull request 30). Kedusha hand-overs, the nusach caption, the watch film back beside its words, badge and guide scenes that grow with the text. Its rollback: release 21, v108, main `e4213980df7c16b4d634c6a8943ee65000b8ca30` (pull request 29, the Prayer Compass).
 - All 194 pictures come from one card (run `0764bf9fcd`, commit `40cd113eb6521f0837c36fd223b0d9777bbc5cdb`). All ten references passed, and the four end pictures at full size. How to make them again: `gpu-compass/README.md`. The card's 194 pictures at the site's size, four full-size PNGs and the checksums are in `masters/compass/` (the other 190 full-size PNGs stayed on the card); the site's own packed film is `assets/roll/compass-*`.
 - Two earlier cards were refused for one spot on the arrow, which lay there three times over. The pins `6c5035c`, `11a3c96`, `b82c59e` must not be used.
 - `next20/` was the page while it waited for the pictures; it has landed (`next20/land21.sh`), and `build/` is the live generator again.
