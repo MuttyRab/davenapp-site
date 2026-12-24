@@ -48,7 +48,7 @@ body=f'''
     </div>
   </div>
   <div class="act__see">
-    <div class="table"><div class="table__in">
+    <p class="daymark" aria-hidden="true">{''.join(f'<b data-mark>{t}</b>' for k,t,h,l,w in DAYS)}</p><div class="table"><div class="table__in">
       <picture><source media="(prefers-reduced-motion: reduce) and (max-width: 40em), (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1)" srcset="assets/film/day-purim-page-port.avif" type="image/avif" width="880" height="1100" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/film/day-purim-page-desk.avif" type="image/avif" /><source media="{TALL}" srcset="assets/film/day-purim-port.avif" type="image/avif" width="880" height="1100" /><source srcset="assets/film/day-purim-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/day-purim-desk.jpg" width="1600" height="1000" alt="Daven on an iPhone on Purim, beside the Hebrew date in gold letters and a megillah, on a long table in window light." loading="lazy" decoding="async" /></picture>
     </div></div>
   </div>
@@ -71,16 +71,25 @@ body=f'''
 
 {window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__foot" data-late><p>Worked out on your phone, offline, wherever you travel. <a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
 
-<section class="run" id="watch" data-watch><div class="act act--watch act__stage" data-room=".8">
+<section class="run" id="compass" data-compass style="--len: 1.15"><div class="act act--compass act__stage" data-room=".74">
   <div class="act__say">
+    <h2>Face the right way from anywhere</h2>
+    <p>Hold your iPhone flat and turn with the arrow. The moment you face the Western Wall, the whole screen goes gold.</p>
+    <p class="act__note">The Prayer Compass is part of Daven Premium.<span class="turns"> Here, your scrolling does the turning.</span></p>
+  </div>
+  <div class="act__see reel">
+    <picture><source media="{TALL}" srcset="assets/film/compass-port.avif" type="image/avif" width="880" height="1320" /><img class="reel__still" src="assets/film/compass-desk.avif" width="1600" height="900" alt="An iPhone lies on Jerusalem stone with Daven’s Prayer Compass open. The arrow points straight ahead, to the Western Wall, and the screen has turned gold: Facing the Western Wall." loading="lazy" decoding="async" /></picture>
+  </div>
+</div></section>
+
+<section class="beside" id="watch">
+  <picture><source media="{TALL}" srcset="assets/film/watch-rest.avif" width="1600" height="900" /><img src="assets/film/watch-rest.avif" width="1600" height="900" alt="An iPhone has gone dark in the next room. In front, a gold Apple Watch is open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" /></picture>
+  <div>
     <h2>Your phone can stay in the other room</h2>
     <p>Daven on Apple Watch keeps its own siddur, brachos and zmanim, and works offline.</p>
     <p><a href="siddur-for-apple-watch.html">See what’s on the watch</a></p>
   </div>
-  <div class="act__see reel">
-    <img class="reel__still" src="assets/film/watch-rest.avif" width="1600" height="900" alt="An iPhone has gone dark in the next room. In front, a gold Apple Watch is open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" />
-  </div>
-</div></section>
+</section>
 
 <section class="shelf-run" id="premium" data-shelf>
   <div class="run shelf-run__stage"><div class="act__stage">

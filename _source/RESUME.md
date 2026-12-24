@@ -1,11 +1,10 @@
-# Now (24 December 2026, evening): the compass
+# Now (24 December 2026, late evening): the compass is in
 
-- Release 20, v107: what blind reviewer P (8.6 on v106) named and needs no new pictures. Its rollback: release 19, v106, main `6717c831577a241e580384e4a51a98b725915fa1`.
-- Two cards (67796372, 67802914) were refused by the gate, for one spot on the arrow's corner: the arrow lay there three times over. It is now one closed skin (`gpu-compass/hand.npz`; the story is in `gpu-compass/README.md`). The gate has ten pictures, unchanged limits, and lets a card make only a stretch that passes to the end; the processor makes the rest. When the next card's last INDEX link comes: `cmp/take.sh <INDEX>` fetches, fills in from `cmp/png`, checks and packs. `cmp/cpu.sh` makes the same pictures here, the opening first.
-- Next: release 21, v108: the app's Prayer Compass as a rendered scene in place of the watch film. `gpu-compass/` holds the scene, the gate pictures and the worker; its README says what to render and how to fetch it. The page around it is built in the scratch copy `w21` with `build20/home.py`; `tools/roll.py compass`, `tools/flow.py`, `tools/flowpack.py` pack the pictures.
-- The card's job is pinned at commit `40cd113eb6521f0837c36fd223b0d9777bbc5cdb` (194 pictures, rehearsed at tiny size from that commit). `gpu-compass/get.sh <INDEX> <folder>` fetches; put `full/` at `cmp/full/`, then `roll.py compass`, `flow.py compass-desk compass-port`, `flowpack.py` the same. `cmp/corners-*.json` say where the glass stands (`corners.py`). Earlier pins (`6c5035c`, `11a3c96`, `b82c59e`) must not be used.
-- `next20/`: the page files for the compass release as they stand.
-- Held: the upright Premium film (needs a long pinned stretch, which the owner has ruled out); the calendar film for Purim and Tisha B'Av (about 200 pictures missing).
+- Release 21, v108: the app's Prayer Compass as a rendered scene in place of the watch film. Its rollback: release 20, v107, main `adfbfa79cafea2257449d47ed5758cfeee5a7032`.
+- All 194 pictures come from one card (run `0764bf9fcd`, commit `40cd113eb6521f0837c36fd223b0d9777bbc5cdb`). All ten references passed, and the four end pictures at full size. How to make them again: `gpu-compass/README.md`. The masters are kept in the scratch folder `cmp/card`; the site's own packed film is `assets/roll/compass-*`.
+- Two earlier cards were refused for one spot on the arrow, which lay there three times over. The pins `6c5035c`, `11a3c96`, `b82c59e` must not be used.
+- `next20/` was the page while it waited for the pictures; it has landed (`next20/land21.sh`), and `build/` is the live generator again.
+- Next: a blind review of the live site; then the calendar film for Purim and Tisha B'Av (about 200 pictures missing). Held: the upright Premium film (needs a long pinned stretch, which the owner has ruled out).
 
 # Before (24 Dec 2026, evening UTC): release 19, the shorter journey
 
