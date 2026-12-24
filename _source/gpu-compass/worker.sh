@@ -31,12 +31,13 @@ rm -f out/from.txt; $P $B/gate.py $B/ref out/bench out/from.txt | tee out/gate.t
 # a refusal cannot be answered with a yes: the machine stops, and nothing more is paid for
 [ "$PASS" != 0 ] && [ -z "${TINY:-}" ] && hold "the gate refused the card"
 FROM=desk=0,port=0; ALL=194; [ -f out/from.txt ] && read -r FROM ALL < out/from.txt
+JOIN=; for x in ${FROM//,/ }; do JOIN="$JOIN png/${x%=*}-$(printf %03d ${x#*=}).png png/${x%=*}-096.png"; done   # where the card begins and ends: these go out at full size too, for join.py
 say "rendering $ALL pictures: $FROM to 096"; $P -B $B/run.py --device $DEVICE ${TINY:+--test} --from "$FROM" --out "$W/out/png" > out/full.txt 2>&1 & R=$!; N=0
 while :; do
   kill -0 $R 2>/dev/null && busy=1 || busy=0; [ "$(signal | head -1)" = "done $RUN" ] && end "told to"
   [ $(gone) -ge $((LIMIT-10)) ] && [ $busy = 1 ] && { say "stopping the render to send what there is"; pkill -P $R; kill $R; sleep 2; busy=0; }
   $P $B/pack.py out/png out/full | tail -1; c=$(ls out/full/*.avif 2>/dev/null | wc -l); [ $busy = 1 ] && [ $((c-N)) -lt ${EACH:-60} ] && { sleep $POLL; continue; }
-  [ $c -gt $N ] && { ( cd out && ls full/*.avif ) | send || hold "the pictures could not be sent"; N=$c; say "$c of $ALL pictures sent"; }
+  [ $c -gt $N ] && { ( cd out && ls full/*.avif && { ls $JOIN 2>/dev/null || true; } ) | send || hold "the pictures could not be sent"; N=$c; say "$c of $ALL pictures sent"; }
   [ $busy = 0 ] && break
 done
 grep PIC out/full.txt | tail -3; ( cd out && sha256sum full/*.avif png/*.png > MANIFEST.sha256 && printf 'MANIFEST.sha256\nfull.txt\n' ) | send || hold "the manifest could not be sent"

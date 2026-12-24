@@ -18,6 +18,8 @@ One shot, twice: `desk` 1920x1080 and `port` 1080x1620, 97 pictures each, 194 in
 
 **If the store refuses:** the machine stops itself and keeps `/root/compass/out`. The account's owner copies `out/full` (small masters) or `out/png` with Vast's own Cloud Copy to a private bucket, or with `vastai copy <id>:/root/compass/out/full ./full` to their own computer. Starting the machine again also goes on where it was.
 
+**Where the card's pictures meet the processor's:** the first and the last picture the card makes of each film also come at full size. `join.py <processor's png> <folder>` holds them to the gate's limits at full size and looks at the step over the join.
+
 ## The arrow
 
 Two cards were refused on 24 December 2026, for one spot: the corner of the ivory arrow in the opening pictures (port-000, one patch 3.2 of 255; elsewhere at most 0.3 there and 0.6 in desk-000).
