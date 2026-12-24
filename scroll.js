@@ -4,7 +4,7 @@
 (function scroll() {
   const { calm, near, onto, scale, EDGE } = window.DAVEN;
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
-  const V = '95'; const link = navigator.connection;
+  const V = '96'; const link = navigator.connection;
   const thin = () => Boolean(link?.saveData) || /2g/.test(link?.effectiveType || '');
   const small = () => tall.matches && innerWidth * devicePixelRatio <= 640; // the smallest phones have a cut of their own, a third of the weight
   const cut = () => (tall.matches ? (small() ? 'mini' : 'port') : 'desk');
@@ -195,7 +195,7 @@
       if (own) [a, b] = own; else if (one.half) { b = one.top + one.high - one.screen - (one.after || 0); a = first ? 0 : b - one.run - vh * 0.3; stuck = y > b - one.run && y < b; } else if (one.pinned) { a = first ? 0 : one.before ? one.top + one.before.long * (one.before.exact ? 0.97 : 0.62) : one.top - vh * from; b = one.after_ ? one.after_.two.top + (one.after_.exact ? -vh * 0.02 : one.after_.long * 0.1) : one.top + one.high - one.tall + vh * to; } else { a = first ? 0 : one.seeTop - vh * 0.8; b = one.seeTop + one.seeHigh - vh * 0.25; }
       const p = one.after_?.exact && one.after_.q > 0 && one.after_.q < 1 ? 1 : one.before?.exact && one.before.q > 0 && one.before.q < 1 ? 0 : start + (1 - start) * (pace && one.pinned ? pace(clamp((y - a) / Math.max(1, b - a))) : clamp((y - a) / Math.max(1, b - a))); one.goal = p;
       // the picture is further away than the words, so it passes more slowly; and the light comes up as the camera comes down to it
-      const over = one.pinned && !(one.after_ && at < 0) ? Math.max(0, at) || Math.min(0, at + one.high - one.tall) : 0; one.shift = tall.matches || act.matches('.act--gold') ? 0 : Math.round(-over * 0.3 * 10) / 10; // on a tall screen the words stand over and under the picture, so it keeps its place; so do the gold letters, which carry their own caption
+      const over = one.pinned && !(one.after_ && at < 0) ? Math.max(0, at) || Math.min(0, at + one.high - one.tall) : 0; one.shift = tall.matches || act.matches('.act--gold, .act--morning') ? 0 : Math.round(-over * 0.3 * 10) / 10; // on a tall screen the words stand over and under the picture, so it keeps its place; so do the gold letters, which carry their own caption
       see.style.translate = one.shift ? '0 ' + one.shift + 'px' : ''; see.style.setProperty('--stay', -one.shift + 'px'); // the shade at the edges stays with the page while the picture slides under it
       // its edge is soft while it comes or goes, and it stays in full light
       const go = one.pinned && over < 0 && !one.after_ && !(one.last && root.classList.contains('is-final')) ? clamp(-over / vh / 0.22) : 0; const come = one.pinned && over > 0 && !one.under ? clamp(over / vh / 0.3) : 0;

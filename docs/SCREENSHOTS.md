@@ -22,7 +22,7 @@ What we added around them: the phone itself, the light falling on it, and the iP
 | `w-a` to `w-l`, twelve captures | Zmanim list, once for every zman that can be next, from Alos to Tzeis; dark theme before sunrise and after sunset | Wed 23 Dec 2026, 5:20 AM to 4:52 PM | Home, the zmanim window; zmanim guide; the picture linking to that guide |
 | `app/page-chan`, `app/page-kedusha` | The same captures as `chan-page` and `kedusha-a`, flat: the camera goes into the page between those two scenes | as above | Home, the way from Chanukah into Kedusha |
 | `app/page-morning`, `app/page-modeh` | Today before sunrise (`dawn`), and the first page of Shacharis, opened from it: Modeh Ani | Sun 17 Jan 2027 (9 Shevat), 6:58 AM; Ashkenaz, text size 1.5, Hebrew only | Home, last scene. The page is shown down to the end of Modeh Ani; the next line, which has the Name, is left out whole |
-| `reader` | Start of Shacharis, Hebrew only (free) | 8:05 AM | iPhone guide, Hebrew page, Share |
+| `reader` | Start of Shacharis, Hebrew only (free) | 8:05 AM | iPhone guide (opening scene), Hebrew page, Share |
 | `zlist`, `zlist-dark` | Zmanim list, light and dark | Fri 11 Dec 2026, 8:50 AM | Zmanim guide, iPhone guide |
 | `shalom` | Shabbos at Home, page 3 of 6: Shalom Aleichem with English (Premium) | Fri 18 Dec 2026, 3:40 PM | Home, the shelf (Premium benefits) |
 | `cal` | Calendar, December 2026 | Fri 11 Dec 2026 | iPhone guide |
