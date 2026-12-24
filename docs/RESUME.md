@@ -1,6 +1,8 @@
 # Now (24 Dec 2026, 06:20 UTC): release 14
 
-- Release 14 (`?v=99`) answers blind reviewer K (8.2). Rollback: release 13d, main `bda001a34364de12cc0972a01affa31461617bb0`.
+- Release 14 (`?v=99`), live since 07:04 UTC as main `d2955c2b18adfcab2928beda1a486b3e66562454`, answers blind reviewer K (8.2). Rollback: release 13d, main `bda001a34364de12cc0972a01affa31461617bb0`.
+- 14b (`?v=100`) only keeps "Get the app" on one line in the header of the smallest phones (`tools/nav.cjs` checks it).
+- `tools/ride.cjs` was wrong until now: with SLOW it divided the page clock twice, so in every earlier recording the scenes followed the hand three times too slowly. Fixed; compare motion only with films made after this.
 - `assets/room/<scene>.avif`: the room above each upright picture, rendered from the same scene and camera in a taller frame (`TALL=2.3` in `tall/*/kit.py`), packed by `tall/pack.py`, drawn by `paint()` in `scroll.js` (`UP`, `IN`, `rooms`). `follow()` moves it with the camera's own moves.
 - The ending: `.is-final` lets the footer pass over the pinned scene; `then` in `dawn()` leaves its height free. The last moves run at no more than the whole way in 0.9 seconds.
 - The watch: `.crown` in `film.js` `watch()` lays three real captures into the glass of the last picture.
