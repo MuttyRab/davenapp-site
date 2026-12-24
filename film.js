@@ -48,8 +48,8 @@
   (function days() {
     const root = document.querySelector('[data-days]'); if (!root) return;
     const film = roll(root.querySelector('.table__in'), 'days', { after: root.querySelector('.table picture') }); across(film, [[0.111, 0.128], [0.276, 0.318], [0.527, 0.544], [0.69, 0.734], [0.943, 0.96]]); film.holds = true;
-    const name = words(all(root, '[data-take]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]], [[0.276, 0.318], [0.69, 0.734]]); const foot = root.querySelector('.hour--today'); // after three days of the year, the visitor's own
-    run(root, { film, tell: (u) => { name(u); foot?.classList.toggle('is-on', u === null || u > 0.82); }, from: 0.2, to: 0.05, pass: tall ? [0.8, 0.34] : [0.45, 0.5], pics: AT.days, pace: pacer([[0, 0], [0.34, 0.34], [0.52, 0.6], [1, 1]]) }).onward = 'page';
+    const name = words(all(root, '[data-take]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]], [[0.276, 0.318], [0.69, 0.734]]); const mark = words(all(root, '[data-mark]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]], [[0.276, 0.318], [0.69, 0.734]]); const day = root.querySelector('.daymark'); /* where the page cannot hold the scene, the picture says for itself which day it is */ const foot = root.querySelector('.hour--today'); // after three days of the year, the visitor's own
+    run(root, { film, tell: (u) => { name(u); mark(u); day?.classList.toggle('is-on', film.on === true); foot?.classList.toggle('is-on', u === null || u > 0.82); }, from: 0.2, to: 0.05, pass: tall ? [0.62, 0.3] : [0.45, 0.5], pics: AT.days, pace: pacer([[0, 0], [0.34, 0.34], [0.52, 0.6], [1, 1]]) }).onward = 'page';
   })();
 
   // ---- Kedusha. The camera comes down to the leather; a light crosses it with the scroll: ahead of it lie the first words, and behind it the others catch.
@@ -117,7 +117,8 @@
   (function morning() { const root = document.querySelector('[data-morning]'); if (root) run(root, { film: roll(root.querySelector('.reel'), 'morning'), from: 0.5, to: 0.1, first: true, pass: [0, 0.5] }); })();
 
   // ---- The phone goes dark in the next room, and the watch turns to you as it goes by. It faces you when it is in the middle of the screen.
-  (function watch() { const root = document.querySelector('[data-watch]'); if (root) run(root, { film: roll(root.querySelector('.reel'), 'watch', { rest: 1 }), hold: () => true, pass: tall.matches ? [0.9, 0.62] : [0.75, 0.96] }); })();
+  // ---- The Prayer Compass. The scroll turns the visitor, and the stones go round them; when the Wall stands ahead the light comes to rest in its cup and the glass goes gold.
+  (function compass() { const root = document.querySelector('[data-compass]'); if (root) run(root, { film: roll(root.querySelector('.reel'), 'compass', { rest: 1 }), from: 0.3, to: 0.08, pass: tall.matches ? [0.75, 0.2] : [0.6, 0.3] }); })();
 
   // ---- At the end of the page the day begins again. The phone wakes, the sun comes over the roofs, Shacharis is opened as a thumb would open it, and the camera comes down to the first words of the day.
   (function dawn() {
