@@ -19,7 +19,7 @@
 
 ## When the store refuses (24 December, HTTP 429 after 13 of 48 parts)
 
-qurl.sh limits how much one sender may store. 137 of the 394 pictures arrived; everything it finished is on its disk. A stopped Vast machine need not be started for that:
+The store takes 10 uploads a minute, 50 an hour and 200 a day from one address (its own documentation, read on 24 December); 34 parts, their indexes and retries reached the 50. `xfer.py` keeps count since then. 137 of the 394 pictures arrived; everything it finished is on its disk. That machine must not be started again: its old worker would delete it (see `../gpu-holiday/README.md`). It can be read while it is stopped:
 
 - `vastai execute 67755009 'ls -R /root/days/out/full'` lists what is there.
 - Cloud Copy (the button on the machine's card, or `vastai cloud copy`) sends a folder to Google Drive, Dropbox, S3, Backblaze or a Hugging Face bucket while the machine stays stopped. Give it a key that opens one bucket only, in Vast's own settings, nowhere else.

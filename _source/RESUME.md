@@ -4,6 +4,8 @@
 - All 194 pictures come from one card (run `0764bf9fcd`, commit `40cd113eb6521f0837c36fd223b0d9777bbc5cdb`). All ten references passed, and the four end pictures at full size. How to make them again: `gpu-compass/README.md`. The card's 194 pictures at the site's size, four full-size PNGs and the checksums are in `masters/compass/` (the other 190 full-size PNGs stayed on the card); the site's own packed film is `assets/roll/compass-*`.
 - Two earlier cards were refused for one spot on the arrow, which lay there three times over. The pins `6c5035c`, `11a3c96`, `b82c59e` must not be used.
 - `next20/` was the page while it waited for the pictures; it has landed (`next20/land21.sh`), and `build/` is the live generator again.
+- The holiday film for wide screens has its own pinned card job, `_source/gpu-holiday/` (rehearsed, four CPU references, never deletes a disk, `rescue.sh` for the old disk).
+- Release 23 (v110) is being made in `w21/` and `build20/`: header, prices side by side, compass captions, guides. Rollback: release 22.
 - Next: a blind review of the live site; then the calendar film for Purim and Tisha B'Av (about 200 pictures missing). Held: the upright Premium film (needs a long pinned stretch, which the owner has ruled out).
 
 # Before (24 Dec 2026, evening UTC): release 19, the shorter journey
@@ -20,7 +22,7 @@
 - 18b, the new Premium film for phones: 101 pictures in `track6/`. When all are there: `tools/shelfnew.py on` (brings `stands`, `slim`, `lift` back into `film.js`), `tools/roll.py shelf port mini`, `tools/flow.py shelf-port`, `tools/flowpack.py shelf-port`, `tools/stills9.py` (shelf). Never the half-rate trial.
 - 18c, the calendar: phone 172 pictures (137 from the card), wide screen 172 (none from the card). Then `assets/room/days.avif` from `hold18/`. `tools/r18.sh` packs both and stops while one is missing.
 - `v/tmp/order18.sh` renders Premium first, then `back18.sh` the calendar, phone first. A worker writes the `.json` before the picture: ask for the `.png` when counting.
-- The card's machine (Vast 67755009) is stopped, its disk kept: `/root/days/out/full`. It can be copied while stopped, see `_source/gpu-transfer/README.md`; `tools/fetch18.py <address>` takes only what is missing and checks each picture.
+- The card's machine (Vast 67755009) is stopped, its disk kept: `/root/days/out/full`. **Never start it again: its old worker would delete the machine and what it holds.** It very probably holds the 172 wide pictures too. It can be copied while stopped, see `_source/gpu-holiday/README.md` and `_source/gpu-transfer/README.md`; `tools/fetch18.py <address>` takes only what is missing and checks each picture.
 - The machine goes down a few minutes after a turn ends: run `tools/night.sh` and `back18.sh` as a tracked background task, not with setsid. Both make only what is missing.
 - Google Drive (tested 24 Dec, one picture there and back, the same to the byte): private folder `daven-r18`; the connector gives one picture per call. The `.json` files need not travel: `tools/dates2j.py` makes them here in 2 s each, the same as the card's.
 - `KG` in `tools/roll.py`: the light in Kedusha; `tools/kwall.py`: the leather above it under the same light.

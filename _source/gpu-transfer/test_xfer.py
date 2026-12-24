@@ -25,7 +25,7 @@ V=http.server.ThreadingHTTPServer(('127.0.0.1',0),S);P=V.server_port;threading.T
 T=tempfile.mkdtemp();src,st,got=T+'/src',T+'/state',T+'/got';os.makedirs(src+'/full');names=[]
 for i in range(40):n=f'full/{i:03d}.png';open(f'{src}/{n}','wb').write(os.urandom(random.randint(20000,90000)));names.append(n)
 open(src+'/full/large.bin','wb').write(os.urandom(700000));open(src+'/full/none.txt','wb').close();names+=['full/large.bin','full/none.txt']
-env=dict(os.environ,STORES=f'http://127.0.0.1:{P}',PART='250000',PAUSE='.02',PER_MINUTE='9999',CUT='20',NO_PROXY='127.0.0.1',no_proxy='127.0.0.1');I='\n'.join(names).encode()
+env=dict(os.environ,STORES=f'http://127.0.0.1:{P}',PART='250000',PAUSE='.02',PER_MINUTE='9999',PER_HOUR='9999',CUT='20',NO_PROXY='127.0.0.1',no_proxy='127.0.0.1');I='\n'.join(names).encode()
 def run(*a,inp=None,**e):r=subprocess.run(X+list(a),input=inp,capture_output=True,env=dict(env,**e));return r.returncode,r.stdout.decode()
 assert run('probe',st)[0]==0
 p=subprocess.Popen(X+['send',src,st],stdin=subprocess.PIPE,stdout=subprocess.PIPE,env=env);p.stdin.write(I);p.stdin.close()
@@ -42,4 +42,6 @@ for k in range(5):
     if run('get',link,got)[0]==0:break
 assert open(got+'/full/005.png','rb').read()==open(src+'/full/005.png','rb').read() and os.path.getsize(got+'/full/large.bin')==700000;print('a damaged and a missing file were put right')
 mode['m']='dead';t=time.time();open(src+'/late','wb').write(b'x'*9);c,o=run('send',src,st,inp=b'late',CUT='3');assert c==3 and 'CUT OFF' in o and time.time()-t<15,(c,o);print('a dead store: cut off in %.0f s, code 3'%(time.time()-t))
-import json;open(T+'/evil','w').write(json.dumps(dict(part=1,sha='',size=1,url=env['STORES']+'/a',segs=[['../../x',0,1]],files={},whole=[])));assert run('get',T+'/evil',got)[0]==3;print('a name that leads out of the folder is refused');print('ALL PASSED')
+import json;open(T+'/evil','w').write(json.dumps(dict(part=1,sha='',size=1,url=env['STORES']+'/a',segs=[['../../x',0,1]],files={},whole=[])));assert run('get',T+'/evil',got)[0]==3;print('a name that leads out of the folder is refused');
+h=T+'/hour';os.makedirs(h);json.dump([time.time()-3596]*3,open(h+'/uploads.json','w'));mode['m']='good';t=time.time();c,o=run('probe',h,PER_HOUR='3',CUT='60');assert c==0 and 3<time.time()-t<40,(c,o,time.time()-t);assert len(json.load(open(h+'/uploads.json')))>=1;print('three uploads of an earlier run fill the hour: it waited %.0f s and went on'%(time.time()-t))
+print('ALL PASSED')

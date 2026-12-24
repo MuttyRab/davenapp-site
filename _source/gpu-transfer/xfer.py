@@ -12,17 +12,23 @@ E=os.environ.get;PART=int(E('PART','5000000'));STORES=E('STORES','https://qurl.s
 def say(*a):print('[xfer]',*a,flush=True)
 sha=lambda b:hashlib.sha256(b).hexdigest()
 class Off(Exception):pass
-asked=collections.deque()
-def turn():                                                                                  # the store takes 10 uploads a minute from one address: stay under it instead of being refused
-    now=time.time()
-    while asked and asked[0]<now-60:asked.popleft()
-    if len(asked)>=MINUTE:time.sleep(asked[0]+61-now)
-    asked.append(time.time())
+HOUR=int(E('PER_HOUR','45'));KEEP=E('KEEP','24h');asked=collections.deque();book=[None]
+def ledger(state):                                                                           # every upload of the last hour, also those of an earlier run on this machine
+    os.makedirs(state,exist_ok=True);book[0]=state+'/uploads.json';asked.clear()
+    if os.path.exists(book[0]):asked.extend(json.load(open(book[0])))
+def turn():                                                                                  # the store takes 10 uploads a minute and 50 an hour from one address (its own documentation): stay under both instead of being refused
+    while True:
+        now=time.time()
+        while asked and asked[0]<now-3600:asked.popleft()
+        m=[t for t in asked if t>now-60];wait=max(m[0]+61-now if len(m)>=MINUTE else 0,asked[0]+3601-now if len(asked)>=HOUR else 0)
+        if wait<=0:break
+        wait>61 and say(f'{len(asked)} uploads in the last hour: waiting {wait/60:.0f} min for the store');time.sleep(wait)
+    asked.append(now);book[0] and json.dump(list(asked),open(book[0],'w'))
 def curl(*a,limit=240):
     '-T' in a and turn()                                                                                   # HTTP/1.1: the long HTTP/2 upload is what broke. A transfer that stands still for 40 s is given up
     r=subprocess.run(['curl','-sS','--http1.1','--connect-timeout','20','--speed-limit','15000','--speed-time','40','-m',str(limit),'-w','\n%{http_code}',*a],capture_output=True)
     body,_,code=r.stdout.rpartition(b'\n');return body,int(code or 0),(r.stderr.decode(errors='replace').strip() or f'HTTP {code.decode()}')
-def put(blob,store,hold='24h',times='6'):
+def put(blob,store,hold=KEEP,times='6'):
     with tempfile.TemporaryDirectory() as d:                                                 # from a file, so that the length is known; the store wants a name in the address
         f=d+'/part.bin';open(f,'wb').write(blob);b,c,e=curl('-T',f,'-H','X-TTL: '+hold,'-H','X-Downloads: '+times,'-H','X-Format: url','-H','Expect:',store+'/part.bin')
     if 400<=c<500 and c not in(408,425,429):raise Off(f'{store} refuses this way of sending: HTTP {c}')
@@ -47,10 +53,11 @@ def there_and_back(blob,what,check=True):
                 time.sleep(min(90,PAUSE*2**min(k,4))*random.uniform(.8,1.2))
 def jl(p):return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
 def probe(state):
+    ledger(state)
     b=os.urandom(PART);t=time.time();there_and_back(b,'probe');t=time.time()-t;say(f'{PART/1e6:.1f} MB there and back in {t:.1f} s')
     if t>SLOW:raise Off(f'too slow: more than {SLOW:.0f} s a part')
 def send(folder,state):
-    os.makedirs(state,exist_ok=True);log=state+'/sent.jsonl';done=jl(log);have={n for d in done for n in d['whole']};names=[n for n in sys.stdin.read().split() if n not in have]
+    ledger(state);log=state+'/sent.jsonl';done=jl(log);have={n for d in done for n in d['whole']};names=[n for n in sys.stdin.read().split() if n not in have]
     parts,cur,z=[],[],0                                                                      # [name, offset, length] by the part; a file larger than a part is cut
     for n in names:
         s=os.path.getsize(f'{folder}/{n}');o=0

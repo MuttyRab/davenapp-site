@@ -12,4 +12,4 @@
 3. if they pass, renders the rest and sends what is finished every 20 pictures, each part read back and compared
 4. ends itself: destroyed when everything has left, only stopped (disk kept) when something has not. 60 minutes at most (`LIMIT`)
 
-`get.sh <INDEX link> <folder>` fetches and checks everything sent so far; the last INDEX link in the log lists it all. Starting a stopped machine again goes on where it was.
+`get.sh <INDEX link> <folder>` fetches and checks everything sent so far; the last INDEX link in the log lists it all. **Do not start a stopped machine of this job again:** the installer fails the second time and this worker then deletes the machine. See `../gpu-holiday/README.md`.
