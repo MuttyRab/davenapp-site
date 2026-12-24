@@ -1,6 +1,6 @@
 # Now (24 Dec 2026, 08:10 UTC): release 15
 
-- Release 15 (`?v=101`) answers blind reviewer L (8.3). Rollback: release 14b, main `84890140e2bdcf6cc84718763e765fa4abf1eeff`.
+- Release 15 (`?v=101`), live as main `49813ab61443fffac16dab984c7d4b7bb9556d17`, answers blind reviewer L (8.3). Rollback: release 14b, main `84890140e2bdcf6cc84718763e765fa4abf1eeff`.
 - `tools/noon.py`: warm winter grade of the sill scene's middle of the day, used by `tools/roll.py window` and `tall/pack.py`. The film's pictures changed, their `.flow` files did not.
 - `assets/room/kedusha-desk.avif`: leather above the desktop picture (`UP()` in `paint()` is .6 there, 1.05 on tall screens).
 - `film.whole_` and `film.gentle` in `film.js`: the light in Kedusha never rests half way. `.lid` and `one.asleep`: the phone is dark while the `cover` passage moves it, desktop only.
