@@ -51,7 +51,13 @@
   (function gold() {
     const root = document.querySelector('[data-gold]'); if (!root) return;
     const film = roll(root.querySelector('[data-words]'), 'kedusha', { rest: 0.379, after: root.querySelector('.words') });
-    run(root, { film, tell: words(all(root, '[data-nusach] b'), {}, [[0, 0.58], [0.6, 1]]), from: 0.22, to: 0.12, pics: AT.kedusha }).onward = 'cover';
+    // the light always goes the whole way across: nobody can stop where half of one wording stands beside half of the other
+    film.whole_ = (p) => (p <= 0.379 || p >= 0.7 ? p : p < 0.53 ? 0.379 : 0.7); film.gentle = 0.06;
+    const one = run(root, { film, tell: words(all(root, '[data-nusach] b'), {}, [[0, 0.52], [0.54, 1]]), from: 0.22, to: 0.12, pics: AT.kedusha }); one.onward = 'cover';
+    // on a wide screen the line with the Name is in the picture: before the camera leaves, the phone is put to sleep, so it is never cut by the edge or darkened. On a tall one it never shows
+    const lid = document.createElement('div'); lid.className = 'lid'; lid.setAttribute('aria-hidden', 'true'); one.see.append(lid);
+    one.asleep = (q) => { const on = q > 0 && !tall.matches; lid.classList.toggle('is-on', on); if (!on) return; const { x, y } = one.frame;
+      const m = square(spot(one, [0.7365, 0.0687, 0.9452, 0.0975, 0.9685, 1.1057, 0.7321, 1.069]).map((v, k) => v - (k % 2 ? y : x))); lay3(lid, [m[0] / 402, m[1] / 874, m[2], m[3] / 402, m[4] / 874, m[5], m[6] / 402, m[7] / 874, 1]); };
   })();
 
   // ---- The sill. One winter day passes over the city as the page goes by; the phone's own list and the words beside it move on with the light.
