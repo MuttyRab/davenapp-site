@@ -1,9 +1,20 @@
 // Daven · davenapp.com: what each scene does with the scroll. scroll.js says how far along a scene the page stands, from 0 to 1; this file says what stands there.
 (function film() {
-  const { roll, run, cues, clamp, ease, cut, tall, lay, onto, scale, EDGE } = window.DAVEN.roll;
+  const { roll, run, runs, pacer, cues, clamp, ease, cut, tall, lay, onto, scale, EDGE } = window.DAVEN.roll;
   const all = (root, what) => [...root.querySelectorAll(what)];
   // a film may carry the stretches its words belong to; until it is here, these stand in for them
   const words = (list, film, spans) => { let mine = null; let of = null; return (u) => { const now = film.head?.cues || spans; if (now !== of) { of = now; mine = cues(list, now); } mine(u); }; };
+
+  // Where the upper edge of the phone stands in the first and in the last picture of a scene (left end, right end, in parts of the picture), and the shape of the picture. Where there is no
+  // phone, a stretch of the room does the same service.
+  const AT = {
+    friday: { desk: [1.7778, null, [0.5274, 0.2396, 0.7047, 0.2348]], port: [0.6667, null, [0.306, 0.293, 0.7162, 0.2904]] },
+    days: { desk: [1.6, [0.6903, 0.1747, 0.8658, 0.1708], [0.6875, 0.1028, 0.9132, 0.0991], [0.33, 0.6, 0.65, 0.6]], port: [0.8, [0.5281, 0.1844, 0.8688, 0.1768], [0.4933, 0.1013, 0.9463, 0.0936]] },
+    kedusha: { desk: [2.2222, [0.24, 0.47, 0.4, 0.47], [0.7365, 0.0687, 0.9452, 0.0975]], port: [0.9362, [0.2932, 0.5127, 0.6764, 0.4873], [0.274, 0.513, 0.726, 0.513]] },
+    window: { desk: [1.7778, [0.4279, 0.4689, 0.5401, 0.4708], [0.1136, 0.1413, 0.3066, 0.1365]], port: [0.8, [0.2132, 0.5053, 0.3967, 0.5066], [0.5462, 0.2611, 0.9153, 0.2584]] },
+    watch: { desk: [1.7778, [0.432, 0.268, 0.527, 0.268], [0.72, 0.4, 0.92, 0.4]], port: [1, [0.128, 0.265, 0.294, 0.265], [0.6, 0.4, 0.9, 0.4]] },
+    shelf: { desk: [1.7804, [0.4, 0.4, 0.6, 0.4], null], port: [0.6286, [0.2, 0.4, 0.5, 0.4], null] },
+  };
 
   // ---- One Friday. The sun goes round the room and the camera comes in between the candlesticks. Shabbos is on the screen when the candles burn.
   (function friday() {
@@ -27,21 +38,22 @@
     addEventListener('load', () => screens.forEach((img) => { img.src ||= img.dataset.src; }), { once: true });
     const still = set.querySelector('.set__still img'); const ready = () => still.decode().catch(() => {}).then(() => root.classList.add('is-ready'));
     if (still.complete) ready(); else still.addEventListener('load', ready, { once: true });
-    run(root, { film, tell, first: true, to: -0.14 });
+    run(root, { film, tell, first: true, to: -0.14, pics: AT.friday, pace: pacer([[0, 0], [0.45, 0.69], [0.8, 0.98], [1, 1]]) }).lead = 0.34; // Shabbos has a moment to itself
   })();
 
   // ---- The day changes. One long table: the camera travels along it, and the year goes by behind the phone.
   (function days() {
     const root = document.querySelector('[data-days]'); if (!root) return;
     const film = roll(root.querySelector('.table__in'), 'days', { after: root.querySelector('.table picture') });
-    run(root, { film, tell: words(all(root, '[data-take]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]]), from: 0.2, to: 0.05 });
+    const name = words(all(root, '[data-take]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]]); const foot = root.querySelector('.hour--today'); // after three days of the year, the visitor's own
+    run(root, { film, tell: (u) => { name(u); foot?.classList.toggle('is-on', u === null || u > 0.82); }, from: 0.2, to: 0.05, pics: AT.days, pace: pacer([[0, 0], [0.34, 0.34], [0.48, 0.6], [1, 1]]) }).push = 0.2;
   })();
 
   // ---- Kedusha. The camera comes down to the leather; a light crosses it, and where it has passed, the gold and the page on the phone carry the other opening.
   (function gold() {
     const root = document.querySelector('[data-gold]'); if (!root) return;
     const film = roll(root.querySelector('[data-words]'), 'kedusha', { rest: 0.379, after: root.querySelector('.words') });
-    run(root, { film, tell: words(all(root, '[data-nusach] b'), film, [[0, 0.52], [0.54, 1]]), from: 0.22, to: 0.12 });
+    run(root, { film, tell: words(all(root, '[data-nusach] b'), {}, [[0, 0.58], [0.6, 1]]), from: 0.22, to: 0.12, pics: AT.kedusha }).push = 0.34; runs.at(-1).lead = 0.27;
   })();
 
   // ---- The sill. One winter day passes over the city as the page goes by; the phone's own list and the words beside it move on with the light.
@@ -76,7 +88,7 @@
     const name = steps.length ? words(steps, film, steps.map((_, i) => [i / steps.length, (i + 1) / steps.length])) : () => {}; let put = '';
     // on a wide screen the phone starts where the words are, so the picture stands aside until the camera has come round
     const aside = (u) => { const v = u === null ? '' : Math.max(0, 1 - u / 0.65) ** 1.3; const now = v === '' ? '' : v.toFixed(3); if (now !== put) { put = now; box.style.setProperty('--aside', now); } };
-    run(root, { film, tell: (u) => { name(u); aside(u); }, from: 0.5, to: 0.25, first: root.matches('header'), start: root.matches('header') ? 0.25 : 0 });
+    run(root, { film, tell: (u) => { name(u); aside(u); }, from: 0.5, to: 0.25, first: root.matches('header'), start: root.matches('header') ? 0.25 : 0, pics: AT.window }).aside = -0.12;
   })();
 
   // ---- The eight nights. A candle comes down into its cup, takes light, and the room is brighter by one.
@@ -90,15 +102,16 @@
 
   // ---- The phone goes dark in the next room, and the watch turns to you. At the end of the page the day begins again, and the phone wakes.
   [['[data-watch]', 'watch', 0.4, 0.1], ['[data-dawn]', 'dawn', 0.35, 0]].forEach(([where, name, from, to]) => {
-    const root = document.querySelector(where); if (root) run(root, { film: roll(root.querySelector('.reel'), name, { rest: 1 }), from, to });
+    const root = document.querySelector(where); if (root) run(root, { film: roll(root.querySelector('.reel'), name, { rest: 1 }), from, to, pics: AT[name] });
   });
 
   // ---- Along the shelf: the camera is beside the siddur and Tehillim while the page says what is free, and has come to the other books when it says Premium.
   (function shelf() {
     const root = document.querySelector('[data-shelf]'); if (!root) return;
     const stage = root.querySelector('.shelf-run__stage'); const more = root.querySelector('.shelf-run__more'); const film = roll(root.querySelector('.act__see'), 'shelf');
+    const name = words([root.querySelector('.shelf-run__in'), ...all(root, '.shelf-run__tag')], {}, [[0, 0.32], [0.38, 0.59], [0.6, 0.69], [0.7, 0.83], [0.84, 1]]); const head = root.querySelector('.shelf-run__head'); // each benefit is named as its book goes by
     const mid = (e, y) => { const r = e.getBoundingClientRect(); return r.top + y + r.height / 2; };
-    run(stage, { watch: root, film, tell: words([root.querySelector('.shelf-run__in'), root.querySelector('.shelf-run__tag')], film, [[0, 0.4], [0.62, 1]]), from: 0.35, to: 0.1, hold: () => !tall.matches,
+    run(stage, { watch: root, film, tell: (u) => { name(u); head.classList.toggle('is-on', u > 0.37); }, pace: pacer([[0, 0], [0.16, 0.12], [0.32, 0.42], [1, 1]]), from: 0.35, to: 0.1, pics: AT.shelf, hold: () => !tall.matches,
       way: (y, vh, one) => { if (one.pinned) return null; const r = root.getBoundingClientRect(); one.top = r.top + y; one.high = r.height; return tall.matches ? null : [r.top + y + (root.matches('.is-under') ? vh * 0.4 : -vh * 0.1), mid(more, y) - vh * 0.42]; } });
   })();
   lay();

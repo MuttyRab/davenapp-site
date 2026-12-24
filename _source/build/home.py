@@ -22,7 +22,7 @@ def room(k,t,h,line,what,first):
     s=s.replace('(max-width: 53.75em), (max-aspect-ratio: 1/1)',TALL)
     return s.replace('class="shot room"',f'class="shot room{" is-on" if first else ""}" data-room="{k}"')
 body=f'''
-<section class="run" id="friday" data-friday style="--len: 1.5" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-room=".7">
+<section class="run" id="friday" data-friday style="--len: 1.9" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-room=".7">
   <div class="act__say">
     <h1>The siddur that knows what today is</h1>
     <p>Open it and today’s davening is ready in your nusach, with every addition already in its place.</p>
@@ -39,7 +39,7 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" id="features" data-days style="--len: 2.7"><div class="act act--days act__stage" data-room=".7" data-full="1.22">
+<section class="run" id="features" data-days style="--len: 2.5"><div class="act act--days act__stage" data-room=".7" data-full="1.22">
   <div class="act__say">
     <h2>The day changes, and the siddur changes with it</h2>
     <div class="takes" data-stay>
@@ -81,12 +81,13 @@ body=f'''
   </div>
 </div></section>
 
-<section class="shelf-run" id="premium" data-shelf>
-  <div class="run shelf-run__stage" style="--len: 1.5"><div class="act__stage">
+<section class="shelf-run" id="premium" data-shelf style="--len: 2.5">
+  <div class="run shelf-run__stage"><div class="act__stage">
   <div class="act__see reel">
     <picture class="reel__first"><source media="{TALLF}" srcset="assets/film/shelf-first-port.avif" width="880" height="1400" /><img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" /></picture>
     <picture class="reel__end"><source media="{TALLF}" srcset="assets/film/shelf-last-port.avif" width="880" height="1400" /><img class="reel__still reel__last" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="Further along the same shelf: a Machzor, Selichos, Kinnos, Haggadah, Megillos and Daf Yomi, and in front of them an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" /></picture>
-    <p class="shelf-run__tag" aria-hidden="true">Machzor to Daf Yomi, with Premium</p>
+    <p class="shelf-run__head" aria-hidden="true">Premium benefits</p>
+    <p class="shelf-run__tag" aria-hidden="true">Machzorim, Selichos and Kinnos</p><p class="shelf-run__tag" aria-hidden="true">Haggadah and megillos</p><p class="shelf-run__tag" aria-hidden="true">Daf Yomi, in beta, with English line by line</p><p class="shelf-run__tag" aria-hidden="true">English beside the Hebrew, with full transliteration</p>
   </div>
   </div></div>
   <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
@@ -97,9 +98,9 @@ body=f'''
   <div class="act__say shelf-run__more">
     <h2>Premium benefits</h2>
     <ul>
-      <li>English beside the Hebrew, with full transliteration</li>
-      <li>Machzorim, Selichos, Kinnos, Haggadah and megillos</li>
-      <li>Daf Yomi, in beta, with English line by line</li>
+      <li data-told>English beside the Hebrew, with full transliteration</li>
+      <li data-told>Machzorim, Selichos, Kinnos, Haggadah and megillos</li>
+      <li data-told>Daf Yomi, in beta, with English line by line</li>
       <li>Six zmanim opinions, side by side</li>
     </ul>
     <p>Also Prayer Direction, yahrzeits and Hebrew birthdays in your calendar, Tehillim cycles with a cholim list, printing, and sync between your devices.</p>

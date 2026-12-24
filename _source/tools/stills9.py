@@ -1,7 +1,7 @@
 # the still of each new scene: the very picture its film sets out from (and, for the shelf on a tall screen, the last one too)
 import sys
 sys.argv=['roll.py'];sys.path.insert(0,'/tmp/claude-0/s/286183541315/scratchpad/tools');exec(open('/tmp/claude-0/s/286183541315/scratchpad/tools/roll.py').read().split("\nfor n in('friday'")[0],globals())
-FO='/home/user/davenapp-site/assets/film/';want={'friday':[('friday',0)],'kedusha':[('nusach',36)],'window':[('zman',84),('zman-am',27)],'shelf':[('shelf-first',0),('shelf-last',-1)]}
+FO='/home/user/davenapp-site/assets/film/';want={'friday':[('friday',0)],'kedusha':[('nusach',36)],'window':[('zman',84),('zman-am',27)],'shelf':[('shelf-first',0),('shelf-last',-1)],'nights':[('nights',0)],'morning':[('morning',0)]}
 def pack(name,f,n,cuts,**m):
     form=cuts[0]
     if name=='shelf' and form=='desk':return

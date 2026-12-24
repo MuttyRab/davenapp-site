@@ -151,3 +151,15 @@ Fresh reviewer, neutral brief, exact live build (main `c769a19c`), true recordin
 Smaller: the Purim gershayim on posts read like extra yuds; the hero caption lags the screen; captions small on desktop; the holiday caption is empty mid-change; the zmanim picture enters narrower than the screen; three plain screens after Premium on a phone; the 320 px shelf caption on the phone; guides repeat other heroes and mostly stand still; the share message shows a raw link.
 
 Must not be lost: the Friday opening, Kedusha under the passing light ("the best moment on the site"), the zmanim window, the watch waking, free beside Premium, restrained type and palette, honest prices, scroll that obeys the visitor.
+
+## Blind creative director I, release 11 (24 December 2026): 8.2 / 10
+
+Fresh reviewer, neutral brief, exact live build (main `d1f82100`), true recordings and its own scrolling of the live site. Desktop home 8.5, phone home 8.2, motion and 3D 8.2, response to scrolling 8.4, guides 7.6.
+
+1. **Hand-overs look like two pages colliding:** overlapping sheets, two phones at once, text over devices. Wanted: one move or one light that carries the visitor from scene to scene.
+2. **The peaks are under-staged:** candle lighting and Good Shabbos last about a second, Tisha B'Av is held longer; one composition (a leaning phone and a prop) repeats. Wanted: a held beat for Shabbos, a shorter Tisha B'Av, one radical change of scale.
+3. **The second half stops being cinema:** plain text from Premium benefits to Guides, and in the guides' lower halves. Wanted: benefits tied to the books, legal and questions folded down, one scroll idea a guide.
+
+Smaller: the Kedusha caption changes before the letters on desktop; broken Hebrew mid-change; a black gap on the Kedusha phone; date letters cropped on phones; "Today is 14 Teves" under other dates; "1 Teves" indent; hard picture edges at 320 px; a personal Gmail on the contact page; black pictures on very fast upward flicks.
+
+Must not be lost: headline and first screen, the moving window light, candles that light, gold letters on green leather, the day turning behind the large zman, the bookshelf from free to Premium, restraint, real screens, halachic precision, true scroll control.
