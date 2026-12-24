@@ -60,8 +60,8 @@
     // on a tall screen the leather goes on above the picture, and the window's light goes along it behind the words
     const lay = document.createElement('div'); lay.className = 'lay'; lay.setAttribute('aria-hidden', 'true'); root.querySelector('.act--gold').prepend(lay);
     const then = (p) => { if (tall.matches) lay.style.transform = 'translate3d(' + (14 - 30 * p).toFixed(2) + '%,' + (-6 + 10 * p).toFixed(2) + '%,0)'; };
-    let one; const name = cues(all(root, '[data-nusach] b'), [[0, 0.56], [0.58, 1]]);
-    one = run(root, { film, tell: (p) => { name(p); one?.asleep?.(); }, from: 0.22, to: 0.12, pass: [0.7, 0.42], pics: AT.kedusha, then, pace: pacer([[0, 0], [0.16, 0.36], [0.84, 0.71], [1, 1]]) }); one.onward = 'cover';
+    let one; const name = cues(all(root, '[data-nusach] b'), [[0, 0.52], [0.54, 1]]); /* the caption turns when the light stands in the middle of the words: the page on the phone has turned by then */
+    one = run(root, { film, tell: (p) => { name(p); one?.asleep?.(); }, from: 0.22, to: 0.12, pass: [0.7, 0.42], pics: AT.kedusha, then, pace: pacer([[0, 0], [0.14, 0.36], [0.5, 0.6], [0.9, 0.8], [1, 1]]) /* both wordings stand equally long */ }); one.onward = 'cover';
     // on a wide screen the line with the Name is in the picture: before the camera leaves, the phone is put to sleep, so it is never cut by the edge or darkened. On a tall one it never shows
     const LID = [[0, 0.6396, 0.1144, 0.8116, 0.0757, 0.9602, 0.7089, 0.749, 0.768], [20, 0.6625, 0.0893, 0.8439, 0.0604, 0.9682, 0.7994, 0.7478, 0.8421], [36, 0.694, 0.0692, 0.8877, 0.0604, 0.9731, 0.9301, 0.7433, 0.9425], [50, 0.7176, 0.0652, 0.9199, 0.0758, 0.9721, 1.0285, 0.7377, 1.0144], [66, 0.7271, 0.0662, 0.9327, 0.0857, 0.9706, 1.0677, 0.735, 1.0423], [95, 0.7365, 0.0687, 0.9452, 0.0975, 0.9685, 1.1057, 0.7321, 1.069]];
     const lid = document.createElement('div'); lid.className = 'lid'; lid.setAttribute('aria-hidden', 'true'); one.see.append(lid);
@@ -117,6 +117,7 @@
   (function morning() { const root = document.querySelector('[data-morning]'); if (root) run(root, { film: roll(root.querySelector('.reel'), 'morning'), from: 0.5, to: 0.1, first: true, pass: [0, 0.5] }); })();
 
   // ---- The phone goes dark in the next room, and the watch turns to you as it goes by. It faces you when it is in the middle of the screen.
+  (function watch() { const root = document.querySelector('[data-watch]'); if (root) run(root, { film: roll(root.querySelector('.reel'), 'watch', { rest: 1 }), hold: () => true, pass: tall.matches ? [0.95, 0.72] : [0.72, 0.76] }); })();
   // ---- The Prayer Compass. The scroll turns the visitor, and the stones go round them; when the Wall stands ahead the light comes to rest in its cup and the glass goes gold.
   (function compass() { const root = document.querySelector('[data-compass]'); if (root) run(root, { film: roll(root.querySelector('.reel'), 'compass', { rest: 1 }), from: 0.3, to: 0.08, pass: tall.matches ? [0.75, 0.2] : [0.6, 0.3] }); })();
 

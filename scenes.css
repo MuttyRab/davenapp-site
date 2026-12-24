@@ -6,7 +6,7 @@
 .btn--light:hover { background: var(--glow); border-color: var(--glow); }
 
 .badge { display: inline-block; border-radius: 9px; }
-.badge img { display: block; height: 60px; width: auto; transition: filter 0.2s; }
+.badge img { display: block; height: clamp(54px, 3.75rem, 80px); width: auto; transition: filter 0.2s; }
 .badge:hover img { filter: drop-shadow(0 0 14px rgb(231 189 124 / 0.55)); }
 .nav__links .nav__cta { min-height: 44px; padding: 7px 17px 8px; border-radius: 9px; background: var(--glow); color: #1a130a; text-decoration: none; }
 .nav__links .nav__cta:hover { background: var(--ivory); }
@@ -66,6 +66,8 @@ html:not(.is-moving) .flames i::before, html:not(.is-moving) .flames i::after { 
 /* One picture, one thing to say */
 .scene { --focus: var(--glow); margin-top: calc(var(--gap) * -0.3); }
 .scene__shot { height: clamp(600px, 55vw, 1040px); }
+/* the picture sets the height of the scene until larger words need more, and then it grows with them */
+@media (min-width: 53.76em) and (min-aspect-ratio: 1001/1000) { .scene { display: flex; align-items: center; min-height: clamp(600px, 55vw, 1040px); } .scene > .scene__shot { position: absolute; inset: 0; height: auto; } .scene > .scene__say { position: relative; inset: auto; padding-block: 48px; } }
 @media (min-width: 53.76em) and (min-aspect-ratio: 1001/1000) { .steps:has(+ .scene)::before { bottom: calc(var(--gap) * 0.3); } .steps + .scene .scene__shot { -webkit-mask-image: linear-gradient(transparent, #000 20%); mask-image: linear-gradient(transparent, #000 20%); } }
 .scene + .scene { margin-top: 0; }
 .scene::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.93) 12%, rgb(13 10 6 / 0.76) 32%, transparent 52%), linear-gradient(180deg, var(--night), transparent 17%), linear-gradient(0deg, var(--night), transparent 17%); }
@@ -197,7 +199,7 @@ html:not(.is-moving) .flames i::before, html:not(.is-moving) .flames i::after { 
   .flames--desk { display: none; }
   .flames--port { display: block; }
 
-  .badge img { height: 54px; }
+  .badge img { height: clamp(48px, 3.375rem, 80px); }
 
 }
 
