@@ -44,7 +44,7 @@
     const root = document.querySelector('[data-days]'); if (!root) return;
     const film = roll(root.querySelector('.table__in'), 'days', { after: root.querySelector('.table picture') });
     const name = words(all(root, '[data-take]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]]); const foot = root.querySelector('.hour--today'); // after three days of the year, the visitor's own
-    run(root, { film, tell: (u) => { name(u); foot?.classList.toggle('is-on', u === null || u > 0.82); }, from: 0.2, to: 0.05, pics: AT.days, pace: pacer([[0, 0], [0.34, 0.34], [0.48, 0.6], [1, 1]]) }).onward = 'page';
+    run(root, { film, tell: (u) => { name(u); foot?.classList.toggle('is-on', u === null || u > 0.82); }, from: 0.2, to: 0.05, pics: AT.days, pace: pacer([[0, 0], [0.34, 0.34], [0.52, 0.6], [1, 1]]) }).onward = 'page';
   })();
 
   // ---- Kedusha. The camera comes down to the leather; a light crosses it, and where it has passed, the gold and the page on the phone carry the other opening.
@@ -62,7 +62,7 @@
     const DIGITS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
     const format = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
     const say = (t) => ((Math.floor(t / 60) + 11) % 12) + 1 + ':' + String(t % 60).padStart(2, '0') + ' ' + (t < 720 ? 'AM' : 'PM');
-    const rows = all(document, '[data-times] li'); const date = document.querySelector('[data-z-date]'); const day0 = root.querySelector('[data-zman-day]'); const live = root.querySelector('[data-now]'); const steps = day0 ? all(day0, 'p') : [];
+    const rows = all(document, '[data-times] li'); const date = document.querySelector('[data-z-date]'); const day0 = root.querySelector('[data-zman-day]'); const steps = day0 ? all(day0, 'p') : [];
     function tick() {
       const data = window.DAVEN_NY; if (!data) return;
       const now = Object.fromEntries(format.formatToParts(new Date()).map((p) => [p.type, Number(p.value)]));
@@ -75,7 +75,6 @@
       const left = times[k] + base - m; const h = Math.floor(left / 60);
       part('name').textContent = NAMES[k]; part('at').textContent = say(times[k]);
       part('left').textContent = 'in ' + (h ? h + (h > 1 ? ' hours' : ' hour') + (left % 60 ? ' ' : '') : '') + (left % 60 || !h ? (left % 60) + ' min' : '') + ', New York' + (base ? ', tomorrow' : '');
-      live.textContent = '. Right now the next is ' + NAMES[k] + ', ' + say(times[k]) + (base ? ' tomorrow' : '');
       if (line.hidden) { line.hidden = false; lay(); }
       if (!rows.length) return;
       date.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(Date.UTC(now.year, now.month - 1, now.day) + (base ? 86400000 : 0))).replace(/^(\w+),? /, '$1, ');

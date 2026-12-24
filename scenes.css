@@ -66,6 +66,7 @@ html:not(.is-moving) .flames i::before, html:not(.is-moving) .flames i::after { 
 /* One picture, one thing to say */
 .scene { --focus: var(--glow); margin-top: calc(var(--gap) * -0.3); }
 .scene__shot { height: clamp(600px, 55vw, 1040px); }
+.scene + .scene { margin-top: 0; }
 .scene::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.93) 12%, rgb(13 10 6 / 0.76) 32%, transparent 52%), linear-gradient(180deg, var(--night), transparent 17%), linear-gradient(0deg, var(--night), transparent 17%); }
 .scene--right::after { background: linear-gradient(-90deg, rgb(13 10 6 / 0.8) 8%, rgb(13 10 6 / 0.55) 34%, transparent 56%), linear-gradient(180deg, var(--night), transparent 17%), linear-gradient(0deg, var(--night), transparent 17%); }
 .scene--right .scene__say { align-items: flex-end; }

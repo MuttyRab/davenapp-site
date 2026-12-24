@@ -1,4 +1,10 @@
-# Now (24 Dec 2026, 02:00 UTC): release 12
+# Now (24 Dec 2026, 03:20 UTC): release 13
+
+- Release 13 (`?v=95`) answers blind reviewer J (8.4): five different passages between scenes (`PASS` in `scroll.js`: `night`, `page`, `cover`, `wall`, `focus`), rooms that fill the whole phone screen (`.wall`), an ending with sunrise and Modeh Ani (`dawn()` in `film.js`). Rollback: release 12, main `3e49d196ab98bb3c0050c65241cd61c31df8e88d`.
+- `STILL` in `join()`: a passage holds both scenes while the one it leaves comes to its end, 1.1 seconds at most.
+- Rendering paused, resumable: `b3d/lean5.py` (iPhone guide `morning`, two desktop pictures missing), then `v/tmp/dfix.sh` (Purim date).
+
+# Before (24 Dec 2026, 02:00 UTC): release 12
 
 - Release 12 (`?v=94`): joins between scenes (`join()` in `scroll.js`, phone edges in `AT` in `film.js`, `.is-joining`, `.is-past`, `.beam`, `--join`, `--rim` in `film.css`), `pace` per scene, captions that go by with the books, Chanukah scene `nights` in its guide. Rollback: release 11, main `d1f82100f218a7f60d70fecb762f93cc23973387`.
 - `tools/tap.cjs` checks that every visible link is the thing under the finger; `v/tmp/land12.cjs` that every section link lands on a lit scene.

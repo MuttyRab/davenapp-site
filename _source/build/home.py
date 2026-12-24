@@ -17,7 +17,7 @@ DAYS=[('purim','Purim','14 Adar II','Al HaNissim is in its place. Tachanun is go
 faq=[('Does it work offline?','Yes. The prayers, the calendar, your bookmarks and core zmanim all work without a connection.'),
 ('Do I need an account?','No. An account is only there if you want to sync between your own devices.'),
 ('Why is my shul’s zman different?','Methods and locations differ. Check the city and the Israel or Diaspora setting, then follow your community and your own halachic authority.'),
-('Where do the texts come from?','Every edition in the siddur is named in the app, with its source and its licence. Open Settings, then Sources.')]
+('Where do the texts come from?','Every edition in the siddur is named in the app, with its source and its license. In Settings, open “Sources, licenses &amp; methodology”.')]
 def room(k,t,h,line,what,first):
     s=shot('day-'+k,f'Daven’s Today screen on {t}, beside {what}.',True,'room',(1920,1440),(1000,1240),1,.7)
     s=s.replace('(max-width: 53.75em), (max-aspect-ratio: 1/1)',TALL)
@@ -71,7 +71,7 @@ body=f'''
 
 {window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__foot" data-late><p>Worked out on your phone, offline, wherever you travel. <a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
 
-<section class="run" id="watch" data-watch style="--len: 1"><div class="act act--watch act__stage" data-room=".8">
+<section class="run" id="watch" data-watch style="--len: .8"><div class="act act--watch act__stage" data-room=".8">
   <div class="act__say">
     <h2>Your phone can stay in the other room</h2>
     <p>Daven on Apple Watch keeps its own siddur, brachos and zmanim, and works offline.</p>
