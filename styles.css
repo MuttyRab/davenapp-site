@@ -223,8 +223,8 @@ html[dir="rtl"] body { font-family: var(--sans); }
   .legal > * { grid-column: 1; }
   .legal > h2 + * { margin-top: 0; }
   .groups .faq { margin-top: 0; }
-  .eight ol { display: block; margin-top: 12px; --s: min(7.6vw, 46px); }
-  .eight li { display: grid; grid-template-columns: auto 1fr; align-items: end; min-width: 0; padding-top: 18px; }
+  .eight ol { display: block; margin-top: 12px; --s: min(5.7vw, 36px); }
+  .eight li { display: grid; grid-template-columns: auto 1fr; align-items: end; min-width: 0; padding-top: 10px; }
   .eight b { grid-area: 1 / 1; align-self: end; margin: 0 0 1.4rem; text-align: left; line-height: 1; }
   .eight time { grid-area: 1 / 1; align-self: end; line-height: 1.2; font-size: min(0.9375rem, 4vw); }
   .eight__lights { grid-area: 1 / 2; border: 0; }

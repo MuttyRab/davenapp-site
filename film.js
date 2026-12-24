@@ -49,7 +49,7 @@
     const root = document.querySelector('[data-days]'); if (!root) return;
     const film = roll(root.querySelector('.table__in'), 'days', { after: root.querySelector('.table picture') }); across(film, [[0.111, 0.128], [0.276, 0.318], [0.527, 0.544], [0.69, 0.734], [0.943, 0.96]]); film.holds = true;
     const name = words(all(root, '[data-take]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]], [[0.276, 0.318], [0.69, 0.734]]); const foot = root.querySelector('.hour--today'); // after three days of the year, the visitor's own
-    run(root, { film, tell: (u) => { name(u); foot?.classList.toggle('is-on', u === null || u > 0.82); }, from: 0.2, to: 0.05, pass: [0.8, 0.34], pics: AT.days, pace: pacer([[0, 0], [0.34, 0.34], [0.52, 0.6], [1, 1]]) }).onward = 'page';
+    run(root, { film, tell: (u) => { name(u); foot?.classList.toggle('is-on', u === null || u > 0.82); }, from: 0.2, to: 0.05, pass: tall ? [0.8, 0.34] : [0.45, 0.5], pics: AT.days, pace: pacer([[0, 0], [0.34, 0.34], [0.52, 0.6], [1, 1]]) }).onward = 'page';
   })();
 
   // ---- Kedusha. The camera comes down to the leather; a light crosses it with the scroll: ahead of it lie the first words, and behind it the others catch.
@@ -142,7 +142,7 @@
   // ---- Along the shelf: the camera goes from the siddur and Tehillim to the other seforim while the words on what is free and what Premium adds go by beside it.
   (function shelf() {
     const root = document.querySelector('[data-shelf]'); if (!root) return;
-    run(root.querySelector('.shelf-run__stage'), { watch: root, film: roll(root.querySelector('.act__see'), 'shelf'), hold: () => true, pass: [0.9, 0.42],
+    run(root.querySelector('.shelf-run__stage'), { watch: root, film: roll(root.querySelector('.act__see'), 'shelf'), hold: () => true, pass: [0.66, 0.36],
       way: (y, vh, one) => { const r = root.getBoundingClientRect(); one.top = r.top + y; one.high = r.height; return tall.matches ? null : [one.top - vh * 0.5, one.top + one.high - vh * 1.1]; } });
   })();
   lay();

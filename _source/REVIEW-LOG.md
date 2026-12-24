@@ -243,3 +243,9 @@ Smaller: dark strips at the left edge at Shkiah (7 px) and the right edge at the
 Must not be lost: the opening with its travelling shadows and Good Shabbos, the dive from Chanukah into Kedusha, the day passing in the window and the way through the wall to the watch, the sunrise into Modeh Ani, calm type and real screens, the Chanukah guide's opening, the envelope and the mezuzah, the small-phone version.
 
 Answered in release 18: one light that crosses the leather with the scroll and leaves the other wording behind it; for Purim a Megillah in its case and the coins, for Tisha B'Av one low candle, and captions that wait for their pictures; a Premium film of its own for phones, one volume at a time with the iPhone last. Also the strips, the bright line, the seam in the iPhone guide, "Today is 14 Teves" on one line, the day's name under the returning header, the shade at 320 px, the closing rating. Left: "Edot Mizrach" is the app's own name for it; the app screen meets the bezel where a real iPhone's would.
+
+## Owner, on release 18a live (24 December 2026)
+
+"Some sections are genuinely cool", but: motion shakes, above all while scrolling; several animations are not worth their effort; and, most important, long pinned stretches where almost the same picture stays and only the words change, up to five times in a row, are unacceptable. Later the same day: the Prayer Compass, the part of the app the owner likes best, is missing.
+
+Answered in release 19: the page is about 40% shorter, a scene holds the page only while its picture moves, the watch and Premium flow, no more script parallax or masks redrawn per frame. The Premium film of its own for phones is held back: it would need the long pinned stretch that is refused here. The compass comes next, as a rendered scene.

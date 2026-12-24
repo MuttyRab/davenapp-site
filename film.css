@@ -30,6 +30,8 @@
 /* One scene after another. The next one already stands behind, lit, and the first is drawn up and away from it like a blind. */
 .is-live { --join: 70vh; --join: 70svh; }
 .is-under { margin-top: calc(-100vh - var(--join)); margin-top: calc(-100lvh - var(--join)); scroll-margin-top: calc(-1.02 * var(--join)); }
+/* it lies wholly behind the scene before it until the passage begins: nothing of it is drawn */
+.is-below { clip-path: inset(0 0 100%); }
 .is-pinned { --more: 0px; } .is-pinned.is-lift { --more: var(--join); } .is-pinned.is-under { --more: var(--join); } .is-pinned.is-lift.is-under { --more: calc(2 * var(--join)); }
 .is-pinned:is(.is-lift, .is-under) { height: calc(100vh + var(--more) + var(--len) * 100vh); height: calc(100lvh + var(--more) + var(--len) * 100svh); }
 /* the join itself: the words go first and come last, a shaft of light goes across, and the scene it has passed is gone */
@@ -38,14 +40,14 @@
 /* the shade under the words comes and goes with them */
 .is-joining .act__see::after { opacity: var(--say, 1); }
 /* while the light crosses, both scenes are held on the screen itself: a fast hand may be past the place before the light is */
-.is-pinned > .act__stage.is-joining { position: fixed; inset: var(--off, 0px) 0 auto; }
+.is-pinned > .act__stage.is-joining { position: fixed; inset: 0 0 auto; translate: 0 var(--off, 0px); }
 .is-rolling .reel__still { opacity: 0 !important; }
 /* a scene that is over, or half gone, does not stand between the hand and the next one */
 .is-lift, .is-past > .act__stage, .is-past > .act__stage * { pointer-events: none; } .is-lift:not(.is-past) > .act__stage { pointer-events: auto; }
 /* a scene that has been passed stays standing behind the next: a hand faster than the script uncovers it, never the dark */
 .is-gone { z-index: 0 !important; } .is-gone > .act__stage { pointer-events: none; }
 /* what the passages from scene to scene are made of: a dark, a light on the glass, the wall between two rooms, the page */
-:is(.dusk, .gleam, .leaf) { position: fixed; top: var(--off, 0px); left: 0; z-index: 24; margin: 0 !important; pointer-events: none; visibility: hidden; } :is(.dusk, .gleam, .leaf).is-on { visibility: visible; }
+:is(.dusk, .gleam, .leaf) { position: fixed; top: 0; translate: 0 var(--off, 0px); left: 0; z-index: 24; margin: 0 !important; pointer-events: none; visibility: hidden; } :is(.dusk, .gleam, .leaf).is-on { visibility: visible; }
 .dusk { width: 100%; height: 100vh; height: 100lvh; background: #080604; opacity: 0; }
 .gleam { z-index: 25; width: 100%; height: 100vh; height: 100lvh; } .gleam i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, transparent, rgb(255 214 150 / 0.5) 38%, rgb(255 244 220 / 0.95) 50%, rgb(255 214 150 / 0.5) 62%, transparent); }
 .leaf { z-index: 26; width: 402px; height: 874px; overflow: hidden; border-radius: 58px; background: #faf6ef; will-change: transform; }
@@ -339,7 +341,7 @@ body .plans .ask h2 { color: var(--ivory); }
   .shelf-run .reel__first { display: none; } .shelf-run .act__see .reel__last { opacity: 1; }
   .is-live .shelf-run .reel__first { display: contents; }
   .shelf-run .reel > *, .shelf-run .reel__still { object-position: 50% 60%; } .is-live .shelf-run .act__see .reel__last { opacity: 0; }
-  .shelf-run .act__see::after { background: linear-gradient(0deg, rgb(13 10 6 / 0.9), rgb(13 10 6 / 0.6) 14%, transparent 30%); }
+  .shelf-run .act__see::after { background: linear-gradient(0deg, var(--night), rgb(13 10 6 / 0.6) 14%, transparent 30%), linear-gradient(var(--night), transparent 16%); }
   .shelf-run__more ul, .shelf-run__cost dl, .shelf-run__more h2, .shelf-run__cost h2, .shelf-run .act__say p { max-width: none; }
   .ask__all { grid-template-columns: minmax(0, 1fr); }
   .shelf-run .act__say { display: block; }
@@ -386,7 +388,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (min-width: 40.01em) and (min-aspect-ratio: 154/100) {
   .act--days .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.9), rgb(13 10 6 / 0.76) 24%, transparent 38%); }
   .act--days .table__in::after { background: linear-gradient(90deg, var(--night), transparent 7%); }
-  .act--watch .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.8), transparent 40%); }
+  .act--watch .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.8), transparent 40%), linear-gradient(var(--night), transparent 13%, transparent 90%, var(--night)); }
 }
 /* the eight nights: the words keep to their own side, so the last candle never stands behind them */
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) {
@@ -396,8 +398,6 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   .act--nights .act__say { width: min(26vw, 32rem); } .act--nights .reel :is(img, canvas) { scale: 0.92; transform-origin: 100% 62%; -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(transparent, #000 16%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 30%); -webkit-mask-composite: source-in; mask-composite: intersect; }
   .act--nights .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.94), rgb(13 10 6 / 0.88) 27%, transparent 46%); }
 }
-/* on the smallest phones the opening words stand from the start where the scene will hold them */
-@media (max-width: 40em) and (max-height: 32em) { html:not(.is-live) .run .act--open .act__say { padding-top: 0; } html:not(.is-live) .run .act--open h1 { padding-top: 84px; } html:not(.is-live) .run .act--open .act__see { flex: none; height: calc(100svh - 67px); min-height: 0; } }
 /* the page on this phone has the Name on it, so the soft edge of a leaving scene stops short of the glass */
 
 /* the page is first drawn with the opening scene already in the place it will keep, so nothing hops when the scene comes to life */
@@ -413,4 +413,16 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   .wall, .lay, .tooled, .dusk, .gleam, .leaf, .run .get, .hour { display: none !important; }
   :is(.run, .act, .act__say, .shelf-run)::before, :is(.run, .act, .act__say, .shelf-run)::after { content: none !important; }
   .takes p + p { margin-top: 12px; } .takes b { color: #000; } .shelf-run__cost dl, .shelf-run ul, .shelf-run .act__say p { max-width: none; }
+}
+/* where a scene that stood still meets the plain page again, its edge is soft, and always the same: nothing is drawn anew while the hand moves */
+.act--last::after, .act--window::after { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 15vh; pointer-events: none; background: linear-gradient(var(--night), transparent); }
+.act--window::after { inset: auto 0 0; height: calc(9vh + 100lvh - 100svh); background: linear-gradient(0deg, var(--night), transparent); } .is-flow > :is(.act--last, .act--window)::after { content: none; }
+@media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-pinned > :is(.act--nights, .act--morning).act__stage .act__see::after { background: linear-gradient(0deg, var(--night), transparent 16%); } }
+/* a phone on its side: the words above, the three days side by side, and the whole picture under them */
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) {
+  .is-flow > .act--days { display: flex; flex-direction: column; min-height: 0; } .is-flow > .act--days .act__say { width: auto; max-width: none; align-self: stretch; min-height: 0; margin-inline-end: var(--edge); padding-block: 48px 20px; }
+  .is-flow > .act--days .takes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 16px 28px; margin-top: 16px; } .is-flow > .act--days .takes p { grid-area: auto; margin: 0; } .is-flow .takes span:last-child { max-width: none; }
+  .is-flow > .act--days .act__see { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 16 / 10; } .is-flow > .act--days .act__see::after { background: linear-gradient(var(--night), transparent 12%, transparent 88%, var(--night)); }
+  .is-flow > .act--days .act__foot { position: static; margin: 12px var(--edge) 0; }
+  .is-flow > .act--gold .act__say { padding-top: 48px; }
 }
