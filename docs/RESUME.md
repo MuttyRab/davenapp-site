@@ -3,6 +3,7 @@
 - Release 13 (`?v=95`) answers blind reviewer J (8.4): five different passages between scenes (`PASS` in `scroll.js`: `night`, `page`, `cover`, `wall`, `focus`), rooms that fill the whole phone screen (`.wall`), an ending with sunrise and Modeh Ani (`dawn()` in `film.js`). Rollback: release 12, main `3e49d196ab98bb3c0050c65241cd61c31df8e88d`.
 - `STILL` in `join()`: a passage holds both scenes while the one it leaves comes to its end, 1.1 seconds at most.
 - Release 13 is live: main `cc7154c9ea4340707d8fae9d9db963623b43dac2`, pull request 16.
+- Release 13d (`?v=98`): passages queue in `join()` (`j.prev`, `j.next`, `j.goal`, `line`); `leap` in `frame()` tells a jump from a fling; `--off` takes held scenes up with the page past `j.end`; `film.haste` runs films faster while there is a queue. Rollback: `6098a392`.
 - Release 13c (`?v=97`): `join()` in `scroll.js` lets one passage end before its neighbour begins (`j.due`, `held`), a passage under way always ends, passed scenes stand behind the next (`.is-gone` z-index 0), and `.wall` is blurred once in a small canvas instead of by a CSS filter (its `scale` keeps the browser from counting it as a layout shift). Rollback: `6215dc01`.
 - Release 13b (`?v=96`): the iPhone guide's `morning` scene, 25 pictures a size. Rollback: `cc7154c9`.
 - Left to render, optional: `v/tmp/dfix.sh` (a smaller mark in the Purim date letters).
