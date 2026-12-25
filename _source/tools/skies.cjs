@@ -1,0 +1,4 @@
+// the horizon at seven real times of day: skies.cjs <page> <w> <h> <prefix>
+const {chromium}=require('playwright');const [p,w,h,o]=process.argv.slice(2);
+const T={night:'03:00',dawn:'06:30',netz:'07:30',day:'12:00',late:'15:30',shkiah:'16:28',dusk:'16:50'};
+(async()=>{const b=await chromium.launch();await Promise.all(Object.entries(T).map(async([k,t])=>{const g=await b.newPage({viewport:{width:+w,height:+h}});await g.clock.install({time:new Date('2026-12-22T'+t+':00-05:00')});await g.goto('http://localhost:8777/'+p);await g.evaluate(()=>{const e=document.querySelector('.horizon');scrollTo({top:e.getBoundingClientRect().top+scrollY,behavior:'instant'})});await g.waitForTimeout(3500);const s=await g.evaluate(()=>document.querySelector('.horizon').dataset.sky);if(s!==k)console.log(k,s);await g.screenshot({path:`v/${o}-${k}.png`});await g.close()}));await b.close()})()
