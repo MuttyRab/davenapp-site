@@ -312,3 +312,16 @@ Holding it back:
 Smaller, open: reversals with a wheel play on for two seconds; empty gold before words on a computer; compass caption before its picture on very wide screens; the seams at 200 per cent; small secondary text on computers; the Chanukah guide leads with a past date; the guides share one template and end quietly.
 
 Must not be lost: the headline and the Friday opening, one phone through three days into the Amidah, the gold Kedusha that changes with the nusach, the compass turning gold, today's date with its real additions, the shelf from free to Premium with plain prices, restrained type, no autoplay, the clean page at 320 x 427, the reduced-motion version.
+
+## Blind reviewer U, live release 29 (v116), 25 December 2026: 8.3
+
+Wow 8.5, originality 8.1, smoothness 8.0, information per screen 8.0, clarity and conversion 8.9, type and detail 8.4, phone 8.1, small phone and large text 7.9, fit 8.6, guides 8.5. (Saw no earlier scores.)
+
+Holding it back:
+- **A. From Chanukah into Kedusha it breaks, on prayer text.** After a quick return the page stands beside its phone, doubled, in 11 of 12 tries. Reproduced, cause found: with the scroll at rest the page was not laid again while the film under it still came to its place. Two prayers were spliced on one app page; the camera cut-out greyed; the page ran on past the picture. Release 30: the page follows the film, and Al HaNissim turns over as a leaf with Kedusha whole beneath it.
+- **B. One composition, repeated:** an upright phone beside a prop, words in a column. The promise "the siddur changes" is told with props, never by a line that arrives. Proposed: one large siddur page as the stage. Open, the next big pass.
+- **C. The film ends half way.** After the compass the page is a stack of blocks. Proposed: one object or light carried through; every Premium line draws out its own volume and its real page (release 30 does this one); one scene in daylight. Rest open.
+
+Smaller, done in release 30: caption over the gold letters at 200 per cent on a computer, straight cuts between scenes sideways and at 200 per cent, a dark line of 2 px under the holiday scenes, a black slab of a phone at the start of the last scene. Open: dates on the phones differ from today's date; the three holidays barely register on the smallest phone over a slow line; a personal address on the contact page (the owner's to decide).
+
+Must not be lost: the opening, the compass turning to gold, the flight through the gold letters into the window, the dawn on Modeh Ani, the accuracy of days and lights, the plain copy and prices, the live Tehillim table and zmanim guide.

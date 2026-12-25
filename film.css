@@ -51,9 +51,10 @@
 :is(.dusk, .gleam, .leaf) { position: fixed; top: 0; left: 0; z-index: 24; margin: 0 !important; pointer-events: none; visibility: hidden; } :is(.dusk, .gleam, .leaf).is-on { visibility: visible; }
 .dusk { width: 100%; height: 100vh; height: 100lvh; background: #080604; opacity: 0; }
 .gleam { z-index: 25; width: 100%; height: 100vh; height: 100lvh; } .gleam i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, transparent, rgb(255 214 150 / 0.5) 38%, rgb(255 244 220 / 0.95) 50%, rgb(255 214 150 / 0.5) 62%, transparent); }
-.leaf { z-index: 26; width: 402px; height: 874px; overflow: hidden; border-radius: 58px; background: #faf6ef; will-change: transform; }
-.leaf img { position: absolute; inset: 0; width: 402px; height: 874px; max-width: none; } .leaf > img + img { opacity: var(--p, 0); }
-.leaf div { position: absolute; inset: 122px 0 100px; overflow: hidden; background: #f9f5ee; } .leaf b { position: absolute; inset: 0; overflow: hidden; transform: translateY(calc(var(--p, 0) * -652px)); } .leaf b img { top: -122px; } .leaf b + b { transform: translateY(calc((1 - var(--p, 0)) * 652px)); }
+.leaf { z-index: 26; width: 402px; height: 874px; will-change: transform; }
+.leaf img { position: absolute; top: 0; left: 0; width: 402px; height: 874px; max-width: none; } .leaf__glass, .leaf__top { position: absolute; inset: 0; overflow: hidden; border-radius: 58px; background: #faf6ef; } .leaf__top { background: none; clip-path: inset(0 0 819px); }
+.leaf__glass i { position: absolute; inset: 0; opacity: 0; background: linear-gradient(to left, #1a1006, rgb(26 16 6 / 0.55) 40%, rgb(26 16 6 / 0.16)); } .leaf > b { position: absolute; top: 12px; left: 138px; width: 126px; height: 37px; border-radius: 19px; background: #000; }
+.leaf canvas { position: absolute; top: -55px; left: -70px; } .leaf__top.is-whole { clip-path: none; }
 .is-joining.is-open, .is-joining.is-open .act__see { overflow: visible; }
 
 /* where a line with the Name stands on a screen, before or behind the edge, the edge is a clean one: such a line is there or it is not, never half faded */
@@ -103,7 +104,7 @@
 /* Days. One long table. The phone keeps its place in the picture and the year goes by behind it. */
 .act--days .act__see, .table { container-type: size; }
 .table { position: absolute; inset: 0; }
-.table__in { --w: min(104cqw, 166cqh); position: absolute; right: -3cqw; bottom: 0; width: var(--w); aspect-ratio: 16 / 10; overflow: hidden; overflow: clip; }
+.table__in { --w: min(104cqw, 166cqh); position: absolute; right: -3cqw; bottom: -3px; width: var(--w); aspect-ratio: 16 / 10; overflow: hidden; overflow: clip; }
 .table__in::after { content: ""; position: absolute; inset: -1px; pointer-events: none; background: linear-gradient(90deg, var(--night), transparent 7%), linear-gradient(var(--night), transparent 11%), linear-gradient(0deg, var(--night), transparent 9%); }
 .act--days .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.94), rgb(13 10 6 / 0.88) 24%, rgb(13 10 6 / 0.6) 30%, transparent 40%), linear-gradient(var(--night), transparent 12%, transparent 88%, var(--night)); }
 .act--days .act__say { width: min(27vw, 34rem); }
@@ -204,6 +205,7 @@
 .shelf-run__cost dl { width: 100%; max-width: 25.5vw; }
 .shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.97), rgb(13 10 6 / 0.96) 28%, rgb(13 10 6 / 0.72) 33%, transparent 45%), linear-gradient(var(--night), transparent 12%, transparent 90%, var(--night)); }
 .shelf-run__more ul { max-width: 24.5vw; }
+.shelf-run__more ul + p { margin-top: 20px; }
 .shelf-run ul { padding: 0; list-style: none; }
 .shelf-run__hold, .shelf-run__stage, .shelf-run__stage .act__stage { display: contents; } .shelf-run .act__see > .wall { inset: 0; }
 .shelf-run li { padding-block: 0.5em; font-family: var(--serif); color: var(--ivory); border-bottom: 1px solid var(--rule); }
@@ -213,6 +215,8 @@
 /* A scene on a screen too low to be a stage goes by like any other part of the page, and its film goes on as it passes. Words that would change with the film stand there all at once, so none is missed. */
 .is-flow .takes { display: block; } .is-flow .takes p { opacity: 1; } .is-flow .takes p + p { margin-top: 14px; }
 .is-flow > .act--window .zman--day, .is-flow > .act--window .hour--note, .is-flow > .act--nights .zman--day, .is-flow .nusach { display: none; } .is-flow > .act--window .zman--now { display: block; }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .run.is-flow + .run.is-flow:not(#features) > .act:not(.act--gold) .act__see { -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent); } } /* no scene of these ends in a straight cut across the next */
+@media (max-height: 30em) and (min-aspect-ratio: 1001/1000) { #start .act__see { -webkit-mask-image: linear-gradient(#000 78%, transparent 98%); mask-image: linear-gradient(#000 78%, transparent 98%); } }
 .is-flow > .act--gold .both { position: static; width: auto; height: auto; margin: 14px var(--edge) 0; overflow: visible; clip-path: none; white-space: normal; font-size: 1.125rem; line-height: 1.6; color: #e6dac4; }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) {
   .is-flow > .act--days .act__say { display: contents; } .is-flow > .act--days h2 { margin: 0 var(--m); padding-top: 48px; } .is-flow .takes { order: 2; margin: 6px var(--m) 0; } .is-flow > .act--days .act__see { order: 1; } .is-flow > .act--days .act__foot { order: 3; margin-top: 18px; }
@@ -336,7 +340,7 @@ body .plans .ask h2 { color: var(--ivory); }
   /* on a very short screen the caption goes under the phone, not on its foot */
   @media (max-height: 560px) { .shelf-run .reel > *, .shelf-run .reel__still { object-position: 50% 100%; }  }
   .shelf-run__stage { --soft: 3vh; }
-  .shelf-run .act__see { position: relative; align-self: stretch; width: 100%; height: auto; min-height: 0; aspect-ratio: 4 / 5; max-height: max(420px, 92svh); margin-top: 20px; }
+  .shelf-run .act__see { position: relative; align-self: stretch; width: 100%; height: auto; min-height: 0; aspect-ratio: 27 / 25; max-height: max(420px, 92svh); margin-top: 20px; }
   .shelf-run .reel__first { display: none; } .shelf-run .act__see .reel__last { opacity: 1; }
   .is-live .shelf-run .reel__first { display: contents; }
   .shelf-run .reel > *, .shelf-run .reel__still { object-position: 50% 60%; } .is-live .shelf-run .act__see .reel__last { opacity: 0; }
@@ -477,6 +481,11 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 /* the watch's own screens, on its glass */
 .crown { position: absolute; z-index: 1; left: 0; top: 0; width: 396px; height: 484px; overflow: hidden; border-radius: 92px; background: #000; transform-origin: 0 0; visibility: hidden; } .crown.is-on { visibility: visible; }
 .crown img { position: static !important; display: block; width: 396px !important; height: 484px !important; }
+.crown--phone { width: 520px; height: 1130px; border-radius: 74px; } .crown--phone img { width: 520px !important; height: 1130px !important; }
+.is-live .shelf-run__more li { color: rgb(242 233 215 / 0.72); transition: color 0.25s; } .is-live .shelf-run__more li.is-on { color: var(--glow); }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) {
+  .is-live .shelf-run__more { display: block; min-height: max(168svh, 60rem); padding-block: 0; } .is-live .shelf-run__list { position: sticky; top: 0; min-height: min(100svh, 60rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+}
 [data-face] { transition: color 0.3s; } [data-face].is-on { color: var(--glow); }
 
 /* on a very short phone the picture comes up close under the App Store button, so the app itself is on the first screen */
