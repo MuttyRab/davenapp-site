@@ -87,6 +87,7 @@ body=f'''
     <h2 id="today-title"><span data-day="when">Today is</span> <b data-day="date"></b></h2>
     <p data-day="wish" hidden></p>
     <ul data-day="adds"></ul>
+    <p class="pick"><label for="pick-day">Choose another day</label> <input id="pick-day" type="date" data-day="pick" min="2026-12-01" max="2031-12-31" /> <button type="button" data-day="back" hidden>Back to today</button></p>
     <p data-day="ready">Open Daven now and all of it is in its place.</p>
     <div class="get">{badge()}</div>
   </div>
