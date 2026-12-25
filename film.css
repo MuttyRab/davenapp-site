@@ -481,6 +481,8 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 
 /* on a very short phone the picture comes up close under the App Store button, so the app itself is on the first screen */
 @media (max-width: 40em) and (max-height: 520px) { .is-flow > .act--open .act__see { margin-top: -84px; } .is-flow > .act--open .act__say { position: relative; z-index: 2; } }
+/* the same from the first picture on, before the script has said so */
+@media (max-width: 40em) and (max-height: 520px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) { .run:not(.is-pinned) > .act--open .act__see { margin-top: -84px; } .run:not(.is-pinned) > .act--open .act__say { position: relative; z-index: 2; } }
 
 .daymark { display: none; }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) {

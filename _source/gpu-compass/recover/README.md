@@ -14,3 +14,9 @@ Takes the original PNGs of the compass film off a **copy** of a stopped machine'
 6. `bash get.sh <FINAL INDEX link> <folder> <folder with the four>`: fetches them and holds all 194 to the same list. Only **THE DISK IS NOT NEEDED ANY MORE** means that 67813766 and the new machine may go, and only their owner deletes them.
 
 `recover.in` is the source; `mkrecover.sh <commit>` writes `recover.sh` with that commit and the SHA-256 of each file it fetches. `rehearse.sh` runs all of it here: slow arrival, a folder copied into itself, two files missing, one other byte, a cut-off file, nothing copied, the time limit, a kill half way, a store that says no. `FULL=1 rehearse.sh`: 194 files as large as the real ones.
+
+Pinned at `295000f96d5b62f3d3abfc79b6ea3053c02eb172`. Docker arguments (225 characters):
+
+    bash -c 'apt-get update -qq;apt-get install -yqq curl;curl -fsSLo /r --retry 9 https://raw.githubusercontent.com/MuttyRab/davenapp-site/295000f96d5b62f3d3abfc79b6ea3053c02eb172/_source/gpu-compass/recover/recover.sh&&bash /r'
+
+Run on 25 December in a bare Ubuntu 24.04 with exactly these arguments, 194 made-up files of 2.55 MB under the real names, and the real store: everything sent and read back 4 minutes after the start, no upload repeated, fetched here in 1 minute, 194 of 194 the same byte for byte. Not tried: Vast's copy window from this disk, and this script's own stop on a rented machine (it is the one `gpu-holiday/recover.sh` used, which did stop).
