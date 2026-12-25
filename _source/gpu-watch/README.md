@@ -2,7 +2,7 @@
 
 The film of the Apple Watch section: a gold watch on a sunlit sill, turning as the page is scrolled. 61 wide pictures (1600x900) and 61 for phones (1080x1000), Cycles, 32 samples, denoised, the very scene of `../b3d/dayw.py`.
 
-**Who makes what.** The processor makes all 61 for phones and the two wide references (24, 48). The card makes the wide ones left when it was pinned, in the opposite order to the processor's (`frames.txt`). Before anything is started, `ls` the finished ones: if none is missing, there is nothing to rent.
+**Who makes what.** The processor makes all 61 for phones and goes on with the wide ones in its own order. The card makes only the wide ones in `frames.txt`, which the processor reaches last, from the far end; besides them only the four gate pictures. Before anything is started, `ls` the finished ones: if none is missing, there is nothing to rent.
 
 | | |
 |---|---|
