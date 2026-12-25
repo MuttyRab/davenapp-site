@@ -167,6 +167,8 @@
 .is-live .zman--now { display: none; } /* without motion the picture stands at one hour of its own day, and so do the words beside it */ html:not(.is-live) .zman--day { display: grid; } html:not(.is-live) .zman--day p { opacity: 0; } html:not(.is-live) :is(section .zman--day p:nth-child(5), header.run[data-window] .zman--day p:nth-child(2), header.run[data-nights] .zman--day p:nth-child(1)) { opacity: 1; } html:not(.is-live) .zman--now { display: none; }
 .zman--day p { grid-area: 1 / 1; opacity: 0; }
 .zman--day .is-on { opacity: 1; }
+.zman--day small { display: block; max-width: 27em; margin-top: 0.7em; font-size: clamp(1.125rem, 1.35vw, 1.5rem); line-height: 1.45; color: var(--ivory); text-wrap: pretty; }
+.is-live .is-pinned .act__later--once, .act__where { display: none; }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--window .act__foot { display: none; } }
 .act--window .act__foot { justify-content: start; } .act--window .act__foot p { color: #eadfca; line-height: 1.4; } .act--window .act__foot a { color: var(--ivory); text-decoration-color: var(--glow); text-underline-offset: 0.22em; }
 :is(.act--nights, .act--morning) { background: var(--night); color: var(--ivory); --focus: var(--glow); }
@@ -199,7 +201,7 @@
 .shelf-run .act__say p { max-width: 24vw; }
 .shelf-run__more h2, .shelf-run__cost h2 { max-width: 28vw; font-size: clamp(2rem, 3.2vw, 3.8rem); }
 .is-taken :is(.shelf-run__free, .shelf-run__more) { transition: opacity 0.28s; } .is-taken > :is(.shelf-run__free, .shelf-run__more).is-away:not(:focus-within), .is-taken .shelf-run__hold > :is(.shelf-run__free, .shelf-run__more).is-away:not(:focus-within) { opacity: 0; }
-.keep { display: none; } @media (min-width: 60em) and (min-aspect-ratio: 1001/1000) { .is-live .keep { display: block; position: fixed; right: max(var(--m), calc((100vw - 1680px) / 2)); top: 11px; z-index: 28; padding: 7px 18px 9px; border-radius: 9px; background: var(--glow); color: #1a130a; font-weight: 600; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; } .is-live .keep.is-on { opacity: 1; visibility: visible; transition: opacity 0.3s; } html:has(.nav.is-stuck) .keep:not(:focus-visible) { opacity: 0 !important; visibility: hidden !important; transition: none !important; } } /* the button of the bar, in its own place, while the bar itself is away */
+.keep { display: none; } @media (min-width: 60em) and (min-aspect-ratio: 1001/1000) { .is-live .keep { display: block; position: fixed; left: max(var(--m), calc((100vw - 1680px) / 2)); top: 14px; z-index: 28; padding: 7px 18px 9px; border-radius: 9px; background: var(--glow); color: #1a130a; font-weight: 600; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; } .is-live .keep.is-on { opacity: 1; visibility: visible; transition: opacity 0.3s; } html:has(.nav.is-stuck) .keep:not(:focus-visible) { opacity: 0 !important; visibility: hidden !important; transition: none !important; } } /* the button of the bar while the bar itself is away: over the words, where no phone ever stands */
 .shelf-run__free { grid-area: 1 / 1; margin-block: 8svh 4svh; }
 .shelf-run__more { grid-area: 2 / 1; }
 .shelf-run__cost { grid-area: 3 / 1; }
@@ -287,6 +289,7 @@ body .plans .ask h2 { color: var(--ivory); }
   .is-pinned > .act__stage .act__say { padding-top: 78px; }
   .is-pinned > .act__stage .act__foot { min-height: 0; margin-block: 2px 10px; }
   .act--window .act__later { display: none; }
+  .zman--day small { font-size: 1.0625rem; margin-top: 0.35em; } .is-live :not(header).is-pinned > .act--window .hour--note { display: none; } .is-live .is-pinned .act__where { display: inline; } .is-live .is-pinned .act__off { display: none; }
   .is-pinned > .act__stage .act__see { flex: 1 1 0; min-height: 0; max-height: none; aspect-ratio: auto; margin-block: clamp(8px, 2svh, 24px) calc(100svh - 100lvh); -webkit-mask-image: linear-gradient(transparent, #000 9%); mask-image: linear-gradient(transparent, #000 9%); }
   .is-pinned > .act__stage:has(> .act__foot:not([hidden])) .act__see { margin-bottom: max(0px, var(--under, 0px) - 16px); -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 93%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 93%, transparent); }
   /* the picture fills the screen: its room goes on behind the words, and the caption stands on its foreground */
@@ -448,7 +451,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 /* The Prayer Compass: the words stand on the dark paving beside the phone */
 .act--compass { background: var(--night); color: var(--ivory); --focus: var(--glow); }
 .act__say .act__note { font-size: 1rem; color: #cfc2aa; } .act--gold .act__say > .act__note { margin-top: 6px; }
-.act--compass .act__say { width: min(33vw, 36rem); } .act--compass .act__say p { color: #eadfca; text-wrap: pretty; } .act--compass .act__note { font-size: 1rem; } #compass:not(.is-pinned, .is-flow) .turns { display: none; }
+.act--compass .act__say { width: min(30vw, 36rem); } .act--compass .act__say p { color: #eadfca; text-wrap: pretty; } .act--compass .act__note { font-size: 1rem; } #compass:not(.is-pinned, .is-flow) .turns { display: none; }
 .act--compass .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.92), rgb(13 10 6 / 0.82) 24%, rgb(13 10 6 / 0.5) 37%, transparent 54%), linear-gradient(var(--night), transparent 13%, transparent 90%, var(--night)); }
 .act--compass .reel > *, .act--compass .reel__still { object-position: 100% 60%; }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { /* no hard edge where the scene comes in under the window and where it goes over into the watch */
@@ -599,3 +602,8 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (min-aspect-ratio: 1001/1000) and (max-width: 64em) { .is-live .shelf-run .shelf-run__cost dl > div, .is-live .shelf-run .shelf-run__cost dd, .is-live .shelf-run .shelf-run__cost dd :is(b, span) { display: block; margin-inline: 0; text-align: left; } }
 /* the same for the shelf: see .run */
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .is-live .shelf-run.is-taken .shelf-run__more { min-height: 410svh; } .is-live .shelf-run.is-taken .shelf-run__free { min-height: 470svh; } }
+/* Premium: the line that is lit says what is in it. Every line has room for the one that is open, so the list never moves under the hand */
+.shelf-run__more li small { display: block; font-family: var(--sans, inherit); font-size: 1rem; line-height: 1.4; color: #dccfb4; }
+.is-live .is-taken .shelf-run__more li small { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.3s, opacity 0.2s; }
+.is-live .is-taken .shelf-run__more li.is-on small, .is-live .is-taken .shelf-run__more ul:not(:has(.is-on)) li:first-child small { max-height: 2.9em; min-height: 2.8em; opacity: 1; transition: max-height 0.3s, opacity 0.25s 0.1s; }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .shelf-run .shelf-run__cost > p { max-width: 60rem; } .is-live .shelf-run .shelf-run__cost > .get { margin-block: 26px 22px; } }

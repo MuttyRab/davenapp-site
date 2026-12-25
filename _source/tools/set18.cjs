@@ -1,0 +1,8 @@
+// the sixth line of Premium: the list of those who are ill, and a yahrzeit in the calendar. The names are made up
+const R=(m,f=1)=>({reader:{mode:m,fontScale:f,showNikud:true,keepAwake:false,lineFocus:false}});const at='2026-12-23T08:20:00-05:00';
+const cholim=[['c1','אברהם','שרה','male'],['c2','רבקה','לאה','female'],['c3','יעקב','רחל','male']].map(([id,name,mother,gender])=>({id,name,mother,gender,addedAt:'2026-12-20T09:00:00.000Z'}));
+const personalDates=[{id:'p1',title:'Zeide Avraham',type:'yahrzeit',hDay:20,hMonth:10}];
+module.exports=[
+{name:'x-chol',act:(re=>async g=>{await g.evaluate(re=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n,hit;while(n=w.nextNode())if(new RegExp(re[0]).test(n.data)){hit=n.parentElement;break}let e=hit;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;(e||document.scrollingElement).scrollTop+=hit.getBoundingClientRect().top-re[1]},re);await g.clock.runFor(800);await g.waitForTimeout(300)})(['Your list',40]),url:'/cholim',h:812,at,premium:true,state:{...R('hebrew'),cholim,}},
+{name:'x-cal',act:(re=>async g=>{await g.evaluate(re=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n,hit;while(n=w.nextNode())if(new RegExp(re[0]).test(n.data)){hit=n.parentElement;break}let e=hit;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;(e||document.scrollingElement).scrollTop+=hit.getBoundingClientRect().top-re[1]},re);await g.clock.runFor(800);await g.waitForTimeout(300)})(['^December 2026',20]),url:'/calendar',h:812,at,premium:true,state:{...R('hebrew'),personalDates}},
+];

@@ -1,5 +1,12 @@
 # Now: release 35 (v122): it stands where the hand stops
 
+## In the making: release 36 (v123), written 25 December 2026, 19:20 UTC
+- Candidate: `next23/` with the generators `build23/`. Live is still release 35 (main `ce0e31d412b4d013989a23eb7fef6c94adac3a87`), and that is also what to go back to.
+- **All 56 shelf pictures are finished and verified** (`gpu-between/masters`, lossless). They are packed with `NEW=<folder>/lib SITE=w23 tools/library2.py libfull/desk libfull/port`, then flow, flowpack and glasspack.
+- **The passage from the menorah to the leather** (`gpu-passage/`, 98 frames in layers, coarse first) is rendering on the CPU: `gpu-between/night2.sh`. `put.py` puts screens and light together, `tools/passage_roll.py` adds the pictures to the film of the days, `tools/passage_room.py` makes the room above.
+- New in the page: a fact for each of the seven zmanim; a detail for each line of Premium, two new pages on the phone (`tools/set18.cjs`, `tools/leaves2.py`), the camera near the phone; the badge beside the prices; "Get the app" at the left, where no phone stands; the ends of the wipes later, so that nobody comes to rest in half a picture.
+
+
 - Answers blind reviewer X (8.4 on live v121). **Rollback: release 34, v121, main `526a35ec818dbd25f7467ca52c6b2a11aff61c13`** (pull request 42).
 - `scroll.js`: `ZONE` (the only stretch of a passage that cannot stand still), `through()` (it goes on to the end of that stretch the way the hand was going, `steer`), `SAY` (when the old words go and the next come), `ahead` (the next scene's words above everything a passage draws). `film.js`: the same for the lists, the shelf and Kedusha. A resting place must lie outside ZONE and must have its words: `ZONE[0] < SAY[0]`, `SAY[1] < ZONE[1]`.
 - Tests: `tests/feel/back.cjs <base> <w> <h> <cpu> <touch>` (everything that moves against the hand, down and up), `v/tmp/pass.cjs <port> <w> <h> <out> [up] [kind]` (every passage at rest), `tools/through.cjs` (words on words; counts only what can be read).
