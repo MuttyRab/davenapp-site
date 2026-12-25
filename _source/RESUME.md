@@ -5,7 +5,7 @@
 - Answers blind reviewer V (8.4): A `leaf` (a solid phone that turns) and C `foil`/`night` in `scroll.js`; B, first half: `volumes()` in `film.js` takes the seforim off the shelf and opens them. Pictures: `b3d/libplate.py` (the shelf without a volume), `b3d/tome.py` (spines, boards), `tools/tome.py` packs `assets/tome/`; the renders are in `_source/tome/`.
 - Tests: `tools/tomet.cjs <w> <h> <cpu>` (no leaps, right picture, nothing left out), `tools/wheelt.cjs <w> <h> <px> <ms>` (which volumes open at that speed: about 800 px a second one, 400 two, 180 all four), `v/tmp/taksh.cjs` (pictures), `v/tmp/oddtk.cjs` (odd screens).
 - Page length: phone 16.6 screens (was 14.7), computer 18.2 (was 17.3), all in Premium.
-- **Next, B's second half: a watch that really turns, in one bright and airy late scene: `b3d/dayw.py` (drafts only).**
+- **Next (v120), B's second half: a watch that really turns, in one bright late scene on Jerusalem stone. `b3d/dayw.py` draws it, `v/tmp/dayrun.sh` (copy in `_source/next20/`) all 122 pictures into `dayw/`, about a minute each on this computer, goes on where it stopped; `tools/dayfilm.py` packs them, then `tools/flow.py watch-desk watch-port` and `flowpack.py` with `ROLLS=rollday/`. The page's side (`watch()` in `film.js`, `.beside` in `film.css`) is in `_source/next20/`. The live site still has the old watch film.**
 
 # Before: release 31 (v118), main `6d0a80430575e4e419fae7d27e9230dd386c0741` (pull request 39)
 

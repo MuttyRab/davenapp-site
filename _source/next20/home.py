@@ -10,13 +10,12 @@ def pic2(n,alt,w,p,lazy=True,cls='',port=True,x=''):
 # the phone's corners in the first picture of the opening scene
 HJ=[dict(c=[[x,y] for x,y in zip(v[::2],v[1::2])]) for v in([0.59941,0.27064,0.77299,0.26793,0.76437,0.96145,0.58749,0.94816],[0.31831,0.35458,0.69516,0.35307,0.6811,0.91522,0.2958,0.90843])]
 SCREENS=['fri-am','fri-pm','fri-late','fri-gate']
-BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','Eight minutes to candle lighting'),('4:12 PM','Candle lighting'),('4:20 PM','Resting for Shabbos')]
-DAYS=[('purim','Purim','14 Adar II','Al HaNissim is in its place. Tachanun is gone.','the Hebrew date in gold letters and a megillah'),
-('av','Tisha B’Av','9 Av','Kinnos, Aneinu and Nachem, each where it belongs.','the Hebrew date in dark letters and one low candle on the floor'),
+BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','Eight minutes to candle lighting'),('Candle lighting','is at 4:12 PM'),('4:20 PM','Resting for Shabbos')]
+DAYS=[('purim','Purim','14 Adar II','Al HaNissim is in its place. Tachanun is gone.','a megillah on a long table in the morning sun'),
+('av','Tisha B’Av','9 Av','Kinnos, Aneinu and Nachem, each where it belongs.','one low candle in a dim room'),
 ('chan','Rosh Chodesh on Chanukah','1 Teves','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim, all there.','a silver menorah with seven lights and the shamash burning')]
 faq=[('Does it work offline?','Yes: the prayers, the calendar, your bookmarks and core zmanim.'),
 ('Do I need an account?','No, only if you want to sync between your own devices.'),
-('Why is my shul’s zman different?','Methods and locations differ. Check your city and the Israel or Diaspora setting, then follow your own halachic authority.'),
 ('Where do the texts come from?','The app names every edition, with its source and license.')]
 def room(k,t,h,line,what,first):
     s=shot('day-'+k,f'Daven’s Today screen on {t}, beside {what}.',True,'room',(1920,1440),(1000,1240),1,.7)
@@ -27,7 +26,7 @@ body=f'''
   <div class="act__say">
     <h1>The siddur that knows what today is</h1>
     <p>Open it and today’s davening is ready in your nusach, with every addition already in its place.</p>
-    <div class="get">{badge()} <span>Free for iPhone <br />and Apple Watch</span></div>
+    <div class="get">{badge()} <span>Free for iPhone <br />and Apple Watch <br /><span class="get__rate">5.0 from 16 US ratings</span></span></div>
   </div>
   <div class="act__see">
     <div class="set">
@@ -40,7 +39,7 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" id="features" data-days style="--len: 1.3"><div class="act act--days act__stage" data-room=".7" data-full="1.22">
+<section class="run" id="features" data-days style="--len: 1.6"><div class="act act--days act__stage" data-room=".7" data-full="1.22">
   <div class="act__say">
     <h2>The day changes, and the siddur changes with it</h2>
     <div class="takes" data-stay>
@@ -49,10 +48,9 @@ body=f'''
   </div>
   <div class="act__see">
     <p class="daymark" aria-hidden="true">{''.join(f'<b data-mark>{t}</b>' for k,t,h,l,w in DAYS)}</p><div class="table"><div class="table__in">
-      <picture><source media="(prefers-reduced-motion: reduce) and (max-width: 40em), (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1)" srcset="assets/film/day-purim-page-port.avif" type="image/avif" width="880" height="1100" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/film/day-purim-page-desk.avif" type="image/avif" /><source media="{TALL}" srcset="assets/film/day-purim-port.avif" type="image/avif" width="880" height="1100" /><source srcset="assets/film/day-purim-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/day-purim-desk.jpg" width="1600" height="1000" alt="Daven on an iPhone on Purim, beside the Hebrew date in gold letters and a megillah, on a long table in window light." loading="lazy" decoding="async" /></picture>
+      <picture><source media="(prefers-reduced-motion: reduce) and (max-width: 40em), (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1)" srcset="assets/film/day-purim-page-port.avif" type="image/avif" width="880" height="1100" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/film/day-purim-page-desk.avif" type="image/avif" /><source media="{TALL}" srcset="assets/film/day-purim-port.avif" type="image/avif" width="880" height="1100" /><source srcset="assets/film/day-purim-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/day-purim-desk.jpg" width="1600" height="1000" alt="Daven on an iPhone on Purim, beside a megillah on a long table in window light." loading="lazy" decoding="async" /></picture>
     </div></div>
   </div>
-  <div class="act__foot" data-late><p class="hour hour--today" data-luach-today hidden><b></b> <span></span></p></div>
 </div></section>
 
 <section class="run" data-gold style="--len: 0.5"><div class="act act--gold act__stage" data-plain data-room=".9">
@@ -62,7 +60,7 @@ body=f'''
   </div>
   <div class="tooled">
   <div class="act__see" data-words>
-    <picture class="words"><source media="{TALL}" srcset="assets/film/nusach-port.avif" type="image/avif" width="880" height="940" /><img src="assets/film/nusach-desk.avif" width="1600" height="720" alt="An iPhone lies on green leather. Pressed into the leather in gold are the first words of Kedusha in nusach Ashkenaz, and Daven’s Amidah on the phone opens with the same words." loading="lazy" decoding="async" /></picture>
+    <picture class="words"><source media="{TALL}" srcset="assets/film/nusach-port.avif" type="image/avif" width="880" height="1100" /><img src="assets/film/nusach-desk.avif" width="1600" height="720" alt="An iPhone lies on green leather. Pressed into the leather in gold are the first words of Kedusha in nusach Ashkenaz, and Daven’s Amidah on the phone opens with the same words." loading="lazy" decoding="async" /></picture>
   </div>
   <p class="nusach" data-nusach data-stay aria-hidden="true"><b class="is-on">Ashkenaz</b><b>Sefard, Edot Mizrach and Chabad</b></p>
   </div>
@@ -75,6 +73,7 @@ body=f'''
   <div class="act__say">
     <h2>Face the right way from anywhere</h2>
     <p>Hold your iPhone flat and turn with the arrow. The moment you face the Western Wall, the whole screen goes gold.</p>
+    <p class="facing" data-facing aria-hidden="true"><b>The Western Wall is to your left</b><b class="is-on">You are facing the Western Wall</b></p>
     <p class="act__note">The Prayer Compass is part of Daven Premium.<span class="turns"> Here, your scrolling does the turning.</span></p>
   </div>
   <div class="act__see reel">
@@ -82,37 +81,52 @@ body=f'''
   </div>
 </div></section>
 
-<section class="beside" id="watch">
-  <picture><source media="{TALL}" srcset="assets/film/watch-rest.avif" width="1600" height="900" /><img src="assets/film/watch-rest.avif" width="1600" height="900" alt="An iPhone has gone dark in the next room. In front, a gold Apple Watch is open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" /></picture>
+<section class="today" id="today" data-luach-today data-today aria-labelledby="today-title" hidden>
+  <div class="act__see" aria-hidden="true"><div class="day"><img src="assets/num/wall.avif?v={V}" width="2400" height="1500" alt="" loading="lazy" decoding="async" /><img class="day__was" data-day="was" width="1000" height="800" alt="" loading="lazy" decoding="async" /><img class="day__now" data-day="now" width="1000" height="800" alt="" loading="lazy" decoding="async" /><i class="day__night"></i></div></div>
+  <div class="today__say">
+    <h2 id="today-title"><span data-day="when">Today is</span> <b data-day="date"></b></h2>
+    <p data-day="wish" hidden></p>
+    <ul data-day="adds"></ul>
+    <p data-day="ready">Open Daven now and all of it is in its place.</p>
+    <div class="get">{badge()}</div>
+  </div>
+</section>
+
+<section class="beside" id="watch" data-watch>
+  <div class="act__see reel"><picture><source media="{TALL}" srcset="assets/film/watch-rest-port.avif" width="1080" height="1000" /><img class="reel__still" src="assets/film/watch-rest.avif" width="1600" height="900" alt="A gold Apple Watch on a sunlit sill of Jerusalem stone, open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" /></picture></div>
   <div>
     <h2>Your phone can stay in the other room</h2>
-    <p>Daven on Apple Watch keeps its own siddur, brachos and zmanim, and works offline.</p>
+    <p>Daven on Apple Watch has its own <span data-face>siddur</span>, <span data-face>brachos</span> and <span data-face>zmanim</span>, <span data-face>counts down to the next one</span>, and works offline.</p>
     <p><a href="siddur-for-apple-watch.html">See what’s on the watch</a></p>
   </div>
 </section>
 
 <section class="shelf-run" id="premium" data-shelf>
-  <div class="run shelf-run__stage"><div class="act__stage">
-  <div class="act__see reel">
-    <picture class="reel__first"><source media="{TALLF}" srcset="assets/film/shelf-first-port.avif" width="880" height="1400" /><img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" /></picture>
-    <picture class="reel__end"><source media="{TALLF}" srcset="assets/film/shelf-last-port.avif" width="880" height="1400" /><img class="reel__still reel__last" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="Further along the same shelf: a Machzor, Selichos, Kinnos, Haggadah, Megillos and Daf Yomi, and in front of them an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" /></picture>
-  </div>
-  </div></div>
   <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
     <h2>The daily siddur is free, and it stays free</h2>
-    <p>Shacharis, Mincha and Maariv. All 150 Tehillim. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
+    <p>Shacharis, Mincha and Maariv. All 150 Tehillim, the Pesach Haggadah and the megillos. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
     <div class="get">{badge()}</div>
   </div></div>
-  <div class="act__say shelf-run__more">
+  <div class="shelf-run__hold">
+  <div class="run shelf-run__stage"><div class="act__stage">
+  <div class="act__see reel">
+    <picture class="reel__first"><source media="{TALLF}" srcset="assets/film/shelf-first-port.avif" width="1080" height="1000" /><img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" /></picture>
+    <picture class="reel__end"><source media="{TALLF}" srcset="assets/film/shelf-last-port.avif" width="1080" height="1000" /><img class="reel__still reel__last" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="Further along the same shelf: a Machzor, Selichos, Kinnos, Daf Yomi and Perek Shirah, and beside them an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" /></picture>
+  </div>
+  </div></div>
+  <div class="act__say shelf-run__more"><div class="shelf-run__list">
+    <div class="shelf-run__lines"><div>
     <h2>Premium benefits</h2>
     <ul>
-      <li>Machzorim, Selichos and Kinnos</li>
-      <li>Haggadah and megillos</li>
+      <li>Machzorim for Rosh Hashanah and Yom Kippur</li>
+      <li>Selichos</li>
+      <li>Kinnos</li>
       <li>Daf Yomi, in beta, with English line by line</li>
       <li>English with the Hebrew, and full transliteration</li>
-      <li>The Prayer Compass</li>
     </ul>
-    <p>Also six zmanim opinions side by side, yahrzeits and Hebrew birthdays in your calendar, Tehillim cycles with a cholim list, printing, and sync between your devices.</p>
+    </div></div>
+    <p>Also Perek Shirah, the Yizkor and personal prayer collections, the Prayer Compass, six zmanim opinions side by side, yahrzeits in your calendar, Tehillim cycles, a cholim list, printing, and sync between devices.</p>
+  </div></div>
   </div>
   <div class="act__say shelf-run__cost plan">
     <h2>What Premium costs</h2>

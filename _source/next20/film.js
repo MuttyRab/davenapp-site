@@ -1,7 +1,8 @@
 // Daven · davenapp.com: what each scene does with the scroll. scroll.js says how far along a scene the page stands, from 0 to 1; this file says what stands there.
 (function film() {
   const { near } = window.DAVEN;
-  const { roll, run, runs, carry, lay3, square, spot, pacer, cues, clamp, ease, cut, tall, lay, onto, scale, EDGE } = window.DAVEN.roll;
+  document.documentElement.classList.toggle('is-live', !matchMedia('(prefers-reduced-motion: reduce)').matches); // here and not earlier: a page that is painted between two scripts must not be half of one layout and half of the next
+  const { roll, run, runs, carry, lay3, square, spot, pacer, cues, clamp, ease, cut, tall, lay, thin, outline, onto, scale, EDGE } = window.DAVEN.roll;
   const all = (root, what) => [...root.querySelectorAll(what)];
   // a film may carry the stretches its words belong to; until it is here, these stand in for them
   const words = (list, film, spans, quiet) => { let mine = null; let of = null; return (u) => { const now = film.head?.cues || spans; if (now !== of) { of = now; mine = cues(list, now, quiet); } mine(u); }; };
@@ -13,7 +14,7 @@
   const AT = {
     friday: { desk: [1.7778, null, [0.5274, 0.2396, 0.7047, 0.2348, 0.6889, 0.9723, 0.5074, 0.959]], port: [0.6667, null, [0.306, 0.293, 0.7162, 0.2904, 0.6884, 0.9153, 0.267, 0.9076]] },
     days: { desk: [1.6, [0.6903, 0.1747, 0.8658, 0.1708, 0.8611, 0.8004, 0.682, 0.788], [0.6875, 0.1028, 0.9132, 0.0991, 0.9147, 0.8971, 0.6828, 0.8899]], port: [0.8, [0.5281, 0.1844, 0.8688, 0.1768, 0.859, 0.8139, 0.5048, 0.7889], [0.4933, 0.1013, 0.9463, 0.0936, 0.9466, 0.9243, 0.4678, 0.9085]] },
-    kedusha: { desk: [2.2222, [0.6396, 0.1144, 0.8116, 0.0757, 0.9602, 0.7089, 0.749, 0.768], null], port: [0.9362, [0.2932, 0.5127, 0.6764, 0.4873, 0.9537, 1.3558, 0.2926, 1.4312], null] },
+    kedusha: { desk: [2.2222, [0.6396, 0.1144, 0.8116, 0.0757, 0.9602, 0.7089, 0.749, 0.768], null], port: [0.8, [0.2932, 0.4381, 0.6764, 0.4164, 0.9537, 1.1586, 0.2926, 1.2230], null] },
     window: { desk: [1.7778], port: [0.8] },
   };
 
@@ -49,7 +50,22 @@
     const root = document.querySelector('[data-days]'); if (!root) return;
     const film = roll(root.querySelector('.table__in'), 'days', { after: root.querySelector('.table picture') }); across(film, [[0.111, 0.128], [0.276, 0.318], [0.527, 0.544], [0.69, 0.734], [0.943, 0.96]]); film.holds = true;
     const name = words(all(root, '[data-take]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]], [[0.276, 0.318], [0.69, 0.734]]); const mark = words(all(root, '[data-mark]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]], [[0.276, 0.318], [0.69, 0.734]]); const day = root.querySelector('.daymark'); /* where the page cannot hold the scene, the picture says for itself which day it is */ const foot = root.querySelector('.hour--today'); // after three days of the year, the visitor's own
-    run(root, { film, tell: (u) => { name(u); mark(u); day?.classList.toggle('is-on', film.on === true); foot?.classList.toggle('is-on', u === null || u > 0.82); }, from: 0.2, to: 0.05, pass: tall ? [0.62, 0.3] : [0.45, 0.5], pics: AT.days, pace: pacer([[0, 0], [0.34, 0.34], [0.52, 0.6], [1, 1]]) }).onward = 'page';
+    const one = run(root, { film, tell: (u) => { name(u); mark(u); day?.classList.toggle('is-on', film.on === true); foot?.classList.toggle('is-on', u === null || u > 0.82); }, from: 0.2, to: 0.05, pass: tall ? [0.62, 0.3] : [0.45, 0.5], pics: AT.days, pace: pacer([[0, 0], [0.09, 0.09], [0.42, 0.255], [0.52, 0.34], [0.66, 0.6], [1, 1]]) }); one.onward = 'page';
+    // On Purim the camera goes up to the page. There lies the Amidah of any weekday; the scroll parts its lines, and Al HaNissim takes the light in the place that opens. Every line is the app's own, and the page ends as the film has it, so nothing changes when the film goes on alone.
+    const act = root.querySelector('.act__stage'); const pane = document.createElement('div'); pane.className = 'pane'; pane.setAttribute('aria-hidden', 'true');
+    const pic = (k, w, h, ext = 'webp') => '<img class="add__' + k + '" alt="" width="' + w + '" height="' + h + '" style="width: ' + w + 'px; height: ' + h + 'px" data-src="assets/app/add-' + k + '.' + ext + '" />';
+    pane.innerHTML = '<div class="add">' + pic('o', 402, 874, 'avif') + '<div class="add__page"><i class="add__lit"></i>' + pic('g', 402, 667) + '<i class="add__foil"></i><i class="add__shade"></i>' + pic('t', 402, 323) + '<div class="add__rest">' + pic('d', 402, 370) + '</div>' + pic('h', 402, 124, 'avif') + pic('c', 368, 71, 'avif') + pic('b', 368, 71, 'avif') + '</div></div>'; film.canvas.after(pane);
+    const glass = pane.firstElementChild; const pics = all(pane, 'img'); const page = glass.querySelector('.add__page'); let floor = 0; let was = 0;
+    one.lens = (o, u) => {
+      const k = film.on && film.drawn >= 0 && film.head?.c ? ease((u - 0.02) / 0.08) * (1 - ease((u - 0.215) / 0.055)) : 0; const on = k > 0 && pics.every((i) => i.naturalWidth);
+      if (on !== was > 0) { pane.classList.toggle('is-on', on); if (on) { const say = act.querySelector('.act__say'); floor = say.offsetTop + say.offsetHeight; } } if (was && !on) act.style.setProperty('--near', 0); was = on ? k : 0; if (!on) return [0, 0, 1];
+      const { x, y, w, h } = o.frame; const c = film.head.c; const n = Math.min(c.length - 2, Math.floor(film.drawn)); const f = film.drawn - n; const g = spot(o, c[n].map((v, i) => v + (c[n + 1][i] - v) * f));
+      const wide = tall.matches ? Math.min(w * 0.9, 480) : Math.min(w * 0.37, h * 0.62, 600); const z = Math.max(1, wide / Math.hypot(g[2] - g[0], g[3] - g[1])) ** k; const at = [(g[0] + g[2]) / 2, (g[1] + g[3]) / 2]; const to = tall.matches ? [x + w / 2, floor + 30] : [x + w * 0.67, y + h * 0.08];
+      glass.style.transform = onto(402, 874, g.map((v, i) => v - (i % 2 ? y : x)));
+      const come = ease((u - 0.078) / 0.032); page.style.transform = 'translateX(' + ((1 - come) * 100).toFixed(2) + '%)'; const open = clamp((u - 0.129) / 0.081); const p = open * open * (3 - 2 * open); // the lines part about their middle: what stands before goes up as what comes after goes down
+      glass.style.setProperty('--up', (-273 * p).toFixed(2) + 'px'); glass.style.setProperty('--down', (440 * p).toFixed(2) + 'px'); glass.style.setProperty('--p', p.toFixed(4)); glass.style.setProperty('--dim', Math.sin(Math.PI * Math.sqrt(open)).toFixed(3)); act.style.setProperty('--near', k.toFixed(3));
+      return z > 1.0005 ? [...at.map((v, i) => (v + (to[i] - v) * k - v * z) / (1 - z)), z] : [0, 0, 1];
+    }; near(root, '1400px', () => pics.forEach((i) => { i.src ||= i.dataset.src; }));
   })();
 
   // ---- Kedusha. The camera comes down to the leather; a light crosses it with the scroll: ahead of it lie the first words, and behind it the others catch.
@@ -60,14 +76,8 @@
     // on a tall screen the leather goes on above the picture, and the window's light goes along it behind the words
     const lay = document.createElement('div'); lay.className = 'lay'; lay.setAttribute('aria-hidden', 'true'); root.querySelector('.act--gold').prepend(lay);
     const then = (p) => { if (tall.matches) lay.style.transform = 'translate3d(' + (14 - 30 * p).toFixed(2) + '%,' + (-6 + 10 * p).toFixed(2) + '%,0)'; };
-    let one; const name = cues(all(root, '[data-nusach] b'), [[0, 0.56], [0.58, 1]]);
-    one = run(root, { film, tell: (p) => { name(p); one?.asleep?.(); }, from: 0.22, to: 0.12, pass: [0.7, 0.42], pics: AT.kedusha, then, pace: pacer([[0, 0], [0.16, 0.36], [0.84, 0.71], [1, 1]]) }); one.onward = 'cover';
-    // on a wide screen the line with the Name is in the picture: before the camera leaves, the phone is put to sleep, so it is never cut by the edge or darkened. On a tall one it never shows
-    const LID = [[0, 0.6396, 0.1144, 0.8116, 0.0757, 0.9602, 0.7089, 0.749, 0.768], [20, 0.6625, 0.0893, 0.8439, 0.0604, 0.9682, 0.7994, 0.7478, 0.8421], [36, 0.694, 0.0692, 0.8877, 0.0604, 0.9731, 0.9301, 0.7433, 0.9425], [50, 0.7176, 0.0652, 0.9199, 0.0758, 0.9721, 1.0285, 0.7377, 1.0144], [66, 0.7271, 0.0662, 0.9327, 0.0857, 0.9706, 1.0677, 0.735, 1.0423], [95, 0.7365, 0.0687, 0.9452, 0.0975, 0.9685, 1.1057, 0.7321, 1.069]];
-    const lid = document.createElement('div'); lid.className = 'lid'; lid.setAttribute('aria-hidden', 'true'); one.see.append(lid);
-    one.asleep = (q = one.gone || 0) => { one.gone = q; const on = q > 0 && !tall.matches; lid.classList.toggle('is-on', on); if (!on) return; const { x, y } = one.frame;
-      const at = Math.max(0, film.drawn >= 0 ? film.drawn : 95); const n = Math.min(LID.length - 2, Math.max(0, LID.findIndex((l) => l[0] >= at) - 1)); const t = clamp((at - LID[n][0]) / (LID[n + 1][0] - LID[n][0])); /* it lies on the phone of the picture that is shown, also while a flick is still being caught up with */
-      const m = square(spot(one, LID[n].slice(1).map((v, k) => v + (LID[n + 1][k + 1] - v) * t)).map((v, k) => v - (k % 2 ? y : x))); lay3(lid, [m[0] / 402, m[1] / 874, m[2], m[3] / 402, m[4] / 874, m[5], m[6] / 402, m[7] / 874, 1]); };
+    const name = cues(all(root, '[data-nusach] b'), [[0, 0.52], [0.54, 1]]); /* the caption turns when the light stands in the middle of the words: the page on the phone has turned by then */
+    const one = run(root, { film, tell: name, from: 0.22, to: 0.12, pass: [0.7, 0.42], pics: AT.kedusha, then, hold: () => !tall.matches && innerHeight < parseFloat(getComputedStyle(document.documentElement).fontSize) * 36 /* with very large type the caption would stand on the gold letters: there the scene is an ordinary part of the page and names both in a line */, pace: pacer([[0, 0], [0.14, 0.36], [0.5, 0.6], [0.9, 0.8], [1, 1]]) /* both wordings stand equally long */ }); one.onward = 'cover';
   })();
 
   // ---- The sill. One winter day passes over the city as the page goes by; the phone's own list and the words beside it move on with the light.
@@ -98,13 +108,24 @@
     }
     const get = () => { const script = document.createElement('script'); script.src = 'ny-zmanim.js?v=1'; script.onload = () => { tick(); setInterval(() => { if (!document.hidden) tick(); }, 5000); }; document.head.append(script); };
     if (document.readyState === 'complete') get(); else addEventListener('load', get, { once: true });
-    const TURNS = [9, 29, 49, 74, 91, 103].map((v) => v / 108); const name = steps.length ? words(steps, film, [0, ...TURNS].map((v, i) => [v, TURNS[i] ?? 1])) : () => {};
-    across(film, TURNS.map((v) => [v - 0.0186, v + 0.0186]));
+    const TURNS = [8, 28, 48, 73, 90, 102].map((v) => v / 108); const name = steps.length ? words(steps, film, [0, ...TURNS].map((v, i) => [v, TURNS[i] ?? 1])) : () => {};
+    across(film, TURNS.map((v) => [v - 0.0296, v + 0.0296])); // nobody comes to rest between two lists: half of one and half of the next would be a wrong time
     run(root, { film, tell: name, from: 0.5, to: 0.25, pass: [0.85, 0.36], first: root.matches('header'), start: root.matches('header') ? 0.25 : 0, pics: AT.window });
     // on a phone the camera is nearer at first, so the phone on the sill is never a small thing
     // it never comes so near that the head of the phone goes up behind the words
     const HEAD = [0.485, 0.452, 0.379, 0.282, 0.241]; const head = (u) => { const v = clamp(u) * 3.6; const i = Math.min(3, Math.floor(v)); return HEAD[i] + (HEAD[i + 1] - HEAD[i]) * Math.min(1, v - i); };
-    if (!root.matches('header')) runs.at(-1).lens = (one, u) => { const k = ease(u / 0.8); if (!tall.matches) { const [x, y] = spot(one, [0.6 - 0.58 * k, 0.93]); return [x, y, 1.42 - 0.36 * k]; } const [x, y, , top] = spot(one, [0.24 + 0.74 * k, 0.9, 0, head(u)]); const most = (y - one.frame.y - 6) / (y - top); return [x, y, Math.max(1, Math.min(1.7 - 0.46 * k, most))]; };
+    if (!root.matches('header')) { const rest = (one, u) => { const k = ease(u / 0.8); if (!tall.matches) { const [x, y] = spot(one, [0.6 - 0.58 * k, 0.93]); return [x, y, 1.42 - 0.36 * k]; } const [x, y, , top] = spot(one, [0.24 + 0.74 * k, 0.9, 0, head(u)]); const most = (y - one.frame.y - 6) / (y - top); return [x, y, Math.max(1, Math.min(1.7 - 0.46 * k, most))]; };
+      // before noon the camera goes up to the phone until its list can be read, the opinion under every zman too, and then lets it go again. So near, the app's own page lies on the glass, as sharp as on a phone in the hand
+      const pane = document.createElement('div'); pane.className = 'pane'; pane.setAttribute('aria-hidden', 'true'); pane.innerHTML = [...'aceikl'].map((k) => '<img alt="" width="402" height="874" data-src="assets/app/zman-' + k + '.avif" />').join(''); film.canvas.after(pane); const sheets = [...pane.children]; const act = root.querySelector('.act__stage') || root; const FROM = [0, 8, 28, 48, 73, 90, 102]; let floor = 0; let was = 0;
+      runs.at(-1).lens = (one, u) => {
+        const [rx, ry, z0] = rest(one, u); const near_ = ease((u - 0.2) / 0.22) * (1 - ease((u - 0.43) / 0.21)); const c = film.head?.c; const k = c && film.on && film.drawn >= 0 ? near_ : 0; if (k !== was) act.style.setProperty('--near', k.toFixed(3)); if (!k) { if (was) pane.classList.remove('is-on'); was = 0; return [rx, ry, z0]; }
+        if (!was) { const say = act.querySelector('.act__say'); floor = say.offsetTop + say.offsetHeight; } was = k; const { x, y, w, h } = one.frame; const n = Math.min(c.length - 1, Math.floor(film.drawn)); const f = film.drawn - n; const g = spot(one, c[n].map((v, i) => v + (c[Math.min(c.length - 1, n + 1)][i] - v) * f));
+        const wide = tall.matches ? Math.min(w * 0.92, 460) : Math.min(w * 0.3, 430); const z1 = Math.max(z0, wide / Math.hypot(g[2] - g[0], g[3] - g[1])); const z = z0 * (z1 / z0) ** k; const at = [(g[0] + g[2]) / 2, (g[1] + g[3]) / 2]; const to = tall.matches ? [x + w / 2, floor + 10] : [x + w * 0.35, y + h * 0.09];
+        const go = at.map((v, i) => { const r = [rx, ry][i]; const from = v * z0 + r * (1 - z0); return (from + (to[i] - from) * k - v * z) / (1 - z); });
+        const clear = clamp((z / z0 - 1.12) / 0.3); pane.classList.toggle('is-on', clear > 0); pane.style.opacity = clear.toFixed(3); const matrix = onto(402, 874, g.map((v, i) => v - (i % 2 ? y : x))); const on = FROM.filter((v) => film.drawn >= v - 3).length - 1; const m = on ? clamp((film.drawn - FROM[on] + 3) / 6) : 1; const edge = ((1 - m) * 1.04 - 0.02) * 100;
+        /* the next list comes up over the last behind one clean edge, at the very height where the film has it */ sheets.forEach((img, i) => { const next = i === on % 6; const last = m < 1 && i === (on - 1) % 6; img.style.transform = matrix; img.classList.toggle('is-on', next || last); img.style.zIndex = next ? 1 : 0; img.style.clipPath = next && m < 1 ? 'inset(' + clamp(edge / 100).toFixed(4) * 100 + '% 0 0 0)' : ''; });
+        return [go[0], go[1], z];
+      }; near(root, '1800px', () => sheets.forEach((img) => { img.src ||= img.dataset.src; })); }
   })();
 
   // ---- The eight nights. A candle comes down into its cup, takes light, and the room is brighter by one.
@@ -116,9 +137,41 @@
   // ---- The morning comes round over the seforim on the iPhone guide.
   (function morning() { const root = document.querySelector('[data-morning]'); if (root) run(root, { film: roll(root.querySelector('.reel'), 'morning'), from: 0.5, to: 0.1, first: true, pass: [0, 0.5] }); })();
 
-  // ---- The phone goes dark in the next room, and the watch turns to you as it goes by. It faces you when it is in the middle of the screen.
+  // ---- The sun comes over a wall of Jerusalem stone and goes across it, and the watch turns the way a wrist does. It faces you when it is in the middle of the screen.
+  (function watch() {
+    const root = document.querySelector('[data-watch]'); if (!root) return; const film = roll(root.querySelector('.reel'), 'watch', { rest: 1 }); const words_ = all(root, '[data-face]');
+    // once it faces you, the scroll is the crown: the watch goes on through its own screens, one under the other, as the app does
+    const glass = document.createElement('div'); glass.className = 'crown'; glass.setAttribute('aria-hidden', 'true'); glass.innerHTML = '<div>' + ['siddur', 'brachos', 'zmanim', 'now'].map((k) => '<img alt="" width="396" height="484" data-src="assets/app/watch-' + k + '.webp" />').join('') + '</div>'; film.canvas.after(glass); const strip = glass.firstElementChild; const faces = [...strip.children]; near(root, '1200px', () => faces.forEach((img) => { img.src ||= img.dataset.src; }));
+    let lit = null; let dim = null;
+    const one = run(root, { film, hold: () => true, pass: tall.matches ? [0.95, 0.55] : [0.86, 0.66] });
+    one.also = (p) => {
+      const c = film.head?.c; const shade = Boolean(film.on && film.drawn < 13); if (shade !== dim) { dim = shade; root.classList.toggle('is-dim', dim); } const at = clamp((p - 0.4) / 0.52) * 3; const i = Math.min(2, Math.floor(at)); const go = i + ease((at - i - 0.3) / 0.62); const on = Boolean(c && film.on && film.drawn > film.head.n * 0.3 && go > 0);
+      const said = film.drawn > (film.head?.n || 0) * 0.25 ? Math.round(go) : -1; if (said !== lit) { lit = said; words_.forEach((e, n) => e.classList.toggle('is-on', n === said)); }
+      glass.classList.toggle('is-on', on); if (!on) return; const w = film.canvas.clientWidth; const h = film.canvas.clientHeight; const z = Math.max(w / film.head.w, h / film.head.h); const wide = film.head.w * z; const high = film.head.h * z; const [px, py] = getComputedStyle(film.canvas).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+      glass.style.transform = onto(396, 484, c[Math.min(c.length - 1, Math.floor(film.drawn))].map((a, n) => { const v = a + (c[Math.min(c.length - 1, Math.floor(film.drawn) + 1)][n] - a) * (film.drawn % 1); return n % 2 ? (h - high) * py + v * high : (w - wide) * px + v * wide; })); strip.style.transform = 'translateY(' + (-go * 25).toFixed(3) + '%)';
+    };
+  })();
+  // ---- Real pages under the glass of a phone that a film shows: they lie on the corners of the very picture on screen, and come up one after the other. In the pictures themselves the same page is on the phone, so nothing changes when they take over.
+  function leaves(film, names, turns) {
+    const W = 520; const H = 1130; const glass = document.createElement('div'); glass.className = 'crown crown--phone'; glass.setAttribute('aria-hidden', 'true'); glass.innerHTML = '<div>' + names.map((k) => '<img alt="" width="' + W + '" height="' + H + '" data-src="assets/app/leaf-' + k + '.webp" />').join('') + '</div>'; film.canvas.after(glass); const strip = glass.firstElementChild; const sheets = [...strip.children];
+    return { fetch: () => sheets.forEach((img) => { img.src ||= img.dataset.src; }),
+      lay: () => {
+        const c = film.head?.c; const n = film.head?.n || 1; const at = film.drawn; const u = at / (n - 1); const go = turns.reduce((sum, [a, b]) => sum + ease((u - a) / (b - a)), 0); const i = Math.floor(go); const on = Boolean(c && film.on && at >= 0 && u > turns[0][0] - 0.1 && go < turns.length && sheets[i]?.naturalWidth && sheets[Math.ceil(go)]?.naturalWidth);
+        glass.classList.toggle('is-on', on); if (!on) return; const w = film.canvas.clientWidth; const h = film.canvas.clientHeight; const z = Math.max(w / film.head.w, h / film.head.h); const wide = film.head.w * z; const high = film.head.h * z; const [px, py] = getComputedStyle(film.canvas).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+        const f = Math.min(c.length - 2, Math.floor(at)); const t = at - f; glass.style.transform = onto(W, H, c[f].map((v, k) => { const m = v + (c[f + 1][k] - v) * t; return k % 2 ? film.canvas.offsetTop + (h - high) * py + m * high : (w - wide) * px + m * wide; })); strip.style.transform = 'translateY(' + (-go * 100 / sheets.length).toFixed(3) + '%)';
+      } };
+  }
+  // ---- The visitor's own day. The night goes over the wall as the scroll goes on: before it stands the letter of the day that is over, and behind it, in the light, today's.
+  (function today() {
+    const root = document.querySelector('[data-today]'); if (!root) return; const day = root.querySelector('.day'); const [was, now] = ['was', 'now'].map((k) => day.querySelector('[data-day="' + k + '"]'));
+    const one = run(root, { hold: () => true, pass: tall.matches ? [0.68, 0.58] : [0.46, 0.93] });
+    one.also = (p) => {
+      const x = 1.12 - 1.7 * clamp((p - 0.12) / 0.88); day.style.setProperty('--x', x.toFixed(4)); // where the middle of the night stands, in parts of the wall
+      const cut_ = clamp((x - 0.525) / 0.4167); was.style.clipPath = 'inset(0 ' + ((1 - cut_) * 100).toFixed(2) + '% 0 0)'; now.style.clipPath = 'inset(0 0 0 ' + (cut_ * 100).toFixed(2) + '%)'; day.style.transform = 'scale(' + (1.09 - 0.09 * ease(p)).toFixed(4) + ')';
+    };
+  })();
   // ---- The Prayer Compass. The scroll turns the visitor, and the stones go round them; when the Wall stands ahead the light comes to rest in its cup and the glass goes gold.
-  (function compass() { const root = document.querySelector('[data-compass]'); if (root) run(root, { film: roll(root.querySelector('.reel'), 'compass', { rest: 1 }), from: 0.3, to: 0.08, pass: tall.matches ? [0.75, 0.2] : [0.6, 0.3] }); })();
+  (function compass() { const root = document.querySelector('[data-compass]'); if (!root) return; const facing = cues(all(root, '[data-facing] b'), [[0, 0.55], [0.59, 1]]); /* it turns as the arrow comes into line and the gold sets out */ run(root, { film: roll(root.querySelector('.reel'), 'compass', { rest: 1 }), tell: (u) => { if (u !== null) facing(u); }, from: 0.3, to: 0.08, pass: tall.matches ? [0.75, 0.2] : [0.6, 0.3] }); })();
 
   // ---- At the end of the page the day begins again. The phone wakes, the sun comes over the roofs, Shacharis is opened as a thumb would open it, and the camera comes down to the first words of the day.
   (function dawn() {
@@ -131,20 +184,76 @@
       const { x, y, w, h } = one.frame; const c = getComputedStyle(film.canvas).objectPosition.split(' ').map((v) => parseFloat(v) / 100); const ratio = tall.matches ? 0.8 : 1.7778; const high = Math.max(h, w / ratio); const wide = high * ratio; const from = GLASS[tall.matches ? 'port' : 'desk'].map((v, i) => (i % 2 ? y + (h - high) * c[1] + v * high : x + (w - wide) * c[0] + v * wide));
       const under = document.documentElement.classList.contains('is-final') ? document.querySelector('.footer--home').offsetHeight + Math.max(0, one.act.offsetHeight - innerHeight) : 0; const top = tall.matches ? 10 : h * 0.12; const W = Math.max(wide * (tall.matches ? 0.425 : 0.223), Math.min(w * (tall.matches ? 0.9 : 0.38), (h - under - top) / (SHOWN * 2.1741))); /* and never so far off that the room ends inside the screen */ const H = W * 2.1741; const left = x + w * (tall.matches ? 0.5 : 0.715) - W / 2; const to = [left, y + top, left + W, y + top, left + W, y + top + H, left, y + top + H];
       const k = ease((p - 0.36) / 0.36); const here = from.map((v, i) => v + (to[i] - v) * k); carry(one, from, here, !tall.matches); const m = square(here.map((v, i) => v - (i % 2 ? y : x))); lay3(wake, [m[0] / 402, m[1] / 874, m[2], m[3] / 402, m[4] / 874, m[5], m[6] / 402, m[7] / 874, 1]);
-      wake.style.opacity = clamp((p - 0.36) / 0.04).toFixed(3); press.style.opacity = (clamp((p - 0.68) / 0.03) * (1 - clamp((p - 0.74) / 0.04))).toFixed(3); const s = ease((p - 0.72) / 0.18); page.style.transform = 'translateX(' + ((1 - s) * 101).toFixed(2) + '%)'; home.style.transform = 'translateX(' + (-s * 28).toFixed(2) + '%)'; come = s; whole();
+      wake.style.opacity = clamp((p - 0.36) / 0.04).toFixed(3); press.style.opacity = (clamp((p - 0.68) / 0.03) * (1 - clamp((p - 0.74) / 0.04))).toFixed(3); const s = ease((p - 0.72) / 0.18); page.style.transform = 'translateX(' + ((1 - s) * 101).toFixed(2) + '%)'; home.style.transform = 'translateX(' + (-s * 28).toFixed(2) + '%)';
     };
-    // the line with the Name is there whole or not at all: not while the page is still coming in, and not once the foot of the site would run over it
-    const hush = document.createElement('s'); wake.append(hush); let come = 0; const foot = document.querySelector('.footer--home'); const whole = () => { if (!wake.classList.contains('is-on')) return; hush.style.transform = 'translateX(' + ((1 - come) * 101).toFixed(2) + '%)'; const r = wake.getBoundingClientRect(); wake.classList.toggle('is-hush', come < 1 || r.top + r.height * 0.806 > Math.min(innerHeight, foot ? foot.getBoundingClientRect().top - Math.min(96, Math.max(60, innerHeight * 0.1)) : innerHeight)); };
-    addEventListener('scroll', whole, { passive: true });
     const soon = () => [home, page].forEach((img) => { img.src ||= img.dataset.src; });
-    run(root, { film, from: 0.35, to: 0, pass: [0.85, 0.7], then, soon, pace: pacer([[0, 0], [0.36, 1], [1, 1]]) });
+    run(root, { film, from: 0.58, to: 0, pass: [0.85, 0.7], then, soon, pace: pacer([[0, 0.11], [0.4, 1], [1, 1]]) /* the phone is already waking when it comes in: never a black slab */ });
   })();
 
-  // ---- Along the shelf: the camera goes from the siddur and Tehillim to the other seforim while the words on what is free and what Premium adds go by beside it.
+  // ---- A volume that is taken off the shelf, opened to its page and put back. It sets out from the very place where the film has just drawn it forward, in the film's own perspective; the place it leaves is a
+  // picture of the same shelf without it. It opens as a sefer does, from the right, and what lies between its covers is the app's own page.
+  function volumes(film, see) {
+    const U = 3; const FOCAL = 1.30556; // three points of the page to a millimetre of the book; and the length of the lens in widths of its picture
+    const BOOKS = [['kol', 40, 56, 228, 128], ['selichos', 55, 42, 214, 120], ['kinnos', 70, 34, 206, 115], ['daf', 85, 58, 240, 134]]; // its page, the picture of the film in which it stands forward, and how thick, high and deep it is
+    // where its spine stands in that picture, left, foot, right and head, and the point where everything that goes straight back would meet
+    const PLACE = { desk: [[0.4249, 0.7285, 0.5174, 0.0586, 0.6101, 0.3589], [0.5139, 0.7252, 0.5832, 0.0966, 0.6107, 0.3607], [0.5732, 0.7281, 0.6301, 0.1144, 0.6119, 0.3622], [0.6198, 0.7254, 0.7173, 0.0072, 0.6137, 0.3641]], port: [[0.2097, 0.7523, 0.3574, 0.1025, 0.5, 0.4068], [0.3511, 0.7489, 0.4616, 0.1406, 0.5, 0.4075], [0.4434, 0.754, 0.5345, 0.1579, 0.5, 0.4088], [0.515, 0.751, 0.6704, 0.0551, 0.5, 0.4106]] };
+    const made = (html) => { const e = document.createElement('div'); e.innerHTML = html; return [...e.children]; }; const [gap, slot, tome, front, dim] = made('<img class="gap" alt="" aria-hidden="true" /><img class="gap" alt="" aria-hidden="true" /><div class="tome" aria-hidden="true"><div class="tome__book"><s class="tome__back"></s><s class="tome__foot"></s><s class="tome__head"></s><s class="tome__edge"></s><s class="tome__spine"></s><div class="tome__page"><img alt="" /></div><div class="tome__lid"><s></s><s></s></div></div></div><img class="gap" alt="" aria-hidden="true" /><i class="tome__dim" aria-hidden="true"></i>');
+    film.canvas.after(gap, slot, tome, front); see.append(dim); const book = tome.firstElementChild; const page = book.querySelector('.tome__page'); const lid = book.querySelector('.tome__lid'); const leaf = page.firstElementChild;
+    let at = -1; let o = 0; let seen = 0; let shape = ''; const art = {}; const form = () => (tall.matches ? 'port' : 'desk'); const need = (k) => ['gap-' + k + '-' + form(), 'spine-' + k, 'board-' + k, 'page-' + BOOKS[k][0], 'back-' + k].map((name) => { if (!art[name]) { art[name] = new Image(); art[name].src = 'assets/tome/' + name + '.webp'; } return art[name]; });
+    const take = (k) => { // this volume, in its own leather and size
+      const [, , T, H, D] = BOOKS[k]; const [g, spine, board, sheet, back] = need(k); [gap, slot, front].forEach((e) => { e.src = g.src; }); leaf.src = sheet.src; book.style.cssText = '--t:' + T * U + 'px;--h:' + H * U + 'px;--d:' + D * U + 'px;--spine:url(' + spine.src + ');--board:url(' + board.src + ');--back:url(' + back.src + ')'; shape = '';
+    };
+    const away = () => { [gap, slot, front, tome, dim].forEach((e) => e.classList.remove('is-on')); at = -1; o = 0; };
+    const pose = (turn) => {
+      const w = film.canvas.clientWidth; const h = film.canvas.clientHeight; const wide = Math.max(w, h * (tall.matches ? 1.08 : 1600 / 900)); const high = wide / (tall.matches ? 1.08 : 1600 / 900); const [px, py] = getComputedStyle(film.canvas).objectPosition.split(' ').map((v) => parseFloat(v) / 100); const X = (v) => (w - wide) * px + v * wide; const top = film.canvas.offsetTop; const Y = (v) => top + (h - high) * py + v * high;
+      const [, , T, H, D] = BOOKS[at]; const [l, foot, r, head, vx, vy] = PLACE[form()][at]; const q = [X(l), Y(foot), X(r), Y(head)]; const mine = [w, h, top, at].join(); const all_ = h + top;
+      if (shape !== mine) { shape = mine; tome.style.perspective = (FOCAL * wide).toFixed(1) + 'px'; tome.style.perspectiveOrigin = X(vx).toFixed(1) + 'px ' + Y(vy).toFixed(1) + 'px'; const m = (q[2] - q[0]) * 0.05; const f = high * 0.05; /* outside the volume's own place the picture without it goes over into the film softly: on the table lies what the volume mirrored there */
+        const c = [q[3] - 4 - top, w - q[2] - 3 * m, h - (q[1] - top) - f, q[0] - 3 * m]; slot.style.clipPath = 'inset(' + c.map((v) => v.toFixed(1) + 'px').join(' ') + ')'; const px_ = (v) => v.toFixed(1) + 'px'; const mask = 'linear-gradient(#000 ' + px_(q[1] - top + high * 0.004) + ', transparent ' + px_(q[1] - top + f) + '), linear-gradient(90deg, transparent ' + px_(q[0] - 3 * m) + ', #000 ' + px_(q[0] - m) + ', #000 ' + px_(q[2] + m) + ', transparent ' + px_(q[2] + 3 * m) + ')';
+        slot.style.webkitMaskImage = mask; slot.style.webkitMaskComposite = 'source-in'; slot.style.maskImage = mask; slot.style.maskComposite = 'intersect';
+        if (at === 3) front.style.clipPath = 'path("' + outline((tall.matches ? [0.5996, 0.2919, 0.8729, 0.2881, 0.8739, 0.9457, 0.5891, 0.9281] : [0.6983, 0.2617, 0.8529, 0.2598, 0.8511, 0.8653, 0.6924, 0.856]).map((v, i) => (i % 2 ? Y(v) - top : X(v))), 0.045) + '")'; }
+      const low = at === 3 && o < 0.3; // the last of them stands behind the phone: it goes up and to the side first, and only then comes forward
+      const rise = ease(o / 0.3); const come = ease((o - (at === 3 ? 0.2 : 0.1)) / 0.5); const round = ease((o - (at === 3 ? 0.26 : 0.14)) / 0.44); const open = ease((o - 0.56) / 0.44);
+      const small = (q[1] - q[3]) / (H * U); const big = Math.min(all_ * (tall.matches ? 0.88 : 0.78), (w * (tall.matches ? 0.74 : 0.34) * H) / D) / (H * U); const size = small * (big / small) ** come;
+      const x0 = (q[0] + q[2]) / 2 - (at === 3 ? rise * wide * (tall.matches ? 0.105 : 0.035) : 0); const y0 = (q[1] + q[3]) / 2 - rise * high * 0.05; const x1 = w * (tall.matches ? 0.47 : 0.625); const y1 = all_ * (tall.matches ? 0.5 : 0.52);
+      const x = x0 + (x1 - x0) * come; const y = y0 + (y1 - y0) * come; const deep = ((D + (T - D) * round) * U) / 2;
+      book.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale3d(' + [size, size, size].map((v) => v.toFixed(5)).join() + ') translateZ(' + (-deep).toFixed(1) + 'px) rotateX(' + (Math.sin(Math.PI * clamp(o)) * 5).toFixed(2) + 'deg) rotateY(' + (-90 + 90 * round + open * (7 - 14 * turn)).toFixed(2) + 'deg)';
+      lid.style.transform = 'rotateY(' + (open * 124).toFixed(2) + 'deg)'; book.style.setProperty('--lit', ease((o - 0.5) / 0.4).toFixed(3));
+      tome.classList.toggle('is-near', !low); front.classList.toggle('is-on', low); dim.style.opacity = (0.62 * ease((o - 0.25) / 0.5)).toFixed(3); gap.style.opacity = film.on ? clamp(o / 0.12).toFixed(3) : 1;
+    };
+    return { fetch: () => BOOKS.forEach((_, k) => need(k)), get at() { return at; }, frame: (k) => BOOKS[k][1], away,
+      // n: how far along the lines the scroll is, a whole number to a line. A volume comes out, opens and goes back with the scroll. One at a time; and one that is out when the hand has already gone on is
+      // still opened, and only then put back: a quick hand sees fewer of them, and never one that turns round half way
+      step: (n, dt) => {
+        const out = (i) => { const f = n - i; return i < 0 || i > 3 || f < 0 || f > 1 ? 0 : Math.min(clamp((f - 0.14) / 0.24), 1 - clamp((f - 0.7) / 0.22)); }; const k = Math.floor(n); const gone = n < -0.35 || n > 4.95;
+        if (at < 0 && out(k) > 0.02 && (!film.on || Math.abs(film.drawn - BOOKS[k][1]) < 0.3) && need(k).every((img) => img.complete && img.naturalWidth)) { at = k; o = 0.0001; seen = 0; take(k); [gap, slot, tome, dim].forEach((e) => e.classList.add('is-on')); }
+        if (at < 0) return false; const past = at !== k; const goal = gone ? 0 : past && seen < 420 ? 1 : past ? 0 : out(k); const left = goal - o; const go = Math.min(Math.abs(left), Math.max(Math.abs(left) * (1 - Math.exp(-dt / 110)), dt * (past ? 0.0012 : 0.0004)), dt / (left > 0 ? (past ? 480 : 620) : (past ? 440 : 400))); o += Math.sign(left) * go; if (o > 0.96) seen += dt;
+        if (goal === 0 && o < 0.002) { away(); return out(k) > 0; } pose(clamp((n - at - 0.36) / 0.36)); return past || Math.abs(goal - o) > 0.0005;
+      } };
+  }
+  // ---- Along the shelf: the camera goes from the siddur and Tehillim to the other seforim, and one after the other they are taken down and opened while their lines stand beside them.
   (function shelf() {
     const root = document.querySelector('[data-shelf]'); if (!root) return;
-    run(root.querySelector('.shelf-run__stage'), { watch: root, film: roll(root.querySelector('.act__see'), 'shelf'), hold: () => true, pass: [0.66, 0.36],
-      way: (y, vh, one) => { const r = root.getBoundingClientRect(); one.top = r.top + y; one.high = r.height; return tall.matches ? null : [one.top - vh * 0.5, one.top + one.high - vh * 1.1]; } });
+    const items = all(root, '.shelf-run__more li'); const stage = root.querySelector('.shelf-run__stage'); const see = root.querySelector('.act__see'); const more = root.querySelector('.shelf-run__more'); const list = root.querySelector('.shelf-run__list'); const lines = root.querySelector('.shelf-run__lines'); const TURN = [0.365, 0.5, 0.64, 0.775, 0.95]; let spot_ = -1;
+    const mark = (k) => { if (k === spot_) return; spot_ = k; items.forEach((e, i) => e.classList.toggle('is-on', i === k)); };
+    const along = (P, y) => { let i = 1; while (i < P.length - 1 && y > P[i][0]) i += 1; const [a, u] = P[i - 1]; const [b, v] = P[i]; return u + (v - u) * clamp((y - a) / Math.max(1, b - a)); };
+    // a screen too low for the shelf and the lines together: the lines go by under the shelf, and each volume steps forward at its own
+    const hand = (y, vh) => { const s = stage.getBoundingClientRect(); const high = see.offsetHeight; if (getComputedStyle(stage).position !== 'sticky') { mark(-1); return null; }
+      const line = high + (vh - high) * 0.26; const at = items.map((e) => e.getBoundingClientRect().top + y - line); const box = root.querySelector('.shelf-run__hold').getBoundingClientRect(); const go = box.top + y; /* the shelf as it comes up, before it holds */ mark(at.filter((x) => y >= x - 26).length - 1);
+      return along([[go - vh * 0.9, 0], [Math.min(go, at[0] - 60), 0.24], ...at.map((v, i) => [v, TURN[i]]), [Math.max(box.bottom + y - high, at[at.length - 1] + 60), 1]], y); };
+    const film = roll(see, 'shelf'); const pages = leaves(film, ['kol', 'selichos', 'kinnos', 'daf', 'shalom'], [[0.4125, 0.4725], [0.55, 0.61], [0.6875, 0.7475], [0.85, 0.93]]); const books = volumes(film, see); near(root, '1400px', pages.fetch);
+    // the way along the shelf, in parts: up to HEAD the camera comes to it, then a part of the same length for every line, and what is left is the way out
+    const HEAD = 0.2; const PART = 0.14; const WAY = [[0, 0], [HEAD, 0.3], ...[0, 1, 2, 3].flatMap((k) => [[HEAD + PART * (k + 0.14), books.frame(k) / 110], [HEAD + PART * (k + 0.93), books.frame(k) / 110]]), [HEAD + PART * 4.6, 0.95], [1, 1]];
+    let taken = false; const fits = () => { // the volumes are taken down where the shelf and all five lines have a screen between them
+      root.classList.remove('is-taken'); root.style.removeProperty('--lines'); taken = !thin(); if (taken && tall.matches) { taken = getComputedStyle(stage).position === 'sticky'; if (taken) { root.classList.add('is-taken'); const high = lines.firstElementChild.offsetHeight; taken = innerHeight - high >= 290; root.style.setProperty('--lines', high + 'px'); } } root.classList.toggle('is-taken', taken); if (!taken) books.away(); else near(root, '1400px', books.fetch); return true; };
+    const one = run(stage, { watch: root, film, hold: fits, pass: [0.66, 0.36],
+      way: (y, vh, one) => { const r = root.getBoundingClientRect(); one.top = r.top + y; one.high = r.height;
+        if (taken) { const l = (tall.matches ? lines : more).getBoundingClientRect(); const top = l.top + y - (tall.matches ? see.offsetHeight : 0); const end = l.bottom + y - (tall.matches ? vh : list.offsetHeight); const w = along([[top - vh * 0.75, 0], [top - vh * 0.04, HEAD], [end, HEAD + PART * 5], [end + vh * 0.5, 1]], y); return [0, 1, w]; }
+        if (tall.matches) { const u = hand(y, vh); return u === null ? null : [0, 1, u]; }
+        const m = more.getBoundingClientRect(); const top = m.top + y; const stays = Math.max(0, m.height - list.offsetHeight); const u = along([[one.top - vh * 0.5, 0], [top - vh * 0.5, 0.2], [top - vh * 0.06, TURN[0] - 0.02], [top + stays + vh * 0.02, 0.9], [top + stays + vh * 0.5, 1]], y); mark(u < TURN[0] - 0.05 ? -1 : TURN.filter((t) => u >= t - 0.06).length - 1); return [0, 1, u]; } });
+    film.whole_ = (w) => (!taken ? w : books.at >= 0 ? books.frame(books.at) / 110 : along(WAY, w));
+    one.also = (w, _, dt) => {
+      pages.lay(); if (!taken) { one.busy = false; return; } one.busy = books.step((w - HEAD) / PART, dt); mark(books.at >= 0 ? books.at : w < HEAD - 0.02 ? -1 : Math.min(4, Math.floor((w - HEAD) / PART + 0.04)));
+    };
   })();
   lay();
 })();
