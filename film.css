@@ -22,20 +22,22 @@
 
 /* A run: the scene stays while the page goes on under it, and the scroll moves its camera, its light and its words. scroll.js turns this on only where the
    words and the picture fit one screen together; otherwise the scene is an ordinary part of the page and moves as it passes. */
-.run { position: relative; }
+.run { position: relative; --run: var(--len); }
+/* Under a trackpad or a wheel a scene is given far more of the page than under a finger: an ordinary swipe there moves the page by most of a screen, and it should carry the scene on by about one step, not through half of it. A tiny one moves it a little. */
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .run { --run: var(--wide, var(--len)); } .is-live { --join: 100svh !important; --turns: 270svh; } }
 .run > .act__stage { margin: 0; background: var(--night); }
-.is-pinned { height: calc(100vh + var(--len) * 100vh); height: calc(100lvh + var(--len) * 100svh); }
+.is-pinned { height: calc(100vh + var(--run) * 100vh); height: calc(100lvh + var(--run) * 100svh); }
 .is-pinned > .act__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 0; max-height: none; padding-bottom: calc(100lvh - 100svh); }
 
 /* One scene after another. The next one already stands behind, lit, and the first is drawn up and away from it like a blind. */
-.is-live { --join: 70vh; --join: 70svh; }
+.is-live { --join: 78vh; --join: 78svh; }
 /* Each of the two holds for a little longer than the passage needs (--lag, set by the script), one lying over the other: behind a fast hand the passage may come late, and neither scene has to be taken out of the page for it. The page is not longer for it. */
 .is-under { margin-top: calc(-100vh - var(--join) - 2 * var(--lag, 0px)); margin-top: calc(-100lvh - var(--join) - 2 * var(--lag, 0px)); scroll-margin-top: calc(-1.02 * var(--join) - var(--lag, 0px)); }
 /* it lies wholly behind the scene before it, and while it is still far away nothing of it is drawn */
 .is-below { clip-path: inset(0 0 100%); }
 /* a picture that the camera comes close to is wider than the screen: the page must not become wider for it */
 .is-pinned { overflow-x: clip; --more: 0px; } .is-pinned:is(.is-lift, .is-under) { --more: calc(var(--join) + var(--lag, 0px)); } .is-pinned.is-lift.is-under { --more: calc(2 * var(--join) + 2 * var(--lag, 0px)); }
-.is-pinned:is(.is-lift, .is-under) { height: calc(100vh + var(--more) + var(--len) * 100vh); height: calc(100lvh + var(--more) + var(--len) * 100svh); }
+.is-pinned:is(.is-lift, .is-under) { height: calc(100vh + var(--more) + var(--run) * 100vh); height: calc(100lvh + var(--more) + var(--run) * 100svh); }
 /* the join itself: the words go first and come last, a shaft of light goes across, and the scene it has passed is gone */
 :is(.is-lift, .is-under) :is(.act__say, .act__foot, .nusach, .shelf-run__free) { opacity: var(--say, 1); }
 .is-lift .nusach { opacity: calc(var(--say, 1) * 4 - 3); } /* gone before the letters grow into it */
@@ -48,10 +50,11 @@
 /* a scene that has been passed stays standing behind the next: a hand faster than the script uncovers it, never the dark */
 .is-gone { z-index: 0 !important; } .is-gone > .act__stage { pointer-events: none; }
 /* what the passages from scene to scene are made of: a dark, a light on the glass, the wall between two rooms, the page */
-:is(.dusk, .gleam, .leaf, .foil) { position: fixed; top: 0; left: 0; z-index: 24; margin: 0 !important; pointer-events: none; visibility: hidden; } :is(.dusk, .gleam, .leaf, .foil).is-on { visibility: visible; }
+:is(.dusk, .gleam, .leaf, .foil, .slab) { position: fixed; top: 0; left: 0; z-index: 24; margin: 0 !important; pointer-events: none; visibility: hidden; } :is(.dusk, .gleam, .leaf, .foil, .slab).is-on { visibility: visible; }
 .dusk { width: 100%; height: 100vh; height: 100lvh; background: #080604; opacity: 0; }
 .gleam { z-index: 25; width: 100%; height: 100vh; height: 100lvh; } .gleam i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, transparent, rgb(255 214 150 / 0.5) 38%, rgb(255 244 220 / 0.95) 50%, rgb(255 214 150 / 0.5) 62%, transparent); }
 .foil { width: 100%; height: 100vh; height: 100lvh; } .foil.is-near > i { background: #a9731f url(assets/gold-near.avif) center / cover; } .foil i { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
+.slab { z-index: 26; width: 402px; height: 874px; border-radius: 58px; overflow: hidden; background: #0c100c; box-shadow: 0 0 0 11px #08090b, 0 0 0 13px #59606c; will-change: transform; } .slab > * { position: absolute; inset: 0; width: 402px; height: 874px; max-width: none; } .slab i { opacity: 0; background: linear-gradient(#081019, #04080c); }
 .leaf { z-index: 26; width: 402px; height: 874px; perspective: 1700px; will-change: transform; }
 .leaf__body, .leaf__body > * { position: absolute; inset: 0; } .leaf__body { transform-style: preserve-3d; will-change: transform; }
 .leaf__face { border-radius: 58px; overflow: hidden; background: #faf6ef; backface-visibility: hidden; transform: translateZ(22px); } .leaf__face--back { transform: rotateY(180deg) translateZ(22px); visibility: hidden; } .is-back > .leaf__face--back { visibility: inherit; } .is-back > .leaf__face--front { visibility: hidden; }
@@ -278,7 +281,7 @@ body .plans .ask h2 { color: var(--ivory); }
   .act__see::after { background: linear-gradient(var(--night), transparent 12%, transparent 88%, var(--night)); }
   /* a picture's first and last line stay under the shade, or they show as a hairline where a phone's pixels do not fall on whole points */
   /* pinned on a phone: words above, and the picture takes the rest of the screen */
-  .is-live { --join: 62svh; } .is-pinned, .is-pinned:is(.is-lift, .is-under) { height: calc(100lvh + var(--more) + var(--len) * 85svh); }
+  .is-live { --join: 70svh; } .is-pinned, .is-pinned:is(.is-lift, .is-under) { height: calc(100lvh + var(--more) + var(--run) * 85svh); }
   .is-pinned > .act__stage .act__say { padding-top: 78px; }
   .is-pinned > .act__stage .act__foot { min-height: 0; margin-block: 2px 10px; }
   .act--window .act__later { display: none; }
@@ -498,11 +501,14 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .crown--phone { width: 520px; height: 1130px; border-radius: 74px; } .crown--phone img { width: 520px !important; height: 1130px !important; }
 .is-live .shelf-run__more li { color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .is-live .shelf-run__more li.is-on { color: var(--glow); } [data-leaf] { transition: color 0.25s; } [data-leaf].is-on { color: var(--glow); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) {
-  .is-live .shelf-run.is-taken .shelf-run__more { min-height: 190svh; }
+  .is-live .shelf-run.is-taken .shelf-run__more { min-height: 235svh; }
   .is-live .shelf-run .act__see { grid-area: 1 / 1 / 3 / 2; } .is-live .shelf-run .shelf-run__cost { width: auto; min-height: 0; margin: 0; padding: 7vh var(--edge) 5vh; z-index: 6; background: var(--night); } .is-live .shelf-run .shelf-run__cost::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 16vh; background: linear-gradient(transparent, var(--night)); pointer-events: none; } .is-live .shelf-run__cost h2 { max-width: none; } .is-live .shelf-run__cost dl { max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 5vw, 96px); } .is-live .shelf-run .shelf-run__cost .fine { max-width: 60rem; }
   /* the siddur's own stretch: its words keep their place while it is opened and read */
-  .is-live .shelf-run.is-taken .shelf-run__free { display: block; min-height: 222svh; margin: 0 0 0 var(--edge); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__free .shelf-run__in { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } .is-live .shelf-run__more { display: block; min-height: max(168svh, 60rem); padding-block: 0; } .is-live .shelf-run__list { position: sticky; top: 0; min-height: min(100svh, 60rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .is-live .shelf-run.is-taken .shelf-run__free { display: block; min-height: 290svh; margin: 0 0 0 var(--edge); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__free .shelf-run__in { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } .is-live .shelf-run__more { display: block; min-height: max(168svh, 60rem); padding-block: 0; } .is-live .shelf-run__list { position: sticky; top: 0; min-height: min(100svh, 60rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 }
+/* the watch keeps its place while its own screens go by under the crown */
+.is-live .beside-run.is-held { height: calc(var(--stand, 100svh) + var(--turns, 135svh)); } .is-live .beside-run.is-held > .beside { position: sticky; top: calc((100svh - var(--stand, 100svh)) / 2); }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .is-live .beside-run.is-held > .beside { min-height: 100svh; } }
 [data-face] { transition: color 0.3s; } [data-face].is-on { color: var(--glow); }
 
 /* on a very short phone the picture comes up close under the App Store button, so the app itself is on the first screen */
@@ -524,7 +530,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .ask__all { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .ask__all { grid-template-columns: minmax(0, 1fr); } }
 /* what the arrow says, in words that can be read from any phone; the still picture has the last of them */
-.act--compass .act__say .facing { display: grid; margin-top: 22px; font: 500 clamp(1.3125rem, 1.9vw, 2.125rem)/1.2 var(--serif); color: var(--glow); } .facing b { grid-area: 1 / 1; font-weight: 500; opacity: 0; transition: opacity 0.2s; } .facing .is-on { opacity: 1; transition: opacity 0.35s 0.15s; } .is-flow > .act--compass .act__say .facing { display: none; }
+.act--compass .act__say .facing { display: grid; margin-top: 22px; font: 500 clamp(1.3125rem, 1.9vw, 2.125rem)/1.2 var(--serif); color: var(--glow); } .facing b { grid-area: 1 / 1; font-weight: 500; opacity: 0; transition: opacity 0.35s; } .facing .is-on { opacity: 1; transition: opacity 0.35s 0.15s; } .is-flow > .act--compass .act__say .facing { display: none; }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .act--compass .act__say .facing { margin-top: 14px; font-size: 1.25rem; } }
 @media print { .facing { display: none !important; } }
 /* on a phone the shelf keeps the upper part of the screen while the list goes by under it, and each volume steps forward at its own line */
@@ -538,8 +544,8 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   .is-live .shelf-run__more li { padding-block: 17px; color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .is-live .shelf-run__more li.is-on { color: var(--glow); }
   /* where the shelf and the five lines have the screen between them, both keep their places until the volumes have been taken down */
   .is-live .shelf-run.is-taken .act__see { height: calc(100svh - var(--lines, 280px)); } .is-live .shelf-run.is-taken .act__see > :is(.cine, .gap), .is-live .shelf-run.is-taken .reel__still { top: max(0%, 100% - 125vw); height: min(100%, 125vw); object-position: 78% 50%; } .is-live .shelf-run.is-taken .act__see::after { background: linear-gradient(0deg, var(--night), transparent 13%), linear-gradient(var(--night) max(0%, 100% - 125vw), transparent calc(max(0%, 100% - 125vw) + 16%)); } .is-live .shelf-run.is-taken .shelf-run__more { padding-top: 0 !important; }
-  .is-live .shelf-run.is-taken .shelf-run__free { min-height: calc(136svh + var(--lines, 280px)); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__in { display: block; position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 24px 0 14px; } .is-live .shelf-run.is-taken .shelf-run__in h2 { font-size: 1.625rem; } .is-live .shelf-run.is-taken .shelf-run__in p { font-size: 1rem; line-height: 1.45; } .is-live .shelf-run.is-taken .shelf-run__in > * + * { margin-top: 10px; }
-  .is-live .shelf-run.is-taken .shelf-run__lines { min-height: calc(118svh + var(--lines, 280px)); } .is-live .shelf-run.is-taken .shelf-run__lines > div { position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 22px 0 10px; } .is-live .shelf-run.is-taken .shelf-run__lines h2 { margin-bottom: 6px; font-size: 1.75rem; } .is-live .shelf-run.is-taken .shelf-run__lines li { padding-block: 7px; font-size: 1.0625rem; line-height: 1.3; }
+  .is-live .shelf-run.is-taken .shelf-run__free { min-height: calc(200svh + var(--lines, 280px)); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__in { display: block; position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 24px 0 14px; } .is-live .shelf-run.is-taken .shelf-run__in h2 { font-size: 1.625rem; } .is-live .shelf-run.is-taken .shelf-run__in p { font-size: 1rem; line-height: 1.45; } .is-live .shelf-run.is-taken .shelf-run__in > * + * { margin-top: 10px; }
+  .is-live .shelf-run.is-taken .shelf-run__lines { min-height: calc(155svh + var(--lines, 280px)); } .is-live .shelf-run.is-taken .shelf-run__lines > div { position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 22px 0 10px; } .is-live .shelf-run.is-taken .shelf-run__lines h2 { margin-bottom: 6px; font-size: 1.75rem; } .is-live .shelf-run.is-taken .shelf-run__lines li { padding-block: 7px; font-size: 1.0625rem; line-height: 1.3; }
 }
 /* a volume taken off the shelf and opened: a box of leather and paper with the app's own page between its covers. Its size is set in film.js, three points to a millimetre */
 .gap { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; pointer-events: none; } .gap.is-on { visibility: visible; }
@@ -585,7 +591,9 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 /* what comes after the held scenes has a soft upper edge while one of them is still changing: a slow phone may show the page one picture ahead of them */
 .is-after::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 32svh; background: linear-gradient(to bottom, transparent, rgb(13 10 6 / 0.7) 55%, #0d0a06); visibility: hidden; pointer-events: none; } .is-passing .is-after::before { visibility: visible; }
 .today .get { margin-top: clamp(18px, 1.8vw, 30px); }
-.is-live :is(.is-lift, .is-under) :is(.act__say, .act__foot, .nusach, .shelf-run__free), .is-live .is-joining .act__see::after, .is-live .is-pinned > .act__stage::before { transition: opacity 0.26s ease-out; }
+.is-live :is(.is-lift, .is-under) :is(.act__say, .act__foot, .nusach, .shelf-run__free), .is-live .is-joining .act__see::after, .is-live .is-pinned > .act__stage::before { transition: opacity 0.42s cubic-bezier(0.3, 0, 0.3, 1); }
 .hour--note { color: #e9dec8; }
 @media (min-aspect-ratio: 1001/1000) and (max-height: 32em) { .shelf-run__free h2 { font-size: clamp(1.15rem, 6.2vh, 2rem); max-width: 30vw; } .is-live .shelf-run .shelf-run__free p { font-size: max(1rem, 3.6vh); line-height: 1.32; max-width: 29vw; } .shelf-run__free .get { margin-top: 12px; } .shelf-run__free { padding-bottom: 36px !important; } }
 @media (min-aspect-ratio: 1001/1000) and (max-width: 64em) { .is-live .shelf-run .shelf-run__cost dl > div, .is-live .shelf-run .shelf-run__cost dd, .is-live .shelf-run .shelf-run__cost dd :is(b, span) { display: block; margin-inline: 0; text-align: left; } }
+/* the same for the shelf: see .run */
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .is-live .shelf-run.is-taken .shelf-run__more { min-height: 410svh; } .is-live .shelf-run.is-taken .shelf-run__free { min-height: 470svh; } }

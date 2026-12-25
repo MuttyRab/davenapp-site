@@ -1,4 +1,13 @@
-# Now: release 32 (v119) is live, main `58df2aa3b4f3b5ab606870c0fa91483faab48ec7` (pull request 40)
+# Now: release 34 (v121): the owner's laptop correction
+
+- **Rollback: release 33, v120, main `c9ddec706e1100d6c0828b702faf415163f97a1b`** (pull request 41).
+- Why: the owner on a real laptop: jittery, abrupt passages, a tiny two-finger movement raced through a scene. Measured (`tests/feel/`: `gest.js` true trackpad, wheel and touch deltas; `clock.js` one picture at a time; `feel.cjs` + `read.cjs` jumps, stops, passages and captions a gesture; `matrix.sh`; `beat.cjs` what one gesture plays of each scene; `still.cjs` + `still.py` how much every resting place differs from the last): the cause was the mapping (whole pictures, tied to the page), not the number of pictures.
+- What: `look()` in `scroll.js` is where the eye is (the page itself scrolls at once); films move between pictures, never faster than `film.least`; passages last at least 560 ms and settle at rest; `lay` (the zmanim phone is laid on the stones and becomes the compass); the shader works out sliding and wiping pages exactly from `k` in the head of the `.flow` files (`glasspack.py`).
+- **Two lengths for every scene: `--len` for a finger, `--wide` for a trackpad or a wheel** (`.run` in `film.css`). Longer on a computer is wanted, as long as the picture goes on changing; on a phone it is not.
+- `#premium` now stands at the Premium list; the section is `#siddur`.
+- **New standing rule for renders: `RENDERING.md`** (screens can be exchanged without rendering the scene again). `gpu-between/` is the first to follow it: 56 moments between the pictures of the shelf film where its pages slide. The processor makes them; a card may take only what is missing.
+
+# Before: release 32 (v119) is live, main `58df2aa3b4f3b5ab606870c0fa91483faab48ec7` (pull request 40)
 
 - All 369 files compared with the live site; layout shift 0.000 at six sizes on davenapp.com. Fresh blind reviewer W: brief and material in the scratchpad `critic-w/`; result goes to REVIEW-LOG.
 - **Rollback: release 31, v118, main `6d0a80430575e4e419fae7d27e9230dd386c0741`** (pull request 39).
