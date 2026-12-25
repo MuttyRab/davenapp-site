@@ -371,3 +371,16 @@ Visual wow and craft 9.0, 3D 9.0, motion 7.8, scroll control 7.7, information a 
 3. **Dark, wordless joins and uneven rhythm**: 19.4 to 22.1, 46.8 to 51.4, 61 to 62.9, nearly blank at 81.0; seven zmanim too long on the laptop, three in half a second on the phone; no App Store button for 14,000 px going down.
 
 Smaller: Names on turning leaves; Shabbos rest undersold; Kol Nidrei twice; the watch small on a phone; empty lower half at Today on a phone; small phone (candles over "Purim", siddur not seen opening); the three days begin alike; thin social proof.
+
+
+## Live v122, blind reviewer Y (Opus, fresh; same brief, new recordings of the live site; no scores or release names given): **7.8**, the lowest so far
+
+Wow and craft 8.5, 3D 7.5, motion 8, control under the hand 7.5, information a screen 7, clarity and conversion 7.5, phone 7.5, small phone 6, type and copy 8, faithfulness 8.5. Recall: free and paid, all prices, the watch and the days right; missed six opinions, Perek Shirah, Yizkor, sync, yahrzeits and the cholim list, and that English is Premium.
+
+1. **Chanukah to Kedusha** (film 44.4 to 55.2; 1280x800 y 8200 to 10500): a phone on a flat brown, then green glow, no ground, no shadow; the edge of the render shows (grey strip right 48.5 to 54, left border and silver band 54.8, at 1920 a hard edge at x 125); a nudge of 60 px plays the whole change. On the phone the gold words are small and squeezed. Wanted: one room, the same phone laid on the leather with its shadow, tied to the scroll, the leather 10 to 15% beyond the frame.
+2. **Zmanim and Premium: a new fact with every swipe.** Zmanim 25 s for one idea: opinion changes, city changes. English, yahrzeits and cholim come as the section leaves; no button at the prices. "Today is" gets 3 s and is the most useful thing on the page.
+3. **No stop in an unfinished picture; small phones get the story.** 17.6 to 20.5 (half-wiped phone, dark room), 105 to 110; phone 7.25, 13.25, 24.0 to 24.9, 29.25, 44, 66 to 69; going down and going up do not rest in the same place; small phone: words and picture apart, no lit candles, no menorah, no open siddur.
+
+Smaller: "Get the app" lies on the phone's corner and on $3.99; double rows in zmanim 60.5, 63.5, 70; double edge 82.5; compass copy touches the phone 83.5; "to your left" cut; watch shows August; two watch screens at once 100.5; Premium list cut at the foot 123; stacked screens 131.5; small notes too grey; contrast on pink 154; "English is Premium" too small; Chanukah page's floating candle. For a rav and the owner: lines with the Name bend and are covered by turning leaves and by the cover (111.8 to 113.5, 120): turn pages that carry none.
+
+Not to be lost: the hero to the closing for Shabbos, Al HaNissim opening, the light that changes the nusach, the gold letter into the windows (best on the site), compass gold, real siddur and machzor, sunrise, native scroll.
