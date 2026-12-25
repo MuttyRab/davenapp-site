@@ -1,4 +1,17 @@
-# Now: release 34 (v121): the owner's laptop correction
+# Now: release 35 (v122): it stands where the hand stops
+
+- Answers blind reviewer X (8.4 on live v121). **Rollback: release 34, v121, main `526a35ec818dbd25f7467ca52c6b2a11aff61c13`** (pull request 42).
+- `scroll.js`: `ZONE` (the only stretch of a passage that cannot stand still), `through()` (it goes on to the end of that stretch the way the hand was going, `steer`), `SAY` (when the old words go and the next come), `ahead` (the next scene's words above everything a passage draws). `film.js`: the same for the lists, the shelf and Kedusha. A resting place must lie outside ZONE and must have its words: `ZONE[0] < SAY[0]`, `SAY[1] < ZONE[1]`.
+- Tests: `tests/feel/back.cjs <base> <w> <h> <cpu> <touch>` (everything that moves against the hand, down and up), `v/tmp/pass.cjs <port> <w> <h> <out> [up] [kind]` (every passage at rest), `tools/through.cjs` (words on words; counts only what can be read).
+- A direct child of `main` between two scenes ends the passage between them (`joins` looks at the next element). The button `.keep` stands in the header for that reason.
+- **Being made for release 36: 56 moments of the shelf film** (see below, `gpu-between/`). Not in this release.
+
+# Before: release 34 (v121) is live, main `526a35ec818dbd25f7467ca52c6b2a11aff61c13` (pull request 42): the owner's laptop correction
+
+- Checked live: 514 files the same as main, layout shift 0.000 at six sizes, 87 random jumps and rests with no film left behind.
+- Late fix in it: a film could stop half way after a jump (its goal further on than the pictures it opened). `stride` in `scroll.js`; test `tests/feel/stuck.cjs`.
+- **Being made for release 35 (v122): 56 moments of the shelf film** (`gpu-between/`, 28 wide, 28 upright, only where its pages slide). `cpu.py <folder> pic 4`, then `cpu.py <folder> layers 4`: goes on where it stopped, every file with its hash in `manifest.jsonl`. About 106 s for a picture here. Then `tools/library2.py` with `NEW=<folder>` packs 111 + 28 pictures, with `at` in the heading: where on the way each picture stands. `film.when` and `film.place` in `next22/scroll.js` read it; films without `at` are even, as before.
+- A rented card is not needed for this and nothing waits for one. If the owner wants one: worker pinned at `24c23f20f528b95eabe90fa7e132889d4160111c` (rehearsed), launcher `gpu-between/launch.sh`, SHA-256 `dfeaaf2f9e776115456c56979ab04ceb5c1afee97cd14445adf10a9a689cd83f`, 40 GB of disk, stops itself at 28 minutes. No card was started.
 
 - **Rollback: release 33, v120, main `c9ddec706e1100d6c0828b702faf415163f97a1b`** (pull request 41).
 - Why: the owner on a real laptop: jittery, abrupt passages, a tiny two-finger movement raced through a scene. Measured (`tests/feel/`: `gest.js` true trackpad, wheel and touch deltas; `clock.js` one picture at a time; `feel.cjs` + `read.cjs` jumps, stops, passages and captions a gesture; `matrix.sh`; `beat.cjs` what one gesture plays of each scene; `still.cjs` + `still.py` how much every resting place differs from the last): the cause was the mapping (whole pictures, tied to the page), not the number of pictures.

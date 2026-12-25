@@ -1,7 +1,7 @@
 import math,re,json
 OUT='/home/user/davenapp-site/'
 APP='https://apps.apple.com/app/id6791022012'
-V='121'
+V='122'
 WALT={'now':'Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button.','siddur':'Siddur on the watch: Shacharis, Mincha, marked now, and Maariv.','zmanim':'Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52.','brachos':'Brachos on the watch: Birchas Hamazon, blessings before eating and blessings after eating.'}
 def watch(n): return f'<img src="assets/app/watch-{n}.webp" width="396" height="484" alt="{WALT[n]}" loading="lazy" decoding="async" />'
 def pic(n,w,h,alt,lazy=True,sizes='(max-width: 53.75em) 90vw, 32vw',cls=''):
@@ -98,6 +98,7 @@ def page(name,title,desc,body,cur='',he=False,head='',og='assets/og.png',scripts
 '''
     if name=='404.html': html=re.sub(r'(href|src|srcset)="(?!https?:|/|#|mailto)',r'\1="/',html)
     if '<header class="run"' in html: i=html.index('</div></header>',html.index('<header class="run"'))+15; html=html[:i]+FIRST+html[i:]
+    if name=='index.html': assert html.count('</header>\n')==1; html=html.replace('</header>\n','<a class="keep" href="https://apps.apple.com/app/id6791022012">Get the app</a>\n</header>\n')
     open(OUT+name,'w').write(html)
 
 X='/tmp/claude-0/s/286183541315/scratchpad/exr/'
@@ -160,7 +161,7 @@ FRI=[341,364,429,525,569,616,709,739,872,930,970,988,1033]
 TALLF='(max-width: 40em), (max-aspect-ratio: 1/1)'
 def window(say,id='zmanim',tag='section',lazy=True,after='',shot='zman',sees='late sun'):
     l=' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return f'''<{tag} class="run" id="{id}" data-window style="--len: 1.5; --wide: 3.8"><div class="act act--window act__stage" data-room=".74">
+    return f'''<{tag} class="run" id="{id}" data-window style="--len: 1.9; --wide: 3.3"><div class="act act--window act__stage" data-room=".74">
   <div class="act__say">
     {say}
   </div>
@@ -195,5 +196,5 @@ SCENES='<script src="scenes.js?v='+V+'" defer></script>\n'
 FILM='<script src="scroll.js?v='+V+'" defer></script>\n<script src="film.js?v='+V+'" defer></script>\n'
 FILMCSS='  <link rel="stylesheet" href="film.css?v='+V+'" />\n'
 def cover(h,lead='',extra='',name='faq',alt='',cls='',w=(1920,1080),p=(1000,1180),x=.5,y=.5,key=None):
-    return f'<header class="cover {cls}">{shot(name,alt,False,"cover__shot",w,p,x,y,"",key)}<div class="wrap cover__say"><h1>{h}</h1>'+(f'<p class="lead">{lead}</p>' if lead else '')+extra+'</div></header>'
+    return f'<header class="cover {cls}"><div class="wrap cover__say"><h1>{h}</h1>'+(f'<p class="lead">{lead}</p>' if lead else '')+extra+'</div>'+shot(name,alt,False,"cover__shot",w,p,x,y,"",key)+'</header>'
 def phone(n,alt,cap=''): return f'<figure class="device"><img src="assets/art/phone-{n}.avif" width="620" height="1000" alt="{alt}" loading="lazy" decoding="async" />'+(f'<figcaption>{cap}</figcaption>' if cap else '')+'</figure>'

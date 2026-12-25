@@ -361,3 +361,13 @@ Must not be lost: the opening, the compass turning to gold, the flight through t
 | Shortest passage, ordinary swipe | 240 ms | 850 ms (most about 2 s) |
 | Shortest caption, ordinary swipe | 100 ms | 317 ms |
 
+
+## Live v121, blind reviewer X (Opus, fresh; brief, recordings made with real trackpad and thumb movements, live site; no scores or release names given; the working rules in AGENTS.md were in its context by themselves): **8.4**
+
+Visual wow and craft 9.0, 3D 9.0, motion 7.8, scroll control 7.7, information a screen 8.0, clarity and conversion 8.0, phone 8.4, small phone 7.2, type 8.6, faithfulness 8.6. Recall after one pass: 10 features rightly, all prices rightly; missed that Kinnos and English are Premium, Shabbos rest, yahrzeits and the cholim list.
+
+1. **Scenes move by themselves after the hand has stopped, sometimes backwards** (laptop: scroll 8371 backwards, 8728 forwards and then the letters out and in again, 10500, 10800, 14500; phone 3900, 5050; in the film 17.0, 50.0, 76.5 s).
+2. **Free and paid blurred**: Kinnos and English shown without a word; going up, "The daily siddur is free" beside the Premium shelf; going down, the green siddur beside "Premium benefits".
+3. **Dark, wordless joins and uneven rhythm**: 19.4 to 22.1, 46.8 to 51.4, 61 to 62.9, nearly blank at 81.0; seven zmanim too long on the laptop, three in half a second on the phone; no App Store button for 14,000 px going down.
+
+Smaller: Names on turning leaves; Shabbos rest undersold; Kol Nidrei twice; the watch small on a phone; empty lower half at Today on a phone; small phone (candles over "Purim", siddur not seen opening); the three days begin alike; thin social proof.

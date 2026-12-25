@@ -1,6 +1,6 @@
 from lib import *
 import glob,os
-ROLL=lambda k:os.path.exists('/home/user/davenapp-site/assets/roll/'+k+'-desk.roll') and os.path.exists('/home/user/davenapp-site/assets/roll/'+k+'-port.roll')
+ROLL=lambda k:os.path.exists('/tmp/claude-0/s/286183541315/scratchpad/w21/assets/roll/'+k+'-desk.roll') and os.path.exists('/tmp/claude-0/s/286183541315/scratchpad/w21/assets/roll/'+k+'-port.roll')
 ORIG='/tmp/claude-0/s/286183541315/scratchpad/orig/'
 D={os.path.basename(f):re.search(r'<meta name="description" content="([^"]*)"',open(f).read()) for f in glob.glob(ORIG+'*.html')}
 D={k:v[1] for k,v in D.items() if v}
@@ -108,7 +108,7 @@ MONTH=f'''<section class="month" aria-labelledby="monthly-tehillim"><div class="
 <ol>{rows}</ol>
 <p class="lead">In a 29-day month, say both final portions on day 29, <a href="https://www.sefaria.org/Psalms.140-150">Tehillim 140–150</a>.</p>
 </div></section>'''
-page('daily-tehillim.html','Daily Tehillim by Hebrew Date &amp; Free iPhone App — Daven',D['daily-tehillim.html'],'<div class="guide-page">'+'<header class="cover cover--num">'+WALL+'<div class="wrap cover__say"><h1>Daily Tehillim by Hebrew date</h1>'+TODAY+'<p class="lead">'+'Find the day of the Hebrew month in the schedule below. In the free Daven app, today’s portion is already open, and all 150 chapters work offline.'+'</p>'+acts(L(),B('Share on WhatsApp',wa('Daily Tehillim by Hebrew date, with links to read each portion.','daily-tehillim.html'),True))+'</div></header>'+MONTH+scene('teh',f'''
+page('daily-tehillim.html','Daily Tehillim by Hebrew Date &amp; Free iPhone App — Daven',D['daily-tehillim.html'],'<div class="guide-page">'+'<header class="cover cover--num">'+'<div class="wrap cover__say"><h1>Daily Tehillim by Hebrew date</h1>'+TODAY+'<p class="lead">'+'Find the day of the Hebrew month in the schedule below. In the free Daven app, today’s portion is already open, and all 150 chapters work offline.'+'</p>'+acts(L(),B('Share on WhatsApp',wa('Daily Tehillim by Hebrew date, with links to read each portion.','daily-tehillim.html'),True))+'</div>'+WALL+'</header>'+MONTH+scene('teh',f'''
 <h2 class="big">Tehillim in Daven</h2>
 <p class="lead">Open Daily Tehillim for the portion that goes with the Hebrew date, or search for a chapter by number. The full Hebrew text is free, offline and needs no account. Premium adds a monthly or weekly cycle that ticks off each chapter and keeps your place.</p>
 {acts(L())}''','Daily Tehillim in Daven on the first of Teves, Psalms 1 to 9, on an iPhone beside a leather-bound Tehillim.','scene--left',x=1)+related('daily-tehillim.html')+'</div>',head=keep('daily-tehillim.html'),scripts=SCENES+'<script src="luach-data.js?v='+V+'"></script>\n<script src="luach.js?v='+V+'"></script>\n')

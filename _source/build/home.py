@@ -10,7 +10,7 @@ def pic2(n,alt,w,p,lazy=True,cls='',port=True,x=''):
 # the phone's corners in the first picture of the opening scene
 HJ=[dict(c=[[x,y] for x,y in zip(v[::2],v[1::2])]) for v in([0.59941,0.27064,0.77299,0.26793,0.76437,0.96145,0.58749,0.94816],[0.31831,0.35458,0.69516,0.35307,0.6811,0.91522,0.2958,0.90843])]
 SCREENS=['fri-am','fri-pm','fri-late','fri-gate']
-BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','Eight minutes to candle lighting'),('Candle lighting','is at 4:12 PM'),('4:20 PM','Resting for Shabbos')]
+BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','Eight minutes to candle lighting'),('Candle lighting','is at 4:12 PM'),('4:20 PM','Closed for Shabbos until nightfall')]
 DAYS=[('purim','Purim','14 Adar II','Al HaNissim is in its place. Tachanun is gone.','a megillah on a long table in the morning sun'),
 ('av','Tisha B’Av','9 Av','Kinnos, Aneinu and Nachem, each where it belongs.','one low candle in a dim room'),
 ('chan','Rosh Chodesh on Chanukah','1 Teves','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim, all there.','a silver menorah with seven lights and the shamash burning')]
@@ -22,7 +22,7 @@ def room(k,t,h,line,what,first):
     s=s.replace('(max-width: 53.75em), (max-aspect-ratio: 1/1)',TALL)
     return s.replace('class="shot room"',f'class="shot room{" is-on" if first else ""}" data-room="{k}"')
 body=f'''
-<section class="run" id="friday" data-friday style="--len: 1.7; --wide: 3.8" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-room=".7">
+<section class="run" id="friday" data-friday style="--len: 1.9; --wide: 3.8" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-room=".7">
   <div class="act__say">
     <h1>The siddur that knows what today is</h1>
     <p>Open it and today’s davening is ready in your nusach, with every addition already in its place.</p>
@@ -53,10 +53,11 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" data-gold style="--len: 0.8; --wide: 1.8"><div class="act act--gold act__stage" data-plain data-room=".9">
+<section class="run" data-gold style="--len: 0.8; --wide: 1.5"><div class="act act--gold act__stage" data-plain data-room=".9">
   <div class="act__say">
     <h2>Kedusha opens the way your shul says it</h2>
     <p>Choose your nusach once, and every service follows.</p>
+    <p class="act__note">English is part of Daven Premium.</p>
   </div>
   <div class="tooled">
   <div class="act__see" data-words>
@@ -121,12 +122,13 @@ body=f'''
     <ul>
       <li>Machzorim for Rosh Hashanah and Yom Kippur</li>
       <li>Selichos</li>
-      <li>Kinnos</li>
+      <li>Kinnos, as a volume of their own</li>
       <li>Daf Yomi, in beta, with English line by line</li>
       <li>English with the Hebrew, and full transliteration</li>
+      <li>Yahrzeits by their Hebrew date, and a cholim list</li>
     </ul>
     </div></div>
-    <p>Also Perek Shirah, the Yizkor and personal prayer collections, the Prayer Compass, six zmanim opinions side by side, yahrzeits in your calendar, Tehillim cycles, a cholim list, printing, and sync between devices.</p>
+    <p>Also Perek Shirah, the Yizkor and personal prayer collections, the Prayer Compass, six zmanim opinions side by side, Tehillim cycles, printing, and sync between devices.</p>
   </div></div>
   </div>
   <div class="act__say shelf-run__cost plan">
@@ -159,6 +161,7 @@ body=f'''
     <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch</span>
     <div class="scan"><img src="assets/daven-app-store-qr.png" width="116" height="116" alt="QR code for Daven on the App Store" loading="lazy" /> <span>Or scan with<br />your iPhone</span></div></div>
     <p class="rated"><i aria-hidden="true"></i><span>Rated 5.0 on the US App Store, from 16 ratings</span></p>
+    <p class="act__note">English is part of Daven Premium.</p>
   </div>
   <div class="act__see reel">
     <picture><source media="{TALL}" srcset="assets/film/dawn-port.avif" type="image/avif" width="800" height="1000" /><source srcset="assets/film/dawn-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/dawn-desk.jpg" width="1600" height="900" alt="Daybreak over the rooftops of New York, seen from a window sill. A siddur lies beside an iPhone that has just woken to Daven: Good morning, Shacharis, and sunrise at 7:17. One tap opens Shacharis at Modeh Ani." loading="lazy" decoding="async" /></picture>
