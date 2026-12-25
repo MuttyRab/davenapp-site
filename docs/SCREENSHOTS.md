@@ -50,6 +50,10 @@ The homepage's compass is not a screenshot. It is a rendered scene (Blender, Cyc
 
 On the homepage the watch pages through `watch-siddur`, `watch-brachos`, `watch-zmanim` and `watch-now` as the visitor scrolls. `watch-now`, `watch-siddur`, `watch-zmanim` and `watch-brachos` are real captures from a 45 mm Apple Watch, 396 × 484 pixels, taken on 22 Av 5786 (5 August 2026) in New York. They are the captures used in the App Store listing. They predate 1.0.11. The labels on them were checked against the 1.0.11 watch source and still match; the app was not run on a watch again for this site.
 
+## Made for the next Premium scene (not on the site yet)
+
+Four captures of Daven 1.0.11, its web build at 402 x 874 with Premium on, New York (`tools/capture2.cjs`, `tools/set14.cjs`); nothing on them is changed, but they are toned to the light of the scene. `m-kol`: Yom Kippur, Kol Nidrei, clock at 10 October 2027, 3:20 PM, with the app's own note to prepare before Yom Tov. `m-sel`: Selichos for the Fourth Day of the Ten Days, Selichah 1. `m-kin`: Kinnos for the day of Tisha B'Av. `m-daf`: Daf Yomi (beta), the page of Temurah 11, clock at 30 December 2026. The fifth is the Shalom Aleichem page with English that the site shows already.
+
 ## Everything else
 
 The App Store badges are Apple's own artwork, English and Hebrew, used unaltered.

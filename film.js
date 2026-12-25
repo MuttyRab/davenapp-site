@@ -1,6 +1,7 @@
 // Daven · davenapp.com: what each scene does with the scroll. scroll.js says how far along a scene the page stands, from 0 to 1; this file says what stands there.
 (function film() {
   const { near } = window.DAVEN;
+  document.documentElement.classList.toggle('is-live', !matchMedia('(prefers-reduced-motion: reduce)').matches); // here and not earlier: a page that is painted between two scripts must not be half of one layout and half of the next
   const { roll, run, runs, carry, lay3, square, spot, pacer, cues, clamp, ease, cut, tall, lay, onto, scale, EDGE } = window.DAVEN.roll;
   const all = (root, what) => [...root.querySelectorAll(what)];
   // a film may carry the stretches its words belong to; until it is here, these stand in for them
@@ -92,8 +93,8 @@
     }
     const get = () => { const script = document.createElement('script'); script.src = 'ny-zmanim.js?v=1'; script.onload = () => { tick(); setInterval(() => { if (!document.hidden) tick(); }, 5000); }; document.head.append(script); };
     if (document.readyState === 'complete') get(); else addEventListener('load', get, { once: true });
-    const TURNS = [9, 29, 49, 74, 91, 103].map((v) => v / 108); const name = steps.length ? words(steps, film, [0, ...TURNS].map((v, i) => [v, TURNS[i] ?? 1])) : () => {};
-    across(film, TURNS.map((v) => [v - 0.0186, v + 0.0186]));
+    const TURNS = [8, 28, 48, 73, 90, 102].map((v) => v / 108); const name = steps.length ? words(steps, film, [0, ...TURNS].map((v, i) => [v, TURNS[i] ?? 1])) : () => {};
+    across(film, TURNS.map((v) => [v - 0.0296, v + 0.0296])); // nobody comes to rest between two lists: half of one and half of the next would be a wrong time
     run(root, { film, tell: name, from: 0.5, to: 0.25, pass: [0.85, 0.36], first: root.matches('header'), start: root.matches('header') ? 0.25 : 0, pics: AT.window });
     // on a phone the camera is nearer at first, so the phone on the sill is never a small thing
     // it never comes so near that the head of the phone goes up behind the words
@@ -106,7 +107,8 @@
         if (!was) { const say = act.querySelector('.act__say'); floor = say.offsetTop + say.offsetHeight; } was = k; const { x, y, w, h } = one.frame; const n = Math.min(c.length - 1, Math.floor(film.drawn)); const f = film.drawn - n; const g = spot(one, c[n].map((v, i) => v + (c[Math.min(c.length - 1, n + 1)][i] - v) * f));
         const wide = tall.matches ? Math.min(w * 0.92, 460) : Math.min(w * 0.3, 430); const z1 = Math.max(z0, wide / Math.hypot(g[2] - g[0], g[3] - g[1])); const z = z0 * (z1 / z0) ** k; const at = [(g[0] + g[2]) / 2, (g[1] + g[3]) / 2]; const to = tall.matches ? [x + w / 2, floor + 10] : [x + w * 0.35, y + h * 0.09];
         const go = at.map((v, i) => { const r = [rx, ry][i]; const from = v * z0 + r * (1 - z0); return (from + (to[i] - from) * k - v * z) / (1 - z); });
-        const clear = clamp((z / z0 - 1.12) / 0.3); pane.classList.toggle('is-on', clear > 0); pane.style.opacity = clear.toFixed(3); const matrix = onto(402, 874, g.map((v, i) => v - (i % 2 ? y : x))) + EDGE; const on = FROM.filter((v) => film.drawn >= v).length - 1; sheets.forEach((img, i) => { img.style.transform = matrix; /* the one that goes too, or it stays behind beside its follower */ img.classList.toggle('is-on', i === on % 6); });
+        const clear = clamp((z / z0 - 1.12) / 0.3); pane.classList.toggle('is-on', clear > 0); pane.style.opacity = clear.toFixed(3); const matrix = onto(402, 874, g.map((v, i) => v - (i % 2 ? y : x))); const on = FROM.filter((v) => film.drawn >= v - 3).length - 1; const m = on ? clamp((film.drawn - FROM[on] + 3) / 6) : 1; const edge = ((1 - m) * 1.04 - 0.02) * 100;
+        /* the next list comes up over the last behind one clean edge, at the very height where the film has it */ sheets.forEach((img, i) => { const next = i === on % 6; const last = m < 1 && i === (on - 1) % 6; img.style.transform = matrix; img.classList.toggle('is-on', next || last); img.style.zIndex = next ? 1 : 0; img.style.clipPath = next && m < 1 ? 'inset(' + clamp(edge / 100).toFixed(4) * 100 + '% 0 0 0)' : ''; });
         return [go[0], go[1], z];
       }; near(root, '1800px', () => sheets.forEach((img) => { img.src ||= img.dataset.src; })); }
   })();
