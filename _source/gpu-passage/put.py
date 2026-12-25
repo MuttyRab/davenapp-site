@@ -21,6 +21,18 @@ def START(p):                                                                   
     j=json.load(open(p.rsplit('-',1)[0]+'-000.json'));return j['fl'][4][3],j
 def ease_in(a,u):                                                                                          # the upright film of the days shows its table 1.33 % smaller about the middle than its own screens and flames (measured); the way begins as that film ends, and by u .45 everything stands where it truly is
     s=1+.0133*(1-soft(u/.45));h,w=a.shape[:2];return a if s<1.00001 else cv2.warpAffine(a,np.float32([[s,0,(1-s)*(w-1)/2],[0,s,(1-s)*(h-1)/2]]),(w,h),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REFLECT_101)
+def there(f,j,w,h):                                                                                        # the first picture of the film that follows, laid where it stands in the pictures of the way, and how far it reaches (soft at its rim)
+    r=rd(f'{H}/ends/kedusha-{f}.png')[...,:3];x,y,ww,hh=j['ked'];M=np.float32([[ww*w/r.shape[1],0,x*w],[0,hh*h/r.shape[0],y*h]]);im=cv2.warpAffine(r,M,(w,h),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE)
+    m=np.zeros((h,w),np.float32);b=int(w*.012);m[max(0,int(y*h)+b if y>.001 else 0):int((y+hh)*h)-(b if y+hh<.999 else 0),max(0,int(x*w)+b if x>.001 else 0):int((x+ww)*w)-(b if x+ww<.999 else 0)]=1;return im,cv2.GaussianBlur(m,(0,0),b*.45)[...,None]
+LAND={}
+def land(img,f,j):                                                                                         # over the last fifth of the way the light becomes that of the film that follows, and the last picture is that film's first: no change of light where one film hands over to the other
+    h,w=img.shape[:2]
+    if j['u']>=1:
+        r,m=there(f,j,w,h);d=r-img;ok=(m[...,0]>.99)&(np.abs(d).max(2)<.10);k=ok.astype(np.float32);sg=w*.022;g=lambda q:cv2.GaussianBlur(q,(0,0),sg);n=g(k);LAND[f]=np.dstack([g(d[...,i]*k)/(n+.02) for i in range(3)]);np.save(f'{out}/{f}-land.npy',LAND[f].astype(np.float16));return img+LAND[f]*(1-m)+d*m
+    v=soft((j['u']-.8)/.2)
+    if v<=0:return img
+    if f not in LAND:LAND[f]=np.load(f'{out}/{f}-land.npy').astype(np.float32)
+    return img+LAND[f]*v
 def one(p):
     j=json.load(open(p[:-3]+'json'));D=read(p);a=rgb(D,'base');h,w=a.shape[:2];t=j['strength']
     for i in range(3):a=a+rgb(D,f'spill{i}')*CREAM*t/j['full']
@@ -32,8 +44,9 @@ def one(p):
         fh=max(8,int(round(hh/.70*h)));fw=max(4,int(round(fh*.4)));u=flame((660+n*30)/756,fw,fh,i);far0,j0=START(p);sft=w*.00143*min(1.6,coc(j,far)/coc(j0,far0));u=cv2.GaussianBlur(cv2.copyMakeBorder(u,8,8,8,8,cv2.BORDER_CONSTANT),(0,0),sft) if sft>.6 else u;halo(img,X*w,Y*h-fh*.36,fh*1.5,.17)
         x0,y0=int(round(X*w-u.shape[1]/2)),int(round(Y*h-.88*fh-(u.shape[0]-fh)/2));X0,Y0=max(0,x0),max(0,y0);X1,Y1=min(w,x0+u.shape[1]),min(h,y0+u.shape[0])
         if X1>X0 and Y1>Y0:img[Y0:Y1,X0:X1]=1-(1-img[Y0:Y1,X0:X1])*(1-np.clip(u[Y0-y0:Y1-y0,X0-x0:X1-x0],0,1)*(1-mk[Y0:Y1,X0:X1]))
+    img=land(img,os.path.basename(p)[:4],j)
     Image.fromarray((np.clip(img,0,1)*255+.5).astype(np.uint8)).save(q+'.png');json.dump(dict(c=j['c'],u=j['u'],ked=j['ked']),open(q+'.json','w'))
 for f in forms:
-    for p in sorted(glob.glob(src+f'/passage/{f}-*.exr')):
+    for p in sorted(glob.glob(src+f'/passage/{f}-*.exr'),reverse=True):   # the last one first: the others need what it finds
         q=out+'/'+os.path.basename(p)[:-4]
         if not os.path.exists(q+'.json') or os.path.getmtime(q+'.json')<os.path.getmtime(p):one(p);print(os.path.basename(q),flush=True)
