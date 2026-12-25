@@ -48,7 +48,7 @@ The homepage's compass is not a screenshot. It is a rendered scene (Blender, Cyc
 
 ## Apple Watch screens
 
-On the homepage the watch pages through `watch-siddur`, `watch-brachos` and `watch-zmanim` as the visitor scrolls. `watch-now`, `watch-siddur`, `watch-zmanim` and `watch-brachos` are real captures from a 45 mm Apple Watch, 396 × 484 pixels, taken on 22 Av 5786 (5 August 2026) in New York. They are the captures used in the App Store listing. They predate 1.0.11. The labels on them were checked against the 1.0.11 watch source and still match; the app was not run on a watch again for this site.
+On the homepage the watch pages through `watch-siddur`, `watch-brachos`, `watch-zmanim` and `watch-now` as the visitor scrolls. `watch-now`, `watch-siddur`, `watch-zmanim` and `watch-brachos` are real captures from a 45 mm Apple Watch, 396 × 484 pixels, taken on 22 Av 5786 (5 August 2026) in New York. They are the captures used in the App Store listing. They predate 1.0.11. The labels on them were checked against the 1.0.11 watch source and still match; the app was not run on a watch again for this site.
 
 ## Everything else
 

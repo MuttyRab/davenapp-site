@@ -4,7 +4,7 @@
 (function scroll() {
   const { calm, near, onto, scale, EDGE } = window.DAVEN;
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
-  const V = '113'; const link = navigator.connection;
+  const V = '114'; const link = navigator.connection;
   const thin = () => Boolean(link?.saveData) || /2g/.test(link?.effectiveType || '');
   const small = () => tall.matches && innerWidth * devicePixelRatio <= 640; // the smallest phones have a cut of their own, a third of the weight
   const cut = () => (tall.matches ? (small() ? 'mini' : 'port') : 'desk');
@@ -51,23 +51,22 @@
     return { w, h, s: head.s, map };
   }
 
-  // ---- A roll: the pictures of one camera move in one file, a few first, then the ones between them, so it can be used before all of it is here.
-  // The file: four bytes with the length of the heading, the heading (JSON: n, w, h, order, size, and what the page must know of each picture), the pictures.
+  // ---- A roll: the pictures of one camera move, a few first, then the ones between them, so it can be used before all of it is here. The first half is x.roll, the rest x.more: two plain files, because a filter on the way may compress a file anew, and then a part of it asked for by its bytes cannot be read.
+  // The file: four bytes with the length of the heading, the heading (JSON: n, half, w, h, order, size, and what the page must know of each picture), the pictures.
   const QUIET = 9000;
   async function bring(address, stop, got, before = null) {
     let timer = 0; const wait = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(), QUIET); };
     try {
-      wait(); const answer = await fetch(address, before ? { signal: stop.signal, headers: { Range: 'bytes=' + before.at + '-' } } : { signal: stop.signal }); if (!answer.ok) throw new Error('roll');
-      const reader = answer.body.getReader(); let store = new Uint8Array(1 << 20); let have = 0; let { at, head, next } = before || { at: 0, head: null, next: 0 }; if (answer.status === 206) at = 0;
+      wait(); const answer = await fetch(address, { signal: stop.signal }); if (!answer.ok) throw new Error('roll');
+      const reader = answer.body.getReader(); let store = new Uint8Array(1 << 20); let have = 0; let at = 0; let { head, next } = before || { head: null, next: 0 }; const all = () => (before ? head.n : head.half);
       for (;;) {
         const { done, value } = await reader.read(); if (done) break; wait();
         if (have + value.length > store.length) { const more = new Uint8Array(Math.max(store.length * 2, have + value.length)); more.set(store.subarray(0, have)); store = more; }
         store.set(value, have); have += value.length;
         if (!head && have >= 4) { const long = new DataView(store.buffer).getUint32(0); if (have >= 4 + long) { head = JSON.parse(new TextDecoder().decode(store.subarray(4, 4 + long))); at = 4 + long; got(head); } }
-        while (head && next < head.n && have >= at + head.size[next]) { got(head, head.order[next], new Blob([store.slice(at, at + head.size[next])], { type: 'image/avif' }), next + 1); at += head.size[next]; next += 1; }
-        if (!before && head && next >= head.n / 2 && next < head.n - 8 && waiting.length) { clearTimeout(timer); reader.cancel().catch(() => {}); return { at, head, next }; }
+        while (head && next < all() && have >= at + head.size[next]) { got(head, head.order[next], new Blob([store.slice(at, at + head.size[next])], { type: 'image/avif' }), next + 1); at += head.size[next]; next += 1; }
       }
-      if (!head || next < head.n) throw new Error('short'); return null;
+      if (!head || next < all()) throw new Error('short'); return next < head.n ? { head, next } : null;
     } finally { clearTimeout(timer); }
   }
   const sharp = async (blob, less) => {
@@ -102,7 +101,7 @@
           if (pane) movement('assets/roll/' + name + '-' + mine + '.flow?v=' + V, stop).then((flow) => { if (set === mine && flow) { film.flow = flow; wake(); } }).catch(() => {}); }
       };
       // half of it first, and the other half when the scenes near by have their first halves too
-      const part = (before, later) => inTurn(canvas, () => Promise.resolve(set !== mine || stop.signal.aborted ? null : bring('assets/roll/' + name + '-' + mine + '.roll?v=' + V, stop, got, before)).then((left) => { if (left) part(left, 1); }).catch(() => { if (!film.ready && set === mine) set = 'none'; }), later); part(null, 0);
+      const part = (before, later) => inTurn(canvas, () => Promise.resolve(set !== mine || stop.signal.aborted ? null : bring('assets/roll/' + name + '-' + mine + (before ? '.more' : '.roll') + '?v=' + V, stop, got, before)).then((left) => { if (left) part(left, 1); }).catch(() => { if (!film.ready && set === mine) set = 'none'; }), later); part(null, 0);
     };
     // on a tall screen the sky, the wall and the leather go on above the picture: a strip of small pictures from the same camera, UP widths above it and IN into it
     const IN = 0.22; const rooms = { window: 19, dawn: 9, kedusha: 20, days: 36 }[name] || 0; const broad = name === 'kedusha'; const UP = () => (tall.matches ? 1.05 : 0.6); const airy = () => film.above === cut_(); const cut_ = () => (tall.matches ? 'tall' : 'wide'); let above = null; const sheet = document.createElement('canvas');
@@ -205,6 +204,8 @@
       let more = false; let u = p;
       if (film) { film.goal = film.whole_ ? film.whole_(p) : p; film.seen = true; more = film.step(dt); if (film.ready) u = film.x / (film.head.n - 1); else if (film.holds && film.due()) u = 0; }
       if (u !== one.u || film?.drawn !== one.shows) { one.u = u; one.shows = film?.drawn; tell(u); } // what lies on the picture goes by the picture that is really there
+      // what moves without a film follows the scroll the same way: quickly, and never in steps
+      if (one.also) { one.v ??= p; const gap = p - one.v; one.v = Math.abs(gap) < 0.0006 ? p : one.v + gap * (1 - Math.exp(-dt / 70)); if (one.v !== one.w || film?.drawn !== one.x) { one.w = one.v; one.x = film?.drawn; one.also(one.v, one); } if (one.v !== p) more = true; }
       camera(one, u);
       // what goes on after the last picture, on the same screen
       if (after && one.pinned) { const raw = clamp((y - a) / Math.max(1, b - a)); one.on = one.on === undefined || !film.on ? raw : one.on + Math.max(-dt / 900, Math.min(dt / 900, (raw - one.on) * (1 - Math.exp(-dt / 95)))); if (Math.abs(raw - one.on) < 0.0008) one.on = raw; after(film.on && film.x >= film.head.n - 1.01 ? one.on : 0, one); if (one.lens) camera(one, u); if (one.on !== raw) more = true; }
@@ -222,6 +223,8 @@
   const joins = []; const made = (name) => { const e = document.createElement('div'); e.className = name; e.setAttribute('aria-hidden', 'true'); return e; }; const dusk = made('dusk'); const gleam = made('gleam'); const leaf = made('leaf'); gleam.append(document.createElement('i')); { const [a, b] = ['chan', 'kedusha'].map((n) => '<img alt="" width="402" height="874" data-src="assets/app/page-' + n + '.avif" />'); leaf.innerHTML = a + b + '<div><b>' + a + '</b><b>' + b + '</b></div>'; }
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t); const form = () => (tall.matches ? 'port' : 'desk');
   const spot = (one, points) => { const ratio = one.pics[form()][0]; const { x, y, w, h } = one.frame; const high = Math.max(h, w / ratio); const wide_ = high * ratio; const [px, py] = one.place; return points.map((v, i) => (i % 2 ? y + (h - high) * py + v * high : x + (w - wide_) * px + v * wide_)); }; // from parts of the picture to points of the stage
+  // where the glass is in the picture that is really on the screen: behind a fast hand a film is not yet where it is going, and a passage takes hold of the phone where it is
+  const glass = (one, spare) => { const f = one.film; const c = f?.head?.c; if (!c || !f.on || !(f.drawn >= 0)) return spare; const i = Math.min(c.length - 1, Math.floor(f.drawn)); return mix(c[i], c[Math.min(c.length - 1, i + 1)], f.drawn - i); };
   // the 3 x 3 that lays a square of one onto four corners, and its way back
   const square = ([x0, y0, x1, y1, x2, y2, x3, y3]) => { const dx1 = x1 - x2; const dx2 = x3 - x2; const sx = x0 - x1 + x2 - x3; const dy1 = y1 - y2; const dy2 = y3 - y2; const sy = y0 - y1 + y2 - y3; const d = dx1 * dy2 - dx2 * dy1; const g = (sx * dy2 - dx2 * sy) / d; const h = (dx1 * sy - sx * dy1) / d; return [x1 - x0 + g * x1, x3 - x0 + h * x3, x0, y1 - y0 + g * y1, y3 - y0 + h * y3, y0, g, h, 1]; };
   const back = ([a, b, c, d, e, f, g, h, i]) => [e * i - f * h, c * h - b * i, b * f - c * e, f * g - d * i, a * i - c * g, c * d - a * f, d * h - e * g, b * g - a * h, a * e - b * d];
@@ -263,7 +266,7 @@
   };
   const STILL = 0.0004; // a passage that has taken hold of both scenes and has not yet moved
   const join = (j, y, dt, leap) => {
-    const { one, two } = j; let goal = clamp((y - two.top) / (j.long * 0.95)); const f = one.film;
+    const { one, two } = j; let goal = clamp((y - two.top) / (j.long * 0.95)); const f = one.film; if (j.kind === 'night') goal = goal < 0.43 ? goal * 0.33 / 0.43 : goal > 0.57 ? 0.69 + (goal - 0.57) * 0.31 / 0.43 : 0.33 + (goal - 0.43) * 0.36 / 0.14; /* the part that has to go by at once takes little of the way */
     // behind a very fast hand the passage waits until the scene it takes away has come to its end
     if (goal < 1 && goal > j.lead && f.on && f.seen && f.goal - f.x / (f.head.n - 1) > 0.15) goal = Math.max(j.lead, Math.min(goal, j.q || 0));
     // behind a hand that flings the page the passages stand in a line: one ends before the next begins, no scene is left out, and the longer the line, the quicker they go. Only a true jump, to a link or by a key, goes past them
@@ -286,7 +289,7 @@
     [one, two].forEach((e) => { const yes = held(e); e.act.classList.toggle('is-joining', yes); e.see.classList.toggle('is-rolling', yes && e.film.on); });
     if (!moving) { if (had || j.fresh) { [one, two].forEach((e) => { if (!held(e)) { loose(e); e.z = -1; if (e.u !== undefined) camera(e, e.u); } }); if (!joins.some((x) => x.moving)) [dusk, gleam, leaf].forEach((e) => e.classList.remove('is-on')); } j.fresh = false; if (q >= 1) one.act.style.setProperty('--say', 0); else one.act.style.removeProperty('--say'); two.root.style.setProperty('--say', q >= 1 ? 1 : 0); return had; } // once more round, so both scenes go on from where the page now stands
     one.act.style.setProperty('--say', (1 - clamp(q / 0.2)).toFixed(3)); two.root.style.setProperty('--say', clamp((q - j.late) / (0.99 - j.late)).toFixed(3)); dusk.classList.add('is-on');
-    const room = { one, two, W: root.clientWidth, H: one.act.offsetHeight }; const [, , out] = one.pics[form()]; const [, into] = two.pics[form()]; if (out) room.a = spot(one, out); if (into) room.b = spot(two, into); PASS[j.kind](j, q, room);
+    const room = { one, two, W: root.clientWidth, H: one.act.offsetHeight }; const [, , out] = one.pics[form()]; const [, into] = two.pics[form()]; if (out) room.a = spot(one, glass(one, out)); if (into) room.b = spot(two, glass(two, into)); PASS[j.kind](j, q, room);
     return q !== goal;
   };
 
