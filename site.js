@@ -3,6 +3,17 @@ document.documentElement.classList.add('js');
 // Section links glide once someone clicks. Until then the page must land at once, or late fonts leave it in the wrong place.
 document.addEventListener('click', () => document.documentElement.classList.add('glide'), { capture: true, once: true });
 
+// A browser without AVIF (Safari before 16) gets the same picture as WebP. Nobody else asks for these files.
+(function pictures() {
+  const other = (img) => {
+    if (img.tagName !== 'IMG' || !/\.avif/.test(img.currentSrc || img.src)) return;
+    img.closest('picture')?.querySelectorAll('source').forEach((source) => { source.srcset = source.srcset.replaceAll('.avif', '.webp'); });
+    img.src = img.src.replace('.avif', '.webp');
+  };
+  addEventListener('error', (event) => { if (event.target instanceof HTMLImageElement) other(event.target); }, true);
+  document.querySelectorAll('img').forEach((img) => { if (img.complete && img.currentSrc && !img.naturalWidth) other(img); });
+})();
+
 // Bring the result of an action onto the screen when it would land outside it.
 const show = (element) => element.scrollIntoView({ block: 'nearest', behavior: 'instant' });
 

@@ -23,9 +23,10 @@ git -C src fetch -q --filter=blob:none --depth 1 origin "$COMMIT" && git -C src 
 CUT=120 python3 -B src/_source/gpu-transfer/xfer.py probe state || stopit "the store cannot be reached from this machine"
 B=$W/src/_source/gpu-watch; P=${PY:-$B/venv/bin/python}
 if [ -z "${TEST:-}" ]; then say "installing Blender"; bash $B/setup.sh 2>&1 | tee out/setup.txt || stopit "set-up"; fi
+say "the scene, number by number, against the processor's"; for f in desk port; do DAVEN_SCENE=$W/scene-$f.json DAVEN_DEVICE=CPU DAVEN_OUT=$W/none $P -B $B/film.py 32 100 4 61 0,24,48,60 film $f >/dev/null && $P -B $B/scene.py $B/ref/scene-$f.json $W/scene-$f.json | tee -a out/scene.txt; [ ${PIPESTATUS[0]} = 0 ] || stopit "the scene is not the processor's"; done
 say "four gate pictures on $DEVICE"; $P -B $B/run.py --device $DEVICE --bench ${TINY:+--test} --out out/png 2>&1 | tee out/bench.txt
 $P -B $B/gate.py ${REFS:-$B/ref} out/png | tee out/gate.txt; PASS=${PIPESTATUS[0]}; $P -B $B/pack.py out/png out/full || stopit "packing"
-( cd out && ls commit.txt bench.txt gate.txt full/*-* ) | send || stopit "the gate pictures could not be sent"
+( cd out && ls commit.txt scene.txt bench.txt gate.txt full/*-* ) | send || stopit "the gate pictures could not be sent"
 [ "$PASS" = 0 ] || stopit "the gate refused the card"
 ALL=$( [ -n "${TINY:-}" ] && echo ${WANT:-9} || { cat $B/frames.txt; ls $B/ref | sed -n 's/\.png$//p'; } | sort -u | wc -l ); say "rendering the rest of $ALL pictures"; $P -B $B/run.py --device $DEVICE ${TINY:+--test} --out out/png > out/full.txt 2>&1 & R=$!; N=4
 while :; do

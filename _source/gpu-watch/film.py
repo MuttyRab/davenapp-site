@@ -1,6 +1,6 @@
 # the watch by daylight: a pale sill, sun through olive leaves, and the watch turns from one side to the other as a wrist does. python film.py <spp> <scale> <threads> <N> <frames> <folder> <desk|port>
-# the scene of _source/b3d/dayw.py word for word; only where things lie is another
-import sys,json,os;H=os.path.dirname(os.path.abspath(__file__))+'/';sys.path.insert(0,H+'../gpu-days/b3d')
+# the scene of _source/b3d/dayw.py word for word; only where things lie is another, and the panes of the window are said outright: the things.py beside it has another number of them by itself
+import sys,json,os;H=os.path.dirname(os.path.abspath(__file__))+'/';sys.path[:0]=[H+'../gpu-days/b3d',H]
 from watch import *
 import random
 spp,scale,th,N=[int(a) for a in sys.argv[1:5]];only=[int(a) for a in sys.argv[5].split(',')];O,F=sys.argv[6:8];D=F=='desk';A=lambda d,p:d if D else p
@@ -36,7 +36,7 @@ p,sc=watch(H+'stone/watch-siddur.png','#cfa35c','#3a2f24');p.location=(0,0,33.6*
 world((.62,.74,.95),.3);wb=bpy.context.scene.world.node_tree.nodes['Background'].inputs[1]
 sun=light('SUN','sun',1,(1,.84,.60),(-600,-520,620),look=(0,60,20));sun.data.angle=math.radians(.75)
 sk=light('AREA','sky',60,(.80,.88,1),(-420,-620,520),size=420,look=(0,0,60))
-wc=windowcard((-240,-640,260),(0,0,34),260,340,1.5,(1,.95,.86));light('AREA','rim',16,(1,.86,.66),(150,110,120),size=26,size_y=170,look=(0,0,30))
+wc=windowcard((-240,-640,260),(0,0,34),260,340,1.5,(1,.95,.86),(1,3));light('AREA','rim',16,(1,.86,.66),(150,110,120),size=26,size_y=170,look=(0,0,30))
 # an olive branch between the sun and the wall: only its shadow is seen
 lf=mat('leaf',(.02,.03,.01),1);random.seed(4);H0=Vector((A(-60,-30),WY,A(120,150)));T0=Vector((-600,-560,560)).normalized();side=T0.cross(Vector((0,0,1))).normalized();up=side.cross(T0)
 def quad(c,a,b_,L,W_):
@@ -52,10 +52,13 @@ R0=c.rotation_euler.copy();P0=c.location.copy()
 from bpy_extras.object_utils import world_to_camera_view as wcv
 co=[v.co for v in sc.data.vertices];X=[v.x for v in co];Y_=[v.y for v in co];Zs=max(v.z for v in co);cs=[(min(X),max(Y_)),(max(X),max(Y_)),(max(X),min(Y_)),(min(X),min(Y_))]
 sm=lambda t:(lambda t:t*t*(3-2*t))(min(1,max(0,t)))
+PRINT=os.environ.get('DAVEN_SCENE');R={'at':{}}                                         # the scene as numbers instead of pictures: scene.py
 for i in only:
-    if os.path.exists(OUT(S+f'{O}/{F}-{i:03d}.png',S)):continue
+    if not PRINT and os.path.exists(OUT(S+f'{O}/{F}-{i:03d}.png',S)):continue
     u=i/(N-1);yaw=62-96*(1-(1-u)**1.5) if False else 58-92*sm(u*.92+.04)
     p.rotation_euler=(math.radians(80),0,math.radians(yaw));c.location=P0+Vector((A(10,6)*(u-.5)*2,A(40,34)*u,-8*u))*M
     day=sm((u-.02)/.42);sun.data.energy=.2+5.0*day;wb.default_value=.10+.16*day;sk.data.energy=10+26*day;az=math.radians(-74+40*u);el=math.radians(25+17*u);d_=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)));sun.rotation_euler=d_.to_track_quat('Z','Y').to_euler()
     bpy.context.view_layer.update();q=[wcv(s,s.camera,sc.matrix_world@Vector((x,y,Zs))) for x,y in cs]
+    if PRINT:import scene;R.setdefault('still',scene.still(s));R['at'][str(i)]={**scene.stands(s),'glass':[[k.x,1-k.y] for k in q]};continue
     json.dump({'c':[[k.x,1-k.y] for k in q]},open(OUT(S+f'{O}/{F}-{i:03d}.json',S),'w'));render(S+f'{O}/{F}-{i:03d}.png');print('DAY',i,flush=True)
+if PRINT:json.dump(R,open(PRINT,'w'))
