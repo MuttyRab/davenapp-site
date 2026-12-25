@@ -1,3 +1,8 @@
+# In the making: release 31 (v118)
+
+- Purim: the camera goes up to the page and Al HaNissim comes into the weekday Amidah between its own lines (`days()` in `film.js`, `.add*` in `film.css`, pieces from `tools/set15.cjs` and `tools/lines.py`). Scene 1.6 screens long (was 1.3). Look: `node v/tmp/addsh.cjs 390 844 out/x .8 .9 1`, odd screens `v/tmp/oddsh.cjs`.
+- Rollback for it: release 30, main `fb78812deea125607e135f687bbe0c2eae87a2e8`.
+
 # Now (25 December 2026): release 30 (v117)
 
 - **Live: release 30, v117, main `fb78812deea125607e135f687bbe0c2eae87a2e8`** (pull request 38); all 336 files compared, layout shift 0.000 at six sizes on davenapp.com. **Rollback: release 29, v116, main `277e3ed7093a1b2223120e09d0340b2dd2543cd4`.**

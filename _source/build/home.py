@@ -39,7 +39,7 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" id="features" data-days style="--len: 1.3"><div class="act act--days act__stage" data-room=".7" data-full="1.22">
+<section class="run" id="features" data-days style="--len: 1.6"><div class="act act--days act__stage" data-room=".7" data-full="1.22">
   <div class="act__say">
     <h2>The day changes, and the siddur changes with it</h2>
     <div class="takes" data-stay>

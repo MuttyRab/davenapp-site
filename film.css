@@ -523,6 +523,16 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 /* the app's own page on the glass, for as long as the camera is near enough to read it */
 .pane { position: absolute; inset: 0; z-index: 1; visibility: hidden; pointer-events: none; } .is-live .is-pinned .pane.is-on { visibility: visible; } .is-joining .pane { visibility: hidden !important; }
 .pane img { position: absolute; top: 0; left: 0; width: 402px; height: 874px; max-width: none; border-radius: 58px; transform-origin: 0 0; visibility: hidden; } .pane.is-on img.is-on { visibility: inherit; }
+/* the page Al HaNissim comes into */
+@media (min-aspect-ratio: 1/1) { .act--days .act__say::before { content: ""; position: absolute; inset: -60vh auto -60vh calc(-1 * var(--edge)); z-index: -1; width: 44vw; pointer-events: none; opacity: var(--near, 0); background: linear-gradient(90deg, var(--night) 66%, transparent); } }
+.add, .add__page { position: absolute; top: 0; left: 0; width: 402px; height: 874px; overflow: hidden; transform-origin: 0 0; } .add { border-radius: 58px; background: #000; } .add img { visibility: inherit; border-radius: 0; }
+.add__page { --paper: linear-gradient(#f1f0e8, #efece3 40%, #efece2); background: var(--paper); box-shadow: 0 0 40px rgb(0 0 0 / 0.4); }
+.add img.add__t { top: 122px; transform: translateY(var(--up)); } .add img.add__g, .add__foil { top: 438.3px; height: 667px; transform: translateY(var(--up)); } .add img.add__h { border-radius: 58px 58px 0 0; }
+.add i { position: absolute; left: 0; width: 402px; } .add__lit { top: 414px; height: 730px; transform: translateY(var(--up)); opacity: var(--dim); background: linear-gradient(transparent, rgb(255 246 214) 44px, rgb(255 238 190 / 0.9) 330px, transparent 670px); }
+.add__shade { top: 0; height: 444px; transform: translateY(var(--up)); opacity: var(--dim); background: linear-gradient(rgb(104 66 14 / 0.4), rgb(104 66 14 / 0.34) 84%, transparent); }
+.add__foil { -webkit-mask: url(assets/app/add-g.webp) 0 0 / 100% 100%; mask: url(assets/app/add-g.webp) 0 0 / 100% 100%; background: linear-gradient(transparent, rgb(190 122 20 / 0.7) 22%, #d9971f 45%, #f6c85a 58%, #c98614 70%, #b5760f 88%, transparent) no-repeat 0 calc(var(--p) * 1120px - 330px) / 100% 330px; }
+.add__rest { position: absolute; top: 444px; left: 0; width: 402px; height: 440px; background: #efece2; transform: translateY(var(--down)); box-shadow: 0 -12px 30px rgb(74 52 14 / calc(min(1, var(--p) * 14) * 0.38)), 0 -1px 0 rgb(150 110 40 / calc(min(1, var(--p) * 14) * 0.35)); } .add__rest::after { content: ""; position: absolute; inset: 0; opacity: var(--dim); background: linear-gradient(rgb(104 66 14 / 0.26), rgb(104 66 14 / 0.4) 120px); }
+.add img:is(.add__b, .add__c) { top: 786.7px; left: 17px; width: 368px; height: 71px; border-radius: 28px; } .add img.add__c { box-shadow: 0 8px 20px rgb(40 36 24 / 0.13); } .add img.add__b { opacity: calc(var(--p) * 4 - 3); }
 .act__stage > .act__foot { opacity: calc(var(--say, 1) * (1 - clamp(0, var(--near, 0) * 3, 1))); }
 .get__rate { color: var(--glow); white-space: nowrap; }
 @media (max-width: 23em), (max-height: 38em) and (max-width: 40em) { .get__rate { display: none; } }
