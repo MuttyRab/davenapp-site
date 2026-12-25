@@ -1,4 +1,10 @@
-# Now (25 December 2026): release 26 is live
+# Now (25 December 2026): release 27 (v114)
+
+- **Rollback for release 27: release 26, v113, main `08c67874ca9b4ffe2c0d2f15685da68364886f8f`** (pull request 34).
+- Release 27 answers blind reviewer S (8.3). `glass()` in `scroll.js`: a passage takes hold of the phone at the corners of the picture that is really drawn; for that the days and Kedusha rolls carry `c` too (`tools/split.py`, which also cuts every whole roll of `rollfull/` into `x.roll` and `x.more`; nothing is drawn again). The day scene (`#today`: `luach.js`, `today()` in `film.js`, `.day` in `film.css`) uses `assets/num`. The watch pages through its screens (`watch()` in `film.js`; corners from the Blender scene, `b3d/turn4c.py`).
+- Next: let the Premium volumes open into their real app screens.
+
+# Before (25 December 2026): release 26
 
 - **Live: release 26, v113, main `08c67874ca9b4ffe2c0d2f15685da68364886f8f`** (pull request 34).
 - **Rollback for release 26 (v113): release 25, v112, main `b084ba785c92648ca1c91a925207768bd52fa1b0`** (pull request 33: the new holiday film on computers too). Before it: release 24, v111, main `be129f6c2157fbb20b1b6c6f74f03a6c0f41fafc`.

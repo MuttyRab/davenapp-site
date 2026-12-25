@@ -106,7 +106,7 @@
         if (!was) { const say = act.querySelector('.act__say'); floor = say.offsetTop + say.offsetHeight; } was = k; const { x, y, w, h } = one.frame; const n = Math.min(c.length - 1, Math.floor(film.drawn)); const f = film.drawn - n; const g = spot(one, c[n].map((v, i) => v + (c[Math.min(c.length - 1, n + 1)][i] - v) * f));
         const wide = tall.matches ? Math.min(w * 0.92, 460) : Math.min(w * 0.3, 430); const z1 = Math.max(z0, wide / Math.hypot(g[2] - g[0], g[3] - g[1])); const z = z0 * (z1 / z0) ** k; const at = [(g[0] + g[2]) / 2, (g[1] + g[3]) / 2]; const to = tall.matches ? [x + w / 2, floor + 10] : [x + w * 0.35, y + h * 0.09];
         const go = at.map((v, i) => { const r = [rx, ry][i]; const from = v * z0 + r * (1 - z0); return (from + (to[i] - from) * k - v * z) / (1 - z); });
-        const clear = clamp((z / z0 - 1.12) / 0.3); pane.classList.toggle('is-on', clear > 0); pane.style.opacity = clear.toFixed(3); const matrix = onto(402, 874, g.map((v, i) => v - (i % 2 ? y : x))) + EDGE; const on = FROM.filter((v) => film.drawn >= v).length - 1; sheets.forEach((img, i) => { if (i === on % 6) img.style.transform = matrix; img.classList.toggle('is-on', i === on % 6); });
+        const clear = clamp((z / z0 - 1.12) / 0.3); pane.classList.toggle('is-on', clear > 0); pane.style.opacity = clear.toFixed(3); const matrix = onto(402, 874, g.map((v, i) => v - (i % 2 ? y : x))) + EDGE; const on = FROM.filter((v) => film.drawn >= v).length - 1; sheets.forEach((img, i) => { img.style.transform = matrix; /* the one that goes too, or it stays behind beside its follower */ img.classList.toggle('is-on', i === on % 6); });
         return [go[0], go[1], z];
       }; near(root, '1800px', () => sheets.forEach((img) => { img.src ||= img.dataset.src; })); }
   })();
@@ -121,7 +121,28 @@
   (function morning() { const root = document.querySelector('[data-morning]'); if (root) run(root, { film: roll(root.querySelector('.reel'), 'morning'), from: 0.5, to: 0.1, first: true, pass: [0, 0.5] }); })();
 
   // ---- The phone goes dark in the next room, and the watch turns to you as it goes by. It faces you when it is in the middle of the screen.
-  (function watch() { const root = document.querySelector('[data-watch]'); if (root) run(root, { film: roll(root.querySelector('.reel'), 'watch', { rest: 1 }), hold: () => true, pass: tall.matches ? [0.95, 0.72] : [0.72, 0.76] }); })();
+  (function watch() {
+    const root = document.querySelector('[data-watch]'); if (!root) return; const film = roll(root.querySelector('.reel'), 'watch', { rest: 1 }); const words_ = all(root, '[data-face]');
+    // once it faces you, the scroll is the crown: the watch goes on through its own screens, one under the other, as the app does
+    const glass = document.createElement('div'); glass.className = 'crown'; glass.setAttribute('aria-hidden', 'true'); glass.innerHTML = '<div>' + ['siddur', 'brachos', 'zmanim', 'now'].map((k) => '<img alt="" width="396" height="484" data-src="assets/app/watch-' + k + '.webp" />').join('') + '</div>'; film.canvas.after(glass); const strip = glass.firstElementChild; const faces = [...strip.children]; near(root, '1200px', () => faces.forEach((img) => { img.src ||= img.dataset.src; }));
+    const TURNED = 0.42; film.whole_ = (p) => clamp(p / TURNED); let lit = null;
+    const one = run(root, { film, hold: () => true, pass: tall.matches ? [0.95, 0.55] : [0.86, 0.66] });
+    one.also = (p) => {
+      const c = film.head?.c; const at = clamp((p - TURNED - 0.03) / (0.97 - TURNED)) * 3; const i = Math.min(2, Math.floor(at)); const go = i + ease((at - i - 0.3) / 0.62); const on = Boolean(c && film.on && film.drawn > film.head.n * 0.75 && go > 0);
+      const said = film.drawn > (film.head?.n || 0) * 0.55 ? Math.round(go) : -1; if (said !== lit) { lit = said; words_.forEach((e, n) => e.classList.toggle('is-on', n === said)); }
+      glass.classList.toggle('is-on', on); if (!on) return; const w = film.canvas.clientWidth; const h = film.canvas.clientHeight; const z = Math.max(w / film.head.w, h / film.head.h); const wide = film.head.w * z; const high = film.head.h * z; const [px, py] = getComputedStyle(film.canvas).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+      glass.style.transform = onto(396, 484, c[Math.min(c.length - 1, Math.round(film.drawn))].map((v, n) => (n % 2 ? (h - high) * py + v * high : (w - wide) * px + v * wide))); strip.style.transform = 'translateY(' + (-go * 25).toFixed(3) + '%)';
+    };
+  })();
+  // ---- The visitor's own day. The night goes over the wall as the scroll goes on: before it stands the letter of the day that is over, and behind it, in the light, today's.
+  (function today() {
+    const root = document.querySelector('[data-today]'); if (!root) return; const day = root.querySelector('.day'); const [was, now] = ['was', 'now'].map((k) => day.querySelector('[data-day="' + k + '"]'));
+    const one = run(root, { hold: () => true, pass: tall.matches ? [0.68, 0.58] : [0.46, 0.93] });
+    one.also = (p) => {
+      const x = 1.12 - 1.7 * clamp((p - 0.12) / 0.88); day.style.setProperty('--x', x.toFixed(4)); // where the middle of the night stands, in parts of the wall
+      const cut_ = clamp((x - 0.525) / 0.4167); was.style.clipPath = 'inset(0 ' + ((1 - cut_) * 100).toFixed(2) + '% 0 0)'; now.style.clipPath = 'inset(0 0 0 ' + (cut_ * 100).toFixed(2) + '%)'; day.style.transform = 'scale(' + (1.09 - 0.09 * ease(p)).toFixed(4) + ')';
+    };
+  })();
   // ---- The Prayer Compass. The scroll turns the visitor, and the stones go round them; when the Wall stands ahead the light comes to rest in its cup and the glass goes gold.
   (function compass() { const root = document.querySelector('[data-compass]'); if (!root) return; const facing = cues(all(root, '[data-facing] b'), [[0, 0.55], [0.59, 1]]); /* it turns as the arrow comes into line and the gold sets out */ run(root, { film: roll(root.querySelector('.reel'), 'compass', { rest: 1 }), tell: (u) => { if (u !== null) facing(u); }, from: 0.3, to: 0.08, pass: tall.matches ? [0.75, 0.2] : [0.6, 0.3] }); })();
 

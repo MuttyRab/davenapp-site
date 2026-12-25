@@ -51,7 +51,6 @@ body=f'''
       <picture><source media="(prefers-reduced-motion: reduce) and (max-width: 40em), (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1)" srcset="assets/film/day-purim-page-port.avif" type="image/avif" width="880" height="1100" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/film/day-purim-page-desk.avif" type="image/avif" /><source media="{TALL}" srcset="assets/film/day-purim-port.avif" type="image/avif" width="880" height="1100" /><source srcset="assets/film/day-purim-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/day-purim-desk.jpg" width="1600" height="1000" alt="Daven on an iPhone on Purim, beside a megillah on a long table in window light." loading="lazy" decoding="async" /></picture>
     </div></div>
   </div>
-  <div class="act__foot" data-late><p class="hour hour--today" data-luach-today hidden><b></b> <span></span></p></div>
 </div></section>
 
 <section class="run" data-gold style="--len: 0.5"><div class="act act--gold act__stage" data-plain data-room=".9">
@@ -82,11 +81,21 @@ body=f'''
   </div>
 </div></section>
 
+<section class="today" id="today" data-luach-today data-today aria-labelledby="today-title" hidden>
+  <div class="act__see" aria-hidden="true"><div class="day"><img src="assets/num/wall.avif?v={V}" width="2400" height="1500" alt="" loading="lazy" decoding="async" /><img class="day__was" data-day="was" width="1000" height="800" alt="" loading="lazy" decoding="async" /><img class="day__now" data-day="now" width="1000" height="800" alt="" loading="lazy" decoding="async" /><i class="day__night"></i></div></div>
+  <div class="today__say">
+    <h2 id="today-title"><span data-day="when">Today is</span> <b data-day="date"></b></h2>
+    <p data-day="wish" hidden></p>
+    <ul data-day="adds"></ul>
+    <p data-day="ready">Open Daven now and all of it is in its place.</p>
+  </div>
+</section>
+
 <section class="beside" id="watch" data-watch>
   <div class="act__see reel"><picture><source media="{TALL}" srcset="assets/film/watch-rest-port.avif" width="674" height="674" /><img class="reel__still" src="assets/film/watch-rest.avif" width="1600" height="900" alt="An iPhone has gone dark in the next room. In front, a gold Apple Watch is open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" /></picture></div>
   <div>
     <h2>Your phone can stay in the other room</h2>
-    <p>Daven on Apple Watch keeps its own siddur, brachos and zmanim, and works offline.</p>
+    <p>Daven on Apple Watch has its own <span data-face>siddur</span>, <span data-face>brachos</span> and <span data-face>zmanim</span>, <span data-face>counts down to the next one</span>, and works offline.</p>
     <p><a href="siddur-for-apple-watch.html">See what’s on the watch</a></p>
   </div>
 </section>

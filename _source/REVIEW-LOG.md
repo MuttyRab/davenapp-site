@@ -286,3 +286,16 @@ Holding it back:
 Smaller: captions behind the scene after a fast flick; a bright line under the phone and a double edge on the way from the first scene to the second (computer); "the Western Wall" on the gold compass; the rating only at the foot; empty dark above Kedusha on a phone; the watch only turns; at 200 per cent "Lifetime" breaks and Kedusha meets zmanim at a hard seam; 320 x 427: words and pictures apart; the lower halves of the guides.
 
 Must not be lost: the Friday opening, one phone through three days, the dive into the Amidah and out onto the leather, the window's daylight, the compass turning gold, the books as free and Premium, the menorah night by night, restrained type, no autoplay.
+
+## Blind reviewer S, live release 26 (v113), 25 December 2026: 8.3
+
+Desktop home 8.6, phone home 8.2, motion and 3D 8.3, answer to scrolling 8.2, guides 7.9, dynamic wow 8.2, information per screen 8.0, smoothness 7.6, mobile and conversion 8.4, originality and brand fit 9.1. (Different reviewers are not a clean scale: R gave 8.7 to v111.)
+
+Holding it back:
+- **A. Fast scrolling shows double pictures and a broken phone.** Flick up from Purim to Friday on a phone: half of one device beside half of another, at different sizes. Zmanim, 9:36 to 2:37, also in the slow pass: two phones over each other. Fast up through Chanukah on a computer: the Amidah text doubled for a moment.
+- **B. After the compass the film becomes a web page.** The watch only turns; the shelf is quiet; prices, small print, questions and thumbnails on black.
+- **C. The strongest proof is whispered.** "Today is 15 Teves" is one small line at the foot of Chanukah; the big zmanim scene speaks of 23 December.
+
+Smaller: at 200 per cent on a computer the nusach line lies on the gold letters, and a seam between Kedusha and zmanim; on a phone the zmanim picture stops short of the right edge; Friday to Purim snaps when scrolled in 35 px stops, with a black wordless screen; "to your left" stays too long on the compass; header coming back moves the held scene; Chanukah guide leads with past dates; three setup phones hard to read; guide pages look alike.
+
+Must not be lost: the Friday opening, Al HaNissim into Kedusha and out to the letters, the plunge through gold into the city, the compass turning gold, real screens, the Tehillim date letters, the menorah night by night.

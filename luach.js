@@ -165,7 +165,7 @@
   }
   if (!root) return;
 
-  // One line, in the visitor's own day: the date, and what it adds. Past the generated data it stays away.
+  // The visitor's own day: the date in letters on the wall, and what it adds. Past the generated data the scene stays away.
   keepCurrent(() => {
     const day = read(todayIndex());
     const rest = resting !== null ? read(resting) : /[SX]/.test(day.codes) ? day : null;
@@ -174,7 +174,19 @@
     const over = ' Daven rests until it’s over.';
     const wish = !rest ? '' : rest.codes === 'S' ? 'Good Shabbos.' + over : /Yom Kippur/.test(rest.event) ? 'Daven rests until Yom Kippur is over.'
       : (rest.weekday === 6 ? 'Good Shabbos and good Yom Tov.' : 'Good Yom Tov.') + over;
-    root.firstElementChild.textContent = (evening ? 'Tonight begins ' : 'Today is ') + day.number + ' ' + day.month[1];
-    root.lastElementChild.textContent = wish || items(day).slice(0, innerWidth < 640 ? 3 : 4).map((item) => item[1].replace(/, (Tehillim.*)/, ' ($1)')).join(', ');
+    const at = (name) => root.querySelector('[data-day="' + name + '"]');
+    at('when').textContent = evening ? 'Tonight begins' : 'Today is';
+    at('date').textContent = day.number + ' ' + day.month[1];
+    at('wish').textContent = wish; at('wish').hidden = !wish; at('adds').hidden = at('ready').hidden = Boolean(wish);
+    at('adds').replaceChildren(...(wish ? [] : items(day)).slice(0, 6).map(([hebrew, english]) => {
+      const row = document.createElement('li'); const [name, ...more] = english.split(', ');
+      const he = document.createElement('b'); he.lang = 'he'; he.dir = 'rtl'; he.textContent = hebrew;
+      const en = document.createElement('span'); en.textContent = name;
+      if (more.length) { const small = document.createElement('small'); small.textContent = more.join(', '); en.append(' ', small); }
+      row.append(en, ' ', he); return row;
+    }));
+    // the letters on the wall: this day's, and those of the day that has just gone
+    at('now').src = 'assets/num/' + day.number + '.avif';
+    at('was').src = 'assets/num/' + (read(day.index - 1).number || 30) + '.avif';
   });
 })();
