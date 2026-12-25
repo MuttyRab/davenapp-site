@@ -354,7 +354,7 @@ body .plans .ask h2 { color: var(--ivory); }
   .ask__all { grid-template-columns: minmax(0, 1fr); }
   .shelf-run .act__say { display: block; }
   .shelf-run__more { padding-top: 10px !important; }
-  .shelf-run__hold { display: block; }
+  .shelf-run__hold { display: block; } .shelf-run:not(.is-taken) .shelf-run__hold { display: flex; flex-direction: column; } .shelf-run:not(.is-taken) .shelf-run__free { order: -1; }
   .times ol { columns: 1; }
   .times i { display: none; }
   .plan dd b { font-size: min(2.1rem, 13vw); }
@@ -487,9 +487,12 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .crown { position: absolute; z-index: 1; left: 0; top: 0; width: 396px; height: 484px; overflow: hidden; border-radius: 92px; background: #000; transform-origin: 0 0; visibility: hidden; } .crown.is-on { visibility: visible; }
 .crown img { position: static !important; display: block; width: 396px !important; height: 484px !important; }
 .crown--phone { width: 520px; height: 1130px; border-radius: 74px; } .crown--phone img { width: 520px !important; height: 1130px !important; }
-.is-live .shelf-run__more li { color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .is-live .shelf-run__more li.is-on { color: var(--glow); }
+.is-live .shelf-run__more li { color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .is-live .shelf-run__more li.is-on { color: var(--glow); } [data-leaf] { transition: color 0.25s; } [data-leaf].is-on { color: var(--glow); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) {
-  .is-live .shelf-run.is-taken .shelf-run__more { min-height: 260svh; } .is-live .shelf-run__more { display: block; min-height: max(168svh, 60rem); padding-block: 0; } .is-live .shelf-run__list { position: sticky; top: 0; min-height: min(100svh, 60rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .is-live .shelf-run.is-taken .shelf-run__more { min-height: 190svh; }
+  .is-live .shelf-run .act__see { grid-area: 1 / 1 / 3 / 2; } .is-live .shelf-run .shelf-run__cost { width: auto; min-height: 0; margin: 0; padding: 7vh var(--edge) 5vh; z-index: 6; background: var(--night); } .is-live .shelf-run .shelf-run__cost::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 16vh; background: linear-gradient(transparent, var(--night)); pointer-events: none; } .is-live .shelf-run__cost h2 { max-width: none; } .is-live .shelf-run__cost dl { max-width: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(32px, 5vw, 96px); } .is-live .shelf-run .shelf-run__cost .fine { max-width: 60rem; }
+  /* the siddur's own stretch: its words keep their place while it is opened and read */
+  .is-live .shelf-run.is-taken .shelf-run__free { display: block; min-height: 222svh; margin: 0 0 0 var(--edge); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__free .shelf-run__in { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } .is-live .shelf-run__more { display: block; min-height: max(168svh, 60rem); padding-block: 0; } .is-live .shelf-run__list { position: sticky; top: 0; min-height: min(100svh, 60rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 }
 [data-face] { transition: color 0.3s; } [data-face].is-on { color: var(--glow); }
 
@@ -526,7 +529,8 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   .is-live .shelf-run__more li { padding-block: 17px; color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .is-live .shelf-run__more li.is-on { color: var(--glow); }
   /* where the shelf and the five lines have the screen between them, both keep their places until the volumes have been taken down */
   .is-live .shelf-run.is-taken .act__see { height: calc(100svh - var(--lines, 280px)); } .is-live .shelf-run.is-taken .act__see > :is(.cine, .gap), .is-live .shelf-run.is-taken .reel__still { top: max(0%, 100% - 125vw); height: min(100%, 125vw); object-position: 78% 50%; } .is-live .shelf-run.is-taken .act__see::after { background: linear-gradient(0deg, var(--night), transparent 13%), linear-gradient(var(--night) max(0%, 100% - 125vw), transparent calc(max(0%, 100% - 125vw) + 16%)); } .is-live .shelf-run.is-taken .shelf-run__more { padding-top: 0 !important; }
-  .is-live .shelf-run.is-taken .shelf-run__lines { min-height: calc(180svh + var(--lines, 280px)); } .is-live .shelf-run.is-taken .shelf-run__lines > div { position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 10px 0 14px; } .is-live .shelf-run.is-taken .shelf-run__lines h2 { margin-bottom: 6px; font-size: 1.75rem; } .is-live .shelf-run.is-taken .shelf-run__lines li { padding-block: 7px; font-size: 1.0625rem; line-height: 1.3; }
+  .is-live .shelf-run.is-taken .shelf-run__free { min-height: calc(112svh + var(--lines, 280px)); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__in { display: block; position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 8px 0 18px; } .is-live .shelf-run.is-taken .shelf-run__in h2 { font-size: 1.625rem; } .is-live .shelf-run.is-taken .shelf-run__in p { font-size: 1rem; line-height: 1.45; } .is-live .shelf-run.is-taken .shelf-run__in > * + * { margin-top: 10px; }
+  .is-live .shelf-run.is-taken .shelf-run__lines { min-height: calc(118svh + var(--lines, 280px)); } .is-live .shelf-run.is-taken .shelf-run__lines > div { position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 10px 0 14px; } .is-live .shelf-run.is-taken .shelf-run__lines h2 { margin-bottom: 6px; font-size: 1.75rem; } .is-live .shelf-run.is-taken .shelf-run__lines li { padding-block: 7px; font-size: 1.0625rem; line-height: 1.3; }
 }
 /* a volume taken off the shelf and opened: a box of leather and paper with the app's own page between its covers. Its size is set in film.js, three points to a millimetre */
 .gap { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; pointer-events: none; } .gap.is-on { visibility: visible; }
@@ -540,6 +544,16 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .tome__page img { position: absolute; left: 4%; top: 2.6%; width: 91%; height: auto; max-width: none; } .tome__page::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgb(70 42 12 / 0.55), rgb(70 42 12 / 0.12) 5%, transparent 12%), linear-gradient(rgb(20 11 3 / calc(0.75 - var(--lit, 0) * 0.75)), rgb(20 11 3 / calc(0.75 - var(--lit, 0) * 0.75))); }
 .tome__lid { width: var(--d); height: var(--h); left: calc(var(--d) / -2); top: calc(var(--h) / -2); transform-origin: 100% 50% calc(var(--t) / 2); transform-style: preserve-3d; } .tome__lid > s { inset: 0; backface-visibility: hidden; transform: translateZ(calc(var(--t) / 2)); background: var(--board) 0 0 / 100% 100%; }
 .tome__lid > s + s { transform: translateZ(calc(var(--t) / 2 - 1px)) rotateY(180deg); } .tome__lid > s + s::after { content: ""; position: absolute; inset: 13px 0 13px 13px; background: linear-gradient(90deg, rgb(50 28 8 / 0.5), transparent 18% 92%, rgb(50 28 8 / 0.4)), linear-gradient(rgb(20 11 3 / calc(0.6 - var(--lit, 0) * 0.45)), rgb(20 11 3 / calc(0.6 - var(--lit, 0) * 0.45))), url(assets/tome/marble.webp) 50% / cover; }
+/* the siddur, open: its pages, and the one that is being turned, in seven narrow strips so that it bends as paper does */
+.tome--open .tome__page { transform: translateZ(calc(var(--t) / 2 - 8px)); } .tome--open .tome__page > img { top: 2%; } .tome--open :is(.tome__page, .tome__lid > s + s)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(270deg, #1d0f03, rgb(29 15 3 / 0.55)); opacity: var(--shadow, 0); }
+.tome--open .tome__lid > s:first-child::after { content: ""; position: absolute; inset: 0; background: url(assets/tome/clean-sid.webp) 0 0 / 100% 100%; opacity: var(--clean, 0); }
+.tome--open .tome__page--right { left: calc(var(--d) / 2 + 2px); border-radius: 0 3px 3px 0; transform-origin: 0 50%; transform: translateZ(calc(var(--t) / 2 + 3px)) rotateY(-5deg); visibility: hidden; } .tome__page--right.is-on, .turn.is-on { visibility: inherit; } .tome--open .tome__page--right::after { background: linear-gradient(90deg, rgb(70 42 12 / 0.55), rgb(70 42 12 / 0.12) 5%, transparent 12%); } .tome--open .tome__page--right::before { background: linear-gradient(90deg, #1d0f03, rgb(29 15 3 / 0.55)); }
+.turn { width: calc(var(--d) - 16px); height: calc(var(--h) - 26px); left: calc(var(--d) / -2 + 12px); top: calc(var(--h) / -2 + 13px); transform: translateZ(calc(var(--t) / 2 + 4px)); transform-style: preserve-3d; visibility: hidden; }
+.turn__strip { position: absolute; top: 0; right: 0; height: 100%; transform-origin: 100% 50%; transform-style: preserve-3d; } .turn__strip > .turn__strip { right: 100%; }
+.turn__strip > s { position: absolute; inset: 0 -0.5px 0 -0.5px; display: block; overflow: hidden; background: #f0e8da; backface-visibility: hidden; } .turn__strip > s + s { transform: rotateY(180deg); } .turn__strip > s::after { content: ""; position: absolute; inset: 0; background: #24130a; opacity: var(--shade, 0); }
+.turn__strip img { position: absolute; top: 2%; left: calc(28% - var(--at) * 100%); width: 637%; height: auto; max-width: none; }
+/* on a phone the other page is only seen at its edge, and there it is plain paper: no line of a prayer is cut by the edge of the screen */
+.is-plain :is(.tome__page--right > img, .turn__strip > s + s > img) { visibility: hidden; }
 @media print { .gap, .tome, .tome__dim { display: none !important; } }
 /* the app's own page on the glass, for as long as the camera is near enough to read it */
 .pane { position: absolute; inset: 0; z-index: 1; visibility: hidden; pointer-events: none; } .is-live .is-pinned .pane.is-on { visibility: visible; } .is-joining .pane { visibility: hidden !important; }

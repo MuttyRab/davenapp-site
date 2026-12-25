@@ -102,17 +102,17 @@ body=f'''
 </section>
 
 <section class="shelf-run" id="premium" data-shelf>
-  <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
-    <h2>The daily siddur is free, and it stays free</h2>
-    <p>Shacharis, Mincha and Maariv. All 150 Tehillim, the Pesach Haggadah and the megillos. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
-    <div class="get">{badge()}</div>
-  </div></div>
   <div class="shelf-run__hold">
   <div class="run shelf-run__stage"><div class="act__stage">
   <div class="act__see reel">
     <picture class="reel__first"><source media="{TALLF}" srcset="assets/film/shelf-first-port.avif" width="1080" height="1000" /><img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" /></picture>
     <picture class="reel__end"><source media="{TALLF}" srcset="assets/film/shelf-last-port.avif" width="1080" height="1000" /><img class="reel__still reel__last" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="Further along the same shelf: a Machzor, Selichos, Kinnos, Daf Yomi and Perek Shirah, and beside them an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" /></picture>
   </div>
+  </div></div>
+  <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
+    <h2>The daily siddur is free, and it stays free</h2>
+    <p><span data-leaf>Shacharis</span>, <span data-leaf>Mincha</span> and <span data-leaf>Maariv</span>. <span data-leaf>All 150 Tehillim</span>, <span data-leaf>the megillos</span> and the Pesach Haggadah. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
+    <div class="get">{badge()}</div>
   </div></div>
   <div class="act__say shelf-run__more"><div class="shelf-run__list">
     <div class="shelf-run__lines"><div>

@@ -6,6 +6,11 @@
 - Tests: `tools/tomet.cjs <w> <h> <cpu>` (no leaps, right picture, nothing left out), `tools/wheelt.cjs <w> <h> <px> <ms>` (which volumes open at that speed: about 800 px a second one, 400 two, 180 all four), `v/tmp/taksh.cjs` (pictures), `v/tmp/oddtk.cjs` (odd screens).
 - Page length: phone 16.6 screens (was 14.7), computer 18.2 (was 17.3), all in Premium.
 - **Next (v120), B's second half: a watch that really turns, in one bright late scene on Jerusalem stone. `b3d/dayw.py` draws it, `v/tmp/dayrun.sh` (copy in `_source/next20/`) all 122 pictures into `dayw/`, about a minute each on this computer, goes on where it stopped; `tools/dayfilm.py` packs them, then `tools/flow.py watch-desk watch-port` and `flowpack.py` with `ROLLS=rollday/`. The page's side (`watch()` in `film.js`, `.beside` in `film.css`) is in `_source/next20/`. The live site still has the old watch film.**
+- **Reviewer W (blind, live v119): 8.4.** Top three in REVIEW-LOG.md. In the candidate (`w21`, copy in `_source/next20/`):
+  - *Third point done*: reload and back keep the place (`keep/settle/free` in scroll.js), a jump goes straight to its picture (`leapt`, `sure`), the day never runs back (`ahead`), the compass opens at its beginning (picture 0). Tests `reload.cjs, leap.cjs, hero.cjs, menu.cjs`.
+  - *First point done*: `siddur()` in film.js. The green siddur leaves the shelf film at picture 10 (place from `b3d/sidplate.py`), opens, and its pages turn: Shacharis, Mincha, Maariv, Tehillim, Esther, each a real app page (`tools/set17.cjs` captures, `tools/sid.py` packs `page-*`, `next-*`, `gap-sid-*`, `clean-sid`). On phones the backs of pages are plain, so no Name is cut by the screen's edge. Premium: one volume opens, then one sweep; the lit line follows the page on the phone; prices in one row under the shelf. `v/tmp/sid.sh` renders the two gap plates; until they are there `sid.py` lends gap-0.
+  - *Second point*: the daylight watch film below. `tools/daybak.py` keeps its finished pictures in `_source/dayw/`.
+  - Then: smaller faults from the log, suite, gate, fps, release 33 (rollback `58df2aa3b4f3b5ab606870c0fa91483faab48ec7`), captures, reviewer X.
 
 # Before: release 31 (v118), main `6d0a80430575e4e419fae7d27e9230dd386c0741` (pull request 39)
 
