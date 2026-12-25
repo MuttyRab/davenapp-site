@@ -110,20 +110,21 @@ body=f'''
   <div class="shelf-run__hold">
   <div class="run shelf-run__stage"><div class="act__stage">
   <div class="act__see reel">
-    <picture class="reel__first"><source media="{TALLF}" srcset="assets/film/shelf-first-port.avif" width="880" height="1400" /><img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" /></picture>
-    <picture class="reel__end"><source media="{TALLF}" srcset="assets/film/shelf-last-port.avif" width="880" height="1400" /><img class="reel__still reel__last" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="Further along the same shelf: a Machzor, Selichos, Kinnos, Haggadah, Megillos and Daf Yomi, and in front of them an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" /></picture>
+    <picture class="reel__first"><source media="{TALLF}" srcset="assets/film/shelf-first-port.avif" width="1080" height="1000" /><img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" /></picture>
+    <picture class="reel__end"><source media="{TALLF}" srcset="assets/film/shelf-last-port.avif" width="1080" height="1000" /><img class="reel__still reel__last" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="Further along the same shelf: a Machzor, Selichos, Kinnos, Daf Yomi and Perek Shirah, and beside them an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" /></picture>
   </div>
   </div></div>
-  <div class="act__say shelf-run__more">
+  <div class="act__say shelf-run__more"><div class="shelf-run__list">
     <h2>Premium benefits</h2>
     <ul>
-      <li>Machzorim, Selichos and Kinnos</li>
+      <li>Machzorim for Rosh Hashanah and Yom Kippur</li>
+      <li>Selichos</li>
+      <li>Kinnos</li>
       <li>Daf Yomi, in beta, with English line by line</li>
       <li>English with the Hebrew, and full transliteration</li>
-      <li>The Prayer Compass</li>
     </ul>
-    <p>Also six zmanim opinions side by side, yahrzeits and Hebrew birthdays in your calendar, Tehillim cycles with a cholim list, printing, and sync between your devices.</p>
-  </div>
+    <p>Also Perek Shirah, the Yizkor and personal prayer collections, the Prayer Compass, six zmanim opinions side by side, yahrzeits in your calendar, Tehillim cycles, a cholim list, printing, and sync between devices.</p>
+  </div></div>
   </div>
   <div class="act__say shelf-run__cost plan">
     <h2>What Premium costs</h2>

@@ -37,6 +37,6 @@ if __name__=='__main__':
         json.dump(C,open(S+f'rollib/corners-{form}.json','w'))
         for c in cu:
             b=open(S+f'rollib/shelf-{c}.roll','rb').read();k=struct.unpack('>I',b[:4])[0];h=json.loads(b[4:4+k]);h['c']=C;half=(n+1)//2;h['half']=half;body=b[4+k:];cut=sum(h['size'][:half]);t=json.dumps(h,separators=(',',':')).encode()
-            open(S+f'w21/assets/roll/shelf-{c}.roll','wb').write(struct.pack('>I',len(t))+t+body[:cut]);open(S+f'w21/assets/roll/shelf-{c}.more','wb').write(body[cut:]);print(c,len(body)//1024,'KB')
+            open(S+os.environ.get('SITE','w21')+f'/assets/roll/shelf-{c}.roll','wb').write(struct.pack('>I',len(t))+t+body[:cut]);open(S+os.environ.get('SITE','w21')+f'/assets/roll/shelf-{c}.more','wb').write(body[cut:]);print(c,len(body)//1024,'KB')
         for w,i in(('first',0),('last',n-1)):
-            o=(np.clip(pic(fo,i),0,1)*255+.5).astype(np.uint8);im=I.fromarray(o);z=dict(desk=(2000,1125),port=(1080,1000))[form];im.resize(z,I.LANCZOS).save(S+f'w21/assets/film/shelf-{w}{"" if form=="desk" else "-port"}.avif',quality=60,speed=4)
+            o=(np.clip(pic(fo,i),0,1)*255+.5).astype(np.uint8);im=I.fromarray(o);z=dict(desk=(2000,1125),port=(1080,1000))[form];im.resize(z,I.LANCZOS).save(S+os.environ.get('SITE','w21')+f'/assets/film/shelf-{w}{"" if form=="desk" else "-port"}.avif',quality=60,speed=4)

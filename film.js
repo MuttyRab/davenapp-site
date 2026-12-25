@@ -62,7 +62,7 @@
     const lay = document.createElement('div'); lay.className = 'lay'; lay.setAttribute('aria-hidden', 'true'); root.querySelector('.act--gold').prepend(lay);
     const then = (p) => { if (tall.matches) lay.style.transform = 'translate3d(' + (14 - 30 * p).toFixed(2) + '%,' + (-6 + 10 * p).toFixed(2) + '%,0)'; };
     const name = cues(all(root, '[data-nusach] b'), [[0, 0.52], [0.54, 1]]); /* the caption turns when the light stands in the middle of the words: the page on the phone has turned by then */
-    const one = run(root, { film, tell: name, from: 0.22, to: 0.12, pass: [0.7, 0.42], pics: AT.kedusha, then, pace: pacer([[0, 0], [0.14, 0.36], [0.5, 0.6], [0.9, 0.8], [1, 1]]) /* both wordings stand equally long */ }); one.onward = 'cover';
+    const one = run(root, { film, tell: name, from: 0.22, to: 0.12, pass: [0.7, 0.42], pics: AT.kedusha, then, hold: () => !tall.matches && innerHeight < parseFloat(getComputedStyle(document.documentElement).fontSize) * 36 /* with very large type the caption would stand on the gold letters: there the scene is an ordinary part of the page and names both in a line */, pace: pacer([[0, 0], [0.14, 0.36], [0.5, 0.6], [0.9, 0.8], [1, 1]]) /* both wordings stand equally long */ }); one.onward = 'cover';
   })();
 
   // ---- The sill. One winter day passes over the city as the page goes by; the phone's own list and the words beside it move on with the light.
@@ -136,6 +136,16 @@
       glass.style.transform = onto(396, 484, c[Math.min(c.length - 1, Math.round(film.drawn))].map((v, n) => (n % 2 ? (h - high) * py + v * high : (w - wide) * px + v * wide))); strip.style.transform = 'translateY(' + (-go * 25).toFixed(3) + '%)';
     };
   })();
+  // ---- Real pages under the glass of a phone that a film shows: they lie on the corners of the very picture on screen, and come up one after the other. In the pictures themselves the same page is on the phone, so nothing changes when they take over.
+  function leaves(film, names, turns) {
+    const W = 520; const H = 1130; const glass = document.createElement('div'); glass.className = 'crown crown--phone'; glass.setAttribute('aria-hidden', 'true'); glass.innerHTML = '<div>' + names.map((k) => '<img alt="" width="' + W + '" height="' + H + '" data-src="assets/app/leaf-' + k + '.webp" />').join('') + '</div>'; film.canvas.after(glass); const strip = glass.firstElementChild; const sheets = [...strip.children];
+    return { fetch: () => sheets.forEach((img) => { img.src ||= img.dataset.src; }),
+      lay: () => {
+        const c = film.head?.c; const n = film.head?.n || 1; const at = film.drawn; const u = at / (n - 1); const go = turns.reduce((sum, [a, b]) => sum + ease((u - a) / (b - a)), 0); const i = Math.floor(go); const on = Boolean(c && film.on && at >= 0 && u > turns[0][0] - 0.1 && go < turns.length && sheets[i]?.naturalWidth && sheets[Math.ceil(go)]?.naturalWidth);
+        glass.classList.toggle('is-on', on); if (!on) return; const w = film.canvas.clientWidth; const h = film.canvas.clientHeight; const z = Math.max(w / film.head.w, h / film.head.h); const wide = film.head.w * z; const high = film.head.h * z; const [px, py] = getComputedStyle(film.canvas).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+        const f = Math.min(c.length - 2, Math.floor(at)); const t = at - f; glass.style.transform = onto(W, H, c[f].map((v, k) => { const m = v + (c[f + 1][k] - v) * t; return k % 2 ? (h - high) * py + m * high : (w - wide) * px + m * wide; })); strip.style.transform = 'translateY(' + (-go * 100 / sheets.length).toFixed(3) + '%)';
+      } };
+  }
   // ---- The visitor's own day. The night goes over the wall as the scroll goes on: before it stands the letter of the day that is over, and behind it, in the light, today's.
   (function today() {
     const root = document.querySelector('[data-today]'); if (!root) return; const day = root.querySelector('.day'); const [was, now] = ['was', 'now'].map((k) => day.querySelector('[data-day="' + k + '"]'));
@@ -162,20 +172,24 @@
       wake.style.opacity = clamp((p - 0.36) / 0.04).toFixed(3); press.style.opacity = (clamp((p - 0.68) / 0.03) * (1 - clamp((p - 0.74) / 0.04))).toFixed(3); const s = ease((p - 0.72) / 0.18); page.style.transform = 'translateX(' + ((1 - s) * 101).toFixed(2) + '%)'; home.style.transform = 'translateX(' + (-s * 28).toFixed(2) + '%)';
     };
     const soon = () => [home, page].forEach((img) => { img.src ||= img.dataset.src; });
-    run(root, { film, from: 0.35, to: 0, pass: [0.85, 0.7], then, soon, pace: pacer([[0, 0], [0.36, 1], [1, 1]]) });
+    run(root, { film, from: 0.58, to: 0, pass: [0.85, 0.7], then, soon, pace: pacer([[0, 0.11], [0.4, 1], [1, 1]]) /* the phone is already waking when it comes in: never a black slab */ });
   })();
 
   // ---- Along the shelf: the camera goes from the siddur and Tehillim to the other seforim while the words on what is free and what Premium adds go by beside it.
   (function shelf() {
     const root = document.querySelector('[data-shelf]'); if (!root) return;
-    // on a phone the shelf holds the upper part of the screen while the list goes by under it, and each volume steps forward as its own line is reached
-    const items = all(root, '.shelf-run__more li'); const stage = root.querySelector('.shelf-run__stage'); const see = root.querySelector('.act__see'); const TURN = [0.42, 0.76, 0.88, 0.96]; let spot_ = -1;
+    // each volume steps forward as its own line is reached, and the phone beside it opens to its page. On a phone the shelf holds the upper part of the screen while the list goes by under it; on a wide screen the list stands beside it
+    const items = all(root, '.shelf-run__more li'); const stage = root.querySelector('.shelf-run__stage'); const see = root.querySelector('.act__see'); const more = root.querySelector('.shelf-run__more'); const list = root.querySelector('.shelf-run__list'); const TURN = [0.365, 0.5, 0.64, 0.775, 0.95]; let spot_ = -1;
     const mark = (k) => { if (k === spot_) return; spot_ = k; items.forEach((e, i) => e.classList.toggle('is-on', i === k)); };
-    const hand = (y, vh) => { const s = stage.getBoundingClientRect(); const high = see.offsetHeight; const top = s.top + y; const held = getComputedStyle(stage).position === 'sticky'; if (!held) { mark(-1); return null; }
-      const line = high + (vh - high) * 0.26; const at = items.map((e) => e.getBoundingClientRect().top + y - line); const box = root.querySelector('.shelf-run__hold').getBoundingClientRect(); const go = box.top + y; /* the shelf as it comes up, before it holds */
-      const P = [[go - vh * 0.9, 0], [Math.min(go, at[0] - 60), 0.2], ...at.map((v, i) => [v, TURN[i]]), [Math.max(box.bottom + y - high, at[at.length - 1] + 60), 1]]; let i = 1; while (i < P.length - 1 && y > P[i][0]) i += 1; const [a, u] = P[i - 1]; const [b, v] = P[i]; mark(at.filter((x) => y >= x - 26).length - 1); return u + (v - u) * clamp((y - a) / Math.max(1, b - a)); };
-    run(stage, { watch: root, film: roll(see, 'shelf'), hold: () => true, pass: [0.66, 0.36],
-      way: (y, vh, one) => { const r = root.getBoundingClientRect(); one.top = r.top + y; one.high = r.height; if (!tall.matches) { mark(-1); return [one.top - vh * 0.5, one.top + one.high - vh * 1.1]; } const u = hand(y, vh); return u === null ? null : [0, 1, u]; } });
+    const along = (P, y) => { let i = 1; while (i < P.length - 1 && y > P[i][0]) i += 1; const [a, u] = P[i - 1]; const [b, v] = P[i]; return u + (v - u) * clamp((y - a) / Math.max(1, b - a)); };
+    const hand = (y, vh) => { const s = stage.getBoundingClientRect(); const high = see.offsetHeight; if (getComputedStyle(stage).position !== 'sticky') { mark(-1); return null; }
+      const line = high + (vh - high) * 0.26; const at = items.map((e) => e.getBoundingClientRect().top + y - line); const box = root.querySelector('.shelf-run__hold').getBoundingClientRect(); const go = box.top + y; /* the shelf as it comes up, before it holds */ mark(at.filter((x) => y >= x - 26).length - 1);
+      return along([[go - vh * 0.9, 0], [Math.min(go, at[0] - 60), 0.24], ...at.map((v, i) => [v, TURN[i]]), [Math.max(box.bottom + y - high, at[at.length - 1] + 60), 1]], y); };
+    const film = roll(see, 'shelf'); const pages = leaves(film, ['kol', 'selichos', 'kinnos', 'daf', 'shalom'], [[0.4125, 0.4725], [0.55, 0.61], [0.6875, 0.7475], [0.85, 0.93]]); near(root, '1400px', pages.fetch);
+    const one = run(stage, { watch: root, film, hold: () => true, pass: [0.66, 0.36],
+      way: (y, vh, one) => { const r = root.getBoundingClientRect(); one.top = r.top + y; one.high = r.height; if (tall.matches) { const u = hand(y, vh); return u === null ? null : [0, 1, u]; }
+        const m = more.getBoundingClientRect(); const top = m.top + y; const stays = Math.max(0, m.height - list.offsetHeight); const u = along([[one.top - vh * 0.5, 0], [top - vh * 0.5, 0.2], [top - vh * 0.06, TURN[0] - 0.02], [top + stays + vh * 0.02, 0.9], [top + stays + vh * 0.5, 1]], y); mark(u < TURN[0] - 0.05 ? -1 : TURN.filter((t) => u >= t - 0.06).length - 1); return [0, 1, u]; } });
+    one.also = () => pages.lay();
   })();
   lay();
 })();

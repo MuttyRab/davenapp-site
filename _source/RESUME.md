@@ -6,6 +6,7 @@
 - Zmanim: the list over the picture lay 3 px off (`EDGE`); it is on the corners now, a new list comes up behind one clean edge (`tools/roll.py window`, `tools/fin.py`), and nobody comes to rest between two lists.
 - Until the page is moved only the opening film and the first half of the second are fetched (`moved` in `scroll.js`). `tools/herostill.py` puts the app's first page into the opening still.
 - **The compass originals:** `gpu-compass/recover/` takes the 190 full-size PNGs off the stopped machine 67813766 through a cheap worker; pinned at `295000f96d5b62f3d3abfc79b6ea3053c02eb172`, tried in a bare Ubuntu, not yet run on a rented machine.
+- **The Premium film's job is ready:** `gpu-library/`, start script at `0c55c6f6c86d21db27d9844221dab6a013158f56`, bundle at `f389758e83e7309dff11a84f95267572fd3c9ca1`; four references, rehearsed, not yet run on a card. The new shelf leaves out the Haggadah and the megillos (free); the live film still shows them.
 - **In the making: the library** (`wlib/` with `build21/`, `gpu-library/`): each Premium volume steps forward and its real page comes up on a phone. The films in `wlib/` are small drafts and must not be shipped. 222 pictures are wanted (111 wide, 111 upright).
 
 # Before (25 December 2026): release 27
