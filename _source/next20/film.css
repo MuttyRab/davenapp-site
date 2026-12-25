@@ -161,7 +161,7 @@
 /* with the scroll, the large words are the day's own, one zman after another; as a still, they are the zman that is next right now */
 .zman--day { display: none; }
 .is-live .zman--day { display: grid; }
-.is-live .zman--now { display: none; } /* without motion the picture stands at one hour of its own day, and so do the words beside it */ html:not(.is-live) .zman--day { display: grid; } html:not(.is-live) .zman--day p { opacity: 0; } html:not(.is-live) .zman--day p:nth-child(5) { opacity: 1; } html:not(.is-live) .zman--now { display: none; }
+.is-live .zman--now { display: none; } /* without motion the picture stands at one hour of its own day, and so do the words beside it */ html:not(.is-live) .zman--day { display: grid; } html:not(.is-live) .zman--day p { opacity: 0; } html:not(.is-live) :is(section .zman--day p:nth-child(5), header.run[data-window] .zman--day p:nth-child(2), header.run[data-nights] .zman--day p:nth-child(1)) { opacity: 1; } html:not(.is-live) .zman--now { display: none; }
 .zman--day p { grid-area: 1 / 1; opacity: 0; }
 .zman--day .is-on { opacity: 1; }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--window .act__foot { display: none; } }
@@ -220,7 +220,7 @@
 
 /* A scene on a screen too low to be a stage goes by like any other part of the page, and its film goes on as it passes. Words that would change with the film stand there all at once, so none is missed. */
 .is-flow .takes { display: block; } .is-flow .takes p { opacity: 1; } .is-flow .takes p + p { margin-top: 14px; }
-.is-flow > .act--window .zman--day, .is-flow > .act--window .hour--note, .is-flow > .act--nights .zman--day, .is-flow .nusach { display: none; } .is-flow > .act--window .zman--now { display: block; }
+.is-flow > .act--window .zman--day, .is-flow > .act--window .hour--note, .is-flow > .act--nights .zman--day, .is-flow .nusach { display: none; } .is-flow > .act--window .zman--now { display: block; } .is-flow > .act--window .zman--now[hidden] { display: block !important; visibility: hidden; } /* its room is kept until the hour is known */
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .run.is-flow + .run.is-flow:not(#features) > .act:not(.act--gold) .act__see { -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent); } } /* no scene of these ends in a straight cut across the next */
 @media (max-height: 30em) and (min-aspect-ratio: 1001/1000) { #start .act__see { -webkit-mask-image: linear-gradient(#000 78%, transparent 98%); mask-image: linear-gradient(#000 78%, transparent 98%); } }
 .is-flow > .act--gold .both { position: static; width: auto; height: auto; margin: 14px var(--edge) 0; overflow: visible; clip-path: none; white-space: normal; font-size: 1.125rem; line-height: 1.6; color: #e6dac4; }
@@ -409,6 +409,10 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   .act--nights .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.94), rgb(13 10 6 / 0.88) 27%, transparent 46%); }
 }
 /* the page on this phone has the Name on it, so the soft edge of a leaving scene stops short of the glass */
+
+/* a guide's opening scene is not drawn before the line of script behind it has said whether it holds its place; if that line never runs, it is there after a second and a half all the same */
+@keyframes held { from, to { visibility: hidden; } }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .guide-page > header.run:not(.is-pinned, .is-flow, .is-plain) { animation: held 1.5s step-end; } }
 
 /* the page is first drawn with the opening scene already in the place it will keep, so nothing hops when the scene comes to life */
 @media (min-width: 22em) and (max-width: 40em) and (min-height: 45em) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {

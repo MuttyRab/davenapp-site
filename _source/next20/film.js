@@ -93,15 +93,15 @@
       const data = window.DAVEN_NY; if (!data) return;
       const now = Object.fromEntries(format.formatToParts(new Date()).map((p) => [p.type, Number(p.value)]));
       const index = Math.round((Date.UTC(now.year, now.month - 1, now.day) - Date.parse(data.start + 'T00:00:00Z')) / 86400000);
-      if (index < 0 || (index + 2) * 26 > data.d.length) { line.hidden = true; return; }
+      if (index < 0 || (index + 2) * 26 > data.d.length) { line.hidden = true; line.textContent = ''; return; }
       const day = (i) => NAMES.map((_, k) => DIGITS.indexOf(data.d[(i * 13 + k) * 2]) * 64 + DIGITS.indexOf(data.d[(i * 13 + k) * 2 + 1]));
       const m = now.hour * 60 + now.minute; let times = day(index); let base = 0;
       if (m >= Math.max(...times)) { times = day(index + 1); base = 1440; }
       const k = times.map((t, i) => [t, i]).filter(([t]) => t && t + base > m).sort((a, b) => a[0] - b[0])[0][1];
       const left = times[k] + base - m; const h = Math.floor(left / 60);
-      part('name').textContent = NAMES[k]; part('at').textContent = say(times[k]);
+      const room_ = line.hidden ? line.offsetHeight : 0; /* the longest it can say stood here, unseen: the page under it does not move when the hour comes */ part('name').textContent = NAMES[k]; part('at').textContent = say(times[k]);
       part('left').textContent = 'in ' + (h ? h + (h > 1 ? ' hours' : ' hour') + (left % 60 ? ' ' : '') : '') + (left % 60 || !h ? (left % 60) + ' min' : '') + ', New York' + (base ? ', tomorrow' : '');
-      if (line.hidden) { line.hidden = false; lay(); }
+      if (line.hidden) { if (room_) line.style.minHeight = room_ + 'px'; line.hidden = false; lay(); }
       if (!rows.length) return;
       date.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(Date.UTC(now.year, now.month - 1, now.day) + (base ? 86400000 : 0))).replace(/^(\w+),? /, '$1, ');
       rows.forEach((row, i) => { row.hidden = !times[i]; row.firstElementChild.textContent = say(times[i]); row.classList.toggle('is-next', i === k); if (i === k) row.setAttribute('aria-current', 'time'); else row.removeAttribute('aria-current'); });
@@ -301,5 +301,5 @@
       const [o, page] = book_((w - IN) / (OUT - IN)); sid = open_.step(o, page, dt); read(sid); const n = (w - HEAD) / PART; one.busy = books.step(n, dt) || sid === -2 || open_.moving; const u = film.drawn / 110; mark(books.at >= 0 ? books.at : n < -0.15 || u < 0.3 ? -1 : [0.4425, 0.58, 0.7175, 0.89].filter((t) => u >= t).length); /* the line that is lit is the page that is on the phone, however fast the hand */
     };
   })();
-  lay();
+  window.DAVEN.roll.set = true; lay();
 })();

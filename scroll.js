@@ -349,6 +349,7 @@ const far = y < 2 || y < two.top - innerHeight * 4; if (far !== j.far) { j.far =
   const seat = (one) => { const f = one.film.canvas.parentElement; const q = f.getBoundingClientRect(); const s = one.see.getBoundingClientRect(); const g = one.pinned ? one.act.getBoundingClientRect() : s; one.frame = { x: q.left, y: q.top - g.top, w: q.width, h: q.height }; one.place = getComputedStyle(one.film.canvas).objectPosition.split(' ').map((v) => parseFloat(v) / 100); one.layers = f.matches('.set, .table__in, [data-words]') ? [f] : [...f.querySelectorAll('.cine, .reel__still, .pane')]; };
   let wide = 0; let lag = 0;
   const lay = () => {
+    if (!window.DAVEN.roll.set) return; // a window that changes its size before film.js has put up the scenes: nothing is laid out by halves, film.js does it whole
     // whoever stands at an ordinary part of the page still stands there after the scenes above it have been measured again
     const here = scrollY > 2 ? [...document.querySelectorAll('main h2, main h3, main li, main p')].find((e) => { const y = e.getBoundingClientRect().top; return y >= -4 && y < innerHeight * 0.8 && e.offsetHeight && !e.closest('.run, .shelf-run'); }) : null; const stood = here?.getBoundingClientRect().top;
     if (wide !== innerWidth || !lag) { lag = Math.round(innerHeight * 1.1); /* a passage is over after less than half a screen more (j.slack); the rest is for the browser, which moves the page several pictures before it asks this script */ root.style.setProperty('--lag', lag + 'px'); }

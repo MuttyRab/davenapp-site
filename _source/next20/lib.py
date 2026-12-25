@@ -1,7 +1,7 @@
 import math,re,json
-OUT='/tmp/claude-0/s/286183541315/scratchpad/w21/'
+OUT='/tmp/claude-0/s/286183541315/scratchpad/wlib/'
 APP='https://apps.apple.com/app/id6791022012'
-V='108'
+V='117'
 WALT={'now':'Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button.','siddur':'Siddur on the watch: Shacharis, Mincha, marked now, and Maariv.','zmanim':'Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52.','brachos':'Brachos on the watch: Birchas Hamazon, blessings before eating and blessings after eating.'}
 def watch(n): return f'<img src="assets/app/watch-{n}.webp" width="396" height="484" alt="{WALT[n]}" loading="lazy" decoding="async" />'
 def pic(n,w,h,alt,lazy=True,sizes='(max-width: 53.75em) 90vw, 32vw',cls=''):
@@ -97,6 +97,7 @@ def page(name,title,desc,body,cur='',he=False,head='',og='assets/og.png',scripts
 </html>
 '''
     if name=='404.html': html=re.sub(r'(href|src|srcset)="(?!https?:|/|#|mailto)',r'\1="/',html)
+    if '<header class="run"' in html: i=html.index('</div></header>',html.index('<header class="run"'))+15; html=html[:i]+FIRST+html[i:]
     open(OUT+name,'w').write(html)
 
 X='/tmp/claude-0/s/286183541315/scratchpad/exr/'
@@ -168,6 +169,8 @@ def window(say,id='zmanim',tag='section',lazy=True,after='',shot='zman',sees='la
   </div>
   {after}
 </div></{tag}>'''
+# A guide opens on a scene. Whether it holds its place is measured here as scroll.js measures it, before the page is first drawn, so nothing moves when the scripts arrive; if they never do, it is an ordinary part of the page again.
+FIRST="""<script>(function(){var d=document.documentElement,r=document.querySelector('header.run'),a=r.firstElementChild;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('is-live','js');r.classList.add('is-pinned');var t=matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)').matches,w=innerWidth*a.dataset.room,n=a.querySelector('.act__say').offsetHeight+24+(t?Math.max(210,Math.min(w,420)):-24);if(n>Math.min(innerHeight,d.clientHeight)){r.classList.remove('is-pinned');r.classList.add('is-flow')}addEventListener('load',function(){if(!(window.DAVEN&&DAVEN.roll&&DAVEN.roll.set)){d.classList.remove('is-live');r.classList.remove('is-pinned','is-flow');r.classList.add('is-plain')}})})()</script>"""
 def opening(k,say,alt,len_):
     # a guide that opens on a scene of its own: the words, and one picture that moves with the page
     return f'''<header class="run" data-{k} style="--len: {len_}"><div class="act act--{k} act__stage" data-room=".74">
@@ -181,7 +184,7 @@ def opening(k,say,alt,len_):
 def nights(say): return opening('nights',say,'A low silver menorah on the first night of Chanukah: the shamash and one candle burn. As the page moves on, a candle is added each night until all eight are lit.',1.1)
 def morning(say): return opening('morning',say,'Daven’s reader at the start of Shacharis on an iPhone, leaning on three leather-bound seforim as the morning light comes round.',0.6)
 DAYZ=[('Alos','5:49 AM'),('Netz','7:17 AM'),('Latest Shema, Vilna Gaon','9:36 AM'),('Mincha Ketanah','2:37 PM'),('Shkiah','4:32 PM'),('Tzeis','5:18 PM'),('Alos, tomorrow','5:49 AM')]
-ZMAN='<div class="when" data-stay><div class="zman zman--day" data-zman-day aria-hidden="true">'+''.join(f'<p{" class=is-on" if i==0 else ""}><span>{n}</span> <b>{t}</b></p>' for i,(n,t) in enumerate(DAYZ))+'</div><p class="zman zman--now" data-zman hidden><span data-z="name"></span> <b data-z="at"></b> <span data-z="left"></span></p><p class="hour hour--note">The phone shows New York on 23 December</p></div>'
+ZMAN='<div class="when" data-stay><div class="zman zman--day" data-zman-day aria-hidden="true">'+''.join(f'<p{" class=is-on" if i==0 else ""}><span>{n}</span> <b>{t}</b></p>' for i,(n,t) in enumerate(DAYZ))+'</div><p class="zman zman--now" data-zman hidden><span data-z="name">Latest Shema, Magen Avraham</span> <b data-z="at">10:56 AM</b> <span data-z="left">in 12 hours 44 min, New York, tomorrow</span></p><p class="hour hour--note">The phone shows New York on 23 December</p></div>'
 def times():
     return f'''<section class="times" aria-labelledby="times-title"><div class="wrap">
   <h2 id="times-title">Zmanim in New York <span data-z-date>Friday, 11 December 2026</span></h2>
