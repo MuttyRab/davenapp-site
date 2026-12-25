@@ -50,7 +50,22 @@
     const root = document.querySelector('[data-days]'); if (!root) return;
     const film = roll(root.querySelector('.table__in'), 'days', { after: root.querySelector('.table picture') }); across(film, [[0.111, 0.128], [0.276, 0.318], [0.527, 0.544], [0.69, 0.734], [0.943, 0.96]]); film.holds = true;
     const name = words(all(root, '[data-take]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]], [[0.276, 0.318], [0.69, 0.734]]); const mark = words(all(root, '[data-mark]'), film, [[0, 0.26], [0.33, 0.62], [0.7, 1]], [[0.276, 0.318], [0.69, 0.734]]); const day = root.querySelector('.daymark'); /* where the page cannot hold the scene, the picture says for itself which day it is */ const foot = root.querySelector('.hour--today'); // after three days of the year, the visitor's own
-    run(root, { film, tell: (u) => { name(u); mark(u); day?.classList.toggle('is-on', film.on === true); foot?.classList.toggle('is-on', u === null || u > 0.82); }, from: 0.2, to: 0.05, pass: tall ? [0.62, 0.3] : [0.45, 0.5], pics: AT.days, pace: pacer([[0, 0], [0.34, 0.34], [0.52, 0.6], [1, 1]]) }).onward = 'page';
+    const one = run(root, { film, tell: (u) => { name(u); mark(u); day?.classList.toggle('is-on', film.on === true); foot?.classList.toggle('is-on', u === null || u > 0.82); }, from: 0.2, to: 0.05, pass: tall ? [0.62, 0.3] : [0.45, 0.5], pics: AT.days, pace: pacer([[0, 0], [0.09, 0.09], [0.42, 0.255], [0.52, 0.34], [0.66, 0.6], [1, 1]]) }); one.onward = 'page';
+    // On Purim the camera goes up to the page. There lies the Amidah of any weekday; the scroll parts its lines, and Al HaNissim takes the light in the place that opens. Every line is the app's own, and the page ends as the film has it, so nothing changes when the film goes on alone.
+    const act = root.querySelector('.act__stage'); const pane = document.createElement('div'); pane.className = 'pane'; pane.setAttribute('aria-hidden', 'true');
+    const pic = (k, w, h, ext = 'webp') => '<img class="add__' + k + '" alt="" width="' + w + '" height="' + h + '" style="width: ' + w + 'px; height: ' + h + 'px" data-src="assets/app/add-' + k + '.' + ext + '" />';
+    pane.innerHTML = '<div class="add">' + pic('o', 402, 874, 'avif') + '<div class="add__page"><i class="add__lit"></i>' + pic('g', 402, 667) + '<i class="add__foil"></i><i class="add__shade"></i>' + pic('t', 402, 323) + '<div class="add__rest">' + pic('d', 402, 370) + '</div>' + pic('h', 402, 124, 'avif') + pic('c', 368, 71, 'avif') + pic('b', 368, 71, 'avif') + '</div></div>'; film.canvas.after(pane);
+    const glass = pane.firstElementChild; const pics = all(pane, 'img'); const page = glass.querySelector('.add__page'); let floor = 0; let was = 0;
+    one.lens = (o, u) => {
+      const k = film.on && film.drawn >= 0 && film.head?.c ? ease((u - 0.02) / 0.08) * (1 - ease((u - 0.215) / 0.055)) : 0; const on = k > 0 && pics.every((i) => i.naturalWidth);
+      if (on !== was > 0) { pane.classList.toggle('is-on', on); if (on) { const say = act.querySelector('.act__say'); floor = say.offsetTop + say.offsetHeight; } } if (was && !on) act.style.setProperty('--near', 0); was = on ? k : 0; if (!on) return [0, 0, 1];
+      const { x, y, w, h } = o.frame; const c = film.head.c; const n = Math.min(c.length - 2, Math.floor(film.drawn)); const f = film.drawn - n; const g = spot(o, c[n].map((v, i) => v + (c[n + 1][i] - v) * f));
+      const wide = tall.matches ? Math.min(w * 0.9, 480) : Math.min(w * 0.37, h * 0.62, 600); const z = Math.max(1, wide / Math.hypot(g[2] - g[0], g[3] - g[1])) ** k; const at = [(g[0] + g[2]) / 2, (g[1] + g[3]) / 2]; const to = tall.matches ? [x + w / 2, floor + 30] : [x + w * 0.67, y + h * 0.08];
+      glass.style.transform = onto(402, 874, g.map((v, i) => v - (i % 2 ? y : x)));
+      const come = ease((u - 0.078) / 0.032); page.style.transform = 'translateX(' + ((1 - come) * 100).toFixed(2) + '%)'; const open = clamp((u - 0.129) / 0.081); const p = open * open * (3 - 2 * open); // the lines part about their middle: what stands before goes up as what comes after goes down
+      glass.style.setProperty('--up', (-273 * p).toFixed(2) + 'px'); glass.style.setProperty('--down', (440 * p).toFixed(2) + 'px'); glass.style.setProperty('--p', p.toFixed(4)); glass.style.setProperty('--dim', Math.sin(Math.PI * Math.sqrt(open)).toFixed(3)); act.style.setProperty('--near', k.toFixed(3));
+      return z > 1.0005 ? [...at.map((v, i) => (v + (to[i] - v) * k - v * z) / (1 - z)), z] : [0, 0, 1];
+    }; near(root, '1400px', () => pics.forEach((i) => { i.src ||= i.dataset.src; }));
   })();
 
   // ---- Kedusha. The camera comes down to the leather; a light crosses it with the scroll: ahead of it lie the first words, and behind it the others catch.
