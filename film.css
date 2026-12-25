@@ -56,6 +56,10 @@
 .foil { width: 100%; height: 100vh; height: 100lvh; } .foil.is-near > i { background: #a9731f url(assets/gold-near.avif) center / cover; } .foil i { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
 .slab { z-index: 26; width: 402px; height: 874px; border-radius: 58px; overflow: hidden; background: #0c100c; box-shadow: 0 0 0 11px #08090b, 0 0 0 13px #59606c; will-change: transform; } .slab > * { position: absolute; inset: 0; width: 402px; height: 874px; max-width: none; } .slab i { opacity: 0; background: linear-gradient(#081019, #04080c); }
 .leaf { z-index: 26; width: 402px; height: 874px; perspective: 1700px; will-change: transform; }
+/* the words of the next scene, above everything a passage draws, until the scene itself is there. They come when those of the last one have gone: never two headlines through each other */
+.ahead { opacity: 0; visibility: hidden; }
+.ahead.is-pinned { position: fixed; top: 0; left: 0; z-index: 27; width: 100%; height: 100vh; height: 100lvh; margin: 0 !important; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.12s, visibility 0s 0.12s; } .ahead.is-on { opacity: 1; visibility: visible; transition: opacity 0.26s 0.16s; }
+.ahead > .act__stage { background: none !important; } .ahead > .act__stage::before, .ahead > .act__stage::after { content: none !important; } .ahead > .act__stage > :not(.act__say) { visibility: hidden !important; }
 .leaf__body, .leaf__body > * { position: absolute; inset: 0; } .leaf__body { transform-style: preserve-3d; will-change: transform; }
 .leaf__face { border-radius: 58px; overflow: hidden; background: #faf6ef; backface-visibility: hidden; transform: translateZ(22px); } .leaf__face--back { transform: rotateY(180deg) translateZ(22px); visibility: hidden; } .is-back > .leaf__face--back { visibility: inherit; } .is-back > .leaf__face--front { visibility: hidden; }
 .leaf__face img { position: absolute; top: 0; left: 0; width: 402px; height: 874px; max-width: none; } .leaf__face b { position: absolute; top: 12px; left: 138px; width: 126px; height: 37px; border-radius: 19px; background: #000; }
@@ -198,6 +202,8 @@
 .shelf-run .reel__last { opacity: 0; } .is-live .shelf-run .reel__last { opacity: 0 !important; } /* also while a passage sets how clearly the pictures are seen */ .is-live .shelf-run .act__see:has(.cine.is-on) .reel__still { opacity: 0 !important; transition: opacity 0s 0.3s; }
 .shelf-run .act__say p { max-width: 24vw; }
 .shelf-run__more h2, .shelf-run__cost h2 { max-width: 28vw; font-size: clamp(2rem, 3.2vw, 3.8rem); }
+.is-taken :is(.shelf-run__free, .shelf-run__more) { transition: opacity 0.28s; } .is-taken > :is(.shelf-run__free, .shelf-run__more).is-away:not(:focus-within), .is-taken .shelf-run__hold > :is(.shelf-run__free, .shelf-run__more).is-away:not(:focus-within) { opacity: 0; }
+.keep { display: none; } @media (min-width: 60em) and (min-aspect-ratio: 1001/1000) { .is-live .keep { display: block; position: fixed; right: max(var(--m), calc((100vw - 1680px) / 2)); top: 11px; z-index: 28; padding: 7px 18px 9px; border-radius: 9px; background: var(--glow); color: #1a130a; font-weight: 600; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; } .is-live .keep.is-on { opacity: 1; visibility: visible; transition: opacity 0.3s; } html:has(.nav.is-stuck) .keep:not(:focus-visible) { opacity: 0 !important; visibility: hidden !important; transition: none !important; } } /* the button of the bar, in its own place, while the bar itself is away */
 .shelf-run__free { grid-area: 1 / 1; margin-block: 8svh 4svh; }
 .shelf-run__more { grid-area: 2 / 1; }
 .shelf-run__cost { grid-area: 3 / 1; }
@@ -427,7 +433,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media print { /* on paper the scenes are plain text, one after the other */
   .run, .act, .shelf-run, .shelf-run__stage, .shelf-run .act__say { position: static !important; display: block !important; height: auto !important; min-height: 0 !important; margin: 0 !important; transform: none !important; clip-path: none !important; opacity: 1 !important; visibility: visible !important; --say: 1 !important; }
   .run > .act > .act__say, .run .act__say > * { opacity: 1 !important; transform: none !important; visibility: visible !important; }
-  .wall, .lay, .tooled, .dusk, .gleam, .leaf, .foil, .run .get, .hour { display: none !important; }
+  .wall, .lay, .tooled, .dusk, .gleam, .leaf, .foil, .slab, .ahead, .run .get, .hour { display: none !important; }
   :is(.run, .act, .act__say, .shelf-run)::before, :is(.run, .act, .act__say, .shelf-run)::after { content: none !important; }
   .takes p + p { margin-top: 12px; } .takes b { color: #000; } .shelf-run__cost dl, .shelf-run ul, .shelf-run .act__say p { max-width: none; }
 }
@@ -445,6 +451,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 }
 /* The Prayer Compass: the words stand on the dark paving beside the phone */
 .act--compass { background: var(--night); color: var(--ivory); --focus: var(--glow); }
+.act__say .act__note { font-size: 1rem; color: #cfc2aa; } .act--gold .act__say > .act__note { margin-top: 6px; }
 .act--compass .act__say { width: min(33vw, 36rem); } .act--compass .act__say p { color: #eadfca; text-wrap: pretty; } .act--compass .act__note { font-size: 1rem; } #compass:not(.is-pinned, .is-flow) .turns { display: none; }
 .act--compass .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.92), rgb(13 10 6 / 0.82) 24%, rgb(13 10 6 / 0.5) 37%, transparent 54%), linear-gradient(var(--night), transparent 13%, transparent 90%, var(--night)); }
 .act--compass .reel > *, .act--compass .reel__still { object-position: 100% 60%; }
@@ -466,7 +473,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .beside .act__see { position: absolute; inset: 0; width: auto; height: auto; min-height: 0; margin: 0; } .beside > div:last-child { position: relative; z-index: 2; max-width: min(36vw, 34rem); } .beside :is(h2, p, a) { transition: color 0.35s; } .beside h2 { color: inherit; } .beside p { margin-top: 18px; font-size: clamp(1.125rem, 1.55vw, 1.75rem); line-height: 1.45; color: inherit; } .beside a { color: inherit; text-decoration-color: currentcolor; text-underline-offset: 0.22em; } .beside.is-dim { color: #f4ead6; --focus: var(--glow); } .beside [data-face].is-on { color: #6a2e00; } .beside.is-dim [data-face].is-on { color: var(--glow); }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) {
   .act--compass .act__see { aspect-ratio: 2 / 3; } .act--compass .act__see::after { background: linear-gradient(var(--night), transparent 16%, transparent 94%, var(--night)); } .act--compass .act__say { width: auto; }
-  .beside { display: block; min-height: 0; padding: 28px 0 0; } .beside > div:last-child { max-width: none; margin: 0 var(--m); } .beside .act__see { position: relative; display: block; aspect-ratio: 1 / 1; } .beside { display: flex; flex-direction: column-reverse; align-items: stretch; } .beside .act__see::after { background: linear-gradient(var(--night), transparent 14%, transparent 86%, var(--night)); } .beside .act__see > .cine, .beside img { object-position: 50% 50%; } .beside, .beside.is-dim { color: var(--ivory); --focus: var(--glow); } .beside p { color: #eadfca; } .beside a { text-decoration-color: var(--glow); } .beside [data-face].is-on, .beside.is-dim [data-face].is-on { color: var(--glow); }
+  .beside { display: block; min-height: 0; padding: 28px 0 0; } .beside > div:last-child { max-width: none; margin: 0 var(--m); } .beside .act__see { position: relative; display: block; height: clamp(100vw, 100svh - 306px, 128vw); } .is-live .beside-run.is-held > .beside { min-height: 100svh; } .is-held .beside .act__see { flex: 1 0 auto; } .beside { display: flex; flex-direction: column-reverse; align-items: stretch; } .beside .act__see::after { background: linear-gradient(var(--night), transparent 14%, transparent 86%, var(--night)); } .beside .act__see > .cine, .beside img { object-position: 50% 50%; } .beside, .beside.is-dim { color: var(--ivory); --focus: var(--glow); } .beside p { color: #eadfca; } .beside a { text-decoration-color: var(--glow); } .beside [data-face].is-on, .beside.is-dim [data-face].is-on { color: var(--glow); }
 }
 
 /* The visitor's own day: its letters in gold on the wall, and what the siddur adds beside them */
