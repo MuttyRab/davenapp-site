@@ -273,3 +273,16 @@ Holding it back: (1) phone Kedusha: the film ends above the foot of the screen, 
 Smaller: nearly black between the first two scenes; the shade under the phone in the hero; candle lighting caption 4:12 PM against the phone's clock 4:04; the compass's own words cut at the foot and faint on gold; wall not clearly the Kosel; header over the phones on the way up; small zmanim rows; rating thin and late; watch guide sparse, no App Store button near its end; iPhone guide's steps without pictures; Chanukah guide's long opening on phones; App Store badge does not grow with 200% text; on the very small phone the holidays' words come after the picture.
 
 Answered in release 23 (v110): the header no longer crowds the Kedusha words on a computer; the compass has large captions of its own; the prices stand side by side on a phone; the dark between the first two scenes is lighter; real first screens in the iPhone guide; a shorter Chanukah opening. Still open: the holiday scenes look alike (the new film answers that), the arrow and the wall of the compass, the header over tall phones, small zmanim rows on a phone. Not reviewed yet.
+
+## Reviewer R, blind, live v111 (25 December 2026): 8.7
+
+Desktop home 8.9, phone home 8.7, motion and 3D 8.9, answer to scrolling 8.9, guides 8.4, dynamic wow 8.8, information per screen 8.3, smoothness 8.4, mobile and conversion 8.6. (The new holiday film was on phones only.)
+
+Holding it back:
+- **A. The joins around Kedusha.** Below "v'amar" the page is blank and then the Kadosh lines come in whole; the same with the lines after Modeh Ani at the end. It reads as a fault. On a phone the way from Kedusha to the window is two pictures laid over each other.
+- **B. The cinema stops after the compass.** On a phone two screens of nearly black lists, prices, questions and guides; the shelf has gone before the benefits it shows are read.
+- **C. The product is often too small to read**: the zmanim rows and the "Remember today" chips.
+
+Smaller: captions behind the scene after a fast flick; a bright line under the phone and a double edge on the way from the first scene to the second (computer); "the Western Wall" on the gold compass; the rating only at the foot; empty dark above Kedusha on a phone; the watch only turns; at 200 per cent "Lifetime" breaks and Kedusha meets zmanim at a hard seam; 320 x 427: words and pictures apart; the lower halves of the guides.
+
+Must not be lost: the Friday opening, one phone through three days, the dive into the Amidah and out onto the leather, the window's daylight, the compass turning gold, the books as free and Premium, the menorah night by night, restrained type, no autoplay.
