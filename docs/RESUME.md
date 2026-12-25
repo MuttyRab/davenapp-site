@@ -1,4 +1,12 @@
-# Now (25 December 2026, early morning UTC): release 24 is live
+# Now (25 December 2026): release 26 goes out, release 25 is its rollback
+
+- **Rollback for release 26 (v113): release 25, v112, main `b084ba785c92648ca1c91a925207768bd52fa1b0`** (pull request 33: the new holiday film on computers too). Before it: release 24, v111, main `be129f6c2157fbb20b1b6c6f74f03a6c0f41fafc`.
+- Release 26 answers blind reviewer R (8.7): whole pages in Kedusha and Modeh Ani (`tools/set11.cjs`, `set12.cjs`, `KG` in `tools/roll.py`); from Kedusha to the window through the gold of the letters (`cover` in `scroll.js`); on phones the shelf stays above the Premium list and each volume comes as its line is reached (`track6/`, `shelf()` in `film.js`, `.shelf-run__hold`); the camera comes close to the zmanim (`.pane` in `film.js`, `tools/corners.py`).
+- `v/tmp/q19.sh` packs those films and their stills. `land.sh` now copies `assets/app` too.
+- **The render machines 67755009 and 67841369 are not needed any more, nor their disks.** All 344 holiday pictures are lossless in `_source/gpu-holiday/masters/`, also by the commit `c204d512df715063b707439ca298e64b92fb6127`.
+- Next: a blind review of the live site.
+
+# Before (25 December 2026, early morning UTC): release 24 is live
 
 - **Live: release 24, v111, main `be129f6c2157fbb20b1b6c6f74f03a6c0f41fafc`** (pull request 32). Rollback: release 23, v110, main `83eb1eb530a088df0daa9e914e036c081b151b60`.
 - Before it: release 23, v110, main `83eb1eb530a088df0daa9e914e036c081b151b60` (pull request 31): compass captions, three questions on real screens, prices side by side, one layout hop on slow phones removed. Rollback: release 22, v109, main `6652927ead1bec4af5ce73a57d32e5e0287f0583`.

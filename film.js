@@ -13,7 +13,7 @@
   const AT = {
     friday: { desk: [1.7778, null, [0.5274, 0.2396, 0.7047, 0.2348, 0.6889, 0.9723, 0.5074, 0.959]], port: [0.6667, null, [0.306, 0.293, 0.7162, 0.2904, 0.6884, 0.9153, 0.267, 0.9076]] },
     days: { desk: [1.6, [0.6903, 0.1747, 0.8658, 0.1708, 0.8611, 0.8004, 0.682, 0.788], [0.6875, 0.1028, 0.9132, 0.0991, 0.9147, 0.8971, 0.6828, 0.8899]], port: [0.8, [0.5281, 0.1844, 0.8688, 0.1768, 0.859, 0.8139, 0.5048, 0.7889], [0.4933, 0.1013, 0.9463, 0.0936, 0.9466, 0.9243, 0.4678, 0.9085]] },
-    kedusha: { desk: [2.2222, [0.6396, 0.1144, 0.8116, 0.0757, 0.9602, 0.7089, 0.749, 0.768], null], port: [0.9362, [0.2932, 0.5127, 0.6764, 0.4873, 0.9537, 1.3558, 0.2926, 1.4312], null] },
+    kedusha: { desk: [2.2222, [0.6396, 0.1144, 0.8116, 0.0757, 0.9602, 0.7089, 0.749, 0.768], null], port: [0.8, [0.2932, 0.4381, 0.6764, 0.4164, 0.9537, 1.1586, 0.2926, 1.2230], null] },
     window: { desk: [1.7778], port: [0.8] },
   };
 
@@ -60,14 +60,8 @@
     // on a tall screen the leather goes on above the picture, and the window's light goes along it behind the words
     const lay = document.createElement('div'); lay.className = 'lay'; lay.setAttribute('aria-hidden', 'true'); root.querySelector('.act--gold').prepend(lay);
     const then = (p) => { if (tall.matches) lay.style.transform = 'translate3d(' + (14 - 30 * p).toFixed(2) + '%,' + (-6 + 10 * p).toFixed(2) + '%,0)'; };
-    let one; const name = cues(all(root, '[data-nusach] b'), [[0, 0.52], [0.54, 1]]); /* the caption turns when the light stands in the middle of the words: the page on the phone has turned by then */
-    one = run(root, { film, tell: (p) => { name(p); one?.asleep?.(); }, from: 0.22, to: 0.12, pass: [0.7, 0.42], pics: AT.kedusha, then, pace: pacer([[0, 0], [0.14, 0.36], [0.5, 0.6], [0.9, 0.8], [1, 1]]) /* both wordings stand equally long */ }); one.onward = 'cover';
-    // on a wide screen the line with the Name is in the picture: before the camera leaves, the phone is put to sleep, so it is never cut by the edge or darkened. On a tall one it never shows
-    const LID = [[0, 0.6396, 0.1144, 0.8116, 0.0757, 0.9602, 0.7089, 0.749, 0.768], [20, 0.6625, 0.0893, 0.8439, 0.0604, 0.9682, 0.7994, 0.7478, 0.8421], [36, 0.694, 0.0692, 0.8877, 0.0604, 0.9731, 0.9301, 0.7433, 0.9425], [50, 0.7176, 0.0652, 0.9199, 0.0758, 0.9721, 1.0285, 0.7377, 1.0144], [66, 0.7271, 0.0662, 0.9327, 0.0857, 0.9706, 1.0677, 0.735, 1.0423], [95, 0.7365, 0.0687, 0.9452, 0.0975, 0.9685, 1.1057, 0.7321, 1.069]];
-    const lid = document.createElement('div'); lid.className = 'lid'; lid.setAttribute('aria-hidden', 'true'); one.see.append(lid);
-    one.asleep = (q = one.gone || 0) => { one.gone = q; const on = q > 0 && !tall.matches; lid.classList.toggle('is-on', on); if (!on) return; const { x, y } = one.frame;
-      const at = Math.max(0, film.drawn >= 0 ? film.drawn : 95); const n = Math.min(LID.length - 2, Math.max(0, LID.findIndex((l) => l[0] >= at) - 1)); const t = clamp((at - LID[n][0]) / (LID[n + 1][0] - LID[n][0])); /* it lies on the phone of the picture that is shown, also while a flick is still being caught up with */
-      const m = square(spot(one, LID[n].slice(1).map((v, k) => v + (LID[n + 1][k + 1] - v) * t)).map((v, k) => v - (k % 2 ? y : x))); lay3(lid, [m[0] / 402, m[1] / 874, m[2], m[3] / 402, m[4] / 874, m[5], m[6] / 402, m[7] / 874, 1]); };
+    const name = cues(all(root, '[data-nusach] b'), [[0, 0.52], [0.54, 1]]); /* the caption turns when the light stands in the middle of the words: the page on the phone has turned by then */
+    const one = run(root, { film, tell: name, from: 0.22, to: 0.12, pass: [0.7, 0.42], pics: AT.kedusha, then, pace: pacer([[0, 0], [0.14, 0.36], [0.5, 0.6], [0.9, 0.8], [1, 1]]) /* both wordings stand equally long */ }); one.onward = 'cover';
   })();
 
   // ---- The sill. One winter day passes over the city as the page goes by; the phone's own list and the words beside it move on with the light.
@@ -104,7 +98,17 @@
     // on a phone the camera is nearer at first, so the phone on the sill is never a small thing
     // it never comes so near that the head of the phone goes up behind the words
     const HEAD = [0.485, 0.452, 0.379, 0.282, 0.241]; const head = (u) => { const v = clamp(u) * 3.6; const i = Math.min(3, Math.floor(v)); return HEAD[i] + (HEAD[i + 1] - HEAD[i]) * Math.min(1, v - i); };
-    if (!root.matches('header')) runs.at(-1).lens = (one, u) => { const k = ease(u / 0.8); if (!tall.matches) { const [x, y] = spot(one, [0.6 - 0.58 * k, 0.93]); return [x, y, 1.42 - 0.36 * k]; } const [x, y, , top] = spot(one, [0.24 + 0.74 * k, 0.9, 0, head(u)]); const most = (y - one.frame.y - 6) / (y - top); return [x, y, Math.max(1, Math.min(1.7 - 0.46 * k, most))]; };
+    if (!root.matches('header')) { const rest = (one, u) => { const k = ease(u / 0.8); if (!tall.matches) { const [x, y] = spot(one, [0.6 - 0.58 * k, 0.93]); return [x, y, 1.42 - 0.36 * k]; } const [x, y, , top] = spot(one, [0.24 + 0.74 * k, 0.9, 0, head(u)]); const most = (y - one.frame.y - 6) / (y - top); return [x, y, Math.max(1, Math.min(1.7 - 0.46 * k, most))]; };
+      // before noon the camera goes up to the phone until its list can be read, the opinion under every zman too, and then lets it go again. So near, the app's own page lies on the glass, as sharp as on a phone in the hand
+      const pane = document.createElement('div'); pane.className = 'pane'; pane.setAttribute('aria-hidden', 'true'); pane.innerHTML = [...'aceikl'].map((k) => '<img alt="" width="402" height="874" data-src="assets/app/zman-' + k + '.avif" />').join(''); film.canvas.after(pane); const sheets = [...pane.children]; const act = root.querySelector('.act__stage') || root; const FROM = [0, 8, 28, 48, 73, 90, 102]; let floor = 0; let was = 0;
+      runs.at(-1).lens = (one, u) => {
+        const [rx, ry, z0] = rest(one, u); const near_ = ease((u - 0.2) / 0.22) * (1 - ease((u - 0.43) / 0.21)); const c = film.head?.c; const k = c && film.on && film.drawn >= 0 ? near_ : 0; if (k !== was) act.style.setProperty('--near', k.toFixed(3)); if (!k) { if (was) pane.classList.remove('is-on'); was = 0; return [rx, ry, z0]; }
+        if (!was) { const say = act.querySelector('.act__say'); floor = say.offsetTop + say.offsetHeight; } was = k; const { x, y, w, h } = one.frame; const n = Math.min(c.length - 1, Math.floor(film.drawn)); const f = film.drawn - n; const g = spot(one, c[n].map((v, i) => v + (c[Math.min(c.length - 1, n + 1)][i] - v) * f));
+        const wide = tall.matches ? Math.min(w * 0.92, 460) : Math.min(w * 0.3, 430); const z1 = Math.max(z0, wide / Math.hypot(g[2] - g[0], g[3] - g[1])); const z = z0 * (z1 / z0) ** k; const at = [(g[0] + g[2]) / 2, (g[1] + g[3]) / 2]; const to = tall.matches ? [x + w / 2, floor + 10] : [x + w * 0.35, y + h * 0.09];
+        const go = at.map((v, i) => { const r = [rx, ry][i]; const from = v * z0 + r * (1 - z0); return (from + (to[i] - from) * k - v * z) / (1 - z); });
+        const clear = clamp((z / z0 - 1.12) / 0.3); pane.classList.toggle('is-on', clear > 0); pane.style.opacity = clear.toFixed(3); const matrix = onto(402, 874, g.map((v, i) => v - (i % 2 ? y : x))) + EDGE; const on = FROM.filter((v) => film.drawn >= v).length - 1; sheets.forEach((img, i) => { if (i === on % 6) img.style.transform = matrix; img.classList.toggle('is-on', i === on % 6); });
+        return [go[0], go[1], z];
+      }; near(root, '1800px', () => sheets.forEach((img) => { img.src ||= img.dataset.src; })); }
   })();
 
   // ---- The eight nights. A candle comes down into its cup, takes light, and the room is brighter by one.
@@ -132,11 +136,8 @@
       const { x, y, w, h } = one.frame; const c = getComputedStyle(film.canvas).objectPosition.split(' ').map((v) => parseFloat(v) / 100); const ratio = tall.matches ? 0.8 : 1.7778; const high = Math.max(h, w / ratio); const wide = high * ratio; const from = GLASS[tall.matches ? 'port' : 'desk'].map((v, i) => (i % 2 ? y + (h - high) * c[1] + v * high : x + (w - wide) * c[0] + v * wide));
       const under = document.documentElement.classList.contains('is-final') ? document.querySelector('.footer--home').offsetHeight + Math.max(0, one.act.offsetHeight - innerHeight) : 0; const top = tall.matches ? 10 : h * 0.12; const W = Math.max(wide * (tall.matches ? 0.425 : 0.223), Math.min(w * (tall.matches ? 0.9 : 0.38), (h - under - top) / (SHOWN * 2.1741))); /* and never so far off that the room ends inside the screen */ const H = W * 2.1741; const left = x + w * (tall.matches ? 0.5 : 0.715) - W / 2; const to = [left, y + top, left + W, y + top, left + W, y + top + H, left, y + top + H];
       const k = ease((p - 0.36) / 0.36); const here = from.map((v, i) => v + (to[i] - v) * k); carry(one, from, here, !tall.matches); const m = square(here.map((v, i) => v - (i % 2 ? y : x))); lay3(wake, [m[0] / 402, m[1] / 874, m[2], m[3] / 402, m[4] / 874, m[5], m[6] / 402, m[7] / 874, 1]);
-      wake.style.opacity = clamp((p - 0.36) / 0.04).toFixed(3); press.style.opacity = (clamp((p - 0.68) / 0.03) * (1 - clamp((p - 0.74) / 0.04))).toFixed(3); const s = ease((p - 0.72) / 0.18); page.style.transform = 'translateX(' + ((1 - s) * 101).toFixed(2) + '%)'; home.style.transform = 'translateX(' + (-s * 28).toFixed(2) + '%)'; come = s; whole();
+      wake.style.opacity = clamp((p - 0.36) / 0.04).toFixed(3); press.style.opacity = (clamp((p - 0.68) / 0.03) * (1 - clamp((p - 0.74) / 0.04))).toFixed(3); const s = ease((p - 0.72) / 0.18); page.style.transform = 'translateX(' + ((1 - s) * 101).toFixed(2) + '%)'; home.style.transform = 'translateX(' + (-s * 28).toFixed(2) + '%)';
     };
-    // the line with the Name is there whole or not at all: not while the page is still coming in, and not once the foot of the site would run over it
-    const hush = document.createElement('s'); wake.append(hush); let come = 0; const foot = document.querySelector('.footer--home'); const whole = () => { if (!wake.classList.contains('is-on')) return; hush.style.transform = 'translateX(' + ((1 - come) * 101).toFixed(2) + '%)'; const r = wake.getBoundingClientRect(); wake.classList.toggle('is-hush', come < 1 || r.top + r.height * 0.806 > Math.min(innerHeight, foot ? foot.getBoundingClientRect().top - Math.min(96, Math.max(60, innerHeight * 0.1)) : innerHeight)); };
-    addEventListener('scroll', whole, { passive: true });
     const soon = () => [home, page].forEach((img) => { img.src ||= img.dataset.src; });
     run(root, { film, from: 0.35, to: 0, pass: [0.85, 0.7], then, soon, pace: pacer([[0, 0], [0.36, 1], [1, 1]]) });
   })();
@@ -144,8 +145,14 @@
   // ---- Along the shelf: the camera goes from the siddur and Tehillim to the other seforim while the words on what is free and what Premium adds go by beside it.
   (function shelf() {
     const root = document.querySelector('[data-shelf]'); if (!root) return;
-    run(root.querySelector('.shelf-run__stage'), { watch: root, film: roll(root.querySelector('.act__see'), 'shelf'), hold: () => true, pass: [0.66, 0.36],
-      way: (y, vh, one) => { const r = root.getBoundingClientRect(); one.top = r.top + y; one.high = r.height; return tall.matches ? null : [one.top - vh * 0.5, one.top + one.high - vh * 1.1]; } });
+    // on a phone the shelf holds the upper part of the screen while the list goes by under it, and each volume steps forward as its own line is reached
+    const items = all(root, '.shelf-run__more li'); const stage = root.querySelector('.shelf-run__stage'); const see = root.querySelector('.act__see'); const TURN = [0.35, 0.57, 0.75, 0.87, 0.95]; let spot_ = -1;
+    const mark = (k) => { if (k === spot_) return; spot_ = k; items.forEach((e, i) => e.classList.toggle('is-on', i === k)); };
+    const hand = (y, vh) => { const s = stage.getBoundingClientRect(); const high = see.offsetHeight; const top = s.top + y; const held = getComputedStyle(stage).position === 'sticky'; if (!held) { mark(-1); return null; }
+      const line = high + (vh - high) * 0.26; const at = items.map((e) => e.getBoundingClientRect().top + y - line); const box = root.querySelector('.shelf-run__hold').getBoundingClientRect(); const go = box.top + y; /* the shelf as it comes up, before it holds */
+      const P = [[go - vh * 0.9, 0], [Math.min(go, at[0] - 60), 0.2], ...at.map((v, i) => [v, TURN[i]]), [Math.max(box.bottom + y - high, at[4] + 60), 1]]; let i = 1; while (i < P.length - 1 && y > P[i][0]) i += 1; const [a, u] = P[i - 1]; const [b, v] = P[i]; mark(at.filter((x) => y >= x - 26).length - 1); return u + (v - u) * clamp((y - a) / Math.max(1, b - a)); };
+    run(stage, { watch: root, film: roll(see, 'shelf'), hold: () => true, pass: [0.66, 0.36],
+      way: (y, vh, one) => { const r = root.getBoundingClientRect(); one.top = r.top + y; one.high = r.height; if (!tall.matches) { mark(-1); return [one.top - vh * 0.5, one.top + one.high - vh * 1.1]; } const u = hand(y, vh); return u === null ? null : [0, 1, u]; } });
   })();
   lay();
 })();
