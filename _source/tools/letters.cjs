@@ -1,7 +1,0 @@
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
-const T={ash:['נְקַדֵּשׁ','אֶת־שִׁמְךָ','בָּעוֹלָם'],sef:['נַקְדִּישָׁךְ','וְנַעֲרִיצָךְ']};
-for(const [k,l] of Object.entries(T))for(const [f,w,h] of [['desk',1920,1180],['port',1000,1640]]){const g=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:1.5});
-const lines=f==='desk'?(k==='ash'?[l[0]+' '+l[1],l[2]]:l):l;
-await g.goto('file:///home/user/davenapp-site/index.html');
-await g.setContent(`<style>@font-face{font-family:F;src:url(file:///home/user/davenapp-site/assets/fonts/frank-hebrew.woff2);font-weight:300 900}body{margin:0;background:#000;width:${w}px;height:${h}px;display:grid;place-content:end center;box-sizing:border-box;padding-bottom:${f==='desk'?120:210}px;text-align:center;direction:rtl;font:500 ${f==='desk'?(k==='ash'?250:270):(k==='ash'?225:222)}px/1.32 F;color:#fff}div{white-space:nowrap}</style>${lines.map(x=>`<div>${x}</div>`).join('')}`).catch(()=>{});
-await g.waitForTimeout(300);console.log(k,f,await g.evaluate(async()=>{await document.fonts.load('500 100px F','א');await document.fonts.ready;return [document.fonts.check('500 100px F','א'),...[...document.querySelectorAll('div')].map(d=>{const r=document.createRange();r.selectNodeContents(d);const q=r.getBoundingClientRect();return [q.left|0,q.right|0]})].join(' ')}));await g.screenshot({path:`stone/${k}-${f}.png`});await g.close()}await b.close()})()
