@@ -1,4 +1,13 @@
-# Now (25 December 2026): release 29 (v116)
+# Now (25 December 2026): release 30 (v117)
+
+- **Live: release 30, v117, main `fb78812deea125607e135f687bbe0c2eae87a2e8`** (pull request 38); all 336 files compared, layout shift 0.000 at six sizes on davenapp.com. **Rollback: release 29, v116, main `277e3ed7093a1b2223120e09d0340b2dd2543cd4`.**
+- The Premium film is the card's 222 pictures. **Masters: `library-masters/` (lossless, MANIFEST.sha256), also at commit `95bfcaaa56db75bb44995c6ea754a0118d0f4ef6`; fetched back and compared. The compass's 194 full-size PNGs: `compass-originals/`, also at `78d94a1b343787eb6e9574d1dc95f03ae48ea8a1`. None of the machines 67755009, 67841369, 67813766, 67874744, 67875060 holds anything that is not here.**
+- Make the film again: `SITE=wlib bash v/tmp/uselib.sh <desk folder> <port folder> 1` (folders of `NNN.png` + `NNN.json`).
+- `page()` in `scroll.js`: a leaf (canvas, strip by strip, `turnTo`) turns from Al HaNissim to Kedusha; nothing is spliced. `join()` lays a passage again while a film under it still moves (`j.stand`). Test: `node v/tmp/ghost2.cjs <base> <w> <h> <cpu> <n>` must say 0.
+- `python3` caches: after a change of `V` delete `build*/__pycache__` (a cache of the same size and second is taken for the new file).
+- Next: reviewer U's B (one large siddur page as the stage: a line arrives, Tachanun leaves) and C (something carried through the second half). See REVIEW-LOG.
+
+# Before (25 December 2026): release 29 (v116)
 
 - **Live: release 29, v116, main `277e3ed7093a1b2223120e09d0340b2dd2543cd4`** (pull request 37); all 331 files compared, `tools/gate.cjs https://davenapp.com/` says 0.000 everywhere. Its rollback is **release 28, v115, main `a5113c70c017df3c25ee4f669ab2768c433f2e7f`** (pull request 36: the Haggadah and the megillos are free). Before that release 27, v114, main `99176ac4f18505013689d2d4146c77d080f8ed29`.
 - Release 29 answers blind reviewer T (8.4). `join()` in `scroll.js`: a passage may come after its own stretch of the page by `j.slack` and no more, so a flung page leaves pictures out, never a scene. The next scene lies uncovered under the one that leaves, and one that has gone lies whole under the next: a page that moves before the script does uncovers a scene. `.is-after::before` is the soft edge of what follows. `tools/fling.cjs` flings and counts; `tools/prof.cjs` shows what a swipe costs each thread.
