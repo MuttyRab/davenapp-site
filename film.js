@@ -167,11 +167,11 @@
   (function shelf() {
     const root = document.querySelector('[data-shelf]'); if (!root) return;
     // on a phone the shelf holds the upper part of the screen while the list goes by under it, and each volume steps forward as its own line is reached
-    const items = all(root, '.shelf-run__more li'); const stage = root.querySelector('.shelf-run__stage'); const see = root.querySelector('.act__see'); const TURN = [0.35, 0.57, 0.75, 0.87, 0.95]; let spot_ = -1;
+    const items = all(root, '.shelf-run__more li'); const stage = root.querySelector('.shelf-run__stage'); const see = root.querySelector('.act__see'); const TURN = [0.42, 0.76, 0.88, 0.96]; let spot_ = -1;
     const mark = (k) => { if (k === spot_) return; spot_ = k; items.forEach((e, i) => e.classList.toggle('is-on', i === k)); };
     const hand = (y, vh) => { const s = stage.getBoundingClientRect(); const high = see.offsetHeight; const top = s.top + y; const held = getComputedStyle(stage).position === 'sticky'; if (!held) { mark(-1); return null; }
       const line = high + (vh - high) * 0.26; const at = items.map((e) => e.getBoundingClientRect().top + y - line); const box = root.querySelector('.shelf-run__hold').getBoundingClientRect(); const go = box.top + y; /* the shelf as it comes up, before it holds */
-      const P = [[go - vh * 0.9, 0], [Math.min(go, at[0] - 60), 0.2], ...at.map((v, i) => [v, TURN[i]]), [Math.max(box.bottom + y - high, at[4] + 60), 1]]; let i = 1; while (i < P.length - 1 && y > P[i][0]) i += 1; const [a, u] = P[i - 1]; const [b, v] = P[i]; mark(at.filter((x) => y >= x - 26).length - 1); return u + (v - u) * clamp((y - a) / Math.max(1, b - a)); };
+      const P = [[go - vh * 0.9, 0], [Math.min(go, at[0] - 60), 0.2], ...at.map((v, i) => [v, TURN[i]]), [Math.max(box.bottom + y - high, at[at.length - 1] + 60), 1]]; let i = 1; while (i < P.length - 1 && y > P[i][0]) i += 1; const [a, u] = P[i - 1]; const [b, v] = P[i]; mark(at.filter((x) => y >= x - 26).length - 1); return u + (v - u) * clamp((y - a) / Math.max(1, b - a)); };
     run(stage, { watch: root, film: roll(see, 'shelf'), hold: () => true, pass: [0.66, 0.36],
       way: (y, vh, one) => { const r = root.getBoundingClientRect(); one.top = r.top + y; one.high = r.height; if (!tall.matches) { mark(-1); return [one.top - vh * 0.5, one.top + one.high - vh * 1.1]; } const u = hand(y, vh); return u === null ? null : [0, 1, u]; } });
   })();
