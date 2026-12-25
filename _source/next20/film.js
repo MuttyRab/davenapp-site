@@ -264,9 +264,13 @@
         left.style.setProperty('--shadow', (0.5 * (1 - ease(q / 0.75))).toFixed(3)); right.style.setProperty('--shadow', (0.4 * ease((q - 0.35) / 0.6) * (1 - ease((q - 0.86) / 0.14))).toFixed(3)); lid.style.setProperty('--shadow', (0.4 * ease((q - 0.35) / 0.6)).toFixed(3)); } else { left.style.setProperty('--shadow', 0); right.style.setProperty('--shadow', 0); }
       return going && q > 0.5 ? k + 1 : now; // the word is lit for the page that is seen
     };
-    return { fetch: need, picture: AT_, get on() { return on; }, away: () => show(false),
-      // o: how far it is out and open; page: how far along its pages. Says which page lies open, or -1
-      step: (o, page) => { if (o <= 0.001 || !need().every((i) => i.complete && i.naturalWidth)) { show(false); return -1; } if (!on && film.on && Math.abs(film.drawn - AT_) > 0.3) return -2; show(true); const now = pose(o, page); return o > 0.45 ? now : -1; } };
+    let o = 0; let pg = 0; let moving = false;
+    return { fetch: need, picture: AT_, get on() { return on; }, get moving() { return moving; }, away: () => { show(false); o = 0; moving = false; },
+      // to: how far it is to be out and open; at: how far along its pages; both by the scroll. A slow hand has it exactly; behind a quick one it still comes off the shelf and goes back to it, only faster. Says which page lies open, or -1
+      step: (to, at, dt) => { moving = false; if ((!on && to <= 0.001) || !need().every((i) => i.complete && i.naturalWidth)) { if (on) show(false); o = 0; return -1; }
+        if (!on) { if (film.on && Math.abs(film.drawn - AT_) > 0.3) return -2; o = 0.0001; pg = at; show(true); }
+        const left = to - o; o += Math.sign(left) * Math.min(Math.abs(left), Math.max(Math.abs(left) * (1 - Math.exp(-dt / 60)), dt * 0.0004), dt / 300); const turn_ = at - pg; pg = Math.abs(turn_) < 0.002 ? at : pg + Math.sign(turn_) * Math.min(Math.abs(turn_) * (1 - Math.exp(-dt / 60)), dt / 110);
+        if (to <= 0.001 && o < 0.002) { show(false); o = 0; return -1; } moving = Math.abs(to - o) > 0.0005 || pg !== at; const now = pose(o, pg); return o > 0.45 ? now : -1; } };
   }
   // ---- Along the shelf: the camera goes from the siddur and Tehillim to the other seforim, and one after the other they are taken down and opened while their lines stand beside them.
   (function shelf() {
@@ -294,7 +298,7 @@
     film.whole_ = (w) => (!taken ? w : open_.on ? FREE : books.at >= 0 ? books.frame(books.at) / 110 : along(WAY, w));
     one.also = (w, _, dt) => {
       pages.lay(); if (!taken) { one.busy = false; return; }
-      const [o, page] = book_((w - IN) / (OUT - IN)); sid = open_.step(o, page); read(sid); const n = (w - HEAD) / PART; one.busy = books.step(n, dt) || sid === -2; const u = film.drawn / 110; mark(books.at >= 0 ? books.at : n < -0.15 || u < 0.3 ? -1 : [0.4425, 0.58, 0.7175, 0.89].filter((t) => u >= t).length); /* the line that is lit is the page that is on the phone, however fast the hand */
+      const [o, page] = book_((w - IN) / (OUT - IN)); sid = open_.step(o, page, dt); read(sid); const n = (w - HEAD) / PART; one.busy = books.step(n, dt) || sid === -2 || open_.moving; const u = film.drawn / 110; mark(books.at >= 0 ? books.at : n < -0.15 || u < 0.3 ? -1 : [0.4425, 0.58, 0.7175, 0.89].filter((t) => u >= t).length); /* the line that is lit is the page that is on the phone, however fast the hand */
     };
   })();
   lay();
