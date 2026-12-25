@@ -1,7 +1,7 @@
 import math,re,json
 OUT='/home/user/davenapp-site/'
 APP='https://apps.apple.com/app/id6791022012'
-V='120'
+V='121'
 WALT={'now':'Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button.','siddur':'Siddur on the watch: Shacharis, Mincha, marked now, and Maariv.','zmanim':'Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52.','brachos':'Brachos on the watch: Birchas Hamazon, blessings before eating and blessings after eating.'}
 def watch(n): return f'<img src="assets/app/watch-{n}.webp" width="396" height="484" alt="{WALT[n]}" loading="lazy" decoding="async" />'
 def pic(n,w,h,alt,lazy=True,sizes='(max-width: 53.75em) 90vw, 32vw',cls=''):
@@ -160,7 +160,7 @@ FRI=[341,364,429,525,569,616,709,739,872,930,970,988,1033]
 TALLF='(max-width: 40em), (max-aspect-ratio: 1/1)'
 def window(say,id='zmanim',tag='section',lazy=True,after='',shot='zman',sees='late sun'):
     l=' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return f'''<{tag} class="run" id="{id}" data-window style="--len: 0.8"><div class="act act--window act__stage" data-room=".74">
+    return f'''<{tag} class="run" id="{id}" data-window style="--len: 1.5; --wide: 3.8"><div class="act act--window act__stage" data-room=".74">
   <div class="act__say">
     {say}
   </div>
@@ -173,7 +173,7 @@ def window(say,id='zmanim',tag='section',lazy=True,after='',shot='zman',sees='la
 FIRST="""<script>(function(){var d=document.documentElement,r=document.querySelector('header.run'),a=r.firstElementChild;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('is-live','js');r.classList.add('is-pinned');var t=matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)').matches,w=innerWidth*a.dataset.room,n=a.querySelector('.act__say').offsetHeight+24+(t?Math.max(210,Math.min(w,420)):-24);if(n>Math.min(innerHeight,d.clientHeight)){r.classList.remove('is-pinned');r.classList.add('is-flow')}addEventListener('load',function(){if(!(window.DAVEN&&DAVEN.roll&&DAVEN.roll.set)){d.classList.remove('is-live');r.classList.remove('is-pinned','is-flow');r.classList.add('is-plain')}})})()</script>"""
 def opening(k,say,alt,len_):
     # a guide that opens on a scene of its own: the words, and one picture that moves with the page
-    return f'''<header class="run" data-{k} style="--len: {len_}"><div class="act act--{k} act__stage" data-room=".74">
+    return f'''<header class="run" data-{k} style="--len: {len_}; --wide: {round(len_ * 1.8, 2)}"><div class="act act--{k} act__stage" data-room=".74">
   <div class="act__say">
     {say}
   </div>
@@ -181,8 +181,8 @@ def opening(k,say,alt,len_):
     <picture><source media="{TALLF}" srcset="assets/film/{k}-port.avif" width="880" height="1100" /><img class="reel__still" src="assets/film/{k}-desk.avif" width="1600" height="900" alt="{alt}" fetchpriority="high" /></picture>
   </div>
 </div></header>'''
-def nights(say): return opening('nights',say,'A low silver menorah on the first night of Chanukah: the shamash and one candle burn. As the page moves on, a candle is added each night until all eight are lit.',1.1)
-def morning(say): return opening('morning',say,'Daven’s reader at the start of Shacharis on an iPhone, leaning on three leather-bound seforim as the morning light comes round.',0.6)
+def nights(say): return opening('nights',say,'A low silver menorah on the first night of Chanukah: the shamash and one candle burn. As the page moves on, a candle is added each night until all eight are lit.',2.2)
+def morning(say): return opening('morning',say,'Daven’s reader at the start of Shacharis on an iPhone, leaning on three leather-bound seforim as the morning light comes round.',0.8)
 DAYZ=[('Alos','5:49 AM'),('Netz','7:17 AM'),('Latest Shema, Vilna Gaon','9:36 AM'),('Mincha Ketanah','2:37 PM'),('Shkiah','4:32 PM'),('Tzeis','5:18 PM'),('Alos, tomorrow','5:49 AM')]
 ZMAN='<div class="when" data-stay><div class="zman zman--day" data-zman-day aria-hidden="true">'+''.join(f'<p{" class=is-on" if i==0 else ""}><span>{n}</span> <b>{t}</b></p>' for i,(n,t) in enumerate(DAYZ))+'</div><p class="zman zman--now" data-zman hidden><span data-z="name">Latest Shema, Magen Avraham</span> <b data-z="at">10:56 AM</b> <span data-z="left">in 12 hours 44 min, New York, tomorrow</span></p><p class="hour hour--note">The phone shows New York on 23 December</p></div>'
 def times():

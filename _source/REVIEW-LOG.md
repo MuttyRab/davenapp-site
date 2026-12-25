@@ -346,3 +346,18 @@ Holding it back:
 Smaller, done in release 30: caption over the gold letters at 200 per cent on a computer, straight cuts between scenes sideways and at 200 per cent, a dark line of 2 px under the holiday scenes, a black slab of a phone at the start of the last scene. Open: dates on the phones differ from today's date; the three holidays barely register on the smallest phone over a slow line; a personal address on the contact page (the owner's to decide).
 
 Must not be lost: the opening, the compass turning to gold, the flight through the gold letters into the window, the dawn on Modeh Ani, the accuracy of days and lights, the plain copy and prices, the live Tehillim table and zmanim guide.
+
+## The owner, on a real laptop, live release 33 (v120), 25 December 2026 (counts before any score)
+
+"Many scenes look under-sampled or jittery, handoffs are immediate and jarring, and tiny two-finger scrolls race through entire animations so he misses the app's features." Then: "On laptop the issue is explicitly the opposite of too much scrolling ... A longer meaningful desktop scene is welcome; the old complaint was repetitive stationary art and text (especially mobile). Tune desktop trackpad separately from touch."
+
+| 1280 by 800, one gesture in the middle of a scene | v120 | v121 |
+|---|---|---|
+| Tiny movement (90 px), opening | 24% of the scene in 0.37 s | 4% in 0.78 s |
+| Tiny movement, compass | 7% in 0.20 s | 4% in 0.88 s |
+| Ordinary swipe (650 px), compass | 46% in 1.4 s | 23% in 2.2 s |
+| Most pictures passed in a sixtieth of a second, ordinary swipe | 7 to 19 | 2 or less |
+| Times a scene stops and starts | 5 to 34 | 0 to 2 |
+| Shortest passage, ordinary swipe | 240 ms | 850 ms (most about 2 s) |
+| Shortest caption, ordinary swipe | 100 ms | 317 ms |
+

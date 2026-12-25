@@ -17,6 +17,18 @@ An independent creative director reviewed each build from its own renders and ru
 | 10 | 9.9 | Rejected | A Tehillim tab left open overnight still showed the day before | Dates refresh when a tab is reopened and at sunset; 100 comparisons against fresh page loads |
 | Owner | – | **Direction rejected** | The bare gold sun line with dots on the zmanim guide; no wow factor; not agency quality. A separate assessment put the wow standard at 5.5 out of 10: an outsized date and ivory newspaper look instead of a product reveal, long beige text blocks, loose Watch strips | Whole visual direction retired. "Time, illuminated" started from zero: a modelled room, phone, watch and candlesticks, lit by a real sun path |
 
+## Blind reviewer W, live v119 (release 32), 25 December 2026: 8.4
+
+Fresh context, no earlier scores. Dynamic wow 8.6; originality 8.7; motion 8.7; information per screen 7.9; clarity and conversion 8.5; typography 8.4; mobile 8.5; small phone and large text 7.8; Orthodox fit 9.3; subpages 8.3.
+
+1. **The free siddur has the weakest scene, and Premium has the longest.** Desktop 9,780-11,000, phone 8,080-8,560: two closed books stand almost still while words pass, a shadow bar crosses the title Tehillim, no app screen. Premium 4.4 screens; out, open, close, back repeats; the last 800 px (12,180-13,000) frozen while prices pass; on fast passes the lit line and the page on the phone disagree. Wanted: the green siddur opens under the scroll and its pages become Shacharis, Mincha, Maariv, Tehillim, the Haggadah and the megillos; Premium half as long, one sweep; prices in one calm still screen.
+2. **The page loses its nerve after the compass.** Desktop 8,190-14,560: Today, Watch, free books, shelf, questions and guides share one brown and amber light. Also 1,080-1,180 near black with only a phone, 3,020-3,480 a phone alone in empty brown and green, no words. Wanted: one place and one day; light and scale change at least twice (one bright daytime scene, one very close, one very wide); the compass gold becomes the date letters, the date the watch face; one thing for the visitor to do.
+3. **The illusion breaks when people do not scroll neatly.** Reload lands elsewhere (desktop 3,900 -> 9,526, 5,200 -> 3,310, 6,500 -> 3,260; phone 3,900 -> 2,448, 4,300 -> 2,848, 4,700 -> 1,797, 5,200 -> 2,297). After a jump to 3,600 at 1920x1080 the phone shows Chanukah's addition beside the megillah. Fast scrolling: "Tisha B'Av" beside the megillah (desktop recording 42.0-42.5). Menu to the compass opens on "You are facing" and turns back. Slow small phone: the day runs backwards at 5-6 s and the candles never light.
+
+Smaller: desktop 2,850 home card and Al HaNissim printed over each other when stopped there; "Sefard, Edot Mizrach and Chabad" readable only briefly; 4,130-4,530 no words; same Shacharit card after each day; English shown free in Kedusha and the finale while the shelf lists it as Premium; zmanim text small and pale; compass message twice; date letters change while dark; Modeh Ani's English fades into the footer; thin proof; small dim fine print. Phone: "its place." alone; "the Western Wall" cropped on the compass; wordless 2,430-2,800 and 3,320-3,600. 320: no rating in the hero, holiday list after its picture, prices two and one. 200%: rating runs on to the candlestick, headline tight to the brand, narrow Premium column, dark subpage tops. Reduced motion: zmanim phone 4:32 PM beside Alos 5:49 AM. Subpages: same tilted zmanim phone on three; small setup screens; gap in "If you want more"; one FAQ answer open; Gmail; long tracking link in the share text; Hebrew page short.
+
+Must not be lost: hero; headline; Al HaNissim in gold; Kedusha on leather and the dive into the city; the day outside the window; compass gold; "Today is" with its additions; the first book opening; the dawn; the Chanukah page; mezuzah and sealed letter; exact control; the tone.
+
 ## Reviewer V, blind, live v118 (25 December 2026): 8.4
 
 Wow 8.7, originality 8.3, smoothness 8.0, information 8.4, clarity and conversion 8.8, type 8.6, mobile 8.5, small phone and large text 8.0, fit 9.0, guides 8.0. Al HaNissim opening its own space is named among what must not be lost.
@@ -334,3 +346,18 @@ Holding it back:
 Smaller, done in release 30: caption over the gold letters at 200 per cent on a computer, straight cuts between scenes sideways and at 200 per cent, a dark line of 2 px under the holiday scenes, a black slab of a phone at the start of the last scene. Open: dates on the phones differ from today's date; the three holidays barely register on the smallest phone over a slow line; a personal address on the contact page (the owner's to decide).
 
 Must not be lost: the opening, the compass turning to gold, the flight through the gold letters into the window, the dawn on Modeh Ani, the accuracy of days and lights, the plain copy and prices, the live Tehillim table and zmanim guide.
+
+## The owner, on a real laptop, live release 33 (v120), 25 December 2026 (counts before any score)
+
+"Many scenes look under-sampled or jittery, handoffs are immediate and jarring, and tiny two-finger scrolls race through entire animations so he misses the app's features." Then: "On laptop the issue is explicitly the opposite of too much scrolling ... A longer meaningful desktop scene is welcome; the old complaint was repetitive stationary art and text (especially mobile). Tune desktop trackpad separately from touch."
+
+| 1280 by 800, one gesture in the middle of a scene | v120 | v121 |
+|---|---|---|
+| Tiny movement (90 px), opening | 24% of the scene in 0.37 s | 4% in 0.78 s |
+| Tiny movement, compass | 7% in 0.20 s | 4% in 0.88 s |
+| Ordinary swipe (650 px), compass | 46% in 1.4 s | 23% in 2.2 s |
+| Most pictures passed in a sixtieth of a second, ordinary swipe | 7 to 19 | 2 or less |
+| Times a scene stops and starts | 5 to 34 | 0 to 2 |
+| Shortest passage, ordinary swipe | 240 ms | 850 ms (most about 2 s) |
+| Shortest caption, ordinary swipe | 100 ms | 317 ms |
+

@@ -22,7 +22,7 @@ def room(k,t,h,line,what,first):
     s=s.replace('(max-width: 53.75em), (max-aspect-ratio: 1/1)',TALL)
     return s.replace('class="shot room"',f'class="shot room{" is-on" if first else ""}" data-room="{k}"')
 body=f'''
-<section class="run" id="friday" data-friday style="--len: 0.95" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-room=".7">
+<section class="run" id="friday" data-friday style="--len: 1.7; --wide: 3.8" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-room=".7">
   <div class="act__say">
     <h1>The siddur that knows what today is</h1>
     <p>Open it and today’s davening is ready in your nusach, with every addition already in its place.</p>
@@ -39,7 +39,7 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" id="features" data-days style="--len: 1.6"><div class="act act--days act__stage" data-room=".7" data-full="1.22">
+<section class="run" id="features" data-days style="--len: 2.4; --wide: 5.4"><div class="act act--days act__stage" data-room=".7" data-full="1.22">
   <div class="act__say">
     <h2>The day changes, and the siddur changes with it</h2>
     <div class="takes" data-stay>
@@ -53,7 +53,7 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" data-gold style="--len: 0.5"><div class="act act--gold act__stage" data-plain data-room=".9">
+<section class="run" data-gold style="--len: 0.8; --wide: 1.8"><div class="act act--gold act__stage" data-plain data-room=".9">
   <div class="act__say">
     <h2>Kedusha opens the way your shul says it</h2>
     <p>Choose your nusach once, and every service follows.</p>
@@ -69,7 +69,7 @@ body=f'''
 
 {window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__foot" data-late><p>Worked out on your phone, offline, wherever you travel. <a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
 
-<section class="run" id="compass" data-compass style="--len: 1.15"><div class="act act--compass act__stage" data-room=".74">
+<section class="run" id="compass" data-compass style="--len: 1.4; --wide: 3"><div class="act act--compass act__stage" data-room=".74">
   <div class="act__say">
     <h2>Face the right way from anywhere</h2>
     <p>Hold your iPhone flat and turn with the arrow. The moment you face the Western Wall, the whole screen goes gold.</p>
@@ -93,16 +93,16 @@ body=f'''
   </div>
 </section>
 
-<section class="beside" id="watch" data-watch>
+<div class="beside-run" id="watch"><section class="beside" data-watch>
   <div class="act__see reel"><picture><source media="{TALL}" srcset="assets/film/watch-rest-port.avif" width="1080" height="1000" /><img class="reel__still" src="assets/film/watch-rest.avif" width="1600" height="900" alt="A gold Apple Watch on a sunlit sill of Jerusalem stone, open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" /></picture></div>
   <div>
     <h2>Your phone can stay in the other room</h2>
     <p>Daven on Apple Watch has its own <span data-face>siddur</span>, <span data-face>brachos</span> and <span data-face>zmanim</span>, <span data-face>counts down to the next one</span>, and works offline.</p>
     <p><a href="siddur-for-apple-watch.html">See what’s on the watch</a></p>
   </div>
-</section>
+</section></div>
 
-<section class="shelf-run" id="premium" data-shelf>
+<section class="shelf-run" id="siddur" data-shelf>
   <div class="shelf-run__hold">
   <div class="run shelf-run__stage"><div class="act__stage">
   <div class="act__see reel">
@@ -115,7 +115,7 @@ body=f'''
     <p><span data-leaf>Shacharis</span>, <span data-leaf>Mincha</span> and <span data-leaf>Maariv</span>. <span data-leaf>All 150 Tehillim</span>, <span data-leaf>the megillos</span> and the Pesach Haggadah. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
     <div class="get">{badge()}</div>
   </div></div>
-  <div class="act__say shelf-run__more"><div class="shelf-run__list">
+  <div class="act__say shelf-run__more" id="premium"><div class="shelf-run__list">
     <div class="shelf-run__lines"><div>
     <h2>Premium benefits</h2>
     <ul>
@@ -153,7 +153,7 @@ body=f'''
   <ul>{''.join(tile(k,u,n) for k,u,n in TILES)}{tile('hebrew','siddur-he.html','מדריך בעברית',' lang="he" dir="rtl"')}</ul></div>
 </nav></section>
 
-<section class="run" id="start" data-dawn style="--len: 1"><div class="act act--last act__stage" data-room=".8">
+<section class="run" id="start" data-dawn style="--len: 1.15; --wide: 2.2"><div class="act act--last act__stage" data-room=".8">
   <div class="act__say">
     <h2>Ready for the next tefillah</h2>
     <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch</span>

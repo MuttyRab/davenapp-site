@@ -1,6 +1,6 @@
 from lib import *
 import glob,os
-ROLL=lambda k:os.path.exists('/tmp/claude-0/s/286183541315/scratchpad/wlib/assets/roll/'+k+'-desk.roll') and os.path.exists('/tmp/claude-0/s/286183541315/scratchpad/wlib/assets/roll/'+k+'-port.roll')
+ROLL=lambda k:os.path.exists('/tmp/claude-0/s/286183541315/scratchpad/w21/assets/roll/'+k+'-desk.roll') and os.path.exists('/tmp/claude-0/s/286183541315/scratchpad/w21/assets/roll/'+k+'-port.roll')
 ORIG='/tmp/claude-0/s/286183541315/scratchpad/orig/'
 D={os.path.basename(f):re.search(r'<meta name="description" content="([^"]*)"',open(f).read()) for f in glob.glob(ORIG+'*.html')}
 D={k:v[1] for k,v in D.items() if v}
