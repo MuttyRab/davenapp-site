@@ -1,6 +1,11 @@
 # Now: release 35 (v122): it stands where the hand stops
 
 ## In the making: release 36 (v123), written 25 December 2026, 19:20 UTC
+
+- **Where it stands (25 Dec 2026, 20:00 UTC).** Everything in the candidate (`next23/`) is done but the film of the passage from the menorah to the gold words. It is being rendered (`gpu-passage/run.py`, 49 pictures a form, coarse first; `gpu-between/night2.sh` runs it, then the layers of the shelf). Finished layers are kept in `gpu-passage/layers/`.
+- When all 98 are there: `put.py <layers> <pictures>`, then `tools/passage_roll.py`, `tools/flow.py days-desk` and `days-port`, `flowpack.py`, `feel/glasspack.py days`. The rolls of the days in a candidate made before that hold stand-ins and **must not be released**.
+- Both ends of the passage were compared with the films they join: offset under a tenth of a point; the flames are given the softness of the film before, and the upright film's table, which stands 1.33 % smaller than its own screens, is eased to its true size (`put.py: ease_in`).
+- Nothing comes to rest half way any more: watch screens, the leaves of the siddur, the volumes, the page of Purim, the last page of the closing, the ways into the zmanim and the compass (`through()` with `rests`).
 - Candidate: `next23/` with the generators `build23/`. Live is still release 35 (main `ce0e31d412b4d013989a23eb7fef6c94adac3a87`), and that is also what to go back to.
 - **All 56 shelf pictures are finished and verified** (`gpu-between/masters`, lossless). They are packed with `NEW=<folder>/lib SITE=w23 tools/library2.py libfull/desk libfull/port`, then flow, flowpack and glasspack.
 - **The passage from the menorah to the leather** (`gpu-passage/`, 98 frames in layers, coarse first) is rendering on the CPU: `gpu-between/night2.sh`. `put.py` puts screens and light together, `tools/passage_roll.py` adds the pictures to the film of the days, `tools/passage_room.py` makes the room above.

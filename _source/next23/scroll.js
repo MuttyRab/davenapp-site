@@ -309,7 +309,7 @@
       dusk.style.clipPath = ''; dusk.style.opacity = Math.min(ease((q - 0.1) / 0.2), 1 - ease((q - 0.44) / 0.32)).toFixed(3); dusk.style.background = 'radial-gradient(circle ' + (Math.max(W, H) * 0.75).toFixed(0) + 'px at ' + cx + 'px ' + cy + 'px, rgb(' + lit + '), rgb(' + mix(lit, [9, 8, 7], 0.7).map(Math.round) + ') 48%, rgb(9 8 7))';
     },
   };
-  const ZONE = { night: [0.06, 0.9], cover: [0.1, 0.74], lay: [0.1, 0.76] };
+  const ZONE = { night: [0.06, 0.9], cover: [0.1, 0.9], lay: [0.1, 0.9] };
   // when the words of the one scene go, and when those of the next are there: before the picture is, so that no passage is without them
   const SAY = { night: [0.12, 0.4], down: [0.1, 0.4], cover: [0.11, 0.68], lay: [0.12, 0.62] };
   const STILL = 0.0004; // a passage that has taken hold of both scenes and has not yet moved
