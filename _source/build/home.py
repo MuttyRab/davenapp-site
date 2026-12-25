@@ -26,7 +26,7 @@ body=f'''
   <div class="act__say">
     <h1>The siddur that knows what today is</h1>
     <p>Open it and today’s davening is ready in your nusach, with every addition already in its place.</p>
-    <div class="get">{badge()} <span>Free for iPhone <br />and Apple Watch</span></div>
+    <div class="get">{badge()} <span>Free for iPhone <br />and Apple Watch <br /><span class="get__rate">5.0 from 16 US ratings</span></span></div>
   </div>
   <div class="act__see">
     <div class="set">
@@ -61,7 +61,7 @@ body=f'''
   </div>
   <div class="tooled">
   <div class="act__see" data-words>
-    <picture class="words"><source media="{TALL}" srcset="assets/film/nusach-port.avif" type="image/avif" width="880" height="940" /><img src="assets/film/nusach-desk.avif" width="1600" height="720" alt="An iPhone lies on green leather. Pressed into the leather in gold are the first words of Kedusha in nusach Ashkenaz, and Daven’s Amidah on the phone opens with the same words." loading="lazy" decoding="async" /></picture>
+    <picture class="words"><source media="{TALL}" srcset="assets/film/nusach-port.avif" type="image/avif" width="880" height="1100" /><img src="assets/film/nusach-desk.avif" width="1600" height="720" alt="An iPhone lies on green leather. Pressed into the leather in gold are the first words of Kedusha in nusach Ashkenaz, and Daven’s Amidah on the phone opens with the same words." loading="lazy" decoding="async" /></picture>
   </div>
   <p class="nusach" data-nusach data-stay aria-hidden="true"><b class="is-on">Ashkenaz</b><b>Sefard, Edot Mizrach and Chabad</b></p>
   </div>
@@ -92,16 +92,17 @@ body=f'''
 </section>
 
 <section class="shelf-run" id="premium" data-shelf>
+  <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
+    <h2>The daily siddur is free, and it stays free</h2>
+    <p>Shacharis, Mincha and Maariv. All 150 Tehillim. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
+    <div class="get">{badge()}</div>
+  </div></div>
+  <div class="shelf-run__hold">
   <div class="run shelf-run__stage"><div class="act__stage">
   <div class="act__see reel">
     <picture class="reel__first"><source media="{TALLF}" srcset="assets/film/shelf-first-port.avif" width="880" height="1400" /><img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" /></picture>
     <picture class="reel__end"><source media="{TALLF}" srcset="assets/film/shelf-last-port.avif" width="880" height="1400" /><img class="reel__still reel__last" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="Further along the same shelf: a Machzor, Selichos, Kinnos, Haggadah, Megillos and Daf Yomi, and in front of them an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" /></picture>
   </div>
-  </div></div>
-  <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
-    <h2>The daily siddur is free, and it stays free</h2>
-    <p>Shacharis, Mincha and Maariv. All 150 Tehillim. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
-    <div class="get">{badge()}</div>
   </div></div>
   <div class="act__say shelf-run__more">
     <h2>Premium benefits</h2>
@@ -113,6 +114,7 @@ body=f'''
       <li>The Prayer Compass</li>
     </ul>
     <p>Also six zmanim opinions side by side, yahrzeits and Hebrew birthdays in your calendar, Tehillim cycles with a cholim list, printing, and sync between your devices.</p>
+  </div>
   </div>
   <div class="act__say shelf-run__cost plan">
     <h2>What Premium costs</h2>
