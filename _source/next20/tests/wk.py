@@ -15,5 +15,6 @@ try:
         z=js('return scrollY')
         for k in range(1,13):js('scrollTo({top:arguments[0],behavior:"instant"})',z+(y-z)*k/12);time.sleep(.12)
         time.sleep(1.6);open(f'{o}/s{i:02d}.png','wb').write(base64.b64decode(c('GET',I+'/screenshot')));print(p,js('return [Math.round(scrollY),document.documentElement.scrollWidth-innerWidth]'),flush=True)
+    if os.environ.get('PROBE'):print('PROBE',js(os.environ['PROBE']))
     print('errors',js('return __e'));c('DELETE',I)
 finally:d.kill();x.kill()

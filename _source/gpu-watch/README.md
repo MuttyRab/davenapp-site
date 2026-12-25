@@ -2,7 +2,7 @@
 
 The film of the Apple Watch section: a gold watch on a sunlit sill, turning as the page is scrolled. 61 wide pictures (1600x900) and 61 for phones (1080x1000), Cycles, 32 samples, denoised, the very scene of `../b3d/dayw.py`.
 
-**Who makes what.** The processor makes all 61 for phones and goes on with the wide ones in its own order. The card makes only the wide ones in `frames.txt`, which the processor reaches last, from the far end; besides them only the four gate pictures. Before anything is started, `ls` the finished ones: if none is missing, there is nothing to rent.
+**Who makes what.** The processor makes **all** pictures that are missing; nothing is kept back for a card. No card was started with the corrected worker, and the film does not wait for one. `frames.txt` is only what a card would have made had it been started at 11:14 UTC on 25 December 2026. For the next film: write a new `film.py` and `ref/`, read the processor's scene out into `ref/scene-*.json`, list the missing pictures, pin, `rehearse.sh`; `scene.py`, `gate.py`, `worker.sh`, `launch.sh`, `check.py` and `merge.py` stay as they are.
 
 | | |
 |---|---|
