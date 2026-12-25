@@ -103,7 +103,7 @@ body=f'''
 <section class="shelf-run" id="premium" data-shelf>
   <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
     <h2>The daily siddur is free, and it stays free</h2>
-    <p>Shacharis, Mincha and Maariv. All 150 Tehillim. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
+    <p>Shacharis, Mincha and Maariv. All 150 Tehillim, the Pesach Haggadah and the megillos. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
     <div class="get">{badge()}</div>
   </div></div>
   <div class="shelf-run__hold">
@@ -117,7 +117,6 @@ body=f'''
     <h2>Premium benefits</h2>
     <ul>
       <li>Machzorim, Selichos and Kinnos</li>
-      <li>Haggadah and megillos</li>
       <li>Daf Yomi, in beta, with English line by line</li>
       <li>English with the Hebrew, and full transliteration</li>
       <li>The Prayer Compass</li>

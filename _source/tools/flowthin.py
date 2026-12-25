@@ -14,7 +14,7 @@ def thin(name,r=2.0):
 
 def places(name):
     """where the glass stands in every picture, from the render itself: n x 4 corners, in widths and heights. None if the scene has none that moves"""
-    import re,json
+    import re,json,os
     k,f=name.split('-')
     G=S+'gpu/r9/got/full/';get=lambda q:(lambda o:o['c'] if isinstance(o,dict) else o)(json.load(open(q)))
     if k=='compass':return json.load(open(S+f'cmp/corners-{f}.json'))[::int(__import__('os').environ.get('STEP','1'))]
@@ -23,6 +23,7 @@ def places(name):
     if k=='kedusha':
         y=1100/940 if f=='port' else 1
         return [[[a,b*y] for a,b in get(G+f'ked2/{f}-{"a" if i<67 else "s"}-{i:03d}.json')] for i in range(96)]
+    if k=='shelf' and os.path.exists(S+f'rollib/corners-{f}.json'):return [[c[z:z+2] for z in(0,2,4,6)] for c in json.load(open(S+f'rollib/corners-{f}.json'))]
     if k=='shelf' and f=='port':return [get(G+f'shelf/port-{i:03d}.json') for i in range(109)]
     if k=='shelf':
         from PIL import Image
