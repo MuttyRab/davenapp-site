@@ -17,6 +17,15 @@ An independent creative director reviewed each build from its own renders and ru
 | 10 | 9.9 | Rejected | A Tehillim tab left open overnight still showed the day before | Dates refresh when a tab is reopened and at sunset; 100 comparisons against fresh page loads |
 | Owner | – | **Direction rejected** | The bare gold sun line with dots on the zmanim guide; no wow factor; not agency quality. A separate assessment put the wow standard at 5.5 out of 10: an outsized date and ivory newspaper look instead of a product reveal, long beige text blocks, loose Watch strips | Whole visual direction retired. "Time, illuminated" started from zero: a modelled room, phone, watch and candlesticks, lit by a real sun path |
 
+## Reviewer V, blind, live v118 (25 December 2026): 8.4
+
+Wow 8.7, originality 8.3, smoothness 8.0, information 8.4, clarity and conversion 8.8, type 8.6, mobile 8.5, small phone and large text 8.0, fit 9.0, guides 8.0. Al HaNissim opening its own space is named among what must not be lost.
+
+- **A. Chanukah to Kedusha on desktop (1440x900, 3060 to 3300):** the phone stops reading as an object, a flat brown slab with a hard edge stands beside it, at 3300 it melts into an empty beige panel. The turning page crosses "Blessed are You, Adonoy". Wanted: the phone whole and lit, a passage without a Name in the sweep.
+- **B. The second half is a brochure:** Today, watch, free siddur, Premium, prices: text left, brown object right, one amber register. Wanted: the shelf as second climax (each sefer opens towards you and becomes its page at reading size), one real move for the watch, one bright scene late.
+- **C. Two ways through nothing:** Kedusha to zmanim goes through an empty gold field (4280 to 4320; 3460 to 3500 on a phone); hero to festivals through near-black (1080; 910). Wanted: the gold resolves into the lit windows; the flame carries over.
+- Small: brand and Menu close to the headline at 200% text; the near phone's top smudged by the shade under the words (Purim, phone); "to your left" half lost at the foot of the compass (5460); the Wall too regular; inactive Premium lines look disabled; festival descriptions apart from the picture at 320x427; guides alike below the first screen; personal Gmail.
+
 ## Time, illuminated
 
 New rule for release: a new creative director, told nothing about earlier rounds, must reach a genuine 10. Then a second reviewer, given only the brand brief, screenshots and user journey of that exact build, must independently reach 10 as well. Any change after that restarts both. Functional, accessibility and performance checks must also pass on the same build.

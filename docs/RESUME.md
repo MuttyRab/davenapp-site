@@ -2,7 +2,7 @@
 
 - **Rollback: release 30, main `fb78812deea125607e135f687bbe0c2eae87a2e8`.**
 - Frames a second on a slowed processor without a graphics chip (`v/tmp/fps.cjs`): 390 wide, 4 times slower: v116 10.4, v117 10.3, v118 10.4; 320 wide, 6 times slower: 20.1, 22.2, 20.7.
-- **Open: blind reviewer V judges live v118 from `critic-v/`. Put the score and the top three into REVIEW-LOG at once, then fix them.**
+- **Blind reviewer V: 8.4 on live v118. Top three (A handover to Kedusha on desktop, B second half, C two empty ways through) are in REVIEW-LOG; A and C first.**
 - Purim: the camera goes up to the page and Al HaNissim comes into the weekday Amidah between its own lines (`days()` in `film.js`, `.add*` in `film.css`, pieces from `tools/set15.cjs` and `tools/lines.py`). Scene 1.6 screens long (was 1.3). Look: `node v/tmp/addsh.cjs 390 844 out/x .8 .9 1`, odd screens `v/tmp/oddsh.cjs`.
 
 # Before: release 30 (v117)
