@@ -1,4 +1,12 @@
-# Now (25 December 2026): release 27 is live
+# Now (25 December 2026): release 29 (v116)
+
+- Release 29 is v116; its rollback is **release 28, v115, main `a5113c70c017df3c25ee4f669ab2768c433f2e7f`** (pull request 36: the Haggadah and the megillos are free). Before that release 27, v114, main `99176ac4f18505013689d2d4146c77d080f8ed29`.
+- Release 29 answers blind reviewer T (8.4). `join()` in `scroll.js`: a passage may come after its own stretch of the page by `j.slack` and no more, so a flung page leaves pictures out, never a scene. The next scene lies uncovered under the one that leaves, and one that has gone lies whole under the next: a page that moves before the script does uncovers a scene. `.is-after::before` is the soft edge of what follows. `tools/fling.cjs` flings and counts; `tools/prof.cjs` shows what a swipe costs each thread.
+- Zmanim: the list over the picture lay 3 px off (`EDGE`); it is on the corners now, a new list comes up behind one clean edge (`tools/roll.py window`, `tools/fin.py`), and nobody comes to rest between two lists.
+- Until the page is moved only the opening film and the first half of the second are fetched (`moved` in `scroll.js`). `tools/herostill.py` puts the app's first page into the opening still.
+- **In the making: the library** (`wlib/` with `build21/`, `gpu-library/`): each Premium volume steps forward and its real page comes up on a phone. The films in `wlib/` are small drafts and must not be shipped. 222 pictures are wanted (111 wide, 111 upright).
+
+# Before (25 December 2026): release 27
 
 - **Live: release 27, v114, main `99176ac4f18505013689d2d4146c77d080f8ed29`** (pull request 35).
 - **Rollback for release 27: release 26, v113, main `08c67874ca9b4ffe2c0d2f15685da68364886f8f`** (pull request 34).

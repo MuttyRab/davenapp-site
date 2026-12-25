@@ -271,3 +271,44 @@ Desktop home 8.8, phone home 8.2, motion and 3D 8.7, answer to scrolling 8.7, gu
 Holding it back: (1) phone Kedusha: the film ends above the foot of the screen, with a grey smear and a white block below, and on a fast flick a blurred slab over the compass headline; (2) the nusach caption lags behind the gold words, so "Ashkenaz" stands beside another wording; (3) little invention after the compass: the watch hardly changes, the phone is mostly text from Premium down, the three holidays share one layout.
 
 Smaller: nearly black between the first two scenes; the shade under the phone in the hero; candle lighting caption 4:12 PM against the phone's clock 4:04; the compass's own words cut at the foot and faint on gold; wall not clearly the Kosel; header over the phones on the way up; small zmanim rows; rating thin and late; watch guide sparse, no App Store button near its end; iPhone guide's steps without pictures; Chanukah guide's long opening on phones; App Store badge does not grow with 200% text; on the very small phone the holidays' words come after the picture.
+
+Answered in release 23 (v110): the header no longer crowds the Kedusha words on a computer; the compass has large captions of its own; the prices stand side by side on a phone; the dark between the first two scenes is lighter; real first screens in the iPhone guide; a shorter Chanukah opening. Still open: the holiday scenes look alike (the new film answers that), the arrow and the wall of the compass, the header over tall phones, small zmanim rows on a phone. Not reviewed yet.
+
+## Reviewer R, blind, live v111 (25 December 2026): 8.7
+
+Desktop home 8.9, phone home 8.7, motion and 3D 8.9, answer to scrolling 8.9, guides 8.4, dynamic wow 8.8, information per screen 8.3, smoothness 8.4, mobile and conversion 8.6. (The new holiday film was on phones only.)
+
+Holding it back:
+- **A. The joins around Kedusha.** Below "v'amar" the page is blank and then the Kadosh lines come in whole; the same with the lines after Modeh Ani at the end. It reads as a fault. On a phone the way from Kedusha to the window is two pictures laid over each other.
+- **B. The cinema stops after the compass.** On a phone two screens of nearly black lists, prices, questions and guides; the shelf has gone before the benefits it shows are read.
+- **C. The product is often too small to read**: the zmanim rows and the "Remember today" chips.
+
+Smaller: captions behind the scene after a fast flick; a bright line under the phone and a double edge on the way from the first scene to the second (computer); "the Western Wall" on the gold compass; the rating only at the foot; empty dark above Kedusha on a phone; the watch only turns; at 200 per cent "Lifetime" breaks and Kedusha meets zmanim at a hard seam; 320 x 427: words and pictures apart; the lower halves of the guides.
+
+Must not be lost: the Friday opening, one phone through three days, the dive into the Amidah and out onto the leather, the window's daylight, the compass turning gold, the books as free and Premium, the menorah night by night, restrained type, no autoplay.
+
+## Blind reviewer S, live release 26 (v113), 25 December 2026: 8.3
+
+Desktop home 8.6, phone home 8.2, motion and 3D 8.3, answer to scrolling 8.2, guides 7.9, dynamic wow 8.2, information per screen 8.0, smoothness 7.6, mobile and conversion 8.4, originality and brand fit 9.1. (Different reviewers are not a clean scale: R gave 8.7 to v111.)
+
+Holding it back:
+- **A. Fast scrolling shows double pictures and a broken phone.** Flick up from Purim to Friday on a phone: half of one device beside half of another, at different sizes. Zmanim, 9:36 to 2:37, also in the slow pass: two phones over each other. Fast up through Chanukah on a computer: the Amidah text doubled for a moment.
+- **B. After the compass the film becomes a web page.** The watch only turns; the shelf is quiet; prices, small print, questions and thumbnails on black.
+- **C. The strongest proof is whispered.** "Today is 15 Teves" is one small line at the foot of Chanukah; the big zmanim scene speaks of 23 December.
+
+Smaller: at 200 per cent on a computer the nusach line lies on the gold letters, and a seam between Kedusha and zmanim; on a phone the zmanim picture stops short of the right edge; Friday to Purim snaps when scrolled in 35 px stops, with a black wordless screen; "to your left" stays too long on the compass; header coming back moves the held scene; Chanukah guide leads with past dates; three setup phones hard to read; guide pages look alike.
+
+Must not be lost: the Friday opening, Al HaNissim into Kedusha and out to the letters, the plunge through gold into the city, the compass turning gold, real screens, the Tehillim date letters, the menorah night by night.
+
+## Blind reviewer T, live release 27 (v114), 25 December 2026: 8.4
+
+Desktop home 8.8, phone home 8.4, motion and 3D 8.8, answer to scrolling 8.0, guides 8.3, dynamic wow 8.7, information per screen 8.2, smoothness 7.7, mobile and conversion 8.0, originality and brand fit 9.3. (T reported that a line of the owner's with the last score, 8.3, had been in its view when it started. So it was not wholly blind to the last score; later briefs must keep scores out.)
+
+Holding it back:
+- **A. Fast flicks on a phone break the film.** Kedusha is cut by a hard edge with the compass beneath it, and the zmanim scene is never seen. Reproduced here on v114. Release 29.
+- **B. Double text on the zmanim phone at rest.** Cause: the list over the picture lay 3 px off and half see-through. Release 29.
+- **C. A heavy arrival and no download button for seven screens.** 10.9 MB on a computer and 10.4 MB on a phone before any scrolling; the opening phone black on a slow line. Release 29: 5.2 and 4.4 MB, the app's page in the opening still, a button after today's date.
+
+Smaller, open: reversals with a wheel play on for two seconds; empty gold before words on a computer; compass caption before its picture on very wide screens; the seams at 200 per cent; small secondary text on computers; the Chanukah guide leads with a past date; the guides share one template and end quietly.
+
+Must not be lost: the headline and the Friday opening, one phone through three days into the Amidah, the gold Kedusha that changes with the nusach, the compass turning gold, today's date with its real additions, the shelf from free to Premium with plain prices, restrained type, no autoplay, the clean page at 320 x 427, the reduced-motion version.
