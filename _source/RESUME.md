@@ -1,4 +1,11 @@
-# Now (24 December 2026, late evening): the compass is in
+# Now (25 December 2026, early morning UTC): release 23 is live
+
+- **Live: release 23, v110, main `83eb1eb530a088df0daa9e914e036c081b151b60`** (pull request 31): compass captions, three questions on real screens, prices side by side, one layout hop on slow phones removed. Rollback: release 22, v109, main `6652927ead1bec4af5ce73a57d32e5e0287f0583`.
+- The old card's wide holiday pictures: `_source/gpu-holiday/recover.sh`, pinned at `9acadeae94340be3d426b9888c2a84376cba3029`, reads a copy of its folder. It waits for the owner to rent and copy. Do not start 67755009.
+- The phone holiday film is complete (172 of 172) and is packed into `roll18/` by `v/tmp/phone18.sh`; next is putting it into the page. The wide one follows when the pictures are back.
+- Next after that: a new blind review of the live site.
+
+# Before (24 December 2026, late evening): the compass is in
 
 - **Live: release 22, v109, main `6652927ead1bec4af5ce73a57d32e5e0287f0583`** (pull request 30). Kedusha hand-overs, the nusach caption, the watch film back beside its words, badge and guide scenes that grow with the text. Its rollback: release 21, v108, main `e4213980df7c16b4d634c6a8943ee65000b8ca30` (pull request 29, the Prayer Compass).
 - All 194 pictures come from one card (run `0764bf9fcd`, commit `40cd113eb6521f0837c36fd223b0d9777bbc5cdb`). All ten references passed, and the four end pictures at full size. How to make them again: `gpu-compass/README.md`. The card's 194 pictures at the site's size, four full-size PNGs and the checksums are in `masters/compass/` (the other 190 full-size PNGs stayed on the card); the site's own packed film is `assets/roll/compass-*`.

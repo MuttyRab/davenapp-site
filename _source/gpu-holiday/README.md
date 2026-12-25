@@ -44,3 +44,9 @@ Takes the 172 finished wide pictures off a **copy** of a stopped machine's folde
 - It stops itself after 28 minutes at the latest. Started again, it goes on where it was, with a new 28 minutes.
 
 `recover.in` is the source; `mkrecover.sh <commit>` writes `recover.sh` with that commit and the SHA-256 of every file it fetches. `rehearse-recover.sh <python>` runs it end to end on this computer.
+
+Pinned at `9acadeae94340be3d426b9888c2a84376cba3029`. Docker arguments (217 characters):
+
+    bash -c 'apt-get update -qq;apt-get install -yqq curl;curl -fsSLo /r --retry 9 https://raw.githubusercontent.com/MuttyRab/davenapp-site/9acadeae94340be3d426b9888c2a84376cba3029/_source/gpu-holiday/recover.sh&&bash /r'
+
+Run once in a bare Ubuntu 24.04 with exactly these arguments and four real pictures, and once with 172 full-size pictures (four real ones under 172 names). Never yet on a rented machine: the copy window and the machine's own stop are untried there.
