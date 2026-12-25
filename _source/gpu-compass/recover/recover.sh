@@ -7,7 +7,7 @@
 #   part:  if pictures are missing or differ, nothing is sent: they are named and the machine stops
 #   end:   it only ever STOPS its own machine, 28 minutes after it began at the latest. There is no line here that deletes a machine or a source file
 set -u -o pipefail; export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$PATH; LIMIT=${LIMIT:-28}; PATIENCE=${PATIENCE:-18}; QUIET=${QUIET:-180}; IN=${IN:-/rescue}; W=${WORK:-/rescue-work}; export STORES=${STORES:-https://qurl.sh} PART=${PART:-16000000} KEEP=72h
-BUNDLE=test; RAW=${SRC:-https://raw.githubusercontent.com/MuttyRab/davenapp-site/$BUNDLE/_source}
+BUNDLE=84897207d3ba16a4e705d37540fdfed1fff40113; RAW=${SRC:-https://raw.githubusercontent.com/MuttyRab/davenapp-site/$BUNDLE/_source}
 mkdir -p "$IN/png" "$W/out" "$W/state" "$W/src"; cd "$W"; T0=$(date +%s); STARTS=$(( $(cat starts 2>/dev/null || echo 0)+1 )); echo $STARTS > starts   # every start has its own clock, and after six starts it only stops: a container that keeps falling over cannot run for ever
 gone(){ echo $(( ($(date +%s)-T0)/60 )); }
 say(){ echo "[rescue $(gone)m] $*" | tee -a out/log.txt; }
