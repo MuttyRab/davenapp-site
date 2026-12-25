@@ -2,10 +2,8 @@
 # run.py <folder> [threads] [desk|port ...]: every picture of the passage as layers, the widest gaps first, never one twice; killed at any moment it goes on where it was. manifest.jsonl gets a line for each
 import sys,os,json,time,hashlib,subprocess
 H=os.path.dirname(os.path.abspath(__file__));O=os.path.abspath(sys.argv[1]);th=sys.argv[2] if len(sys.argv)>2 else '4';forms=sys.argv[3:] or['desk','port'];N=49;SPP='40'
-os.makedirs(O,exist_ok=True);log=O+'/manifest.jsonl';open(log,'a').close();sha=lambda p:hashlib.sha256(open(p,'rb').read()).hexdigest();order=[];k=48
-while k>=1:
-    order+=[i for i in range(0,N,k) if i not in order];k//=2 if k%2==0 else k
-    if k==0:break
+os.makedirs(O,exist_ok=True);log=O+'/manifest.jsonl';open(log,'a').close();sha=lambda p:hashlib.sha256(open(p,'rb').read()).hexdigest();order=[]
+for k in(48,24,12,6,3,1):order+=[i for i in range(0,N,k) if i not in order]
 order+=[i for i in range(N) if i not in order]
 code={os.path.basename(p):sha(p) for p in(H+'/passage.py',H+'/../gpu-between/layers.py',H+'/../gpu-between/glass.py',H+'/../gpu-days/b3d/dates.py',H+'/../gpu-scroll/b3d/kedcam.py')}
 for i in order:

@@ -503,7 +503,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 /* the watch's own screens, on its glass */
 .crown { position: absolute; z-index: 1; left: 0; top: 0; width: 396px; height: 484px; overflow: hidden; border-radius: 92px; background: #000; transform-origin: 0 0; visibility: hidden; } .crown.is-on { visibility: visible; }
 .crown img { position: static !important; display: block; width: 396px !important; height: 484px !important; }
-.crown--phone { width: 520px; height: 1130px; border-radius: 74px; } .crown--phone img { width: 520px !important; height: 1130px !important; }
+.crown--phone { width: 520px; height: 1130px; border-radius: 74px; } .crown--phone img { width: 520px !important; height: 1130px !important; } .crown--phone { background: #eae1d0; } .crown--phone > div img { clip-path: inset(82px 0 0); } .crown--phone > .crown__bar { position: absolute !important; inset: 0 auto auto 0; clip-path: inset(0 0 1048px); }
 .is-live .shelf-run__more li { color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .is-live .shelf-run__more li.is-on { color: var(--glow); } [data-leaf] { transition: color 0.25s; } [data-leaf].is-on { color: var(--glow); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) {
   .is-live .shelf-run.is-taken .shelf-run__more { min-height: 235svh; }
@@ -607,3 +607,6 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .is-live .is-taken .shelf-run__more li small { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.3s, opacity 0.2s; }
 .is-live .is-taken .shelf-run__more li.is-on small, .is-live .is-taken .shelf-run__more ul:not(:has(.is-on)) li:first-child small { max-height: 2.9em; min-height: 2.8em; opacity: 1; transition: max-height 0.3s, opacity 0.25s 0.1s; }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .shelf-run .shelf-run__cost > p { max-width: 60rem; } .is-live .shelf-run .shelf-run__cost > .get { margin-block: 26px 22px; } }
+/* the last words of the page keep their contrast while the sky behind them grows light */
+.act--last .act__note { color: #efe4cd; text-shadow: 0 1px 10px rgb(13 10 6 / 0.7); }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--last .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.9), rgb(13 10 6 / 0.84) 27%, rgb(13 10 6 / 0.55) 40%, transparent 56%), linear-gradient(rgb(13 10 6 / 0.5), transparent 15%); } }

@@ -230,10 +230,10 @@
       if (first && film) { if (!film.ready) one.ahead = p; else if (one.ahead) { if (u >= Math.min(one.ahead, p) - 0.004 || !film.seen) one.ahead = 0; else { one.ahead = u = Math.min(one.ahead, p); } } }
       if (u !== one.u || film?.drawn !== one.shows) { one.u = u; one.shows = film?.drawn; tell(u); } // what lies on the picture goes by the picture that is really there
       // what moves without a film follows the scroll the same way: quickly, and never in steps
-      if (one.also) { one.v ??= p; const gap = p - one.v; one.v = Math.abs(gap) < 0.0006 ? p : one.v + gap * (1 - Math.exp(-dt / 45)); if (one.v !== one.w || film?.drawn !== one.x || one.busy) { one.w = one.v; one.x = film?.drawn; one.also(one.v, one, dt); } if (one.v !== p || one.busy) more = true; }
+      if (one.also) { one.v ??= p; const gap = p - one.v; one.v = Math.abs(gap) < 0.0006 ? p : one.v + gap * (1 - Math.exp(-dt / 45)); if (one.v !== one.w || film?.drawn !== one.x || one.busy || one.calm !== rests) { one.w = one.v; one.x = film?.drawn; one.calm = rests; one.also(one.v, one, dt, rests); } if (one.v !== p || one.busy) more = true; }
       camera(one, u);
       // what goes on after the last picture, on the same screen
-      if (after && one.pinned) { const raw = clamp((y - a) / Math.max(1, b - a)); one.on = one.on === undefined || !film.on ? raw : one.on + Math.max(-dt / 900, Math.min(dt / 900, (raw - one.on) * (1 - Math.exp(-dt / 95)))); if (Math.abs(raw - one.on) < 0.0008) one.on = raw; after(film.on && film.x >= film.last() - 0.01 ? one.on : 0, one); if (one.lens) camera(one, u); if (one.on !== raw) more = true; }
+      if (after && one.pinned) { const far = clamp((y - a) / Math.max(1, b - a)); const raw = after.gap ? through(far, ...after.gap, one.on ?? far, rests) : far; one.on = one.on === undefined || !film.on ? raw : one.on + Math.max(-dt / 900, Math.min(dt / 900, (raw - one.on) * (1 - Math.exp(-dt / 95)))); if (Math.abs(raw - one.on) < 0.0008) one.on = raw; after(film.on && film.x >= film.last() - 0.01 ? one.on : 0, one); if (one.lens) camera(one, u); if (one.on !== raw) more = true; }
       return more;
     };
     runs.push(one); if (film) { const place = runs.length; film.first = place === 1; near(watch, first ? '0px' : '2600px', () => { (place < 3 ? Promise.resolve() : moved).then(() => { one.close = true; settled(film.load); }); }); }
