@@ -1,0 +1,4 @@
+const L=require('./set11.cjs');const g=n=>L.find(x=>x.name===n);
+const mv=d=>async p=>{console.log(await p.evaluate(d=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n,h;while(n=w.nextNode())if(/^קדושה/.test(n.data.replace(/[\u0591-\u05c7]/g,''))&&n.parentElement.getBoundingClientRect().top>-900&&n.parentElement.getBoundingClientRect().top<900){h=n.parentElement}
+ if(!h)return 'none';let e=h;while(e&&!(e.scrollHeight>e.clientHeight+300&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;e.scrollTop+=h.getBoundingClientRect().top-d;return h.getBoundingClientRect().top},d));await p.clock.runFor(800);await p.waitForTimeout(300)};
+module.exports=[];for(const k of ['a','s'])for(const d of [150,185]){const b=g('b-k'+k+'15');module.exports.push({...b,name:'c-k'+k+d,act:async p=>{await b.act(p);await mv(d)(p)}})}
