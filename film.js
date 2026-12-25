@@ -119,7 +119,7 @@
   // ---- The phone goes dark in the next room, and the watch turns to you as it goes by. It faces you when it is in the middle of the screen.
   (function watch() { const root = document.querySelector('[data-watch]'); if (root) run(root, { film: roll(root.querySelector('.reel'), 'watch', { rest: 1 }), hold: () => true, pass: tall.matches ? [0.95, 0.72] : [0.72, 0.76] }); })();
   // ---- The Prayer Compass. The scroll turns the visitor, and the stones go round them; when the Wall stands ahead the light comes to rest in its cup and the glass goes gold.
-  (function compass() { const root = document.querySelector('[data-compass]'); if (root) run(root, { film: roll(root.querySelector('.reel'), 'compass', { rest: 1 }), from: 0.3, to: 0.08, pass: tall.matches ? [0.75, 0.2] : [0.6, 0.3] }); })();
+  (function compass() { const root = document.querySelector('[data-compass]'); if (!root) return; const facing = cues(all(root, '[data-facing] b'), [[0, 0.55], [0.59, 1]]); /* it turns as the arrow comes into line and the gold sets out */ run(root, { film: roll(root.querySelector('.reel'), 'compass', { rest: 1 }), tell: (u) => { if (u !== null) facing(u); }, from: 0.3, to: 0.08, pass: tall.matches ? [0.75, 0.2] : [0.6, 0.3] }); })();
 
   // ---- At the end of the page the day begins again. The phone wakes, the sun comes over the roofs, Shacharis is opened as a thumb would open it, and the camera comes down to the first words of the day.
   (function dawn() {

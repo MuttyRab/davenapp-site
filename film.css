@@ -460,3 +460,18 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   .is-flow .daymark.is-on { position: absolute; z-index: 2; top: 13%; left: var(--m); display: grid; width: 42%; margin: 0; font: 500 min(1.4rem, 6.6vw)/1.15 var(--serif); color: var(--ivory); text-shadow: 0 1px 12px rgb(13 10 6 / 0.85), 0 0 3px rgb(13 10 6 / 0.6); }
   .daymark b { grid-area: 1 / 1; font-weight: 500; opacity: 0; transition: opacity 0.12s; } .daymark .is-on { opacity: 1; transition: opacity 0.24s 0.12s; }
 }
+
+/* the returning header takes its place above a held scene instead of lying over it: words and picture make room together */
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .is-pinned > .act__stage { transition: translate 0.32s cubic-bezier(0.2, 0.7, 0.2, 1); } html:has(.nav.is-stuck) .is-pinned > .act__stage { translate: 0 30px; } }
+@media (prefers-reduced-motion: reduce) { .is-pinned > .act__stage { transition: none; } }
+/* on a phone the three prices stand side by side, for as long as they have the width */
+@media (max-width: 40em), (max-aspect-ratio: 1/1) {
+  .plan dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.2rem, 1fr)); gap: 0 16px; }
+  .plan dl div { display: flex; flex-direction: column; gap: 2px; padding-block: 14px; border-bottom: 0; border-top: 1px solid var(--rule); } .plan dl dd { display: flex; flex-direction: column; gap: 6px; margin: 0; } .plan dt { font-size: 1.1875rem; } .plan dd b { align-self: flex-start; font-size: clamp(1.5rem, 7vw, 2.1rem); } .plan dd span { font-size: 1rem; line-height: 1.35; }
+}
+.ask__all { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 40em), (max-aspect-ratio: 1/1) { .ask__all { grid-template-columns: minmax(0, 1fr); } }
+/* what the arrow says, in words that can be read from any phone; the still picture has the last of them */
+.act--compass .act__say .facing { display: grid; margin-top: 22px; font: 500 clamp(1.3125rem, 1.9vw, 2.125rem)/1.2 var(--serif); color: var(--glow); } .facing b { grid-area: 1 / 1; font-weight: 500; opacity: 0; transition: opacity 0.2s; } .facing .is-on { opacity: 1; transition: opacity 0.35s 0.15s; } .is-flow > .act--compass .act__say .facing { display: none; }
+@media (max-width: 40em), (max-aspect-ratio: 1/1) { .act--compass .act__say .facing { margin-top: 14px; font-size: 1.25rem; } }
+@media print { .facing { display: none !important; } }

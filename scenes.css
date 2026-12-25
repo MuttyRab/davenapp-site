@@ -253,3 +253,15 @@ html:not(.is-moving) .flames i::before, html:not(.is-moving) .flames i::after { 
 
 /* the mezuzah hangs clear of the menu */
 @media (min-width: 53.76em) { main:has(.ways) .cover .shot__in { transform: translateY(-1%) scale(0.8); transform-origin: 100% 100%; -webkit-mask-image: linear-gradient(transparent, #000 20%); mask-image: linear-gradient(transparent, #000 20%); } }
+
+/* The three questions: one sunlit ledge across the page, and under each phone what its answer changes */
+.steps .asks { width: 100vw; margin: 22px calc(50% - 50vw) 0; gap: 0; }
+.steps .asks li { grid-row: span 3; }
+.asks img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 8.5%, #000 94%, transparent); mask-image: linear-gradient(transparent, #000 8.5%, #000 94%, transparent); }
+.steps .asks h3, .steps .asks p { width: min(74%, 26rem); margin-inline: auto; } .steps .asks h3 { margin-top: 26px; font-size: clamp(1.7rem, 2.6vw, 3rem); } .steps .asks p { margin-top: 10px; }
+@media (max-width: 53.75em) {
+  .steps .asks { width: auto; margin-inline: 0; gap: 26px; }
+  .steps .asks li { display: grid; grid-template: auto 1fr / minmax(0, 46%) minmax(0, 1fr); grid-row: auto; gap: 0 20px; align-items: start; }
+  .asks img { grid-row: 1 / 3; aspect-ratio: 0.545; object-fit: cover; border-radius: 6px; -webkit-mask-image: none; mask-image: none; }
+  .steps .asks h3, .steps .asks p { width: auto; margin-inline: 0; } .steps .asks h3 { align-self: end; margin-top: 0; padding-top: 28px; font-size: 1.6rem; }
+}
