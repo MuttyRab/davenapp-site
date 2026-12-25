@@ -57,6 +57,10 @@ Four captures of Daven 1.0.11, its web build at 402 x 874 with Premium on, New Y
 
 The same four captures are the pages of the volumes that are taken off the shelf and opened (`assets/tome/page-*.webp`, `tools/tome.py`). Each is the app's own screen from its top down to the end of a line above the app's toolbar; nothing on it is changed but the tone. For `m-daf` the picture is cut to the page of Gemara and its heading. A volume with an app screen between its covers is this site's own staging: the app shows the page on the phone.
 
+## The free siddur that opens
+
+Five captures of Daven 1.0.11, its web build, New York, nusach Ashkenaz, Hebrew, without Premium (`tools/capture2.cjs`, `tools/set17.cjs`): Shacharis, Mincha and Maariv with the clock at 23 December 2026 (8:10 AM, 3:10 PM and 6:10 PM), Tehillim 1 at the same day, and Megillas Esther with the clock at 22 March 2027, 7:10 PM. `tools/sid.py` cuts each into the pages of a book: on the left the app's own screen from its top down, on the right the lines that follow in the same capture, each ending at the end of a line. Nothing on them is changed but the tone. A siddur with app screens between its covers is this site's own staging: the app shows the pages on the phone, one under the other.
+
 ## Everything else
 
 The App Store badges are Apple's own artwork, English and Hebrew, used unaltered.

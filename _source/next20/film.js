@@ -139,7 +139,7 @@
 
   // ---- The sun comes over a wall of Jerusalem stone and goes across it, and the watch turns the way a wrist does. It faces you when it is in the middle of the screen.
   (function watch() {
-    const root = document.querySelector('[data-watch]'); if (!root) return; const film = roll(root.querySelector('.reel'), 'watch', { rest: 1 }); const words_ = all(root, '[data-face]');
+    const root = document.querySelector('[data-watch]'); if (!root) return; const film = roll(root.querySelector('.reel'), 'watch', { rest: 40 / 60 }); const words_ = all(root, '[data-face]');
     // once it faces you, the scroll is the crown: the watch goes on through its own screens, one under the other, as the app does
     const glass = document.createElement('div'); glass.className = 'crown'; glass.setAttribute('aria-hidden', 'true'); glass.innerHTML = '<div>' + ['siddur', 'brachos', 'zmanim', 'now'].map((k) => '<img alt="" width="396" height="484" data-src="assets/app/watch-' + k + '.webp" />').join('') + '</div>'; film.canvas.after(glass); const strip = glass.firstElementChild; const faces = [...strip.children]; near(root, '1200px', () => faces.forEach((img) => { img.src ||= img.dataset.src; }));
     let lit = null; let dim = null;
@@ -262,7 +262,7 @@
         const p = q * 1.34; let was = 0; const away = []; strips.forEach((e, i) => { const at = 175 * ease(p - 0.34 * (1 - i / (N - 1))); e.style.transform = 'rotateY(' + (at - was).toFixed(2) + 'deg)'; was = at; away.push(0.05 + 0.36 * Math.sin((at * Math.PI) / 180)); });
         strips.forEach((e, i) => { e.style.setProperty('--a', ((away[i] + (away[i - 1] ?? away[i])) / 2).toFixed(3)); e.style.setProperty('--b', ((away[i] + (away[i + 1] ?? away[i])) / 2).toFixed(3)); });
         left.style.setProperty('--shadow', (0.5 * (1 - ease(q / 0.75))).toFixed(3)); right.style.setProperty('--shadow', (0.4 * ease((q - 0.35) / 0.6) * (1 - ease((q - 0.86) / 0.14))).toFixed(3)); lid.style.setProperty('--shadow', (0.4 * ease((q - 0.35) / 0.6)).toFixed(3)); } else { left.style.setProperty('--shadow', 0); right.style.setProperty('--shadow', 0); }
-      return now;
+      return going && q > 0.5 ? k + 1 : now; // the word is lit for the page that is seen
     };
     return { fetch: need, picture: AT_, get on() { return on; }, away: () => show(false),
       // o: how far it is out and open; page: how far along its pages. Says which page lies open, or -1

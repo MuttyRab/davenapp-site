@@ -10,7 +10,7 @@ def there(f,i):
     return k
 def pic(f,i):return np.asarray(I.open(S+f'dayw/{f}-{there(f,i):03d}.png').convert('RGB')).astype(np.float32)/255
 if __name__=='__main__':
-    for f,cu in(('desk',['desk']),('port',['port','mini'])):
+    for f,cu in [z for z in(('desk',['desk']),('port',['port','mini'])) if os.environ.get('ONLY',z[0])==z[0]]:
         if not glob.glob(S+f'dayw/{f}-*.png'):continue
         C=[[round(float(v),4) for q in json.load(open(S+f'dayw/{f}-{there(f,i):03d}.json'))['c'] for v in q] for i in range(N)];T.pack('watch',functools.partial(pic,f),N,cu)
         for c in cu:

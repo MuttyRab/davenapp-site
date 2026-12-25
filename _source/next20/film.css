@@ -204,6 +204,7 @@
   html:not(.is-live) .shelf-run .reel { position: absolute; inset: 0; overflow: clip; }
   html:not(.is-live) .shelf-run .reel .reel__still { position: relative; display: block; inset: auto; height: 100vh; height: 100svh; min-height: 520px; opacity: 1; }
   html:not(.is-live) .shelf-run .reel__first .reel__still { margin-bottom: 12vh; }
+  html:not(.is-live) .shelf-run .reel .reel__still { -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 78%, transparent); }
   html:not(.is-live) .shelf-run .reel .reel__last { position: sticky; top: 0; }
   html:not(.is-live) .shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.97), rgb(13 10 6 / 0.96) 28%, rgb(13 10 6 / 0.72) 33%, transparent 45%), linear-gradient(var(--night), transparent 4%, transparent 98%, var(--night)); }
 }
@@ -493,7 +494,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .is-live .shelf-run__more li { color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .is-live .shelf-run__more li.is-on { color: var(--glow); } [data-leaf] { transition: color 0.25s; } [data-leaf].is-on { color: var(--glow); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) {
   .is-live .shelf-run.is-taken .shelf-run__more { min-height: 190svh; }
-  .is-live .shelf-run .act__see { grid-area: 1 / 1 / 3 / 2; } .is-live .shelf-run .shelf-run__cost { width: auto; min-height: 0; margin: 0; padding: 7vh var(--edge) 5vh; z-index: 6; background: var(--night); } .is-live .shelf-run .shelf-run__cost::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 16vh; background: linear-gradient(transparent, var(--night)); pointer-events: none; } .is-live .shelf-run__cost h2 { max-width: none; } .is-live .shelf-run__cost dl { max-width: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(32px, 5vw, 96px); } .is-live .shelf-run .shelf-run__cost .fine { max-width: 60rem; }
+  .is-live .shelf-run .act__see { grid-area: 1 / 1 / 3 / 2; } .is-live .shelf-run .shelf-run__cost { width: auto; min-height: 0; margin: 0; padding: 7vh var(--edge) 5vh; z-index: 6; background: var(--night); } .is-live .shelf-run .shelf-run__cost::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 16vh; background: linear-gradient(transparent, var(--night)); pointer-events: none; } .is-live .shelf-run__cost h2 { max-width: none; } .is-live .shelf-run__cost dl { max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 5vw, 96px); } .is-live .shelf-run .shelf-run__cost .fine { max-width: 60rem; }
   /* the siddur's own stretch: its words keep their place while it is opened and read */
   .is-live .shelf-run.is-taken .shelf-run__free { display: block; min-height: 222svh; margin: 0 0 0 var(--edge); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__free .shelf-run__in { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } .is-live .shelf-run__more { display: block; min-height: max(168svh, 60rem); padding-block: 0; } .is-live .shelf-run__list { position: sticky; top: 0; min-height: min(100svh, 60rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 }
@@ -581,3 +582,5 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .today .get { margin-top: clamp(18px, 1.8vw, 30px); }
 .is-live :is(.is-lift, .is-under) :is(.act__say, .act__foot, .nusach, .shelf-run__free), .is-live .is-joining .act__see::after, .is-live .is-pinned > .act__stage::before { transition: opacity 0.26s ease-out; }
 .hour--note { color: #e9dec8; }
+@media (min-aspect-ratio: 1001/1000) and (max-height: 32em) { .shelf-run__free h2 { font-size: clamp(1.15rem, 6.2vh, 2rem); max-width: 30vw; } .is-live .shelf-run .shelf-run__free p { font-size: max(1rem, 3.6vh); line-height: 1.32; max-width: 29vw; } .shelf-run__free .get { margin-top: 12px; } .shelf-run__free { padding-bottom: 36px !important; } }
+@media (min-aspect-ratio: 1001/1000) and (max-width: 64em) { .is-live .shelf-run .shelf-run__cost dl > div, .is-live .shelf-run .shelf-run__cost dd, .is-live .shelf-run .shelf-run__cost dd :is(b, span) { display: block; margin-inline: 0; text-align: left; } }
