@@ -189,7 +189,7 @@
       element.classList.remove('is-pinned'); element.classList.toggle('is-flow', live()); if (!live()) { one.pinned = false; return; }
       if (hold && hold()) { one.pinned = false; return; }
       element.classList.remove('is-flow'); const room = act.dataset.room ? Number(act.dataset.room) : 0; // measured as it would stand when pinned: the words, the line under the picture, and enough picture to be worth looking at
-      element.classList.add('is-pinned'); const words = [...act.querySelectorAll(':scope > .act__say, :scope > .act__foot, :scope > .tooled > .nusach')].filter((e) => getComputedStyle(e).display !== 'none');
+      element.classList.add('is-pinned'); act.style.setProperty('--under', (act.querySelector(':scope > .act__foot')?.offsetHeight || 0) + 'px'); /* the line under the picture as high as it is now, not as it was at the last look */ const words = [...act.querySelectorAll(':scope > .act__say, :scope > .act__foot, :scope > .tooled > .nusach')].filter((e) => getComputedStyle(e).display !== 'none');
       const need = words.reduce((sum, e) => sum + e.offsetHeight, 0) + 24 + (tall.matches ? Math.max(210, Math.min(innerWidth * (room || 0.72), 420)) : act.matches('.act--gold') ? 300 : -24);
       one.pinned = need <= Math.min(innerHeight, root.clientHeight) && !(tall.matches && act.dataset.full && see.offsetHeight < act.dataset.full * innerWidth * 0.8); element.classList.toggle('is-pinned', one.pinned); element.classList.toggle('is-flow', !one.pinned);
       // a short screen is no stage: there the scene is a part of the page like any other, and its film goes on as it passes

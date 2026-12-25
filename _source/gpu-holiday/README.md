@@ -31,3 +31,16 @@ What it does, in order: one part there and back through the store; Blender 5.3.1
 `bash get.sh <FINAL INDEX link> <folder>` fetches everything, unpacks the 172 masters, and proves that each has the very pixels that left the card. Only when it prints **THE DISK IS NOT NEEDED ANY MORE** may the machine be deleted. The links last 72 hours.
 
 `rehearse.sh <python with Blender>` tries all of this on one computer with small pictures: a kill half way, a refused card, a store that says no and comes back, a missing master.
+
+## Recovery only: `recover.sh`
+
+Takes the 172 finished wide pictures off a **copy** of a stopped machine's folder. Renders nothing, needs no graphics card, and has no line that deletes a machine or a source file.
+
+- Any cheap **Docker** instance, `ubuntu:24.04`, 25 GB. Not a VM: Vast wants a VM stopped while something is copied into it.
+- Copy `/root/days/out/full/dates/` (with the last `/`) of the stopped machine to `/rescue/dates` in Vast's copy window. The stopped machine stays stopped.
+- It waits up to 18 minutes for 172 pairs of picture and `.json`, opens every picture to its last line, and holds four against the processor's own (`ref4/`: 102, 225, 354, 503; same limits as ever, `gate.py`). `desk-100` was a trial picture of the old job and lies in another folder there, so 102 stands in for it.
+- Missing pictures or a refused gate: they are named in the log, nothing is sent, the machine stops.
+- Otherwise: lossless masters proved pixel by pixel, the SHA-256 of all 344 source files, read again at the end to show they were not touched, and one `FINAL INDEX` link (72 hours). Then `get.sh <link> <folder>`; only `THE DISK IS NOT NEEDED ANY MORE` means what it says.
+- It stops itself after 28 minutes at the latest. Started again, it goes on where it was, with a new 28 minutes.
+
+`recover.in` is the source; `mkrecover.sh <commit>` writes `recover.sh` with that commit and the SHA-256 of every file it fetches. `rehearse-recover.sh <python>` runs it end to end on this computer.
