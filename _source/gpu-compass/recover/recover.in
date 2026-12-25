@@ -41,7 +41,7 @@ while :; do
   sleep ${POLL:-5}
 done
 cat out/whole.txt | tee -a out/log.txt; D=$(cat out/folder.txt); say "GATE PASSED: all $NEED originals have the card's own SHA-256"
-say "sending $(wc -l < "$SEND") originals as they are"; awk '{print $2}' "$SEND" | python3 -B src/gpu-transfer/xfer.py send "$D" "$W/state" 2>&1 | tee sent.txt; [ ${PIPESTATUS[1]} = 0 ] || stopit "not everything could be sent. Started again, it sends the rest"
+say "sending $(wc -l < "$SEND") originals as they are"; sed 's/^[^ ]* *//' "$SEND" | python3 -B src/gpu-transfer/xfer.py send "$D" "$W/state" 2>&1 | tee sent.txt; [ ${PIPESTATUS[1]} = 0 ] || stopit "not everything could be sent. Started again, it sends the rest"
 ( cd "$D" && sha256sum -c --status "$ALL" ) || stopit "a source file changed while it was read"; say "the source files are untouched, all $NEED of them"
 I=$(cat sent.txt state/index.url 2>/dev/null | sed -n 's/^INDEX \(http[^ ]*\).*/\1/p' | tail -1); [ -n "$I" ] || stopit "sent, but without a link to the list"; echo "INDEX $I" > state/index.url
 say "FINISHED: every original is sent and read back"; say "FINAL INDEX $I"; stopit "finished"
