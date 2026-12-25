@@ -1,4 +1,12 @@
-# Now: release 31 (v118) is live, main `6d0a80430575e4e419fae7d27e9230dd386c0741` (pull request 39)
+# Now: release 32 (v119)
+
+- **Rollback: release 31, v118, main `6d0a80430575e4e419fae7d27e9230dd386c0741`** (pull request 39).
+- Answers blind reviewer V (8.4): A `leaf` (a solid phone that turns) and C `foil`/`night` in `scroll.js`; B, first half: `volumes()` in `film.js` takes the seforim off the shelf and opens them. Pictures: `b3d/libplate.py` (the shelf without a volume), `b3d/tome.py` (spines, boards), `tools/tome.py` packs `assets/tome/`; the renders are in `_source/tome/`.
+- Tests: `tools/tomet.cjs <w> <h> <cpu>` (no leaps, right picture, nothing left out), `tools/wheelt.cjs <w> <h> <px> <ms>` (which volumes open at that speed: about 800 px a second one, 400 two, 180 all four), `v/tmp/taksh.cjs` (pictures), `v/tmp/oddtk.cjs` (odd screens).
+- Page length: phone 16.6 screens (was 14.7), computer 18.2 (was 17.3), all in Premium.
+- **Next, B's second half: a watch that really turns, in one bright and airy late scene: `b3d/dayw.py` (drafts only).**
+
+# Before: release 31 (v118), main `6d0a80430575e4e419fae7d27e9230dd386c0741` (pull request 39)
 
 - **Rollback: release 30, main `fb78812deea125607e135f687bbe0c2eae87a2e8`.**
 - Frames a second on a slowed processor without a graphics chip (`v/tmp/fps.cjs`): 390 wide, 4 times slower: v116 10.4, v117 10.3, v118 10.4; 320 wide, 6 times slower: 20.1, 22.2, 20.7.

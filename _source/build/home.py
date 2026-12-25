@@ -115,6 +115,7 @@ body=f'''
   </div>
   </div></div>
   <div class="act__say shelf-run__more"><div class="shelf-run__list">
+    <div class="shelf-run__lines"><div>
     <h2>Premium benefits</h2>
     <ul>
       <li>Machzorim for Rosh Hashanah and Yom Kippur</li>
@@ -123,6 +124,7 @@ body=f'''
       <li>Daf Yomi, in beta, with English line by line</li>
       <li>English with the Hebrew, and full transliteration</li>
     </ul>
+    </div></div>
     <p>Also Perek Shirah, the Yizkor and personal prayer collections, the Prayer Compass, six zmanim opinions side by side, yahrzeits in your calendar, Tehillim cycles, a cholim list, printing, and sync between devices.</p>
   </div></div>
   </div>
