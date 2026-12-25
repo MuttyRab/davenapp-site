@@ -167,6 +167,14 @@
 - Blind reviewer H is judging the live build from `critic-h/`. Next: fix its top three, then two independent 10/10 on one build.
 - To release: gates `v/tmp/g10.sh` and `v/tmp/move10.sh`, look at `v/tmp/hand.cjs W H` (hand-over between scenes), then `v/tmp/ship.sh "<title>" <body file>`.
 
+## Release 33 (v120), 25 December 2026
+
+- Goes back to `58df2aa3b4f3b5ab606870c0fa91483faab48ec7` (v119).
+- The daylight Watch film is complete: 122 pictures, all from the CPU; masters in `_source/dayw/`.
+- New gates to run before every release: `tools/loadall.cjs <base>` (no page moves while it loads, 14 pages, three sizes), `tools/between.cjs <page>` (a resize between scroll.js and film.js), `tools/gate2.cjs` (layout shift over the lower part of the homepage), `tools/tomet.cjs` (each volume leaves the shelf and goes back to it, at any speed), `realc.cjs` (words on the sunlit stone against what is drawn).
+- Guides with an opening scene carry `FIRST` (lib.py), one line of script that decides before the first paint whether the scene holds its place, by the same measure as `one.fit` in scroll.js: change both together.
+- Next: blind review X in `critic-x/`, then the A/B against v111 in `ab/` (`mk.sh`, `rec.sh`, `look.py`, `pack.py`).
+
 ## Release 8 is live (23 Dec 2026, 20:05 UTC)
 
 - Live: release 8, main `8ffdced8242b731553334981b088752002cb1efb`, `?v=88`, pull request 10. Rollback: `2d74fbb3ddb05f03094c08ac2ea4f7e94fdab3eb` (release 7). All 308 live files match; all seven films play live at 1280, 390 and 320.
