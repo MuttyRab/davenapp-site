@@ -87,13 +87,14 @@ body=f'''
     <h2 id="today-title"><span data-day="when">Today is</span> <b data-day="date"></b></h2>
     <p data-day="wish" hidden></p>
     <ul data-day="adds"></ul>
+    <p class="pick"><label for="pick-day">Choose another day</label> <input id="pick-day" type="date" data-day="pick" min="2026-12-01" max="2031-12-31" /> <button type="button" data-day="back" hidden>Back to today</button></p>
     <p data-day="ready">Open Daven now and all of it is in its place.</p>
     <div class="get">{badge()}</div>
   </div>
 </section>
 
 <section class="beside" id="watch" data-watch>
-  <div class="act__see reel"><picture><source media="{TALL}" srcset="assets/film/watch-rest-port.avif" width="674" height="674" /><img class="reel__still" src="assets/film/watch-rest.avif" width="1600" height="900" alt="An iPhone has gone dark in the next room. In front, a gold Apple Watch is open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" /></picture></div>
+  <div class="act__see reel"><picture><source media="{TALL}" srcset="assets/film/watch-rest-port.avif" width="1080" height="1000" /><img class="reel__still" src="assets/film/watch-rest.avif" width="1600" height="900" alt="A gold Apple Watch on a sunlit sill of Jerusalem stone, open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" /></picture></div>
   <div>
     <h2>Your phone can stay in the other room</h2>
     <p>Daven on Apple Watch has its own <span data-face>siddur</span>, <span data-face>brachos</span> and <span data-face>zmanim</span>, <span data-face>counts down to the next one</span>, and works offline.</p>
@@ -102,17 +103,17 @@ body=f'''
 </section>
 
 <section class="shelf-run" id="premium" data-shelf>
-  <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
-    <h2>The daily siddur is free, and it stays free</h2>
-    <p>Shacharis, Mincha and Maariv. All 150 Tehillim, the Pesach Haggadah and the megillos. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
-    <div class="get">{badge()}</div>
-  </div></div>
   <div class="shelf-run__hold">
   <div class="run shelf-run__stage"><div class="act__stage">
   <div class="act__see reel">
     <picture class="reel__first"><source media="{TALLF}" srcset="assets/film/shelf-first-port.avif" width="1080" height="1000" /><img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" /></picture>
     <picture class="reel__end"><source media="{TALLF}" srcset="assets/film/shelf-last-port.avif" width="1080" height="1000" /><img class="reel__still reel__last" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="Further along the same shelf: a Machzor, Selichos, Kinnos, Daf Yomi and Perek Shirah, and beside them an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" /></picture>
   </div>
+  </div></div>
+  <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
+    <h2>The daily siddur is free, and it stays free</h2>
+    <p><span data-leaf>Shacharis</span>, <span data-leaf>Mincha</span> and <span data-leaf>Maariv</span>. <span data-leaf>All 150 Tehillim</span>, <span data-leaf>the megillos</span> and the Pesach Haggadah. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
+    <div class="get">{badge()}</div>
   </div></div>
   <div class="act__say shelf-run__more"><div class="shelf-run__list">
     <div class="shelf-run__lines"><div>

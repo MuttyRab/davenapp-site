@@ -161,7 +161,7 @@
 /* with the scroll, the large words are the day's own, one zman after another; as a still, they are the zman that is next right now */
 .zman--day { display: none; }
 .is-live .zman--day { display: grid; }
-.is-live .zman--now { display: none; }
+.is-live .zman--now { display: none; } /* without motion the picture stands at one hour of its own day, and so do the words beside it */ html:not(.is-live) .zman--day { display: grid; } html:not(.is-live) .zman--day p { opacity: 0; } html:not(.is-live) .zman--day p:nth-child(5) { opacity: 1; } html:not(.is-live) .zman--now { display: none; }
 .zman--day p { grid-area: 1 / 1; opacity: 0; }
 .zman--day .is-on { opacity: 1; }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--window .act__foot { display: none; } }
@@ -204,6 +204,7 @@
   html:not(.is-live) .shelf-run .reel { position: absolute; inset: 0; overflow: clip; }
   html:not(.is-live) .shelf-run .reel .reel__still { position: relative; display: block; inset: auto; height: 100vh; height: 100svh; min-height: 520px; opacity: 1; }
   html:not(.is-live) .shelf-run .reel__first .reel__still { margin-bottom: 12vh; }
+  html:not(.is-live) .shelf-run .reel .reel__still { -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 78%, transparent); }
   html:not(.is-live) .shelf-run .reel .reel__last { position: sticky; top: 0; }
   html:not(.is-live) .shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.97), rgb(13 10 6 / 0.96) 28%, rgb(13 10 6 / 0.72) 33%, transparent 45%), linear-gradient(var(--night), transparent 4%, transparent 98%, var(--night)); }
 }
@@ -354,7 +355,7 @@ body .plans .ask h2 { color: var(--ivory); }
   .ask__all { grid-template-columns: minmax(0, 1fr); }
   .shelf-run .act__say { display: block; }
   .shelf-run__more { padding-top: 10px !important; }
-  .shelf-run__hold { display: block; }
+  .shelf-run__hold { display: block; } .shelf-run:not(.is-taken) .shelf-run__hold { display: flex; flex-direction: column; } .shelf-run:not(.is-taken) .shelf-run__free { order: -1; }
   .times ol { columns: 1; }
   .times i { display: none; }
   .plan dd b { font-size: min(2.1rem, 13vw); }
@@ -452,12 +453,13 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   [data-friday].is-pinned .act__foot { z-index: 2; } [data-friday].is-pinned .act__foot::before { content: ""; position: absolute; z-index: -1; inset: -92px -50vw -40px; background: linear-gradient(0deg, rgb(13 10 6 / 0.97) 40px, rgb(13 10 6 / 0.9) 84px, rgb(13 10 6 / 0.62) 122px, transparent); pointer-events: none; }
 }
 /* the watch: one picture and three lines */
-.beside { --edge: max(var(--m), calc((100vw - 1680px) / 2)); position: relative; display: grid; align-items: center; min-height: min(56vw, 78svh); padding: 48px var(--edge); overflow: hidden; background: var(--night); color: var(--ivory); }
-.beside .act__see > .cine, .beside img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 42%; } .beside .act__see::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(13 10 6 / 0.8), transparent 45%), linear-gradient(var(--night), transparent 16%, transparent 84%, var(--night)); }
-.beside .act__see { position: absolute; inset: 0; width: auto; height: auto; min-height: 0; margin: 0; background: none; } .beside > div:last-child { position: relative; z-index: 2; max-width: min(36vw, 34rem); } .beside p { margin-top: 18px; font-size: clamp(1.125rem, 1.55vw, 1.75rem); line-height: 1.45; color: #eadfca; } .beside a { color: var(--ivory); text-decoration-color: var(--glow); text-underline-offset: 0.22em; }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .beside .act__see { background: linear-gradient(var(--night), #c2a37e 14%, #c2a37e 86%, var(--night)); } .beside .act__see::before { content: ""; position: absolute; z-index: 1; inset: 0; background: radial-gradient(56vw 62% at 16% 50%, rgb(222 194 156 / 0.72), rgb(222 194 156 / 0.5) 45%, transparent); transition: opacity 0.35s; } .beside.is-dim .act__see::before { opacity: 0; } } /* the stone's own colour until the picture is there, and a pool of light where the words stand */
+.beside { --edge: max(var(--m), calc((100vw - 1680px) / 2)); position: relative; display: grid; align-items: center; min-height: min(56.25vw, 92svh); padding: 48px var(--edge); overflow: hidden; background: var(--night); color: #1b1107; --focus: #1b1107; }
+.beside .act__see > .cine, .beside img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; } .beside .act__see::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--night), rgb(13 10 6 / 0.45) 5%, transparent 13%, transparent 87%, rgb(13 10 6 / 0.45) 95%, var(--night)); }
+.beside .act__see { position: absolute; inset: 0; width: auto; height: auto; min-height: 0; margin: 0; } .beside > div:last-child { position: relative; z-index: 2; max-width: min(36vw, 34rem); } .beside :is(h2, p, a) { transition: color 0.35s; } .beside h2 { color: inherit; } .beside p { margin-top: 18px; font-size: clamp(1.125rem, 1.55vw, 1.75rem); line-height: 1.45; color: inherit; } .beside a { color: inherit; text-decoration-color: currentcolor; text-underline-offset: 0.22em; } .beside.is-dim { color: #f4ead6; --focus: var(--glow); } .beside [data-face].is-on { color: #7a3d00; } .beside.is-dim [data-face].is-on { color: var(--glow); }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) {
   .act--compass .act__see { aspect-ratio: 2 / 3; } .act--compass .act__see::after { background: linear-gradient(var(--night), transparent 16%, transparent 94%, var(--night)); } .act--compass .act__say { width: auto; }
-  .beside { display: block; min-height: 0; padding: 28px 0 0; } .beside > div:last-child { max-width: none; margin: 0 var(--m); } .beside .act__see { position: relative; display: block; aspect-ratio: 1 / 1; } .beside { display: flex; flex-direction: column-reverse; align-items: stretch; } .beside .act__see::after { background: linear-gradient(var(--night), transparent 14%, transparent 86%, var(--night)); } .beside .act__see > .cine, .beside img { object-position: 92% 50%; }
+  .beside { display: block; min-height: 0; padding: 28px 0 0; } .beside > div:last-child { max-width: none; margin: 0 var(--m); } .beside .act__see { position: relative; display: block; aspect-ratio: 1 / 1; } .beside { display: flex; flex-direction: column-reverse; align-items: stretch; } .beside .act__see::after { background: linear-gradient(var(--night), transparent 14%, transparent 86%, var(--night)); } .beside .act__see > .cine, .beside img { object-position: 50% 50%; } .beside, .beside.is-dim { color: var(--ivory); --focus: var(--glow); } .beside p { color: #eadfca; } .beside a { text-decoration-color: var(--glow); } .beside [data-face].is-on, .beside.is-dim [data-face].is-on { color: var(--glow); }
 }
 
 /* The visitor's own day: its letters in gold on the wall, and what the siddur adds beside them */
@@ -483,13 +485,19 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   .day { --w: 205cqw; right: auto; left: calc(50cqw - var(--w) * 0.733); top: calc(50cqh - var(--w) * 0.3); } .today__say { width: auto; margin: 6px var(--m) 0; }
 }
 
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .pick input { min-height: 44px; padding: 6px 12px; font: 500 1em/1.2 inherit; font-family: inherit; color: var(--ivory); color-scheme: dark; background: rgb(242 233 215 / 0.07); border: 1px solid rgb(233 187 109 / 0.55); border-radius: 8px; } .pick input:is(:focus, :focus-within) { outline: 3px solid var(--glow); outline-offset: 3px; } .pick button { min-height: 44px; padding: 0; font: inherit; color: var(--glow); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; } .pick button[hidden] { display: none; }
+@media print { .pick { display: none; } }
+
 /* the watch's own screens, on its glass */
 .crown { position: absolute; z-index: 1; left: 0; top: 0; width: 396px; height: 484px; overflow: hidden; border-radius: 92px; background: #000; transform-origin: 0 0; visibility: hidden; } .crown.is-on { visibility: visible; }
 .crown img { position: static !important; display: block; width: 396px !important; height: 484px !important; }
 .crown--phone { width: 520px; height: 1130px; border-radius: 74px; } .crown--phone img { width: 520px !important; height: 1130px !important; }
-.is-live .shelf-run__more li { color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .is-live .shelf-run__more li.is-on { color: var(--glow); }
+.is-live .shelf-run__more li { color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .is-live .shelf-run__more li.is-on { color: var(--glow); } [data-leaf] { transition: color 0.25s; } [data-leaf].is-on { color: var(--glow); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) {
-  .is-live .shelf-run.is-taken .shelf-run__more { min-height: 260svh; } .is-live .shelf-run__more { display: block; min-height: max(168svh, 60rem); padding-block: 0; } .is-live .shelf-run__list { position: sticky; top: 0; min-height: min(100svh, 60rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .is-live .shelf-run.is-taken .shelf-run__more { min-height: 190svh; }
+  .is-live .shelf-run .act__see { grid-area: 1 / 1 / 3 / 2; } .is-live .shelf-run .shelf-run__cost { width: auto; min-height: 0; margin: 0; padding: 7vh var(--edge) 5vh; z-index: 6; background: var(--night); } .is-live .shelf-run .shelf-run__cost::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 16vh; background: linear-gradient(transparent, var(--night)); pointer-events: none; } .is-live .shelf-run__cost h2 { max-width: none; } .is-live .shelf-run__cost dl { max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 5vw, 96px); } .is-live .shelf-run .shelf-run__cost .fine { max-width: 60rem; }
+  /* the siddur's own stretch: its words keep their place while it is opened and read */
+  .is-live .shelf-run.is-taken .shelf-run__free { display: block; min-height: 222svh; margin: 0 0 0 var(--edge); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__free .shelf-run__in { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } .is-live .shelf-run__more { display: block; min-height: max(168svh, 60rem); padding-block: 0; } .is-live .shelf-run__list { position: sticky; top: 0; min-height: min(100svh, 60rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 }
 [data-face] { transition: color 0.3s; } [data-face].is-on { color: var(--glow); }
 
@@ -506,8 +514,8 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 
 /* on a phone the three prices stand side by side, for as long as they have the width */
 @media (max-width: 40em), (max-aspect-ratio: 1/1) {
-  .plan dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.2rem, 1fr)); gap: 0 16px; }
-  .plan dl div { display: flex; flex-direction: column; gap: 2px; padding-block: 14px; border-bottom: 0; border-top: 1px solid var(--rule); } .plan dl dd { display: flex; flex-direction: column; gap: 6px; margin: 0; } .plan dt { font-size: 1.1875rem; } .plan dd b { align-self: flex-start; font-size: clamp(1.5rem, 7vw, 2.1rem); } .plan dd span { font-size: 1rem; line-height: 1.35; }
+  .plan dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.1rem, 1fr)); gap: 0 12px; }
+  .plan dl div { display: flex; flex-direction: column; gap: 2px; padding-block: 14px; border-bottom: 0; border-top: 1px solid var(--rule); } .plan dl dd { display: flex; flex-direction: column; gap: 6px; margin: 0; } .plan dt { font-size: 1.1875rem; } .plan dd b { align-self: flex-start; font-size: clamp(1.375rem, 7vw, 2.1rem); } .plan dd span { font-size: 1rem; line-height: 1.35; }
 }
 .ask__all { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .ask__all { grid-template-columns: minmax(0, 1fr); } }
@@ -526,7 +534,8 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   .is-live .shelf-run__more li { padding-block: 17px; color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .is-live .shelf-run__more li.is-on { color: var(--glow); }
   /* where the shelf and the five lines have the screen between them, both keep their places until the volumes have been taken down */
   .is-live .shelf-run.is-taken .act__see { height: calc(100svh - var(--lines, 280px)); } .is-live .shelf-run.is-taken .act__see > :is(.cine, .gap), .is-live .shelf-run.is-taken .reel__still { top: max(0%, 100% - 125vw); height: min(100%, 125vw); object-position: 78% 50%; } .is-live .shelf-run.is-taken .act__see::after { background: linear-gradient(0deg, var(--night), transparent 13%), linear-gradient(var(--night) max(0%, 100% - 125vw), transparent calc(max(0%, 100% - 125vw) + 16%)); } .is-live .shelf-run.is-taken .shelf-run__more { padding-top: 0 !important; }
-  .is-live .shelf-run.is-taken .shelf-run__lines { min-height: calc(180svh + var(--lines, 280px)); } .is-live .shelf-run.is-taken .shelf-run__lines > div { position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 10px 0 14px; } .is-live .shelf-run.is-taken .shelf-run__lines h2 { margin-bottom: 6px; font-size: 1.75rem; } .is-live .shelf-run.is-taken .shelf-run__lines li { padding-block: 7px; font-size: 1.0625rem; line-height: 1.3; }
+  .is-live .shelf-run.is-taken .shelf-run__free { min-height: calc(136svh + var(--lines, 280px)); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__in { display: block; position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 24px 0 14px; } .is-live .shelf-run.is-taken .shelf-run__in h2 { font-size: 1.625rem; } .is-live .shelf-run.is-taken .shelf-run__in p { font-size: 1rem; line-height: 1.45; } .is-live .shelf-run.is-taken .shelf-run__in > * + * { margin-top: 10px; }
+  .is-live .shelf-run.is-taken .shelf-run__lines { min-height: calc(118svh + var(--lines, 280px)); } .is-live .shelf-run.is-taken .shelf-run__lines > div { position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 22px 0 10px; } .is-live .shelf-run.is-taken .shelf-run__lines h2 { margin-bottom: 6px; font-size: 1.75rem; } .is-live .shelf-run.is-taken .shelf-run__lines li { padding-block: 7px; font-size: 1.0625rem; line-height: 1.3; }
 }
 /* a volume taken off the shelf and opened: a box of leather and paper with the app's own page between its covers. Its size is set in film.js, three points to a millimetre */
 .gap { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; pointer-events: none; } .gap.is-on { visibility: visible; }
@@ -540,6 +549,16 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .tome__page img { position: absolute; left: 4%; top: 2.6%; width: 91%; height: auto; max-width: none; } .tome__page::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgb(70 42 12 / 0.55), rgb(70 42 12 / 0.12) 5%, transparent 12%), linear-gradient(rgb(20 11 3 / calc(0.75 - var(--lit, 0) * 0.75)), rgb(20 11 3 / calc(0.75 - var(--lit, 0) * 0.75))); }
 .tome__lid { width: var(--d); height: var(--h); left: calc(var(--d) / -2); top: calc(var(--h) / -2); transform-origin: 100% 50% calc(var(--t) / 2); transform-style: preserve-3d; } .tome__lid > s { inset: 0; backface-visibility: hidden; transform: translateZ(calc(var(--t) / 2)); background: var(--board) 0 0 / 100% 100%; }
 .tome__lid > s + s { transform: translateZ(calc(var(--t) / 2 - 1px)) rotateY(180deg); } .tome__lid > s + s::after { content: ""; position: absolute; inset: 13px 0 13px 13px; background: linear-gradient(90deg, rgb(50 28 8 / 0.5), transparent 18% 92%, rgb(50 28 8 / 0.4)), linear-gradient(rgb(20 11 3 / calc(0.6 - var(--lit, 0) * 0.45)), rgb(20 11 3 / calc(0.6 - var(--lit, 0) * 0.45))), url(assets/tome/marble.webp) 50% / cover; }
+/* the siddur, open: its pages, and the one that is being turned, in seven narrow strips so that it bends as paper does */
+.tome--open .tome__page { transform: translateZ(calc(var(--t) / 2 - 8px)); } .tome--open .tome__page > img { top: 2%; } .tome--open :is(.tome__page, .tome__lid > s + s)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(270deg, #1d0f03, rgb(29 15 3 / 0.55)); opacity: var(--shadow, 0); }
+.tome--open .tome__lid > s:first-child::after { content: ""; position: absolute; inset: 0; background: url(assets/tome/clean-sid.webp) 0 0 / 100% 100%; opacity: var(--clean, 0); }
+.tome--open .tome__page--right { left: calc(var(--d) / 2 + 2px); border-radius: 0 3px 3px 0; transform-origin: 0 50%; backface-visibility: hidden; visibility: hidden; } .tome__page--right.is-on, .turn.is-on { visibility: inherit; } .tome--open .tome__page--right::after { background: linear-gradient(90deg, rgb(70 42 12 / 0.55), rgb(70 42 12 / 0.12) 5%, transparent 12%); } .tome--open .tome__page--right::before { background: linear-gradient(90deg, #1d0f03, rgb(29 15 3 / 0.55)); }
+.turn { width: calc(var(--d) - 16px); height: calc(var(--h) - 26px); left: calc(var(--d) / -2 + 12px); top: calc(var(--h) / -2 + 13px); transform: translateZ(calc(var(--t) / 2 + 4px)); transform-style: preserve-3d; visibility: hidden; }
+.turn__strip { position: absolute; top: 0; right: 0; height: 100%; transform-origin: 100% 50%; transform-style: preserve-3d; } .turn__strip > .turn__strip { right: 100%; }
+.turn__strip > s { position: absolute; inset: 0 -0.5px 0 -0.5px; display: block; overflow: hidden; background: #f0e8da; backface-visibility: hidden; } .turn__strip > s + s { transform: rotateY(180deg); } .turn__strip > s::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgb(36 19 10 / var(--a, 0)), rgb(36 19 10 / var(--b, 0))); } .turn__strip > s + s::after { background: linear-gradient(90deg, rgb(36 19 10 / var(--a, 0)), rgb(36 19 10 / var(--b, 0))); }
+.turn__strip img { position: absolute; top: 2%; left: calc(28% - var(--at) * 100%); width: 637%; height: auto; max-width: none; }
+/* on a phone the other page is only seen at its edge, and there it is plain paper: no line of a prayer is cut by the edge of the screen */
+.is-plain :is(.tome__page--right > img, .turn__strip > s + s > img) { visibility: hidden; }
 @media print { .gap, .tome, .tome__dim { display: none !important; } }
 /* the app's own page on the glass, for as long as the camera is near enough to read it */
 .pane { position: absolute; inset: 0; z-index: 1; visibility: hidden; pointer-events: none; } .is-live .is-pinned .pane.is-on { visibility: visible; } .is-joining .pane { visibility: hidden !important; }
@@ -556,8 +575,13 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .add img:is(.add__b, .add__c) { top: 786.7px; left: 17px; width: 368px; height: 71px; border-radius: 28px; } .add img.add__c { box-shadow: 0 8px 20px rgb(40 36 24 / 0.13); } .add img.add__b { opacity: calc(var(--p) * 4 - 3); }
 .act__stage > .act__foot { opacity: calc(var(--say, 1) * (1 - clamp(0, var(--near, 0) * 3, 1))); }
 .get__rate { color: var(--glow); white-space: nowrap; }
-@media (max-width: 23em), (max-height: 38em) and (max-width: 40em) { .get__rate { display: none; } }
+@media (max-width: 18em) { .get__rate { display: none; } }
+.act--open .act__say p, .today p, .act__say p { text-wrap: pretty; } .act--open .act__say > p { text-wrap: balance; } @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--open .get { max-width: 36vw; } }
 
 /* what comes after the held scenes has a soft upper edge while one of them is still changing: a slow phone may show the page one picture ahead of them */
 .is-after::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 32svh; background: linear-gradient(to bottom, transparent, rgb(13 10 6 / 0.7) 55%, #0d0a06); visibility: hidden; pointer-events: none; } .is-passing .is-after::before { visibility: visible; }
 .today .get { margin-top: clamp(18px, 1.8vw, 30px); }
+.is-live :is(.is-lift, .is-under) :is(.act__say, .act__foot, .nusach, .shelf-run__free), .is-live .is-joining .act__see::after, .is-live .is-pinned > .act__stage::before { transition: opacity 0.26s ease-out; }
+.hour--note { color: #e9dec8; }
+@media (min-aspect-ratio: 1001/1000) and (max-height: 32em) { .shelf-run__free h2 { font-size: clamp(1.15rem, 6.2vh, 2rem); max-width: 30vw; } .is-live .shelf-run .shelf-run__free p { font-size: max(1rem, 3.6vh); line-height: 1.32; max-width: 29vw; } .shelf-run__free .get { margin-top: 12px; } .shelf-run__free { padding-bottom: 36px !important; } }
+@media (min-aspect-ratio: 1001/1000) and (max-width: 64em) { .is-live .shelf-run .shelf-run__cost dl > div, .is-live .shelf-run .shelf-run__cost dd, .is-live .shelf-run .shelf-run__cost dd :is(b, span) { display: block; margin-inline: 0; text-align: left; } }

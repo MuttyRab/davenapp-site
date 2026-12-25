@@ -27,7 +27,7 @@ def fig(n,h,alt,cap,w=402,cut=False): return f'<figure><div class="screen{" scre
 def L(t='',u=APP,he=False): return f'<a class="btn btn--light" href="{u}">{t}</a>' if t else badge(u,he)
 def B(t='',u=APP,q=False): return badge(u) if not t else f'<a class="btn{" btn--quiet" if q else ""}" href="{u}">{t}</a>'
 def acts(*a): return '<div class="actions">'+''.join(a)+'</div>'
-def faqs(L,first=''): return '<div class="faq">'+''.join(f'<details{" id="+chr(34)+i+chr(34) if i else ""}{" open" if i else ""}><summary>{q}</summary><div class="faq__body">{a}</div></details>' for q,a,i in L)+'</div>'
+def faqs(L,first=''): return '<div class="faq">'+''.join(f'<details{" id="+chr(34)+i+chr(34) if i else ""}><summary>{q}</summary><div class="faq__body">{a}</div></details>' for q,a,i in L)+'</div>'
 CAP='Daven on Friday, 1&nbsp;Teves&nbsp;5787, in New York.'
 alt_l='  <link rel="alternate" hreflang="en" href="https://davenapp.com/siddur-for-iphone.html" />\n  <link rel="alternate" hreflang="he" href="https://davenapp.com/siddur-he.html" />\n'
 

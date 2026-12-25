@@ -191,3 +191,5 @@ document.querySelectorAll('[data-hide-after]').forEach((element) => {
 
 // candle flames move while the page moves (scenes.css)
 if (document.querySelector('.flames')) { let rest = 0; addEventListener('scroll', () => { document.documentElement.classList.add('is-moving'); clearTimeout(rest); rest = setTimeout(() => document.documentElement.classList.remove('is-moving'), 400); }, { passive: true }); }
+// a link to one answer opens it
+(() => { const show = () => { const at = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (at && at.tagName === 'DETAILS') { at.open = true; at.scrollIntoView(); } }; show(); addEventListener('hashchange', show); })();
