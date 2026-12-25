@@ -166,16 +166,20 @@
   if (!root) return;
 
   // The visitor's own day: the date in letters on the wall, and what it adds. Past the generated data the scene stays away.
-  keepCurrent(() => {
-    const day = read(todayIndex());
-    const rest = resting !== null ? read(resting) : /[SX]/.test(day.codes) ? day : null;
+  // Any other day can be chosen, and the wall turns to it.
+  let chosen = null;
+  let shown = 0;
+  const draw = () => {
+    const day = read(chosen ?? todayIndex());
+    const rest = chosen === null && resting !== null ? read(resting) : /[SX]/.test(day.codes) ? day : null;
     root.hidden = !day.codes;
     if (!day.codes) return;
-    const over = ' Daven rests until it’s over.';
-    const wish = !rest ? '' : rest.codes === 'S' ? 'Good Shabbos.' + over : /Yom Kippur/.test(rest.event) ? 'Daven rests until Yom Kippur is over.'
+    const over = ' Daven rests until it’s over.'; const then = chosen !== null; const feast = day.event || '';
+    const wish = !rest ? '' : then ? 'Daven rests on ' + (/Yom Kippur/.test(rest.event) ? 'Yom Kippur' : rest.weekday === 6 && rest.codes !== 'S' ? 'Shabbos and Yom Tov' : rest.codes === 'S' ? 'Shabbos' : 'Yom Tov') + ', until it’s over.' : rest.codes === 'S' ? 'Good Shabbos.' + over : /Yom Kippur/.test(rest.event) ? 'Daven rests until Yom Kippur is over.'
       : (rest.weekday === 6 ? 'Good Shabbos and good Yom Tov.' : 'Good Yom Tov.') + over;
     const at = (name) => root.querySelector('[data-day="' + name + '"]');
-    at('when').textContent = evening ? 'Tonight begins' : 'Today is';
+    at('when').textContent = then ? (feast ? feast + ', ' : '') + day.date.toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }) : evening ? 'Tonight begins' : 'Today is';
+    at('ready').textContent = then ? 'Open Daven that day and all of it is in its place.' : 'Open Daven now and all of it is in its place.'; at('back').hidden = !then;
     at('date').textContent = day.number + ' ' + day.month[1];
     at('wish').textContent = wish; at('wish').hidden = !wish; at('adds').hidden = at('ready').hidden = Boolean(wish);
     at('adds').replaceChildren(...(wish ? [] : items(day)).slice(0, 6).map(([hebrew, english]) => {
@@ -187,6 +191,20 @@
     }));
     // the letters on the wall: this day's, and those of the day that has just gone
     at('now').src = 'assets/num/' + day.number + '.avif';
-    at('was').src = 'assets/num/' + (read(day.index - 1).number || 30) + '.avif';
+    at('was').src = 'assets/num/' + (then && shown ? shown : read(day.index - 1).number || 30) + '.avif';
+    shown = day.number;
+  };
+  keepCurrent(() => { if (chosen === null) draw(); });
+  const pick = root.querySelector('[data-day="pick"]');
+  const civil = () => { const now = new Date(); return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()); };
+  pick.value = new Date(civil()).toISOString().slice(0, 10);
+  const turn = (index) => {
+    if (index === chosen) return;
+    chosen = index; root.querySelector('.today__say').setAttribute('aria-live', 'polite'); draw(); root.dispatchEvent(new Event('turn'));
+  };
+  pick.addEventListener('change', () => {
+    const at = pick.value && Math.round((Date.parse(pick.value + 'T00:00:00Z') - START) / DAY);
+    if (!pick.value) turn(null); else if (read(at).codes) turn(at * DAY + START === civil() ? null : at);
   });
+  root.querySelector('[data-day="back"]').addEventListener('click', () => { pick.value = new Date(civil()).toISOString().slice(0, 10); turn(null); pick.focus({ preventScroll: true }); });
 })();

@@ -4,7 +4,7 @@
 (function scroll() {
   const { calm, near, onto, scale, EDGE } = window.DAVEN;
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
-  const V = '119'; const link = navigator.connection;
+  const V = '120'; const link = navigator.connection;
   const thin = () => Boolean(link?.saveData) || /2g/.test(link?.effectiveType || '');
   const small = () => tall.matches && innerWidth * devicePixelRatio <= 640; // the smallest phones have a cut of their own, a third of the weight
   const cut = () => (tall.matches ? (small() ? 'mini' : 'port') : 'desk');
@@ -80,6 +80,7 @@
     while (waiting.length) { waiting.sort((a, b) => a.far() - b.far()); try { await waiting.shift().go(); } catch { /* the next one all the same */ } } going = false;
   };
 
+  let read = false; let blind = false;
   function roll(box, name, { after = null, rest = 0 } = {}) {
     const canvas = document.createElement('canvas'); canvas.className = 'cine'; canvas.setAttribute('aria-hidden', 'true');
     const pane = 'nogl' in root.dataset ? null : lens(canvas); const pen = pane ? null : canvas.getContext('2d', { alpha: false });
@@ -89,20 +90,23 @@
     let blobs = []; let clear = new Map(); let busy = new Set(); let set = ''; let way = 1; let fresh = 0; const KEEP = modest ? 12 : 22; const HANDS = 3;
     const drop = (i) => { clear.get(i)?.close?.(); clear.delete(i); };
     film.due = () => set !== '' && set !== 'none' && performance.now() - sought < 8000; let sought = 0; // its pictures are on their way: until they are here the words stay with the still
+    film.halt = () => { if (set === 'none') return; set = 'none'; film.stop?.abort(); film.ready = film.on = false; canvas.classList.remove('is-on'); film.lost?.(); };
     film.load = () => {
       const mine = cut(); if (set === mine) return; set = mine; film.stop?.abort(); const stop = film.stop = new AbortController();
       [...clear.keys()].forEach(drop); blobs = []; busy = new Set(); film.ready = false; film.head = null; film.drawn = -1; film.on = false; film.flow = null; pane?.forget(); canvas.classList.remove('is-on'); sought = performance.now();
-      if (thin() || !live()) { set = ''; return; }
+      if (thin() || !live() || blind) { set = blind ? 'none' : ''; return; }
       higher(); const got = (head, i, blob, count) => {
         if (set !== mine) return;
         if (blob === undefined) { film.head = head; canvas.width = head.w; canvas.height = head.h; blobs = new Array(head.n); return; }
         blobs[i] = blob;
+        // a browser that cannot read the pictures keeps the stills, and is not made to pay for the films
+        if (!read) { read = true; sharp(blob).then((map) => map.close?.(), () => { blind = true; runs.forEach((one) => one.film?.halt?.()); }); }
         // every second picture is here: enough to follow the hand. It sets out from the still, so nothing jumps.
         if (!film.ready && count >= head.n / 2) { film.ready = true; const look = film.seen && !film.near; film.x = look ? rest * (head.n - 1) : film.goal * (head.n - 1); fresh = look ? performance.now() : 0; wake();
           if (pane) movement('assets/roll/' + name + '-' + mine + '.flow?v=' + V, stop).then((flow) => { if (set === mine && flow) { film.flow = flow; wake(); } }).catch(() => {}); }
       };
       // half of it first, and the other half when the scenes near by have their first halves too
-      const part = (before, later) => inTurn(canvas, () => Promise.resolve(set !== mine || stop.signal.aborted ? null : bring('assets/roll/' + name + '-' + mine + (before ? '.more' : '.roll') + '?v=' + V, stop, got, before)).then((left) => { if (left) (film.first ? Promise.resolve() : moved).then(() => part(left, 1)); }).catch(() => { if (!film.ready && set === mine) set = 'none'; }), later); part(null, 0);
+      const part = (before, later) => inTurn(canvas, () => Promise.resolve(set !== mine || stop.signal.aborted ? null : bring('assets/roll/' + name + '-' + mine + (before ? '.more' : '.roll') + '?v=' + V, stop, got, before)).then((left) => { if (left) (film.first ? Promise.resolve() : moved).then(() => part(left, 1)); }).catch(() => { if (!film.ready && set === mine) { set = 'none'; film.lost?.(); } }), later); part(null, 0);
     };
     // on a tall screen the sky, the wall and the leather go on above the picture: a strip of small pictures from the same camera, UP widths above it and IN into it
     const IN = 0.22; const rooms = { window: 19, dawn: 9, kedusha: 20, days: 36 }[name] || 0; const broad = name === 'kedusha'; const UP = () => (tall.matches ? 1.05 : 0.6); const airy = () => film.above === cut_(); const cut_ = () => (tall.matches ? 'tall' : 'wide'); let above = null; const sheet = document.createElement('canvas');
@@ -125,9 +129,9 @@
     };
     film.room = (act, see) => {
       wall = document.createElement('canvas'); wall.className = 'wall'; wall.width = 120; wall.height = 240; rough.height = 80; lit = act.matches('.act--gold'); wall.setAttribute('aria-hidden', 'true'); wall.act = act; wall.see = see; act.prepend(wall); const still = see.querySelector('img:not(.glass img)'); if (!still) return;
-      const first = () => still.decode().then(() => { if (!film.on && still.naturalWidth) paint(still, still.naturalWidth, still.naturalHeight); }).catch(() => {}); if (still.complete) first(); still.addEventListener('load', first);
+      const first = () => still.decode().then(() => { if (!film.on && still.naturalWidth > 64) paint(still, still.naturalWidth, still.naturalHeight); }).catch(() => {}); if (still.complete) first(); still.addEventListener('load', first);
     };
-    film.sit = (at) => { film.at = at; if (!at) return; if (!wall) return; const h = Math.max(20, Math.round(40 * at.H / at.W)); const fine = airy() ? 320 : 120; if (rough.height !== h || wall.width !== fine) { rough.height = h; wall.width = fine; wall.height = Math.round(h * fine / 40); } wallAt = -9; if (last_) { const map = film.on ? clear.get(Math.round(film.drawn)) : last_[0] instanceof HTMLImageElement ? last_[0] : null; if (map) try { paint(map, map.naturalWidth || map.width, map.naturalHeight || map.height); } catch { /* the next picture paints it */ } } };
+    film.sit = (at) => { film.at = at; if (!at) return; if (!wall) return; const h = Math.max(20, Math.round(40 * at.H / at.W)); const fine = airy() ? 320 : 120; if (rough.height !== h || wall.width !== fine) { rough.height = h; wall.width = fine; wall.height = Math.round(h * fine / 40); } wallAt = -9; if (last_) { const map = film.on ? clear.get(Math.round(film.drawn)) : last_[0].naturalWidth > 64 ? last_[0] : null; if (map) try { paint(map, map.naturalWidth || map.width, map.naturalHeight || map.height); } catch { /* the next picture paints it */ } } };
     film.wall = () => wall;
     const nearest = (i, reach) => { for (let d = 0; d <= reach; d += 1) { if (clear.has(i - d)) return i - d; if (clear.has(i + d)) return i + d; } return -1; };
     const have = (i) => { for (let d = 0; d < 4; d += 1) { if (blobs[i - d]) return i - d; if (blobs[i + d]) return i + d; } return -1; };
@@ -164,7 +168,9 @@
       if (wait && Math.abs(film.x - from) > 1) { film.x = from; fresh = performance.now(); }
       const to = Math.round(film.goal * (film.head.n - 1)); const gap = to - film.x;
       if (!film.seen) film.x = to; else if (wait && film.drawn < 0) { /* this first picture is the still's own */ } else { const slow = fresh && performance.now() - fresh < 900 ? 320 : film.haste ? 40 : 60; film.x = onward(film.x + Math.sign(gap) * Math.min(Math.abs(gap), Math.min(film.gentle && !film.haste ? dt * film.gentle : 1e3, Math.max(Math.abs(gap) * (1 - Math.exp(-dt / slow)), dt * 0.014)))); if (Math.abs(to - film.x) < 0.03) { film.x = to; fresh = 0; } }
-      if (gap) way = Math.sign(gap); work();
+      if (film.leapt && film.on && film.seen && film.drawn >= 0) { // after a true jump, to a link or by a key, it does not run through all that lies between. What is on screen stays, words and all, until the picture that is wanted is open
+        film.x = to; way = Math.sign(to - film.drawn) || way; work(); if (Math.abs(to - film.drawn) < 2 || performance.now() - film.leapt > 4000) film.leapt = 0; else if (nearest(to, 4) < 0) return true; else film.leapt = 0;
+      } else { film.leapt = 0; if (gap) way = Math.sign(gap); work(); }
       const a = Math.floor(film.x); const f = film.x - a;
       let i = a; let mix = 0;
       if (clear.has(a) && (f < 0.02 || clear.has(a + 1))) mix = f < 0.02 ? 0 : f; else i = nearest(Math.round(film.x), 10);
@@ -203,7 +209,9 @@
       if (own) [a, b] = own; else if (one.pinned) { a = first ? 0 : one.before ? one.top + one.before.long * (one.before.exact ? 0.97 : 0.62) : one.top - vh * from; b = one.after_ ? one.after_.two.top + (one.after_.exact ? -vh * 0.02 : one.after_.long * 0.1) : one.top + one.high - one.tall + vh * to; } else { a = first ? 0 : one.seeTop - vh * pass[0]; b = one.seeTop + one.seeHigh - vh * pass[1]; }
       const p = one.after_?.exact && one.after_.q > 0 && one.after_.q < 1 ? 1 : one.before?.exact && one.before.q > 0 && one.before.q < 1 ? 0 : start + (1 - start) * (pace && one.pinned ? pace(clamp((y - a) / Math.max(1, b - a))) : own?.[2] ?? clamp((y - a) / Math.max(1, b - a))); one.goal = p;
       let more = false; let u = p;
-      if (film) { film.goal = film.whole_ ? film.whole_(p) : p; film.seen = true; more = film.step(dt); if (film.ready) u = film.x / (film.head.n - 1); else if (film.holds && film.due()) u = 0; }
+      if (film) { film.goal = film.whole_ ? film.whole_(p) : p; film.seen = true; more = film.step(dt); if (film.ready) u = (film.on && film.drawn >= 0 && (film.leapt || Math.abs(film.drawn - film.x) > 2.5) ? film.drawn : film.x) / (film.head.n - 1); else if (film.holds && film.due()) u = 0; }
+      // the phone may have gone ahead over the still while the film was on its way. The film then comes after it from its beginning; the day on the phone waits for it there and never runs back
+      if (first && film) { if (!film.ready) one.ahead = p; else if (one.ahead) { if (u >= Math.min(one.ahead, p) - 0.004 || !film.seen) one.ahead = 0; else { one.ahead = u = Math.min(one.ahead, p); } } }
       if (u !== one.u || film?.drawn !== one.shows) { one.u = u; one.shows = film?.drawn; tell(u); } // what lies on the picture goes by the picture that is really there
       // what moves without a film follows the scroll the same way: quickly, and never in steps
       if (one.also) { one.v ??= p; const gap = p - one.v; one.v = Math.abs(gap) < 0.0006 ? p : one.v + gap * (1 - Math.exp(-dt / 70)); if (one.v !== one.w || film?.drawn !== one.x || one.busy) { one.w = one.v; one.x = film?.drawn; one.also(one.v, one, dt); } if (one.v !== p || one.busy) more = true; }
@@ -301,23 +309,27 @@ const far = y < 2 || y < two.top - innerHeight * 4; if (far !== j.far) { j.far =
       // it waits for a moment only: a picture that is late never holds the page
       if (j.wait) { j.held = (j.held || 0) + dt; if (j.held > (line ? 260 : 450)) { j.wait = false; goal = goal === STILL ? 0.01 : 0.99; } } else j.held = 0;
     }
+    // after a jump the passage waits too: what it lays on the phone belongs to the last day of the one scene or to the first of the other, and to no other picture
+    if (leap && j.exact && goal > 0 && goal < 1) j.sure = performance.now(); if (j.sure) { const g = two.film; const there = (!f.on || !f.seen || f.drawn > (f.head.n - 1) * 0.94) && (!g.on || !g.seen || g.drawn < (g.head.n - 1) * 0.06); if (!there && goal > 0 && goal < 1 && performance.now() - j.sure < 4200) { j.wait = true; goal = goal < 0.5 ? 0 : 1; leap = true; } else { if (there) leap = true; j.sure = 0; j.wait = false; } }
     if (leap || j.q === undefined) j.q = goal; else { const gap = goal - j.q; const by = Math.min(0.26, (dt * (1 + line * 0.5)) / 240, Math.max(Math.abs(gap) * (1 - Math.exp((-dt * (1 + line * 0.6)) / 60)), (dt * (1 + line)) / 1200)); // never less than four pictures, and on a quick phone some fifteen: a flick is a quick move, not a flash
       const go = j.kind === 'night' && j.q > 0.32 && j.q < 0.7 && !line ? Math.min(by, dt / 1000) : by; j.q = Math.abs(gap) <= go ? goal : j.q + Math.sign(gap) * go; }
-    j.q = Math.max(least, Math.min(most, j.q));
+    if (!j.sure) j.q = Math.max(least, Math.min(most, j.q));
     const stand = (one.film?.drawn ?? 0) + ' ' + (two.film?.drawn ?? 0); const q = j.q; if (q === j.was && (stand === j.stand || !j.moving)) return Boolean(j.wait); j.stand = stand; /* the scroll may stand still while a film under the passage still comes to its place: what lies on its phone goes with it */ const moving = q > 0 && q < 1; const had = j.was === -1 || (j.was > 0 && j.was < 1); j.was = q;
     one.element.classList.toggle('is-gone', q >= 1); one.element.classList.toggle('is-past', q > 0.6); j.moving = moving; const held = (e) => joins.some((x) => (x.moving || x.due) && (x.one === e || x.two === e)); // a scene may be in the hands of two passages at once, when the page is flung
     [one, two].forEach((e) => { const yes = held(e); e.act.classList.toggle('is-joining', yes); e.see.classList.toggle('is-rolling', yes && e.film.on); });
-    if (!moving) { if (had || j.fresh) { [one, two].forEach((e) => { if (!joins.some((x) => x.moving && (x.one === e || x.two === e))) { /* one that is only waiting its turn has not set it anywhere yet */ loose(e); e.z = -1; if (e.u !== undefined) camera(e, e.u); } }); if (!joins.some((x) => x.moving)) [dusk, gleam, leaf, foil].forEach((e) => e.classList.remove('is-on')); } j.fresh = false; one.act.style.removeProperty('--say'); /* what has been passed stands whole behind the next, words and all: a page that comes back before the script does uncovers a scene, not a dark wall */ two.root.style.setProperty('--say', q >= 1 ? 1 : 0); return had; } // once more round, so both scenes go on from where the page now stands
-    one.act.style.setProperty('--say', (1 - (j.kind === 'night' ? clamp((q - 0.1) / 0.22) : clamp(q / 0.2))).toFixed(3)); two.root.style.setProperty('--say', clamp((q - j.late) / (0.99 - j.late)).toFixed(3)); dusk.classList.add('is-on');
+    if (!moving) { if (had || j.fresh) { ({ night: gleam, page: leaf, cover: foil })[j.kind].classList.remove('is-on'); [one, two].forEach((e) => { if (!joins.some((x) => x.moving && (x.one === e || x.two === e))) { /* one that is only waiting its turn has not set it anywhere yet */ loose(e); e.z = -1; if (e.u !== undefined) camera(e, e.u); } }); if (!joins.some((x) => x.moving)) [dusk, gleam, leaf, foil].forEach((e) => e.classList.remove('is-on')); } j.fresh = false; one.act.style.removeProperty('--say'); /* what has been passed stands whole behind the next, words and all: a page that comes back before the script does uncovers a scene, not a dark wall */ two.root.style.setProperty('--say', q >= 1 ? 1 : 0); return had; } // once more round, so both scenes go on from where the page now stands
+    /* words are there or they are not: a hand that stops half way never leaves them half lit on the picture. The turn itself is a quarter of a second (film.css) */ one.act.style.setProperty('--say', q < (j.kind === 'night' ? 0.17 : 0.08) ? 1 : 0); two.root.style.setProperty('--say', q > j.late + (0.99 - j.late) * 0.3 ? 1 : 0); dusk.classList.add('is-on');
     const room = { one, two, W: root.clientWidth, H: one.act.offsetHeight }; const [, , out] = one.pics[form()]; const [, into] = two.pics[form()]; if (out) room.a = spot(one, glass(one, out)); if (into) room.b = spot(two, glass(two, into)); PASS[j.kind](j, q, room);
     return q !== goal;
   };
 
   let on = 0; let then = 0; let from = null;
+  let hand = -1e4; ['wheel', 'touchmove'].forEach((name) => addEventListener(name, () => { hand = performance.now(); }, { passive: true })); // what moves the page without a hand on it, a link, a key or the bar at its side, is a jump, however long the picture before took
   function frame(now) {
     const gone = then ? now - then : 16; const dt = Math.min(100, gone || 16); then = now; const y = scrollY; const vh = innerHeight; let more = false;
     // no hand goes faster than some ten screens a second. And where the last of these scenes has gone up out of sight, nothing is left to be seen of a passage
-    const end = joins.length ? joins[joins.length - 1].end : 0; const leap = from === null || Math.abs(y - from) > vh * (2.5 + gone / 100) || y >= end || from >= end; from = y;
+    const end = joins.length ? joins[joins.length - 1].end : 0; const leap = from === null || Math.abs(y - from) > vh * (now - hand > 3500 ? 0.6 : 1.3 + gone / 100) || y >= end || from >= end; from = y;
+    if (leap) { runs.forEach((one) => { if (one.film) one.film.leapt = now; }); joins.forEach((j) => { j.q = clamp((y - j.two.top) / (j.long * 0.95)); }); } // where the films are to go is reckoned from where the passages will be, not from where they were
     if (live()) { runs.forEach((one) => { if (one.step(y, vh, dt)) more = true; }); joins.forEach((j) => { if (join(j, y, dt, leap)) more = true; });
       const passing = joins.some((j) => j.moving || j.due); if (passing !== frame.passing) { frame.passing = passing; root.classList.toggle('is-passing', passing); } }
     on = more ? requestAnimationFrame(frame) : 0; if (!more) then = 0;
@@ -326,10 +338,18 @@ const far = y < 2 || y < two.top - innerHeight * 4; if (far !== j.far) { j.far =
   // whoever goes through the page by keyboard and comes to a button of a scene that already lies under the next one is brought back to that scene
   document.addEventListener('focusin', (event) => { const gone = event.target.closest?.('.is-pinned.is-gone'); if (gone) gone.scrollIntoView({ behavior: 'instant', block: 'start' }); });
   // whoever came by a link to a place on the page is brought there again when the scenes above it have been measured, until they move by themselves
-  let bound = performance.getEntriesByType('navigation')[0]?.type === 'navigate' ? decodeURIComponent(location.hash.slice(1)) : ''; const free = () => { bound = ''; }; ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((name) => addEventListener(name, free, { once: true, passive: true }));
+  // and whoever reads the page anew, or comes back to it, finds the place they left: the part of the page and how far they were in it, not a number of pixels, for the page is another height until the scenes have been measured.
+  // The browser puts nobody anywhere itself on that one visit; in between, back and forward among the places of this page are its own affair
+  let kept = performance.getEntriesByType('navigation')[0]?.type === 'navigate' ? null : history.state?.place ?? null; if (kept) { history.scrollRestoration = 'manual'; addEventListener('pageshow', () => { setTimeout(() => { history.scrollRestoration = 'auto'; }, 400); }, { once: true }); }
+  const parts = () => [...document.querySelectorAll('main > *:not([aria-hidden])'), document.querySelector('.footer')].filter(Boolean);
+  const keep = () => { if (kept) return; const at = innerHeight / 2; const all = parts(); let i = all.length - 1; while (i > 0 && !(all[i].offsetHeight && all[i].getBoundingClientRect().top <= at)) i -= 1; const r = all[i]?.getBoundingClientRect(); try { history.replaceState({ ...history.state, place: scrollY > 2 && r?.height ? [i, (at - r.top) / r.height] : null }, ''); } catch { /* a browser that counts these: the next one will do */ } };
+  const settle = () => { const e = kept && parts()[kept[0]]; if (!e) return; const r = e.getBoundingClientRect(); scrollTo({ top: Math.round(r.top + scrollY + r.height * kept[1] - innerHeight / 2), behavior: 'instant' }); };
+  let soon_ = 0; addEventListener('scroll', () => { clearTimeout(soon_); soon_ = setTimeout(keep, 350); }, { passive: true }); addEventListener('pagehide', keep);
+  let bound = performance.getEntriesByType('navigation')[0]?.type === 'navigate' ? decodeURIComponent(location.hash.slice(1)) : ''; const free = () => { bound = ''; kept = null; }; ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((name) => addEventListener(name, free, { once: true, passive: true }));
   const seat = (one) => { const f = one.film.canvas.parentElement; const q = f.getBoundingClientRect(); const s = one.see.getBoundingClientRect(); const g = one.pinned ? one.act.getBoundingClientRect() : s; one.frame = { x: q.left, y: q.top - g.top, w: q.width, h: q.height }; one.place = getComputedStyle(one.film.canvas).objectPosition.split(' ').map((v) => parseFloat(v) / 100); one.layers = f.matches('.set, .table__in, [data-words]') ? [f] : [...f.querySelectorAll('.cine, .reel__still, .pane')]; };
   let wide = 0; let lag = 0;
   const lay = () => {
+    if (!window.DAVEN.roll.set) return; // a window that changes its size before film.js has put up the scenes: nothing is laid out by halves, film.js does it whole
     // whoever stands at an ordinary part of the page still stands there after the scenes above it have been measured again
     const here = scrollY > 2 ? [...document.querySelectorAll('main h2, main h3, main li, main p')].find((e) => { const y = e.getBoundingClientRect().top; return y >= -4 && y < innerHeight * 0.8 && e.offsetHeight && !e.closest('.run, .shelf-run'); }) : null; const stood = here?.getBoundingClientRect().top;
     if (wide !== innerWidth || !lag) { lag = Math.round(innerHeight * 1.1); /* a passage is over after less than half a screen more (j.slack); the rest is for the browser, which moves the page several pictures before it asks this script */ root.style.setProperty('--lag', lag + 'px'); }
@@ -342,7 +362,7 @@ const far = y < 2 || y < two.top - innerHeight * 4; if (far !== j.far) { j.far =
     // the last scene keeps the foot of the page: the visit ends in full light, with the button
     const foot = document.querySelector('.footer'); const last = runs.find((one) => one.element.id === 'start'); const high = foot?.matches('.footer--home') ? foot.offsetHeight : 0; root.style.setProperty('--foot', high + 'px'); root.classList.add('is-final'); if (last) last.last = true;
     root.classList.toggle('is-final', Boolean(last?.pinned && high && (tall.matches ? last.see.offsetHeight > innerWidth * 0.82 : high < innerHeight * 0.24)));
-    if (bound) document.getElementById(bound)?.scrollIntoView({ block: 'start', behavior: 'instant' }); else if (here) { const by = here.getBoundingClientRect().top - stood; if (Math.abs(by) > 1) scrollBy({ top: by, behavior: 'instant' }); }
+    if (kept) settle(); else if (bound) document.getElementById(bound)?.scrollIntoView({ block: 'start', behavior: 'instant' }); else if (here) { const by = here.getBoundingClientRect().top - stood; if (Math.abs(by) > 1) scrollBy({ top: by, behavior: 'instant' }); }
     runs.forEach((one) => { one.measure(); const f = one.film?.canvas.parentElement; if (!f) return; const c = getComputedStyle(one.film.canvas).objectPosition.split(' ').map((v) => parseFloat(v) / 100); if (!one.pinned) { one.film.sit(null); return; } const box = one.act; const q = f.getBoundingClientRect(); const g = box.getBoundingClientRect(); if (g.width) one.film.sit({ W: g.width, H: g.height, x: q.left - g.left, y: q.top - g.top, w: q.width, h: q.height, px: c[0], py: c[1] }); });
     joins.forEach((j) => { j.long = Math.max(1, j.one.top + j.one.high - j.one.tall - j.two.top); j.end = j.two.element.getBoundingClientRect().bottom + scrollY; j.prev = joins.find((x) => x.two === j.one); j.next = joins.find((x) => x.one === j.two); seat(j.one); seat(j.two); });
     joins.forEach((j) => { j.slack = Math.max(60, Math.min(innerHeight * 0.45, ...[[j, j.next], [j.prev, j]].filter(([p, n]) => p && n).map(([p, n]) => (n.two.top - p.two.top - p.long) * 0.85))); }); // it has ended before the next one can begin
@@ -355,5 +375,5 @@ const far = y < 2 || y < two.top - innerHeight * 4; if (far !== j.far) { j.far =
   // Words that belong to a stretch of the way stand there while the page is in it: [[from, to], ...], one for each, and they change half way between two, so there is always a caption. As a still, the first one stands.
   const cues = (list, spans, quiet) => { let was = -2; return (u) => { let k = 0; if (u !== null) spans.forEach(([a], i) => { if (i && u >= (spans[i - 1][1] + a) / 2) k = i; }); if (u !== null && quiet?.some(([a, b]) => u > a + 0.004 && u < b - 0.004)) k = -1; /* quiet: no caption at all while one day gives way to the next; nobody can stop there */ if (k === was) return; was = k; list.forEach((one, i) => one.classList.toggle('is-on', i === k)); }; };
 
-  window.DAVEN.roll = { runs, carry, lay3, square, joins, roll, run, pacer, spot, lay, wake, ease, clamp, cues, tall, cut, thin, outline, onto, scale, EDGE };
+  window.DAVEN.roll = { live, calm, runs, carry, lay3, square, joins, roll, run, pacer, spot, lay, wake, ease, clamp, cues, tall, cut, thin, outline, onto, scale, EDGE };
 })();

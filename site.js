@@ -3,6 +3,23 @@ document.documentElement.classList.add('js');
 // Section links glide once someone clicks. Until then the page must land at once, or late fonts leave it in the wrong place.
 document.addEventListener('click', () => document.documentElement.classList.add('glide'), { capture: true, once: true });
 
+// A browser without AVIF (Safari before 16.4 on an older Mac) gets the same pictures as WebP, and its scenes stay still pictures (scroll.js). Nobody else asks for these files.
+(function pictures() {
+  const sources = (box) => box.querySelectorAll('source[srcset*=".avif"]').forEach((source) => { source.srcset = source.srcset.replaceAll('.avif', '.webp'); source.type = 'image/webp'; });
+  const other = (img) => { if (img.parentElement?.tagName === 'PICTURE') sources(img.parentElement); if (img.src.includes('.avif')) img.src = img.src.replace('.avif', '.webp'); };
+  const test = new Image();
+  test.onerror = () => {
+    sources(document);
+    const text = (rules) => [...rules].map((rule) => (rule.cssRules?.length ? `@media ${rule.media?.mediaText || 'all'}{${text(rule.cssRules)}}` : ['background-image', 'border-image-source'].filter((name) => rule.style?.getPropertyValue(name).includes('.avif')).map((name) => `${rule.selectorText}{${name}:${rule.style.getPropertyValue(name).replaceAll('.avif', '.webp')}}`).join(''))).join('');
+    const sheet = document.createElement('style');
+    sheet.textContent = [...document.styleSheets].map((one) => { try { return text(one.cssRules); } catch { return ''; } }).join('');
+    document.head.append(sheet);
+    addEventListener('error', (event) => { if (event.target instanceof HTMLImageElement) other(event.target); }, true);
+    document.querySelectorAll('img').forEach((img) => { if (img.complete) other(img); });
+  };
+  test.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUEAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAHgAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBIAAAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAJm1kYXQSAAoHOAAGkBDQaTIRH/JihO////FgAACQNY48ftw=';
+})();
+
 // Bring the result of an action onto the screen when it would land outside it.
 const show = (element) => element.scrollIntoView({ block: 'nearest', behavior: 'instant' });
 
@@ -191,3 +208,5 @@ document.querySelectorAll('[data-hide-after]').forEach((element) => {
 
 // candle flames move while the page moves (scenes.css)
 if (document.querySelector('.flames')) { let rest = 0; addEventListener('scroll', () => { document.documentElement.classList.add('is-moving'); clearTimeout(rest); rest = setTimeout(() => document.documentElement.classList.remove('is-moving'), 400); }, { passive: true }); }
+// a link to one answer opens it
+(() => { const show = () => { const at = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (at && at.tagName === 'DETAILS') { at.open = true; at.scrollIntoView(); } }; show(); addEventListener('hashchange', show); })();

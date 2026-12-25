@@ -1,10 +1,19 @@
-# Now: release 32 (v119)
+# Now: release 32 (v119) is live, main `58df2aa3b4f3b5ab606870c0fa91483faab48ec7` (pull request 40)
 
+- All 369 files compared with the live site; layout shift 0.000 at six sizes on davenapp.com. Fresh blind reviewer W: brief and material in the scratchpad `critic-w/`; result goes to REVIEW-LOG.
 - **Rollback: release 31, v118, main `6d0a80430575e4e419fae7d27e9230dd386c0741`** (pull request 39).
 - Answers blind reviewer V (8.4): A `leaf` (a solid phone that turns) and C `foil`/`night` in `scroll.js`; B, first half: `volumes()` in `film.js` takes the seforim off the shelf and opens them. Pictures: `b3d/libplate.py` (the shelf without a volume), `b3d/tome.py` (spines, boards), `tools/tome.py` packs `assets/tome/`; the renders are in `_source/tome/`.
 - Tests: `tools/tomet.cjs <w> <h> <cpu>` (no leaps, right picture, nothing left out), `tools/wheelt.cjs <w> <h> <px> <ms>` (which volumes open at that speed: about 800 px a second one, 400 two, 180 all four), `v/tmp/taksh.cjs` (pictures), `v/tmp/oddtk.cjs` (odd screens).
 - Page length: phone 16.6 screens (was 14.7), computer 18.2 (was 17.3), all in Premium.
-- **Next, B's second half: a watch that really turns, in one bright and airy late scene: `b3d/dayw.py` (drafts only).**
+- **Next (v120), B's second half: a watch that really turns, in one bright late scene on Jerusalem stone. `b3d/dayw.py` draws it, `v/tmp/dayrun.sh` (copy in `_source/next20/`) all 122 pictures into `dayw/`, about a minute each on this computer, goes on where it stopped; `tools/dayfilm.py` packs them, then `tools/flow.py watch-desk watch-port` and `flowpack.py` with `ROLLS=rollday/`. The page's side (`watch()` in `film.js`, `.beside` in `film.css`) is in `_source/next20/`. The live site still has the old watch film.**
+- **Reviewer W (blind, live v119): 8.4.** Top three in REVIEW-LOG.md. In the candidate (`w21`, copy in `_source/next20/`):
+  - *Third point done*: reload and back keep the place (`keep/settle/free` in scroll.js), a jump goes straight to its picture (`leapt`, `sure`), the day never runs back (`ahead`), the compass opens at its beginning (picture 0). Tests `reload.cjs, leap.cjs, hero.cjs, menu.cjs`.
+  - *First point done*: `siddur()` in film.js. The green siddur leaves the shelf film at picture 10 (place from `b3d/sidplate.py`), opens, and its pages turn: Shacharis, Mincha, Maariv, Tehillim, Esther, each a real app page (`tools/set17.cjs` captures, `tools/sid.py` packs `page-*`, `next-*`, `gap-sid-*`, `clean-sid`). On phones the backs of pages are plain, so no Name is cut by the screen's edge. Premium: one volume opens, then one sweep; the lit line follows the page on the phone; prices in one row under the shelf. `v/tmp/sid.sh` renders the two gap plates; until they are there `sid.py` lends gap-0.
+  - *Second point*: the daylight watch film below. `tools/daybak.py` keeps its finished pictures in `_source/dayw/`.
+  - *Watch film*: all 61 phone pictures are done and in `w21`. **The processor makes all missing desk pictures** (`v/tmp/dayrun.sh`, goes on where it stopped); no card is running, wait for none. Then `bash v/tmp/usewatch.sh desk`. The worker `gpu-watch/` is corrected (window 1 by 3, `scene.py` compares the whole scene before rendering; pin `e3420aadbd255961a1d5eaf60d3a3938c8047c03`, never `22f72b41`) and kept for the next film. **Do not ship before the desk film is in: `.beside` is styled for daylight.**
+  - *WebKit*: WebKitGTK 2.52 (`apt install webkit2gtk-driver`, `v/tmp/wk.py <url> <w> <h> <folder> <places>`) has no AVIF. Browsers without AVIF now get WebP pictures (site.js) and keep the stills (`blind`, `halt` in scroll.js); captions stay with the still while there is no film. `v/tmp/webprolls.py port desk mini` makes a test copy `wkt/` with WebP films (one word in scroll.js differs) to run the real scenes in WebKit. It is Safari's engine family, not Safari.
+  - *Done too*: any day can be chosen (`luach.js`), words in a passage are fully there or not at all (`--say`), prices and siddur words on short wide screens, soft picture edges without motion.
+  - Then: smaller faults from the log, suite, gate, fps, release 33 (rollback `58df2aa3b4f3b5ab606870c0fa91483faab48ec7`), captures, reviewer X.
 
 # Before: release 31 (v118), main `6d0a80430575e4e419fae7d27e9230dd386c0741` (pull request 39)
 
@@ -157,6 +166,14 @@
 - All 823 pictures from the owner's graphics card are in use; nothing waits to render.
 - Blind reviewer H is judging the live build from `critic-h/`. Next: fix its top three, then two independent 10/10 on one build.
 - To release: gates `v/tmp/g10.sh` and `v/tmp/move10.sh`, look at `v/tmp/hand.cjs W H` (hand-over between scenes), then `v/tmp/ship.sh "<title>" <body file>`.
+
+## Release 33 (v120), 25 December 2026
+
+- Goes back to `58df2aa3b4f3b5ab606870c0fa91483faab48ec7` (v119).
+- The daylight Watch film is complete: 122 pictures, all from the CPU; masters in `_source/dayw/`.
+- New gates to run before every release: `tools/loadall.cjs <base>` (no page moves while it loads, 14 pages, three sizes), `tools/between.cjs <page>` (a resize between scroll.js and film.js), `tools/gate2.cjs` (layout shift over the lower part of the homepage), `tools/tomet.cjs` (each volume leaves the shelf and goes back to it, at any speed), `realc.cjs` (words on the sunlit stone against what is drawn).
+- Guides with an opening scene carry `FIRST` (lib.py), one line of script that decides before the first paint whether the scene holds its place, by the same measure as `one.fit` in scroll.js: change both together.
+- Next: blind review X in `critic-x/`, then the A/B against v111 in `ab/` (`mk.sh`, `rec.sh`, `look.py`, `pack.py`).
 
 ## Release 8 is live (23 Dec 2026, 20:05 UTC)
 
