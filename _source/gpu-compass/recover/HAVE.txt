@@ -1,4 +1,0 @@
-desk-000.png
-desk-096.png
-port-000.png
-port-096.png
