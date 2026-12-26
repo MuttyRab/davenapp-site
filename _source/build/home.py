@@ -22,7 +22,7 @@ def room(k,t,h,line,what,first):
     s=s.replace('(max-width: 53.75em), (max-aspect-ratio: 1/1)',TALL)
     return s.replace('class="shot room"',f'class="shot room{" is-on" if first else ""}" data-room="{k}"')
 body=f'''
-<section class="run" id="friday" data-friday style="--len: 1.9; --wide: 3.8" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-room=".7">
+<section class="run" id="friday" data-friday style="--len: 1.9; --wide: 3.8" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-stay="1.3" data-room=".7">
   <div class="act__say">
     <h1>The siddur that knows what today is</h1>
     <p>Open it and today’s davening is ready in your nusach, with every addition already in its place.</p>
@@ -39,7 +39,7 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" id="features" data-days style="--len: 2.4; --wide: 5.4"><div class="act act--days act__stage" data-room=".7" data-full="1.22">
+<section class="run" id="features" data-days style="--len: 2.4; --wide: 5.4"><div class="act act--days act__stage" data-stay="1.5" data-room=".7" data-full="1.22">
   <div class="act__say">
     <h2>The day changes, and the siddur changes with it</h2>
     <div class="takes" data-stay>
@@ -68,9 +68,9 @@ body=f'''
   <p class="both"><span lang="he" dir="rtl">נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם</span> in nusach Ashkenaz, <span lang="he" dir="rtl">נַקְדִּישָׁךְ וְנַעֲרִיצָךְ</span> in Sefard, Edot Mizrach and Chabad.</p>
 </div></section>
 
-{window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__foot" data-late><p>Worked out on your phone, offline, wherever you travel. <a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
+{window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later act__later--once">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__foot" data-late><p><span class="act__where">The phone shows New York on 23 December. </span><span class="act__off">Worked out on your phone, offline. </span><a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
 
-<section class="run" id="compass" data-compass style="--len: 1.4; --wide: 3"><div class="act act--compass act__stage" data-room=".74">
+<section class="run" id="compass" data-compass style="--len: 1.4; --wide: 3"><div class="act act--compass act__stage" data-stay="0.9" data-room=".74">
   <div class="act__say">
     <h2>Face the right way from anywhere</h2>
     <p>Hold your iPhone flat and turn with the arrow. The moment you face the Western Wall, the whole screen goes gold.</p>
@@ -120,24 +120,27 @@ body=f'''
     <div class="shelf-run__lines"><div>
     <h2>Premium benefits</h2>
     <ul>
-      <li>Machzorim for Rosh Hashanah and Yom Kippur</li>
-      <li>Selichos</li>
-      <li>Kinnos, as a volume of their own</li>
-      <li>Daf Yomi, in beta, with English line by line</li>
-      <li>English with the Hebrew, and full transliteration</li>
-      <li>Yahrzeits by their Hebrew date, and a cholim list</li>
+      <li>Machzorim for Rosh Hashanah and Yom Kippur <small>From Kol Nidrei through Ne’ilah, in nusach Ashkenaz.</small></li>
+      <li>Selichos <small>A set of its own for each day, up to Erev Yom Kippur.</small></li>
+      <li>Kinnos, as a volume of their own <small>The night of Tisha B’Av and the whole of the day.</small></li>
+      <li>Daf Yomi, in beta <small>Today’s daf as the printed page, with English line by line.</small></li>
+      <li>English with the Hebrew <small>A translation under the Hebrew, or the Hebrew written out in English letters.</small></li>
+      <li>Yahrzeits by their Hebrew date <small>Enter it once, and the day is marked every year.</small></li>
+      <li>A cholim list <small>The names you carry, woven into a Mi Sheberach.</small></li>
     </ul>
     </div></div>
-    <p>Also Perek Shirah, the Yizkor and personal prayer collections, the Prayer Compass, six zmanim opinions side by side, Tehillim cycles, printing, and sync between devices.</p>
   </div></div>
   </div>
   <div class="act__say shelf-run__cost plan">
     <h2>What Premium costs</h2>
+    <p>Free to download. Yearly and monthly begin with 7 days free, for eligible new subscribers.</p>
     <dl>
       <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
       <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7 days free</span></dd></div>
       <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
     </dl>
+    <div class="get">{badge()}</div>
+    <p>Premium also has Perek Shirah, the Yizkor and personal prayer collections, the Prayer Compass, six zmanim opinions side by side, Tehillim cycles, printing, and sync between devices.</p>
     <p class="fine">US prices; the app shows your local price and trial eligibility before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically unless you cancel in your Apple Account settings at least 24 hours before the trial or billing period ends.</p>
   </div>
 </section>

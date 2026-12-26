@@ -28,6 +28,8 @@ What we added around them: the phone itself, the light falling on it, and the iP
 | `app/zman-a`, `-c`, `-e`, `-i`, `-k`, `-l` | The same captures as `w-a` to `w-l`, flat and sharper: they lie on the phone's glass while the camera comes close | as `w-a` to `w-l` | Home, the zmanim window |
 | `reader` | Start of Shacharis, Hebrew only (free) | 8:05 AM | iPhone guide (opening scene), Hebrew page, Share |
 | `zlist`, `zlist-dark` | Zmanim list, light and dark | Fri 11 Dec 2026, 8:50 AM | Zmanim guide, iPhone guide |
+| `leaf-yahrzeit` | Jewish calendar, December 2026, with one yahrzeit put in for the picture (Premium) | Wed 23 Dec 2026, 8:20 AM | Home, the shelf (Premium benefits) |
+| `leaf-cholim` | Cholim, with three made-up names, and the Mi Sheberach the app makes of them (Premium) | Wed 23 Dec 2026, 8:20 AM | Home, the shelf (Premium benefits) |
 | `shalom` | Shabbos at Home, page 3 of 6: Shalom Aleichem with English (Premium) | Fri 18 Dec 2026, 3:40 PM | Home, the shelf (Premium benefits) |
 | `cal` | Calendar, December 2026 | Fri 11 Dec 2026 | iPhone guide |
 | `tehillim` | Daily Tehillim, free version, first of the month | Fri 11 Dec 2026 | Tehillim guide |

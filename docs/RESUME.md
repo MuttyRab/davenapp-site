@@ -1,10 +1,27 @@
 # Now: release 35 (v122): it stands where the hand stops
 
+## In the making: release 36 (v123), written 25 December 2026, 19:20 UTC
+
+- **Where it stands (25 Dec 2026, 20:00 UTC).** Everything in the candidate (`next23/`) is done but the film of the passage from the menorah to the gold words. It is being rendered (`gpu-passage/run.py`, 49 pictures a form, coarse first; `gpu-between/night2.sh` runs it, then the layers of the shelf). Finished layers are kept in `gpu-passage/layers/`.
+- **Page change in the passage** (`put.py`, TURN): the page on the glass changes between pictures 22 and 29 of the way in both forms; `scroll.js` lets nobody rest there (22/48, 29/48), `glasspack.py` takes the edge from the same numbers. After `passage_roll.py` run `tools/passage_lead.py` (the room above goes with the camera) and `tools/passage_room.py`. Movement of the 48 new pairs: `tools/passage_flow.py` (instead of `flow.py` over the whole film), then `glasspack.py days`.
+- **Smallest phones** (under 500 px wide, picture fits, scene not pinned): `data-stay` on the opening, days, zmanim and compass scenes; `stays()` in `scroll.js` adds a `.stay` block and the picture (sticky) has the screen while its film goes on. 320 px: the days are never pinned with the phone's head under the words.
+- When all 98 are there: `put.py <layers> <pictures>`, then `tools/passage_roll.py`, `tools/flow.py days-desk` and `days-port`, `flowpack.py`, `feel/glasspack.py days`. The rolls of the days in a candidate made before that hold stand-ins and **must not be released**.
+- Both ends of the passage were compared with the films they join: offset under a tenth of a point; the flames are given the softness of the film before, and the upright film's table, which stands 1.33 % smaller than its own screens, is eased to its true size (`put.py: ease_in`).
+- The passage was tried in the page with every third picture (25 Dec, 21:20 UTC): the camera move is one, both ways, at 1440 and 390. The words of the next scene now wait on a wide screen until the flames have left the window (`say_`), those of the last scene stay longer, the page on the glass changes quicker (u .45 to .62) and always to the end (`leaf_`), and on a phone the green light over the words comes in with the first of Kedusha (`--shaft`).
+- The last picture of the passage is the first of the Kedusha film, and its light is taken on over the last fifth (`put.py: land`, reference pictures in `gpu-passage/ends/`): the difference where one film hands over is under 1 of 255.
+- Nothing comes to rest half way any more: watch screens, the leaves of the siddur, the volumes, the page of Purim, the last page of the closing, the ways into the zmanim and the compass (`through()` with `rests`).
+- Candidate: `next23/` with the generators `build23/`. Live is still release 35 (main `ce0e31d412b4d013989a23eb7fef6c94adac3a87`), and that is also what to go back to.
+- **All 56 shelf pictures are finished and verified** (`gpu-between/masters`, lossless). They are packed with `NEW=<folder>/lib SITE=w23 tools/library2.py libfull/desk libfull/port`, then flow, flowpack and glasspack.
+- **The passage from the menorah to the leather** (`gpu-passage/`, 98 frames in layers, coarse first) is rendering on the CPU: `gpu-between/night2.sh`. `put.py` puts screens and light together, `tools/passage_roll.py` adds the pictures to the film of the days, `tools/passage_room.py` makes the room above.
+- New in the page: a fact for each of the seven zmanim; a detail for each line of Premium, two new pages on the phone (`tools/set18.cjs`, `tools/leaves2.py`), the camera near the phone; the badge beside the prices; "Get the app" at the left, where no phone stands; the ends of the wipes later, so that nobody comes to rest in half a picture.
+
+
 - Answers blind reviewer X (8.4 on live v121). **Rollback: release 34, v121, main `526a35ec818dbd25f7467ca52c6b2a11aff61c13`** (pull request 42).
 - `scroll.js`: `ZONE` (the only stretch of a passage that cannot stand still), `through()` (it goes on to the end of that stretch the way the hand was going, `steer`), `SAY` (when the old words go and the next come), `ahead` (the next scene's words above everything a passage draws). `film.js`: the same for the lists, the shelf and Kedusha. A resting place must lie outside ZONE and must have its words: `ZONE[0] < SAY[0]`, `SAY[1] < ZONE[1]`.
 - Tests: `tests/feel/back.cjs <base> <w> <h> <cpu> <touch>` (everything that moves against the hand, down and up), `v/tmp/pass.cjs <port> <w> <h> <out> [up] [kind]` (every passage at rest), `tools/through.cjs` (words on words; counts only what can be read).
 - A direct child of `main` between two scenes ends the passage between them (`joins` looks at the next element). The button `.keep` stands in the header for that reason.
-- **Being made for release 36: 56 moments of the shelf film** (see below, `gpu-between/`). Not in this release.
+- Live: main `ce0e31d412b4d013989a23eb7fef6c94adac3a87` ([pull request 43](https://github.com/MuttyRab/davenapp-site/pull/43)); 515 files the same as main, layout shift 0.000 at six sizes on davenapp.com. Fresh blind reviewer Y: brief and recordings in the scratchpad `critic-z/`.
+- **Being made for release 36: 56 moments of the shelf film** (`gpu-between/`). All 28 wide pictures and the first upright ones are done and kept in `gpu-between/masters/`; the rest is made by `night.sh`, pictures first, then the 56 layer files. No card, nothing bought.
 
 # Before: release 34 (v121) is live, main `526a35ec818dbd25f7467ca52c6b2a11aff61c13` (pull request 42): the owner's laptop correction
 
