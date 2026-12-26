@@ -39,7 +39,7 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" id="features" data-days style="--len: 2.4; --wide: 4.4"><div class="act act--days act__stage" data-stay="1.5" data-room=".7" data-full="1.22">
+<section class="run" id="features" data-days style="--len: 2.8; --wide: 4.4"><div class="act act--days act__stage" data-stay="1.5" data-room=".7" data-full="1.22">
   <div class="act__say">
     <h2>The day changes, and the siddur changes with it</h2>
     <div class="takes" data-stay>
@@ -73,9 +73,9 @@ body=f'''
 <section class="run" id="compass" data-compass style="--len: 1.4; --wide: 3"><div class="act act--compass act__stage" data-stay="0.9" data-room=".74">
   <div class="act__say">
     <h2>Face the right way from anywhere</h2>
-    <p>Hold your iPhone flat and turn with the arrow. The moment you face the Western Wall, the whole screen goes gold.</p>
+    <p>The Prayer Compass is part of Daven Premium. Hold your iPhone flat and turn with the arrow: the moment you face the Western Wall, the whole screen goes gold.</p>
     <p class="facing" data-facing aria-hidden="true"><b>The Western Wall is to your left</b><b>A little more to your left</b><b class="is-on">You are facing the Western Wall</b></p>
-    <p class="act__note">The Prayer Compass is part of Daven Premium, from $3.99 a month or $79.99 once.<span class="turns"> Here, your scrolling does the turning.</span></p>
+    <p class="act__note">Premium is $3.99 a month, or $79.99 once.<span class="turns"> Here, your scrolling does the turning.</span></p>
   </div>
   <div class="act__see reel">
     <picture><source media="{TALL}" srcset="assets/film/compass-port.avif" type="image/avif" width="880" height="1320" /><img class="reel__still" src="assets/film/compass-desk.avif" width="1600" height="900" alt="An iPhone lies on Jerusalem stone with Daven’s Prayer Compass open. The arrow points straight ahead, to the Western Wall, and the screen has turned gold: Facing the Western Wall." loading="lazy" decoding="async" /></picture>
@@ -176,7 +176,7 @@ body=f'''
     <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch</span>
     <div class="scan"><img src="assets/daven-app-store-qr.png" width="116" height="116" alt="QR code for Daven on the App Store" loading="lazy" /> <span>Or scan with<br />your iPhone</span></div></div>
     <p class="rated"><i aria-hidden="true"></i><span>Rated 5.0 on the US App Store, from 16 ratings</span></p>
-    <p class="act__note">The page on the phone is shown with English, which is part of Daven Premium.</p>
+    <p class="act__note">The Hebrew siddur is free. The English shown with it is part of Daven Premium.</p>
   </div>
   <div class="act__see reel">
     <picture><source media="{TALL}" srcset="assets/film/dawn-port.avif" type="image/avif" width="800" height="1000" /><source srcset="assets/film/dawn-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/dawn-desk.jpg" width="1600" height="900" alt="Daybreak over the rooftops of New York, seen from a window sill. A siddur lies beside an iPhone that has just woken to Daven: Good morning, Shacharis, and sunrise at 7:17. One tap opens Shacharis at Modeh Ani." loading="lazy" decoding="async" /></picture>

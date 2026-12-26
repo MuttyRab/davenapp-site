@@ -422,7 +422,8 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .guide-page > header.run:not(.is-pinned, .is-flow, .is-plain) { animation: held 1.5s step-end; } }
 
 /* the page is first drawn with the opening scene already in the place it will keep, so nothing hops when the scene comes to life */
-@media (min-width: 22em) and (max-width: 40em) and (min-height: 45em) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+/* the least height at which the scene holds its place goes with the width */
+@media (min-width: 21em) and (max-width: 23.5em) and (min-height: 39.6em) and (scripting: enabled) and (prefers-reduced-motion: no-preference), (min-width: 23.51em) and (max-width: 24.9em) and (min-height: 41.1em) and (scripting: enabled) and (prefers-reduced-motion: no-preference), (min-width: 24.91em) and (max-width: 26em) and (min-height: 42.2em) and (scripting: enabled) and (prefers-reduced-motion: no-preference), (min-width: 26.01em) and (max-width: 40em) and (min-height: 42.9em) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   html:not(.is-live) .run > .act--open { min-height: 100svh; height: 100svh; }
   html:not(.is-live) .run > .act--open .act__say { padding-top: 66px; }
   html:not(.is-live) .run > .act--open .act__see { min-height: 0; margin: clamp(8px, 2svh, 24px) 0 30px; }
@@ -598,7 +599,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (min-aspect-ratio: 1001/1000) and (max-height: 32em) { .shelf-run__free h2 { font-size: clamp(1.15rem, 6.2vh, 2rem); max-width: 30vw; } .is-live .shelf-run .shelf-run__free p { font-size: max(1rem, 3.6vh); line-height: 1.32; max-width: 29vw; } .shelf-run__free .get { margin-top: 12px; } .shelf-run__free { padding-bottom: 36px !important; } }
 @media (min-aspect-ratio: 1001/1000) and (max-width: 64em) { .is-live .shelf-run .shelf-run__cost dl > div, .is-live .shelf-run .shelf-run__cost dd, .is-live .shelf-run .shelf-run__cost dd :is(b, span) { display: block; margin-inline: 0; text-align: left; } }
 /* the same for the shelf: see .run */
-@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .is-live .shelf-run.is-taken { --lists: 600svh; --book: 560svh; } .is-live { --turns: 210svh; } }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .is-live .shelf-run.is-taken { --lists: 500svh; --book: 460svh; } .is-live { --turns: 210svh; } }
 /* Premium: the line that is lit says what is in it. Every line has room for the one that is open, so the list never moves under the hand */
 .shelf-run__more li small { display: block; font-family: var(--sans, inherit); font-size: 1rem; line-height: 1.4; color: #dccfb4; }
 /* a line opens its explanation without laying the page out again: the explanation stands under it already, and the lines after it glide down by its height */
@@ -684,7 +685,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 /* where they lie over each other, the finger always reaches what it sees */
 .is-live .today + #watch, .is-live .today + #watch > .beside, .is-live .today + #watch .act__see, .is-live .is-pinned#compass + .today, .is-live .is-pinned#compass + .today .act__see { pointer-events: none; }
 .is-live .today + #watch > .beside > div:last-child, .is-live .today > .today__say { pointer-events: auto; }
-@media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-live .today:not([hidden]) + #watch > .beside { padding-top: 30px; } }
+@media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-live .today:not([hidden]) + #watch { position: relative; z-index: 28 !important; margin-top: -36px; } .is-live .today:not([hidden]) + #watch > .beside { padding-top: 74px; } }
 
 /* what is free and what is Premium, on one table: the books stand over their own lists */
 .volumes { display: block; width: 100%; height: auto; } .shelf-run .shelf-run__cost > .volumes { --out: var(--edge, var(--m)); width: calc(100% + 2 * var(--out)); max-width: none; margin: clamp(-90px, -4.4vw, -40px) calc(-1 * var(--out)) 0; -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 84%, transparent); mask-image: linear-gradient(transparent, #000 24%, #000 84%, transparent); }
@@ -700,3 +701,16 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (max-width: 40em), (max-aspect-ratio: 1000/1000) { .is-live .shelf-run.is-taken #premium { scroll-margin-top: calc(100svh - var(--lines, 280px) - var(--early, 0px) - 30px); } }
 
 @media (max-height: 500px) and (min-aspect-ratio: 1001/1000) { .is-live .shelf-run.is-taken .shelf-run__list { padding-top: 76px; justify-content: flex-start; } }
+/* the stone of the sill goes over into the dark of the shelf: no black band between the Watch and the seforim */
+/* behind the Watch it is dark from the seam with the date to where the shelf comes up: what has gone before is never seen through it */
+.is-live .today:not([hidden]) + .is-held#watch { --lift: 17svh; background: linear-gradient(transparent var(--seam, 0px), var(--night) var(--seam, 0px), var(--night) calc(100% - var(--lift)), transparent calc(100% - var(--lift))); }
+.is-live .is-held#watch + .shelf-run { --rise: 17svh; margin-top: calc(-1 * var(--rise)); }
+.is-live .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent, #000 var(--seam), #000 70%, transparent 93%); mask-image: linear-gradient(transparent, #000 var(--seam), #000 70%, transparent 93%); }
+.is-live .today:not([hidden]) + .is-held#watch .act__see::after { background: linear-gradient(transparent 66%, rgb(13 10 6 / 0.55) 88%); }
+@media (max-width: 40em), (max-aspect-ratio: 1/1) {
+  .is-live .is-held#watch + .shelf-run { --rise: 11svh; } .is-live .today:not([hidden]) + .is-held#watch { --lift: 11svh; }
+  .is-live .today:not([hidden]) + .is-held#watch > .beside { background: none; }
+  .is-live .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent, #000 13%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 13%, #000 80%, transparent); }
+}
+/* on a phone, one letter becoming a street of lit windows has twice the way: a thumb goes further than a trackpad does */
+@media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-live [data-gold] { --out: 145svh; } .is-live #zmanim { --in: 145svh; } .is-live #zmanim.is-under { scroll-margin-top: calc(-1.02 * var(--in) - var(--lag, 0px)); } }

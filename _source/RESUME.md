@@ -1,3 +1,9 @@
+# Next: release 41 (v128), from blind reviewer AE (8.6 on live v127)
+
+- Candidate: `w28` with `build28` (kept in `_source/next28`, `_source/build28`). Rollback: `31e0e12412c740b4d9145ff227cbe3f2904742cc`.
+- Done: no words in the light sweep (`SAY.night`), Watch to shelf without black (`--rise`, `--lift`), whole Watch headline on phones, dark glass before the compass (`lay`), longer letter passage on phones (`--out`/`--in` 145svh), more way for Purim (`HAND`, `--len: 2.8`), shorter lists (500/460svh), first drawing on short phones, compass and English copy.
+- Open from AE, needing renders: the books and Premium as three moments (Yomim Tovim, English line by line, the people you daven for) at half the length; the open siddur as a real book on the lit table; the phone tipping flat from the sill onto the stone; one light through compass, date, Watch and books. Also: six zmanim opinions shown; three alike zmanim states; the facing page on phones; small phone with pictures in Premium.
+
 # Now: release 40 (v127) is live, from blind reviewer AD (8.3 on live v126)
 
 - **Live since 26 December 2026, 12:39 UTC: main `31e0e12412c740b4d9145ff227cbe3f2904742cc`** ([pull request 48](https://github.com/MuttyRab/davenapp-site/pull/48)); 523 files the same, shift 0.000 on davenapp.com.
