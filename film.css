@@ -714,3 +714,16 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 }
 /* on a phone, one letter becoming a street of lit windows has twice the way: a thumb goes further than a trackpad does */
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-live [data-gold] { --out: 145svh; } .is-live #zmanim { --in: 145svh; } .is-live #zmanim.is-under { scroll-margin-top: calc(-1.02 * var(--in) - var(--lag, 0px)); } }
+/* The evening: a candle, the calendar and the names; and under it the day a visitor keeps */
+.crown__write { position: absolute; left: 0; width: 520px !important; height: 1130px !important; clip-path: inset(82px 0 0); }
+[data-evening] .crown--phone { background: #101410; }
+.act--evening .act__say ul { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 18px; } .act--evening li { font: 500 clamp(1.3125rem, 1.7vw, 2rem)/1.25 var(--serif); color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .act--evening li small { display: block; margin-top: 4px; font: 400 clamp(1.0625rem, 1.1vw, 1.375rem)/1.45 var(--sans, inherit); color: #dccfb6; } .is-live .act--evening li.is-on { color: var(--glow); }
+.keepday { position: relative; padding: clamp(36px, 6vw, 96px) 0 clamp(56px, 8vw, 128px); background: var(--night); color: var(--ivory); --focus: var(--glow); }
+.keepday .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px clamp(32px, 7vw, 128px); align-items: center; } .keepday h2 { margin: 0; } .keepday p { margin: 14px 0 0; max-width: 34em; } .keepday .pick { margin-top: 22px; } .keepday__night label { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; } .keepday__night input { width: 22px; height: 22px; accent-color: #e9bb6d; }
+.keepday output { display: grid; gap: 10px; font-size: clamp(1.125rem, 1.4vw, 1.625rem); line-height: 1.45; } .keepday output[hidden] { display: grid; visibility: hidden; } .keepday output b { font: 500 clamp(2.75rem, 6vw, 6.5rem)/1.05 var(--serif); color: var(--glow); min-height: 1.05em; } .keepday output small { font-size: 1.0625rem; color: #dccfb6; } .keepday output small[hidden] { display: none; }
+@media (max-width: 40em), (max-aspect-ratio: 1/1) { .keepday .wrap { grid-template-columns: minmax(0, 1fr); } .keepday output { min-height: 9.5em; } }
+@media print { .keepday { display: none; } }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--evening .act__say { width: min(29vw, 38rem); } .act--evening h2 { max-width: none; } }
+/* the names on the phone stand clear: no shade over the foot of the picture */
+.act--evening .act__see::after, .is-live .is-pinned > .act--evening.act__stage .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.86), rgb(13 10 6 / 0.7) 26%, transparent 44%); box-shadow: none; }
+@media (max-width: 40em), (max-aspect-ratio: 1/1) { .act--evening .act__see::after, .is-live .is-pinned > .act--evening.act__stage .act__see::after { background: linear-gradient(var(--night), transparent 12%); } }

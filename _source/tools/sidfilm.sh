@@ -3,3 +3,4 @@ S=/tmp/claude-0/s/286183541315/scratchpad; cd $S; export PYTHONDONTWRITEBYTECODE
 for f in w30/assets/film/shelf-*; do [ $(stat -c %h $f) = 1 ] || { cp $f v/tmp/brk && mv v/tmp/brk $f; }; done
 NEW=$S/bw/lib SID=$S/$1 SITE=w30 nice bl/bin/python tools/library3.py libfull/desk libfull/port 1 $2 2>&1 | tail -4
 export ROLLS=$S/rollib/; nice bl/bin/python tools/flow.py shelf-desk shelf-port 2>&1 | tail -2; nice bl/bin/python tools/flowpack.py shelf-desk shelf-port 2>&1 | tail -2; cp rollib/shelf-*.flow w30/assets/roll/
+nice bl/bin/python feel/glasspack.py shelf 2>&1 | cut -c1-200

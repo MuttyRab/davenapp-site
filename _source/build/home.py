@@ -75,7 +75,7 @@ body=f'''
     <h2>Face the right way from anywhere</h2>
     <p>The Prayer Compass is part of Daven Premium. Hold your iPhone flat and turn with the arrow: the moment you face the Western Wall, the whole screen goes gold.</p>
     <p class="facing" data-facing aria-hidden="true"><b>The Western Wall is to your left</b><b>A little more to your left</b><b class="is-on">You are facing the Western Wall</b></p>
-    <p class="act__note">Premium is $3.99 a month, or $79.99 once.<span class="turns"> Here, your scrolling does the turning.</span></p>
+    <p class="act__note">Premium is $3.99 a month, $29.99 a year, or $79.99 once.<span class="turns"> Here, your scrolling does the turning.</span></p>
   </div>
   <div class="act__see reel">
     <picture><source media="{TALL}" srcset="assets/film/compass-port.avif" type="image/avif" width="880" height="1320" /><img class="reel__still" src="assets/film/compass-desk.avif" width="1600" height="900" alt="An iPhone lies on Jerusalem stone with Daven’s Prayer Compass open. The arrow points straight ahead, to the Western Wall, and the screen has turned gold: Facing the Western Wall." loading="lazy" decoding="async" /></picture>
@@ -113,7 +113,7 @@ body=f'''
   </div></div>
   <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
     <h2>The daily siddur is free, and it stays free</h2>
-    <p><span data-leaf>Shacharis</span>, <span data-leaf>Mincha</span> and <span data-leaf>Maariv</span>. <span data-leaf>All 150 Tehillim</span>, <span data-leaf>the megillos</span> and the Pesach Haggadah. Local zmanim, the calendar and the weekly parsha. No account, no ads, and every text names its source.</p>
+    <p><span data-leaf>Shacharis</span>, Mincha and <span data-leaf>Maariv</span>. <span data-leaf>All 150 Tehillim</span>, <span data-leaf>the megillos</span> and the <span data-leaf>Pesach Haggadah</span>. Local zmanim, the calendar and the weekly parsha. No account, no ads, and every text names its source.</p>
     <div class="get">{badge()}</div>
   </div></div>
   <div class="act__say shelf-run__more" id="premium"><div class="shelf-run__list">
@@ -125,12 +125,37 @@ body=f'''
       <li>Kinnos as a full volume <small>The night and the whole day. Inside the Tisha B’Av davening they are free.</small></li>
       <li>Daf Yomi, in beta <small>Today’s daf as the printed page, with English line by line.</small></li>
       <li>English with the Hebrew <small>A translation under the Hebrew, or the Hebrew written out in English letters.</small></li>
-      <li>Yahrzeits by their Hebrew date <small>Enter it once, and the day is marked every year.</small></li>
-      <li>A cholim list <small>The names you carry, woven into a Mi Sheberach.</small></li>
     </ul>
     </div></div>
   </div></div>
   </div>
+</section>
+
+<section class="run" id="names" data-evening style="--len: 1.1; --wide: 2"><div class="act act--evening act__stage" data-stay="0.9" data-room=".74">
+  <div class="act__say">
+    <h2>The day you keep, and the names you carry</h2>
+    <ul data-eve>
+      <li class="is-on">Yahrzeits by their Hebrew date <small>Enter it once, and the calendar marks it every year.</small></li>
+      <li>A cholim list <small>The names you say, woven into a Mi Sheberach.</small></li>
+    </ul>
+    <p class="act__note">Both are part of Daven Premium. The name and dates shown are made up.</p>
+  </div>
+  <div class="act__see reel">
+    <picture><source media="{TALLF}" srcset="assets/film/evening-port.avif" width="1080" height="1000" /><img class="reel__still" src="assets/film/evening-desk.avif" width="1600" height="900" alt="A yahrzeit candle burns on a dark table. Beside it an iPhone leans on a Tehillim, open to the calendar in Daven, with a yahrzeit marked on 20 Teves." loading="lazy" decoding="async" /></picture>
+  </div>
+</div></section>
+
+<section class="keepday" data-yahrzeit aria-labelledby="keep-title"><div class="wrap">
+  <div>
+    <h2 id="keep-title">When is the yahrzeit?</h2>
+    <p>Choose the day of the petirah. It stays on this page and is sent nowhere.</p>
+    <p class="pick"><label for="keep-day">The day</label> <input id="keep-day" type="date" min="1800-01-01" /></p>
+    <p class="keepday__night"><label><input type="checkbox" /> <span>It was after sunset</span></label></p>
+  </div>
+  <output for="keep-day" hidden><b data-hebrew></b><span>Next on <span data-next></span>, from sunset on <span data-eve></span>.</span><small data-adar hidden>In a leap year this shows Adar I. Customs differ; ask your rav.</small></output>
+</div></section>
+
+<section class="shelf-run shelf-run--cost">
   <div class="act__say shelf-run__cost plan">
     <h2>What’s free, and what’s Premium</h2>
     <img class="volumes" src="assets/film/table.avif" width="2400" height="960" alt="On one table: Tehillim and the siddur, which are free, and the Premium volumes: machzor, Selichos, Kinnos, Daf Yomi and Perek Shirah." loading="lazy" decoding="async" />
@@ -187,6 +212,7 @@ body=f'''
 <script src="scenes.js?v={V}" defer></script>
 <script src="scroll.js?v={V}" defer></script>
 <script src="film.js?v={V}" defer></script>
+<script src="yahrzeit.js?v={V}" defer></script>
 <script src="luach-data.js?v={V}" defer></script>
 <script src="luach.js?v={V}" defer></script>
 '''
