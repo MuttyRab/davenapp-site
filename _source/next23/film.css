@@ -451,7 +451,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 /* The Prayer Compass: the words stand on the dark paving beside the phone */
 .act--compass { background: var(--night); color: var(--ivory); --focus: var(--glow); }
 .act__say .act__note { font-size: 1rem; color: #cfc2aa; } .act--gold .act__say > .act__note { margin-top: 6px; }
-.act--compass .act__say { width: min(30vw, 36rem); } .act--compass .act__say p { color: #eadfca; text-wrap: pretty; } .act--compass .act__note { font-size: 1rem; } #compass:not(.is-pinned, .is-flow) .turns { display: none; }
+.act--compass .act__say { width: min(27.5vw, 34rem); } .act--compass .act__say p { color: #eadfca; text-wrap: pretty; } .act--compass .act__note { font-size: 1rem; } #compass:not(.is-pinned, .is-flow) .turns { display: none; }
 .act--compass .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.92), rgb(13 10 6 / 0.82) 24%, rgb(13 10 6 / 0.5) 37%, transparent 54%), linear-gradient(var(--night), transparent 13%, transparent 90%, var(--night)); }
 .act--compass .reel > *, .act--compass .reel__still { object-position: 100% 60%; }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { /* no hard edge where the scene comes in under the window and where it goes over into the watch */
@@ -612,3 +612,6 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--last .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.9), rgb(13 10 6 / 0.84) 27%, rgb(13 10 6 / 0.55) 40%, transparent 56%), linear-gradient(rgb(13 10 6 / 0.5), transparent 15%); } }
 /* on a phone the scenes leave a strip free at the top, where the bar stands when it is called: the button waits there, and is large enough for a thumb */
 @media (max-width: 40em) { .is-live .keep { left: var(--m, 20px); top: 13px; padding: 5px 15px 7px; font-size: 0.9375rem; } .keep::after { content: ""; position: absolute; inset: -7px -8px; } }
+/* the smallest phones: the picture alone has the screen while its film goes on (scroll.js, stays) */
+.stay { display: none; } .is-staying > .act > .stay { display: block; flex: none; height: calc(var(--stay) * 100svh); margin-top: calc(var(--after, 0px) * -1); } .is-staying > .act--days > .stay { order: 1; } .is-staying > .act.act > .act__see { position: sticky; top: calc((100svh - min(125vw, max(420px, 92svh))) / 2); margin-bottom: var(--after, 0px); }
+.is-staying > .act.act--open { --at: max(0px, (100svh - max(360px, 92vw) - 4.5rem) / 2); } .is-staying > .act.act--open > .act__see { top: var(--at); } .is-staying > .act--open > .act__foot { position: sticky; top: calc(var(--at) + max(360px, 92vw) + 4px); margin-top: calc(4px - var(--after, 0px)); } .is-staying > .act--open > .stay { margin-top: 0; }
