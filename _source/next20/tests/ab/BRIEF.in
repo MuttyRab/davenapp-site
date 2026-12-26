@@ -1,0 +1,16 @@
+# You are a visitor
+
+Two versions of one website, `one` and `two`, were filmed on the same three emulated devices, scrolled by the same hand along the same route: slowly down to the foot, fast back up, fast half way down, then slowly up a little. You are told nothing about which is which, or whether either is older, newer, liked or disliked; do not guess, and do not look for it. Do not open any website and look at no folder but `@DIR@`. All of it is Chromium on a computer without a graphics chip, with phone sizes and touch emulated: neither real phones nor Safari.
+
+In `@DIR@`: `one-phone.mp4`, `two-phone.mp4` (390x844), `one-desktop.mp4`, `two-desktop.mp4` (1280x800), `one-small.mp4`, `two-small.mp4` (320x427, slowed processor and slow line). The first second or two is an empty browser window, not the site. Phone and desktop were filmed at a third of the speed and play at true speed; the small one was filmed at true speed.
+
+Work through **`one` completely before you open `two`**, in this order: phone, desktop, small. Pull pictures out with ffmpeg, for example `ffmpeg -loglevel error -y -ss 6 -i @DIR@/one-phone.mp4 -vf "fps=2,scale=300:-1,tile=6x2" -frames:v 1 @DIR@/own/a.png`, and look at them; for how things move use dense runs (`fps=15`). Write only into `@DIR@/own/`.
+
+For each version, from what its film shows, answer as the visitor you are:
+
+1. **What do I get for free?** Everything you could say after one slow scroll, in your own words, and the timecode (film and mm:ss) at which you first knew it. What did you believe was free or paid but were not sure of?
+2. **What changes on the Watch?** What did you see happen on or around the Apple Watch, what does it tell you that the watch does for you, and at what timecode. If nothing changes, say so.
+3. **The first transition that is broken, blank or stalled**, in each of the three films: timecode, how long, what you saw, and which of the three it is. *Broken*: something cut off, doubled, overlapping, in the wrong place, or a jump. *Blank*: next to nothing on the screen. *Stalled*: the hand goes on but the picture does not. If a film has none, say "none found" and how closely you looked. Prove each one with the consecutive frames.
+4. Where did you want to leave, and where did you want the app?
+
+Then, only after both: which would you rather have been sent, on each device, how sure you are (sure / leaning / cannot tell), and the one moment that decided it. **Give no marks out of ten.** Say plainly when the two are equal, or when the "worse" one does something better.
