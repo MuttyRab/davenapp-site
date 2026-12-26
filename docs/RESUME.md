@@ -1,5 +1,12 @@
-# Now: release 40 (v127), from blind reviewer AD (8.3 on live v126)
+# Next: release 41 (v128), from blind reviewer AE (8.6 on live v127)
 
+- Candidate: `w28` with `build28` (kept in `_source/next28`, `_source/build28`). Rollback: `31e0e12412c740b4d9145ff227cbe3f2904742cc`.
+- Done: no words in the light sweep (`SAY.night`), Watch to shelf without black (`--rise`, `--lift`), whole Watch headline on phones, dark glass before the compass (`lay`), longer letter passage on phones (`--out`/`--in` 145svh), more way for Purim (`HAND`, `--len: 2.8`), shorter lists (500/460svh), first drawing on short phones, compass and English copy.
+- Open from AE, needing renders: the books and Premium as three moments (Yomim Tovim, English line by line, the people you daven for) at half the length; the open siddur as a real book on the lit table; the phone tipping flat from the sill onto the stone; one light through compass, date, Watch and books. Also: six zmanim opinions shown; three alike zmanim states; the facing page on phones; small phone with pictures in Premium.
+
+# Now: release 40 (v127) is live, from blind reviewer AD (8.3 on live v126)
+
+- **Live since 26 December 2026, 12:39 UTC: main `31e0e12412c740b4d9145ff227cbe3f2904742cc`** ([pull request 48](https://github.com/MuttyRab/davenapp-site/pull/48)); 523 files the same, shift 0.000 on davenapp.com.
 - **Rollback: release 39, v126, main `2ea0678a8b3a1d589abef9d28c8f90ab17e59061`** ([pull request 47](https://github.com/MuttyRab/davenapp-site/pull/47)). Sources: `next27/`, generators `build27/`.
 - `film.js` siddur: the turning leaf is drawn on a canvas (`bend`, `face`), with the book's own lens. Never build it from CSS strips again: Chromium culls strips that stand nearly edge-on against the clip of the scene, which looks like a torn page. Test: `v/tmp/leaf.cjs`.
 - `words(list, film, spans, quiet, own)`: words go by the picture that is on the screen (`film.when(film.drawn)`). A film's heading can carry its own `cues`, which win over the spans in the code unless `own` is true (zmanim).
