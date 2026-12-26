@@ -1,5 +1,15 @@
-# Now: release 39 (v126), from blind reviewer AC (8.1 on live v125)
+# Now: release 40 (v127), from blind reviewer AD (8.3 on live v126)
 
+- **Rollback: release 39, v126, main `2ea0678a8b3a1d589abef9d28c8f90ab17e59061`** ([pull request 47](https://github.com/MuttyRab/davenapp-site/pull/47)). Sources: `next27/`, generators `build27/`.
+- `film.js` siddur: the turning leaf is drawn on a canvas (`bend`, `face`), with the book's own lens. Never build it from CSS strips again: Chromium culls strips that stand nearly edge-on against the clip of the scene, which looks like a torn page. Test: `v/tmp/leaf.cjs`.
+- `words(list, film, spans, quiet, own)`: words go by the picture that is on the screen (`film.when(film.drawn)`). A film's heading can carry its own `cues`, which win over the spans in the code unless `own` is true (zmanim).
+- Days: `QUIET_` has the picture in which the page on the phone turns in its middle. `WIDE`/`HAND` pace the scene on a laptop and a phone; the lens never stands still (`on_`).
+- `film.css`: the wall of compass, date and Watch is one (`--seam`). `#premium` has its own `scroll-margin-top`: it comes to where the list has the screen. `tools/nav.cjs` shows where every link lands.
+- `shelf-row/`: the render of all the seforim on one table (`row.py`, 16-bit master `table.png`); there is no device in it, so it needs no screen layers.
+
+# Before: release 39 (v126), from blind reviewer AC (8.1 on live v125)
+
+- **Live since 26 December 2026, 10:12 UTC: main `2ea0678a8b3a1d589abef9d28c8f90ab17e59061`** ([pull request 47](https://github.com/MuttyRab/davenapp-site/pull/47)); 522 files the same, shift 0.000 on davenapp.com.
 - **Rollback: release 38, v125, main `882c087a2abf8b434ad27523076bdbc3e38d29b4`** ([pull request 46](https://github.com/MuttyRab/davenapp-site/pull/46)). Sources: `next26/`, generators `build26/`.
 - `scroll.js`: `PASS.night` is one shaft of sun that goes across the room and leaves Purim behind it (both scenes are cut along the edge of the light, so there is one headline at any moment). `PASS.lay` brings the ring of the compass before the list is gone. `calms`: when the hand has let go and the eye is nearly there, a page that is half turned goes on by itself. A scene that a passage leads into stands at its own beginning until it is over.
 - `film.js` days: `one.lens` goes up to the phone on all three days (`which`, `data-day`): Purim to the added lines, Tisha B'Av and Rosh Chodesh Chanukah to the app's own first page (`app/add-av`, `app/add-chan`). Zmanim: `film.stays` gives each zman its length; the words change when the new list has reached its first line (`spans_`). Shelf: covers and pages move slower (`dt / 1050`, `dt / 760`).

@@ -668,3 +668,199 @@ New reviewer, no scores, names of releases or earlier notes shown; laptop, phone
 **Verdict.** The first half contains five or six moments I would be proud of. I would not yet put my name on the whole, because the first handover is visibly broken, a phone can rest on an empty screen, and the second half stops being a film. All three can be fixed without inventing anything new.
 
 My working frames and scripts are in `/tmp/claude-0/s/286183541315/scratchpad/critic-ac/own/`. I changed nothing outside that folder and did not submit the contact form. No remembered facts about the user were used.
+
+
+## Reviewer AD, blind, on v126 (release 39): overall 8.3
+
+# Independent creative-director review: davenapp.com
+
+Seconds refer to the film named: D = desktop.mp4, P = phone.mp4, S = small-phone.mp4. "Live" means my own test in Chromium at 1280×800, 390×844 and 320×427.
+
+#### Verdict
+**Overall 8.3.** This is rare work: real light, real objects, real subject knowledge, and a headline that is the product. It is not yet work I would sign beside the best in the world, for three reasons:
+- The pace is uneven. The dullest pictures hold for 4–6 s, while the best moments and half the feature list pass in under 1 s.
+- Captions and device screens often disagree.
+- The second half falls from one continuous film into separate blocks with black between them.
+
+#### 1. What I remembered after one viewing (written before I read the page text)
+
+**Features seen and read**
+- The right tefillah for the time of day (Shacharis, then Mincha).
+- The candle-lighting countdown, then the app closing for Shabbos.
+- The day's additions: Al HaNissim, kinnos, Rosh Chodesh Chanukah.
+- Kedusha by nusach (four of them).
+- Zmanim from alos to tzeis with named opinions, going dark at night.
+- The compass that turns gold.
+- Today's Hebrew date, with a choice of another day.
+- The Watch.
+- A free siddur, Tehillim and megillah.
+- A premium shelf: machzor, selichos, kinnos, Daf Yomi beta, English, yahrzeits, cholim list.
+
+**Read only, never seen:** Haggadah, parsha, offline, no account or ads, text sources, yizkor, Perek Shirah, printing, sync, Tehillim cycles, six zmanim opinions.
+
+**Free or paid**
+- Free: the daily siddur in four nusachim, all Tehillim, zmanim and calendar, megillos and Haggadah, Tisha B'Av kinnos inside the davening, and the Watch.
+- Premium: $3.99 a month, $29.99 a year or $79.99 once, with 7 days free on the first two. I remembered this correctly.
+
+**The Watch:** siddur list, brachos, zmanim, then "58m 08s" to Plag with a "Daven Mincha" button. The matching words light up in the sentence as it goes.
+
+**I would watch again:**
+- The bar of light carrying Friday night into Purim.
+- The resh turning to gold and then to lit windows.
+- The stone and compass turning gold.
+- The siddur opening.
+
+**I wished these were over:**
+- The three near-identical "Good morning / Shacharit" close-ups.
+- The last premium items.
+- The long dawn at the end.
+
+**What I missed or got wrong**
+- Netz 7:17 (D 99.75–101.5) and Mincha Ketanah 2:37 (D 106.25–107.5) flew by.
+- Selichos (D 195.75–196.4), Daf Yomi (D 200.75–201.5) and Yahrzeits (D 205.75–206.5) each got about 0.7 s.
+- I missed that "English with the Hebrew" includes transliteration.
+- I missed "Tachanun is gone" and "When your phone goes dark, Daven does too".
+- I nearly missed that the compass is Premium, because it is only in small print.
+- The small print on the Good Shabbos screen is unreadable.
+- On the phone, Latest Shema lasted under 0.3 s (P ~23.25), and candle lighting at 4:12 about the same (P 7.25–7.5).
+
+#### 2. Scores
+
+| | /10 |
+|---|---|
+| Visual wow and craft | 8.8 |
+| 3D | 8.6 |
+| Motion smoothness | 8.1 |
+| Control under the hand | 7.6 |
+| Information gained per screen | 7.8 |
+| Clarity and conversion | 8.6 |
+| Phone | 7.9 |
+| Small phone | 7.7 |
+| Type and copy | 8.7 |
+| Faithfulness to the subject | 9.1 |
+| **Overall** | **8.3** |
+
+##### Control: what I tested
+- **It is truly scroll-driven.** Nothing plays when you arrive and leave it alone. The page scrolls natively: 30 px moved 30, 500 moved 500, 2,500 moved 2,500. Space, PageDown, arrows, Home and End all work.
+- **Tiny movement:** right. The light creeps and candle shadows slide in proportion (D 310–325). In the resting parts of the zmanim list and on the watch, 30 px changed nothing visible.
+- **Going back is not always the same.** At the same scroll position the settled picture depends on the direction you came from. Of 22 desktop stops, 18 matched exactly or almost exactly; 4 showed a different picture. On the phone, 5 of 16 differed. All 16 small-phone stops matched.
+  - y 5500: the kinnos page coming down, the home screen coming back.
+  - y 24000: "Premium benefits" coming down, "The daily siddur is free" coming back. A nudge of 30 px down and 30 px up is enough to flip it.
+  - Phone y 3055: Chanukah coming down, Tisha B'Av coming back.
+  - It looks like a deliberate settle to the nearest pose in your direction. In the hand it reads as the page changing its mind.
+- **Stopping:** the scroll position stops at once, but the picture carries on to its pose. On the phone at y 1700, my finger stopped on Good Shabbos and the page then played the whole light bar into Purim by itself. I measured 0.4–2.2 s of run-on. This computer inflates that figure, but the behaviour is real.
+
+##### Pace, scene by scene
+
+| Scene | Tiny | Ordinary swipe | Hard flick |
+|---|---|---|---|
+| Hero, Friday | right | right, about one time of day | fine |
+| Day changes | right | desktop too slow in the close-ups; phone too fast (all of Purim in one swipe) | phone pumps in and out |
+| Kedusha | right | slow start (~5 s nearly still), then the resh too fast | resh is a blink |
+| Zmanim | right | desktop skips every other zman; phone plays four in 1.5 s | captions lose the list |
+| Compass | right | right, but the payoff comes late | right |
+| Today | plain scroll | plain scroll | plain scroll |
+| Watch | right | **the best pace on the site**, one state per swipe | skims past |
+| Free siddur | right | opens in under 1 s, too fast | flashes past |
+| Premium shelf | right | two items per swipe, too fast | unreadable |
+| Finale | right | ~14 s with little event, too slow | fine |
+
+**Small screens:** scenes move with the page instead of holding. That is calm and stable, but many rests fall between two compositions.
+
+#### 3. Broken, blank, doubled, abrupt or stalled
+
+**The first one I noticed: D 29.67–29.93.** The light bar wipes one headline into another of a different size and position. For about 0.3 s it reads as gibberish ("The sidd|ges, / iddur / with it"), and the last piece jumps. The same happens at P 9.75–10.1, with stray letters left at the left edge. It spoils the best transition on the site.
+
+**Desktop**
+- 30.5–31 and 41.7–42: the megillah case ghosts, half-faded, beside the text.
+- 37.25–41.25: about 4 s stalled on Al HaNissim.
+- 43.0–43.2: caption blank and room empty. The candle jumps from the right of the phone to the left.
+- 44.25–48.25: Tisha B'Av home close-up still for 4 s, with its candle out of frame.
+- 53.25–54.05: the caption still says "Tisha B'Av" while the phone and menorah are already Chanukah. This is the worst mismatch in tone on the page.
+- 55.75–62.5: about 6.5 s nearly still. The menorah is cut down to one to four floating candles.
+- 70–74: the desk edge runs through the caption.
+- 76–81.25: engraved letters almost still, and the "Ashkenaz" label only arrives at the end.
+- 87–88.2: one Kedusha turns into the other through a murky grey dissolve.
+- 94.93–95.0: a one-frame break from solid gold to panes. The third pane shrinks and fades (95.8–95.95) instead of landing as a window.
+- 101.5 and 117.75: list rows clipped mid-roll. At 275.0, going up, the caption says 9:36 while the phone highlights 7:17.
+- 122.73–122.87: the zmanim list ghosts over the compass.
+- 131–133.5: "is to your left" while the arrow is almost straight.
+- **133.75–136: the text says "You are facing the Western Wall" but the screen stays dark for over 2 s**, next to copy promising gold "the moment you face".
+- 141.75–152: black gap, headline cut under the nav, then another black band before the Watch. At 145.5 the Hebrew-date letters come in dark with a hard vertical edge.
+- 149.5: the watch headline flips from white to dark over stone, briefly unreadable.
+- 167–175: watch cropped under the nav, then black, then books.
+- 178–178.75: siddur opens in under 1 s. Turning leaves are cropped by the nav at 185.0 and 187.25.
+- 190.53–190.93: left column blank and the picture nearly empty.
+- 192.5–194.25: the machzor is pulled out, opened at Kol Nidrei and closed again in one swipe.
+- 220.75–231.5: stalled finale. "Or scan with your iPhone" loses contrast against the sun (232–238).
+
+**Phone**
+- 10.4–10.65: the phone leaps from small to filling the screen in 0.25 s. The same pumping comes at about 12.1, 13.0–13.05 (large to small between frames 0.05 s apart), 13.9–14.05 and 14.6.
+- 16.65–17.35: "Kedusha opens…" rests over the menorah room with no letters on screen. At 17.45–17.75 the phone covers the engraved words.
+- 21.35–21.9: the whole resh-to-windows change takes about 0.5 s. The largest jump in the film is at 21.77.
+- 22–25.75: captions run ahead of the list. At 24.0 it says Shkiah with 2:37 lit. Going up at 84.75–85.25 it says "Alos 5:49" over a daylight list with 9:36 lit.
+- 26.25–26.5: the growing phone slides over its own caption. At 27.2–27.4 the list ghosts over the compass.
+- 29.75–30.25: "You are facing" over a dark screen again.
+- 32.0–33.75: rests on two half compositions. At 38.75–39.5 it rests on the watch with its heading gone. At 40–40.75 it rests on black.
+- **44.5–44.7 and 43.1–43.2: a real rendering fault.** The turning leaf has a stair-stepped, torn bottom corner, and a scrap of the old page's text shows through the bottom. I confirmed it frame by frame.
+- 43.25–48.1: the right-hand page is blank cream.
+- 48.7–48.9: the lower half of the screen is empty.
+
+**Small phone**
+- 8.4–9.6, 14.8–15.6, 19.6–21.6, 26–28 and 42–42.4: rests between compositions, with a cropped picture above and a headline cut below.
+- 21.2–21.6: rests on half of "5:50 AM", cut by the nav.
+- Two different alos times sit a swipe apart: live "5:50 AM", then "5:49 AM" in the scene.
+- 40.4–41.2: the siddur never opens. At 41.6–45.6 the premium list is plain text with no pictures.
+
+**Live**
+- **The "Premium" link in the nav lands on the wrong thing.** Clicked from the top, it passes a blank dark screen (seen at 0.6 s) and settles at y 22758 on the open siddur under "The daily siddur is **free**, and it stays free". Clicked after "Features", it was at the shelf with the whole text column missing 2.5 s later.
+- Clicking "Features" lands at y 3540 with the Purim caption half-faded.
+
+#### 4. The three changes that would raise it most
+
+**1. Re-pace so that every rest is a finished statement.**
+- Give one ordinary swipe to each premium item, each zman, the siddur opening, the machzor opening and the resh-to-windows change. Two swipes for the last one: fill with gold, then become the city.
+- Pay for it by cutting the three held home-screen close-ups to under a second, or going straight to the one line that changed. Give each day its own camera: Purim close, Tisha B'Av low and still, Chanukah wide with the whole menorah.
+- On the phone, never change scale by more than about a third per swipe, and cut Purim's zoom to one move.
+- Take a third out of the finale.
+- Make each scroll position settle to one picture, whichever way you came, and let nothing cross a scene boundary after the finger stops.
+
+**2. Lock words to pictures, starting with the compass.**
+- Use one trigger for caption, device screen, highlighted row and object. No caption may change before its picture.
+- Flood the compass with gold on the exact frame the text becomes "You are facing the Western Wall". Drop "to your left" once the arrow is within about 20°. Tilt the camera up so the words on the phone can be read.
+- In the light bar, give both headlines the same size and baseline, or fade the first fully before the bar reaches it.
+- Fix the Premium link so it lands on "Premium benefits", fully lit.
+
+**3. Finish the second half to the standard of the first.**
+- Replace the black gaps between compass, Today, Watch and books with real handovers. For example, the Wall's light becomes the patch on the plaster behind the date, the same patch falls on the watch's stone, and the watch's low sun crosses to the bookshelf.
+- Rebuild the open siddur. It needs printed pages rather than app screens with back buttons, visible page thickness and a shadow on the desk. The opening should be slower, and leaves should not be cut by the nav.
+- On the phone, put text on the right-hand page and repair the torn leaf. On the small phone, let the book open at least once.
+
+##### Smaller faults
+- The compass being Premium belongs beside its headline, not in small print.
+- "The page on the phone is shown with English, which is part of Daven Premium" is a flat last note beside the final button. Show the free Hebrew page there instead.
+- "5.0 from 16 US ratings" is honest but thin. A quoted review would do more.
+- The app's "Shacharit / Minchah" sits beside the site's "Shacharis / Mincha". It is authentic, but a newcomer may stumble.
+- The orange volume is always hidden behind the phone. The last three premium items change nothing on the shelf.
+- The zmanim small type on the phone screens is unreadable at rest on mobile.
+- 39.5 screens is long on desktop. Change 1 should bring it down, not up.
+- Names of Hashem: I saw none faded for effect. Turning leaves and the cover do pass over text containing them (D 178.5, 184.75, 187.25, 190). That is natural for a book, but the owner should decide it knowingly. The torn leaf on the phone (P 43.1–43.2) is less defensible.
+
+#### 5. What must not be lost
+- "The siddur that knows what today is", and the whole Friday hero: one candle-lit day under your finger, ending with the app closing itself for Shabbos. It is the best product idea on the page.
+- The bar of light, the resh becoming the lit city, and the dive from the zmanim list into the compass (D 121.7–123.1).
+- The objects: silver candlesticks, megillah case, lone candle, menorah, tooled leather, Yerushalayim stone. Nothing generic, nothing kitsch.
+- The Watch scene's pace. Make it the model for every other scene.
+- The date picker. It gives real answers: Purim, Tisha B'Av, and "Daven rests on Yom Kippur".
+- The plain free and Premium lists, clear prices, and an App Store button always in reach.
+- Native scrolling and the quiet. Nothing shouts.
+- The sub-pages share the same light. The sealed envelope on Contact is lovely.
+
+#### What I could not verify
+- **Real devices:** no real iPhone, Safari, trackpad or graphics chip. Phone sizes were emulated in Chromium. Momentum, notch and toolbar behaviour are untested.
+- **Smoothness:** judged from the films, not my live runs. In the flat desktop stretches (about D 143, 168–173 and 210–214) every second to fourth frame repeats. I can't tell whether that is the site or the recording.
+- **Not tested:** reduced motion and sound-reader use. I did not submit the contact form. I only glanced at the first screens of most sub-pages.
+- The blank screen after clicking "Premium" may be shorter on a fast machine. The wrong landing place is not a matter of speed.
+
+I changed nothing outside `/tmp/claude-0/s/286183541315/scratchpad/critic-ad/own/`. The evidence is there: `recall.md`, plus `z/book.png` (torn leaf), `live/prem.png` (Premium link), `live/cmpd.png` and `live/cmpp.png` (same position, two different pictures), and `live/nud.png` (30 px nudge test).
+

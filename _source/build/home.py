@@ -74,7 +74,7 @@ body=f'''
   <div class="act__say">
     <h2>Face the right way from anywhere</h2>
     <p>Hold your iPhone flat and turn with the arrow. The moment you face the Western Wall, the whole screen goes gold.</p>
-    <p class="facing" data-facing aria-hidden="true"><b>The Western Wall is to your left</b><b class="is-on">You are facing the Western Wall</b></p>
+    <p class="facing" data-facing aria-hidden="true"><b>The Western Wall is to your left</b><b>A little more to your left</b><b class="is-on">You are facing the Western Wall</b></p>
     <p class="act__note">The Prayer Compass is part of Daven Premium, from $3.99 a month or $79.99 once.<span class="turns"> Here, your scrolling does the turning.</span></p>
   </div>
   <div class="act__see reel">
@@ -132,7 +132,20 @@ body=f'''
   </div></div>
   </div>
   <div class="act__say shelf-run__cost plan">
-    <h2>What Premium costs</h2>
+    <h2>What’s free, and what’s Premium</h2>
+    <img class="volumes" src="assets/film/table.avif" width="2400" height="960" alt="On one table: Tehillim and the siddur, which are free, and the Premium volumes: machzor, Selichos, Kinnos, Daf Yomi and Perek Shirah." loading="lazy" decoding="async" />
+    <div class="both-ways">
+     <div>
+      <img class="volumes volumes--part" src="assets/film/table.avif" width="2400" height="960" alt="Tehillim and the siddur." loading="lazy" decoding="async" />
+      <h3>Free for everyone</h3>
+      <ul class="also"><li>The daily siddur in four nusachim</li><li>All 150 Tehillim</li><li>Zmanim and the Jewish calendar</li><li>The megillos and the Haggadah</li><li>Kinnos inside the Tisha B’Av davening</li><li>Daven on Apple Watch</li></ul>
+     </div><div>
+      <img class="volumes volumes--part" src="assets/film/table.avif" width="2400" height="960" alt="The Premium volumes: machzor, Selichos, Kinnos, Daf Yomi and Perek Shirah." loading="lazy" decoding="async" />
+      <h3>In Premium</h3>
+      <ul class="also"><li>Machzorim, Selichos and Kinnos</li><li>Daf Yomi, in beta</li><li>The Prayer Compass</li><li>English with the Hebrew</li><li>Six zmanim opinions, side by side</li><li>Yahrzeits and a cholim list</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
+     </div>
+    </div>
+    <h2 class="costs">What Premium costs</h2>
     <p>Free to download. Yearly and monthly begin with 7 days free, for eligible new subscribers.</p>
     <dl>
       <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
@@ -140,15 +153,6 @@ body=f'''
       <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
     </dl>
     <div class="get">{badge()}</div>
-    <div class="both-ways">
-     <div>
-      <h3>Free for everyone</h3>
-      <ul class="also"><li>The daily siddur in four nusachim</li><li>All 150 Tehillim</li><li>Zmanim and the Jewish calendar</li><li>The megillos and the Haggadah</li><li>Kinnos inside the Tisha B’Av davening</li><li>Daven on Apple Watch</li></ul>
-     </div><div>
-      <h3>Also in Premium</h3>
-      <ul class="also"><li>The Prayer Compass</li><li>Six zmanim opinions, side by side</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
-     </div>
-    </div>
     <p class="fine">US prices; the app shows your local price and trial eligibility before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically unless you cancel in your Apple Account settings at least 24 hours before the trial or billing period ends.</p>
   </div>
 </section>
@@ -166,7 +170,7 @@ body=f'''
   <ul>{''.join(tile(k,u,n) for k,u,n in TILES)}{tile('hebrew','siddur-he.html','מדריך בעברית',' lang="he" dir="rtl"')}</ul></div>
 </nav></section>
 
-<section class="run" id="start" data-dawn style="--len: 1.15; --wide: 2.2"><div class="act act--last act__stage" data-room=".8">
+<section class="run" id="start" data-dawn style="--len: 0.95; --wide: 1.6"><div class="act act--last act__stage" data-room=".8">
   <div class="act__say">
     <h2>Ready for the next tefillah</h2>
     <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch</span>
