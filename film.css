@@ -54,7 +54,7 @@
 /* what the passages from scene to scene are made of: a dark, a light on the glass, the wall between two rooms, the page */
 :is(.dusk, .gleam, .foil, .slab) { position: fixed; top: 0; left: 0; z-index: 24; margin: 0 !important; pointer-events: none; visibility: hidden; } :is(.dusk, .gleam, .foil, .slab).is-on { visibility: visible; }
 .dusk { width: 100%; height: 100vh; height: 100lvh; background: #080604; opacity: 0; }
-.gleam { z-index: 25; width: 100%; height: 100vh; height: 100lvh; } .gleam i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, transparent, rgb(255 214 150 / 0.5) 38%, rgb(255 244 220 / 0.95) 50%, rgb(255 214 150 / 0.5) 62%, transparent); }
+.gleam { z-index: 25; width: 100%; height: 100vh; height: 100lvh; } .gleam i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, transparent, rgb(255 206 134 / 0.16) 12%, rgb(255 218 156 / 0.62) 22%, rgb(255 236 199 / 0.97) 28.5%, rgb(255 236 199 / 0.97) 31.5%, rgb(255 220 162 / 0.66) 39%, rgb(255 206 134 / 0.3) 58%, rgb(255 206 134 / 0.1) 80%, transparent); } /* its two sides are not alike: before it the dark of the room, behind it the warmth it leaves */
 .foil { width: 100%; height: 100vh; height: 100lvh; } .foil.is-near > i { background: #a9731f url(assets/gold-near.avif) center / cover; } .foil i { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
 .slab { z-index: 26; width: 402px; height: 874px; border-radius: 58px; overflow: hidden; background: #0c100c; box-shadow: 0 0 0 11px #08090b, 0 0 0 13px #59606c; will-change: transform; } .slab > * { position: absolute; inset: 0; width: 402px; height: 874px; max-width: none; } .slab i { opacity: 0; background: linear-gradient(#081019, #04080c); }
 /* the words of the next scene, above everything a passage draws, until the scene itself is there. They come when those of the last one have gone: never two headlines through each other */
@@ -256,7 +256,7 @@ body .plans .ask h2 { color: var(--ivory); }
 .onward--home { padding-block: clamp(48px, 4.6vw, 90px) clamp(8px, 1vw, 20px); }
 .act--last { min-height: clamp(520px, 88svh, 960px); }
 /* the words stand in the sky, clear of the sefer below them */
-.act--last .act__say { align-self: start; padding-top: clamp(76px, 13svh, 170px); }
+.act--last .act__say { z-index: 4; align-self: start; padding-top: clamp(76px, 13svh, 170px); }
 .act--last .get { gap: 18px 28px; } .rated { font-size: 1.0625rem !important; } .rated i { display: block; width: 6.25em; height: 1.15em; margin-bottom: 0.35em; background: linear-gradient(100deg, #f3cf88, #d9a24a 60%, #f0c676); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z'/%3E%3C/svg%3E") 0 50% / 1.25em 1.15em repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z'/%3E%3C/svg%3E") 0 50% / 1.25em 1.15em repeat-x; } @media (forced-colors: active) { .rated i { display: none; } }
 .wake { position: absolute; top: 0; left: 0; z-index: 3; width: 402px; height: 874px; overflow: hidden; border-radius: 58px; background: #faf6ef; opacity: 0; visibility: hidden; pointer-events: none; } .is-pinned .wake.is-on { visibility: visible; will-change: transform; }
 .wake img { position: absolute; inset: 0; width: 402px; height: 874px; max-width: none; }
@@ -481,7 +481,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .day img { position: absolute; width: 100%; height: auto; }
 .day :is(.day__was, .day__now) { left: 52.5%; top: 22%; width: 41.6667%; }
 .day__was { display: none; } .is-live .day__was { display: block; }
-.day__night { display: none; position: absolute; inset: -6% auto -6% 50%; width: 400%; margin-left: -200%; background: linear-gradient(96deg, rgb(9 7 5 / 0.44) 30%, #090705 47%, #090705 52%, transparent 63%); transform: translateX(calc((var(--x, -0.8) - 0.5) * 25%)); }
+.day__night { display: none; position: absolute; inset: -6% auto -6% 50%; width: 400%; margin-left: -200%; background: linear-gradient(96deg, rgb(9 7 5 / 0.24) 30%, #090705 47%, #090705 52%, transparent 63%); transform: translateX(calc((var(--x, -0.8) - 0.5) * 25%)); }
 .is-live .day__night { display: block; }
 .today .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.94), rgb(13 10 6 / 0.86) 36%, transparent 54%), linear-gradient(var(--night), transparent 16%, transparent 84%, var(--night)); }
 .today__say { position: relative; z-index: 2; width: min(39.5vw, 42rem); }
@@ -505,7 +505,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .crown--phone { width: 520px; height: 1130px; border-radius: 74px; } .crown--phone img { width: 520px !important; height: 1130px !important; } .crown--phone { background: #eae1d0; } .crown--phone > div img { clip-path: inset(82px 0 0); } .crown--phone > .crown__bar { position: absolute !important; inset: 0 auto auto 0; clip-path: inset(0 0 1048px); }
 .is-live .shelf-run__more li { color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .is-live .shelf-run__more li.is-on { color: var(--glow); } [data-leaf] { transition: color 0.25s; } [data-leaf].is-on { color: var(--glow); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) {
-  .is-live .shelf-run.is-taken { --lists: 250svh; --book: 330svh; } .is-live .shelf-run.is-taken .shelf-run__more { min-height: calc(var(--lists) + var(--early, 0px)); }
+  .is-live .shelf-run.is-taken { --lists: 285svh; --book: 330svh; } .is-live .shelf-run.is-taken .shelf-run__more { min-height: calc(var(--lists) + var(--early, 0px)); }
   .is-live .shelf-run .act__see { grid-area: 1 / 1 / 3 / 2; } .is-live .shelf-run .shelf-run__cost { width: auto; min-height: 0; margin: 0; padding: 7vh var(--edge) 5vh; z-index: 6; background: var(--night); } .is-live .shelf-run .shelf-run__cost::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 16vh; background: linear-gradient(transparent, var(--night)); pointer-events: none; } .is-live .shelf-run__cost h2 { max-width: none; } .is-live .shelf-run__cost dl { max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 5vw, 96px); } .is-live .shelf-run .shelf-run__cost .fine { max-width: 60rem; }
   /* the siddur's own stretch: its words keep their place while it is opened and read */
   .is-live .shelf-run.is-taken .shelf-run__free { display: block; min-height: calc(var(--book) + var(--early, 0px)); margin: 0 0 calc(-1 * var(--early, 0px)) var(--edge); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__free .shelf-run__in { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } .is-live .shelf-run__more { display: block; min-height: max(168svh, 60rem); padding-block: 0; } .is-live .shelf-run__list { position: sticky; top: 0; min-height: min(100svh, 60rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
@@ -550,7 +550,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   /* where the shelf and the five lines have the screen between them, both keep their places until the volumes have been taken down */
   .is-live .shelf-run.is-taken .act__see { height: calc(100svh - var(--lines, 280px)); } .is-live .shelf-run.is-taken .act__see > :is(.cine, .gap), .is-live .shelf-run.is-taken .reel__still { top: max(54px, 100% - 125vw); height: min(100% - 54px, 125vw); object-position: 78% 50%; } .is-live .shelf-run.is-taken .act__see::after { background: linear-gradient(0deg, var(--night), transparent 13%), linear-gradient(var(--night) max(54px, 100% - 125vw), transparent calc(max(54px, 100% - 125vw) + 14%)); } .is-live .shelf-run.is-taken .shelf-run__more { padding-top: 0 !important; }
   .is-live .shelf-run.is-taken .shelf-run__free { min-height: calc(260svh + var(--lines, 280px) + var(--early, 0px)); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__in { display: block; position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 24px 0 14px; } .is-live .shelf-run.is-taken .shelf-run__in h2 { font-size: 1.625rem; } .is-live .shelf-run.is-taken .shelf-run__in p { font-size: 1rem; line-height: 1.45; } .is-live .shelf-run.is-taken .shelf-run__in > * + * { margin-top: 10px; }
-  .is-live .shelf-run.is-taken .shelf-run__lines { min-height: calc(225svh + var(--lines, 280px) + var(--early, 0px)); } .is-live .shelf-run.is-taken .shelf-run__lines > div { position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 22px 0 10px; } .is-live .shelf-run.is-taken .shelf-run__lines h2 { margin-bottom: 6px; font-size: 1.75rem; } .is-live .shelf-run.is-taken .shelf-run__lines li { padding-block: 7px; font-size: 1.0625rem; line-height: 1.3; }
+  .is-live .shelf-run.is-taken .shelf-run__lines { min-height: calc(310svh + var(--lines, 280px) + var(--early, 0px)); } .is-live .shelf-run.is-taken .shelf-run__lines > div { position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 22px 0 10px; } .is-live .shelf-run.is-taken .shelf-run__lines h2 { margin-bottom: 6px; font-size: 1.75rem; } .is-live .shelf-run.is-taken .shelf-run__lines li { padding-block: 7px; font-size: 1.0625rem; line-height: 1.3; }
 }
 /* a volume taken off the shelf and opened: a box of leather and paper with the app's own page between its covers. Its size is set in film.js, three points to a millimetre */
 .gap { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; pointer-events: none; } .gap.is-on { visibility: visible; }
@@ -624,7 +624,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 /* The words of the siddur and those of the seforim stand in one place: the second come where the first have been, and no picture goes by without any */
 .is-live .shelf-run.is-taken :is(.shelf-run__free, .shelf-run__more).is-away:not(:focus-within) { pointer-events: none; }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .is-live .shelf-run.is-taken .shelf-run__free { margin-bottom: calc(-1 * var(--early, 0px)); } .is-live .shelf-run.is-taken .shelf-run__more { margin-top: calc(120px - 100svh - var(--early, 0px)); } }
-@media (max-width: 40em), (max-aspect-ratio: 1000/1000) { .is-live .shelf-run.is-taken .shelf-run__free { margin-bottom: calc(-1 * var(--early, 0px)); } .is-live .shelf-run.is-taken .shelf-run__more { margin-top: calc(90px - 50svh - var(--lines, 280px) - var(--early, 0px)); } }
+@media (max-width: 40em), (max-aspect-ratio: 1000/1000) { .is-live .shelf-run.is-taken .shelf-run__free { margin-bottom: calc(-1 * var(--early, 0px)); } .is-live .shelf-run.is-taken .shelf-run__more { margin-top: calc(90px - 154svh - var(--lines, 280px) - var(--early, 0px)); } }
 
 /* One bar, always in one place: its way to the app and its menu never come and go. Over a picture it is only a shade */
 .is-live .reels .nav, .is-live .reels .nav.is-stuck { position: fixed; inset: 0 0 auto; z-index: 60; animation: none; background: none; box-shadow: none; }
@@ -664,3 +664,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (min-width: 100em) and (min-aspect-ratio: 1001/1000) { .is-live .is-taken .shelf-run__more ul { --say: clamp(1.125rem, 1.1vw, 1.6rem); } }
 /* the small print stands beside the badge from the first moment, whichever letters are there yet: nothing moves when the page's own have come */
 @media (min-width: 19.9em) and (max-width: 24.35em) { .act--open .get { flex-wrap: nowrap; } .act--open .get > span { min-width: 0; } }
+
+/* the first page of the app on Tisha B'Av and on Rosh Chodesh Chanukah: whole, over what Purim has on the glass */
+.add > img:is(.add__av, .add__chan) { z-index: 3; opacity: 0; } .add[data-day="1"] > .add__av, .add[data-day="2"] > .add__chan { opacity: 1; }
+.act--last .act__note { max-width: 25em; }
