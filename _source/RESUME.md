@@ -1,5 +1,6 @@
-# Now: release 39 (v126), from blind reviewer AC (8.1 on live v125)
+# Now: release 39 (v126) is live, from blind reviewer AC (8.1 on live v125)
 
+- **Live since 26 December 2026, 10:12 UTC: main `2ea0678a8b3a1d589abef9d28c8f90ab17e59061`** ([pull request 47](https://github.com/MuttyRab/davenapp-site/pull/47)); 522 files the same, shift 0.000 on davenapp.com.
 - **Rollback: release 38, v125, main `882c087a2abf8b434ad27523076bdbc3e38d29b4`** ([pull request 46](https://github.com/MuttyRab/davenapp-site/pull/46)). Sources: `next26/`, generators `build26/`.
 - `scroll.js`: `PASS.night` is one shaft of sun that goes across the room and leaves Purim behind it (both scenes are cut along the edge of the light, so there is one headline at any moment). `PASS.lay` brings the ring of the compass before the list is gone. `calms`: when the hand has let go and the eye is nearly there, a page that is half turned goes on by itself. A scene that a passage leads into stands at its own beginning until it is over.
 - `film.js` days: `one.lens` goes up to the phone on all three days (`which`, `data-day`): Purim to the added lines, Tisha B'Av and Rosh Chodesh Chanukah to the app's own first page (`app/add-av`, `app/add-chan`). Zmanim: `film.stays` gives each zman its length; the words change when the new list has reached its first line (`spans_`). Shelf: covers and pages move slower (`dt / 1050`, `dt / 760`).
