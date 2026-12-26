@@ -35,6 +35,7 @@ document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = Stri
   let turned = scrollY;
   addEventListener('scroll', () => {
     const y = Math.max(0, scrollY);
+    if (document.querySelector('.reels') && document.documentElement.classList.contains('is-live')) { nav.classList.toggle('is-stuck', y > 90); nav.classList.toggle('is-early', y < innerHeight * 1.2); last = turned = y; return; } // on the first page the bar has one place, and keeps it
     if ((y < last) !== (last < turned)) turned = last;
     if (y < 140 || y - turned > 40) nav.classList.remove('is-stuck');
     else if (turned - y > 90 && y > innerHeight * 0.9) nav.classList.add('is-stuck');
