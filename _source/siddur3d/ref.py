@@ -17,7 +17,7 @@ def printed(k):
         else:t.links.new(x,n.inputs[6])
         t.links.new(y,n.inputs[7]);return n.outputs[2]
     if k<3:ink=im({1:N1+'-l',2:N0+'-r'}[k],False)
-    else:g=t.nodes.new('ShaderNodeNewGeometry');ink=mix('MIX',g.outputs['Backfacing'],im(N0+'-l',False),im(N1+'-r',True))
+    else:g=t.nodes.new('ShaderNodeNewGeometry');ink=mix('MIX',g.outputs['Backfacing'],im(N1+'-r',True),im(N0+'-l',False))
     t.links.new(mix('MULTIPLY',None,src_,ink),inp);return m
 PR={k:printed(k) for k in(1,2,3)}
 '''+A)
