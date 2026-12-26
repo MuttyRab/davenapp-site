@@ -70,7 +70,7 @@ body=f'''
 
 {window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later act__later--once">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__foot" data-late><p><span class="act__where">The phone shows New York on 23 December. </span><span class="act__off">Worked out on your phone, offline. </span><a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
 
-<section class="run" id="compass" data-compass style="--len: 1.4; --wide: 3"><div class="act act--compass act__stage" data-stay="0.9" data-room=".74">
+<section class="run" id="compass" data-compass style="--len: 1.4; --wide: 3"><div class="act act--compass act__stage" data-stay="0.9" data-room=".67">
   <div class="act__say">
     <h2>Face the right way from anywhere</h2>
     <p>The Prayer Compass is part of Daven Premium. Hold your iPhone flat and turn with the arrow: the moment you face the Western Wall, the whole screen goes gold.</p>
@@ -170,7 +170,7 @@ body=f'''
   <ul>{''.join(tile(k,u,n) for k,u,n in TILES)}{tile('hebrew','siddur-he.html','מדריך בעברית',' lang="he" dir="rtl"')}</ul></div>
 </nav></section>
 
-<section class="run" id="start" data-dawn style="--len: 0.95; --wide: 1.6"><div class="act act--last act__stage" data-room=".8">
+<section class="run" id="start" data-dawn style="--len: 0.95; --wide: 1.6"><div class="act act--last act__stage" data-room=".74">
   <div class="act__say">
     <h2>Ready for the next tefillah</h2>
     <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch</span>

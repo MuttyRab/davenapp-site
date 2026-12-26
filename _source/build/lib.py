@@ -1,7 +1,7 @@
 import math,re,json
 OUT='/home/user/davenapp-site/'
 APP='https://apps.apple.com/app/id6791022012'
-V='128'
+V='129'
 WALT={'now':'Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button.','siddur':'Siddur on the watch: Shacharis, Mincha, marked now, and Maariv.','zmanim':'Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52.','brachos':'Brachos on the watch: Birchas Hamazon, blessings before eating and blessings after eating.'}
 def watch(n): return f'<img src="assets/app/watch-{n}.webp" width="396" height="484" alt="{WALT[n]}" loading="lazy" decoding="async" />'
 def pic(n,w,h,alt,lazy=True,sizes='(max-width: 53.75em) 90vw, 32vw',cls=''):
@@ -160,7 +160,7 @@ FRI=[341,364,429,525,569,616,709,739,872,930,970,988,1033]
 TALLF='(max-width: 40em), (max-aspect-ratio: 1/1)'
 def window(say,id='zmanim',tag='section',lazy=True,after='',shot='zman',sees='late sun'):
     l=' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return f'''<{tag} class="run" id="{id}" data-window style="--len: 1.9; --wide: 3.3"><div class="act act--window act__stage"{' data-stay="0.9"' if tag == 'section' else ''} data-room=".74">
+    return f'''<{tag} class="run" id="{id}" data-window style="--len: 1.9; --wide: 3.3"><div class="act act--window act__stage"{' data-stay="0.9"' if tag == 'section' else ''} data-room="{'.66' if tag == 'section' else '.74'}">
   <div class="act__say">
     {say}
   </div>

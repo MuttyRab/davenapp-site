@@ -1,4 +1,12 @@
-# Next: release 41 (v128), from blind reviewer AE (8.6 on live v127)
+# In the making (v130): the siddur opens on the table — `siddur3d/`
+
+- `open.py` renders the bare pictures (scene-linear EXR with bare paper, and `-uv.npz`: for nine points in a pixel which page lies there and where on it), `page.py` lays any page on them, `film.py` puts them in order, `cpu.sh <folder> 4 40` makes what is missing (57 pictures a form). Pages: `tools/set18.cjs` (captures) and `v/tmp/tex.py`; they hold no Name, so no leaf ever goes over it.
+- Then `tools/library3.py` packs the shelf film anew: pictures 0 to 10 as they were, 96 new ones, 40 to 110 as they were. Page code: `w30`, `build30`.
+- After it: Premium as three scenes (Yomim Tovim; English under the Hebrew, line by line, laid on the same open book; the people you daven for: a yahrzeit candle beside the phone, and a date you can choose).
+
+# Release 42 (v129): whole scenes on ordinary iPhones. Rollback: `912190ba78d72c28253e1ef0d3fc5156613bce85` (release 41, v128, live 14:35 UTC 26 December, pull request 49)
+
+# Release 41 (v128), from blind reviewer AE (8.6 on live v127)
 
 - Candidate: `w28` with `build28` (kept in `_source/next28`, `_source/build28`). Rollback: `31e0e12412c740b4d9145ff227cbe3f2904742cc`.
 - Done: no words in the light sweep (`SAY.night`), Watch to shelf without black (`--rise`, `--lift`), whole Watch headline on phones, dark glass before the compass (`lay`), longer letter passage on phones (`--out`/`--in` 145svh), more way for Purim (`HAND`, `--len: 2.8`), shorter lists (500/460svh), first drawing on short phones, compass and English copy.
