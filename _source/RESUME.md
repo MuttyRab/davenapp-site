@@ -1,5 +1,6 @@
-# Now: release 38 (v125): time for the best moments, words bound to pictures
+# Now: release 38 (v125) is live: time for the best moments, words bound to pictures
 
+- **Live since 26 December 2026, 07:58 UTC: main `882c087a2abf8b434ad27523076bdbc3e38d29b4`** ([pull request 46](https://github.com/MuttyRab/davenapp-site/pull/46)); 518 files the same, shift 0.000 on davenapp.com.
 - Answers blind reviewer AB (7.7 on live v124). **Rollback: release 37, v124, main `95b3a892df6f60f05aa4e1360bba4dc00f3ca9e6`** ([pull request 45](https://github.com/MuttyRab/davenapp-site/pull/45)). Sources: `next25/`, generators `build25/`.
 - `scroll.js`: `ZONES` (by screen form) with `SAY` inside them: wherever the page rests, one scene has its words and they fit the picture. `SLOW` is longer for all three. `film.gentle = [from, to, ms]`: a stretch of a film that never plays faster than that (the change of nusach). While a passage runs, the coming scene has the words of its beginning (`only`). `PASS.lay` goes through the dark glass of the phone; `held()` keeps the edges of a picture out of the window.
 - `film.js` shelf: `early` (1.6 screens) lets both lists hold their place longer than their stretch; `--book`/`--lists` in `film.css` are the lengths of the siddur and of the Premium lines. Zmanim: `near_` keeps the camera at the phone from Netz to Shkiah.
