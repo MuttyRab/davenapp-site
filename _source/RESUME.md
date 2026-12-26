@@ -5,6 +5,8 @@
 - After it: Premium as three scenes (Yomim Tovim; English under the Hebrew, line by line, laid on the same open book; the people you daven for: a yahrzeit candle beside the phone, and a date you can choose).
 
 - **Evening** (`evening3d/`): `evening.py` (two renders a picture: the room with the screen dark, and what a white screen throws), `put.py` lays any screen in, `cpu.sh <folder> 4 48` makes the 16 pictures a form; then `tools/evfilm.sh eve/full eve/film`. Starts by itself after the siddur (`v/tmp/then.sh`).
+- **The siddur's film**: `siddur3d/film.py sid3/full sid3/tex sid3/film desk|port`, then `tools/sidfilm.sh sid3/film` (10 minutes; `SOME=1` for a trial with the moments there are). On upright phones `film.js` `stand()` lets the camera stand back so that the whole book is seen.
+- State at 17:55 UTC: 22 of 120 siddur pictures; page code for siddur, English, evening and yahrzeit done and looked at on 1280, 844x390, 430, 390, 360, 320 with trial films. Left: full films, comparison of a swapped page with a full render, the two rounds of tests, shipping.
 - **English line by line**: `film.js` `leaves().english(v)`, `ROWS` measured from two captures of one build (`tools/set21.cjs`, `shalomhe.py`). Needs no render.
 - **When is the yahrzeit?** `yahrzeit.js`: the app's own rules, 91,429 comparisons with the app's calendar, none wrong.
 - Before shipping: `v/tmp/ended.sh` (called by `ship.sh`) must say that both rounds of tests have ended. Blind review AF of live v129: 8.6 (REVIEW-LOG.md); after this release its first point: a third less travel from Purim to the end of zmanim.
