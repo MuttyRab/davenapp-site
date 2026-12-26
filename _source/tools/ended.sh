@@ -1,0 +1,8 @@
+#!/bin/bash
+# ended.sh: may this version ship? Both rounds of tests of the version in the tree must have written their last line (a time), after the last change to the page, and nothing of theirs may still run. A wait that gives up is not an end.
+S=/tmp/claude-0/s/286183541315/scratchpad; R=/home/user/davenapp-site; V=$(grep -o "const V = '[0-9]*'" $R/scroll.js | grep -o '[0-9]*'); bad=0
+for k in all re; do f=$S/v/tmp/$k$V.out; if [ ! -f $f ]; then echo "NOT SHIPPED: no $f"; bad=1; continue; fi
+ tail -1 $f | grep -qE '^[0-9]{2}:[0-9]{2}:[0-9]{2}$' || { echo "NOT SHIPPED: $k$V has not ended: $(tail -1 $f | cut -c1-80)"; bad=1; }
+ for x in index.html film.js scroll.js styles.css film.css scenes.css; do [ $R/$x -nt $f ] && { echo "NOT SHIPPED: $x is newer than $k$V"; bad=1; }; done; done
+if pgrep -f "v/tmp/(all|re)$V.sh|tools/(gate|gate2|between|through|loadall|tomet|tap|use|form)\.cjs|feel/back.cjs" >/dev/null; then echo "NOT SHIPPED: tests still running"; bad=1; fi
+[ $bad = 0 ] && echo "both rounds of $V have ended"; exit $bad

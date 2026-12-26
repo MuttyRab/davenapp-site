@@ -17,6 +17,22 @@ An independent creative director reviewed each build from its own renders and ru
 | 10 | 9.9 | Rejected | A Tehillim tab left open overnight still showed the day before | Dates refresh when a tab is reopened and at sunset; 100 comparisons against fresh page loads |
 | Owner | – | **Direction rejected** | The bare gold sun line with dots on the zmanim guide; no wow factor; not agency quality. A separate assessment put the wow standard at 5.5 out of 10: an outsized date and ivory newspaper look instead of a product reveal, long beige text blocks, loose Watch strips | Whole visual direction retired. "Time, illuminated" started from zero: a modelled room, phone, watch and candlesticks, lit by a real sun path |
 
+## AF, blind, on live v129 (26 December 2026, 17:10 UTC): 8.6 overall
+
+New reviewer, not told version or earlier scores; true scroll recordings of davenapp.com (laptop 1280x800, phone 390x844, small phone 320x427), then own tests in Chromium. Not verified: real iPhone, Watch, Safari, trackpad; phone touch at three places only.
+
+| wow, craft | 3D | motion | control | information | clarity, conversion | phone | small phone | type, copy | faithfulness | **overall** |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 9.0 | 8.9 | 8.8 | 8.4 | 7.6 | 8.5 | 8.8 | 7.9 | 8.4 | 9.2 | **8.6** |
+
+1. Laptop: a third less travel between Purim and the end of zmanim (film 40 to 158 s), or something new in it: Tachanun that is not there, Kinnos, Aneinu, Nachem one by one, Hallel, Yaaleh V'yavo, Musaf as three arrivals; Kedusha's tilt half as long and the letter, gold and windows longer; no zman stop where only the hour changes. Longest still stretches: 82.7 to 88.8, 147.2 to 152.7, 67.7 to 73.1, Kedusha 98 to 113.7.
+2. Premium's second half with its own objects: the daf opened and readable, a yahrzeit candle beside its Hebrew date, the names in the Mi Sheberach; Selichos and Kinnos open too; the benefits are listed twice.
+3. Handovers: zmanim to compass goes through empty navy (158.2 to 159.6; phone 30.4); compass, date, Watch stacked (187 to 197); siddur to shelf leaves half the screen empty (239 to 240); phone: the phone stands on the gold words of Kedusha with a dark void above (18.07 to 19.3), headings doubled 17.93 to 18.13.
+
+Smaller: secondary text small on desktop; white zmanim copy over the pink sky; the compass price leaves out the yearly plan; the same home screen six times; "Kinnos" free and Premium; Watch in summer (sunset 8:06) beside a phone in December; the date note repeats; free siddur: Haggadah and parsha never shown, right page blank on the phone; small phone: the book never opens. For the owner and their rav: the Name on turning leaves and under the closing cover (the new siddur scene has no Name on its pages).
+
+Must not be lost: the Friday opening, "knows what today is", light into Purim, table into Kedusha, letter to windows, opinions named, compass gold, siddur opening the right way, machzor off the shelf, free and Premium table, dawn into Modeh Ani, native scrolling, restraint on the phone.
+
 ## Blind reviewer W, live v119 (release 32), 25 December 2026: 8.4
 
 Fresh context, no earlier scores. Dynamic wow 8.6; originality 8.7; motion 8.7; information per screen 7.9; clarity and conversion 8.5; typography 8.4; mobile 8.5; small phone and large text 7.8; Orthodox fit 9.3; subpages 8.3.

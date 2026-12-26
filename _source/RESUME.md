@@ -1,10 +1,18 @@
 # In the making (v130): the siddur opens on the table — `siddur3d/`
 
-- `open.py` renders the bare pictures (scene-linear EXR with bare paper, and `-uv.npz`: for nine points in a pixel which page lies there and where on it), `page.py` lays any page on them, `film.py` puts them in order, `cpu.sh <folder> 4 40` makes what is missing (57 pictures a form). Pages: `tools/set18.cjs` (captures) and `v/tmp/tex.py`; they hold no Name, so no leaf ever goes over it.
+- `open.py` renders the bare pictures (scene-linear EXR with bare paper, and `-uv.npz`: for nine points in a pixel which page lies there and where on it), `page.py` lays any page on them, `film.py` puts them in order, `cpu.sh <folder> 4 40` makes what is missing (57 pictures a form). Pages: `tools/set20.cjs` (captures) and `v/tmp/tex.py`; they hold no Name, so no leaf ever goes over it.
 - Then `tools/library3.py` packs the shelf film anew: pictures 0 to 10 as they were, 96 new ones, 40 to 110 as they were. Page code: `w30`, `build30`.
 - After it: Premium as three scenes (Yomim Tovim; English under the Hebrew, line by line, laid on the same open book; the people you daven for: a yahrzeit candle beside the phone, and a date you can choose).
 
-# Release 42 (v129): whole scenes on ordinary iPhones. Rollback: `912190ba78d72c28253e1ef0d3fc5156613bce85` (release 41, v128, live 14:35 UTC 26 December, pull request 49)
+- **Evening** (`evening3d/`): `evening.py` (two renders a picture: the room with the screen dark, and what a white screen throws), `put.py` lays any screen in, `cpu.sh <folder> 4 48` makes the 16 pictures a form; then `tools/evfilm.sh eve/full eve/film`. Starts by itself after the siddur (`v/tmp/then.sh`).
+- **English line by line**: `film.js` `leaves().english(v)`, `ROWS` measured from two captures of one build (`tools/set21.cjs`, `shalomhe.py`). Needs no render.
+- **When is the yahrzeit?** `yahrzeit.js`: the app's own rules, 91,429 comparisons with the app's calendar, none wrong.
+- Before shipping: `v/tmp/ended.sh` (called by `ship.sh`) must say that both rounds of tests have ended. Blind review AF of live v129: 8.6 (REVIEW-LOG.md); after this release its first point: a third less travel from Purim to the end of zmanim.
+- `w30/assets/roll/shelf-*` are own copies now; break the hard link (copy, then move over) before writing into any other file of `w30/assets`.
+
+# Release 42 (v129): whole scenes on ordinary iPhones. LIVE 15:10 UTC 26 December, pull request 50, main `ae6a61e927f81e98664798c034b3ef02d21633ec`. Rollback: `912190ba78d72c28253e1ef0d3fc5156613bce85` (release 41, v128, live 14:35 UTC, pull request 49)
+
+It went live before the last two runs of the second round had ended (movement against the hand at 1290 and 1440): a wait that gave up after eight minutes was read as the end. The last line of `re129.out` must be a time; wait for that. Run again afterwards with the render paused, beside v128: 0 against the hand at 1290 and 1440 for both; at 390 once 1.1 % in v129 (0 in v128), where both versions have the same layout and code, so it is the measurement. Speed 390 cpu/4: 7.0 (v128), 6.8 (v129) pictures a second. Layout shift on the live address 0.000 (at most 0.0001).
 
 # Release 41 (v128), from blind reviewer AE (8.6 on live v127)
 
