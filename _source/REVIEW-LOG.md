@@ -404,3 +404,16 @@ Smaller: words of the days blank between two days (43.5, 54.0); shelf without wo
 ## Release 37 (v124), measured before it went live (26 December 2026)
 
 Dead scroll (page that moves while the picture plays alone): 390 wide 2,720 px in v123, 720 now; 1280 wide 2,320 and 1,360. Layout shift 0.000 at six sizes over the whole page (`gate`, `gate2`). Against the hand: 390 none down, 0.9 % once up; 1280 none down, 1.0 % once up; 1440 3.3 % once down (first picture of the watch), none up. 234 resting places, none dark; 600 jumps, none left behind. Emulated slow phones, same hour, v123 against v124: 390 wide 6.7 / 7.4 pictures a second, 320 wide 14.3 / 16.0. A fresh blind review follows.
+
+
+## Live v124, blind reviewer AB (Opus, fresh; same brief, new recordings of the live site; no scores or release names given): **7.7**
+
+Wow and craft 8.6, 3D 8.2, motion 7.3, control under the hand 7.4, information a screen 7.0, clarity and conversion 7.9, phone 7.6, small phone 6.3, type and copy 7.6, faithfulness 8.8. Recall: free and paid, all prices, the watch, the days and most of Premium right; missed transliteration, Ashkenaz only, the names of the additions, "every text names its source", and came away unsure which Kinnos are free.
+
+1. **Re-time the scenes**: siddur book and machzor open, turn and close within one swipe (157.6 to 164.3, 166.6 to 167.9); nusach change and gold letter to windows about half a second each; zmanim seven stops, compass 8 s of little after the gold.
+2. **Every handover one shot, picture and words bound to the same place, down and up**: hero to Purim black (28.5 to 29.75); Premium list drops out going up, half the screen black (phone 68.6 to 69.9, desktop 220.9); another day's caption over the Shabbos candles going up (phone 81.9, desktop 263.3); headline over the phone's list going up into the letter (244.3); zmanim to compass empty and blue (106.75 to 109); leather without a headline (y 8000); lone letter (y 10500); the same place shows another picture from above and from below (phone 12400, 14000).
+3. **Premium with the craft of the hero**; Kinnos free and paid said in one sentence; "nusach Ashkenaz" beside "Machzorim"; larger type.
+
+Smaller: Netz caption about tallis and tefillin beside 7:17; date letters go black and are lit again (130); small phone: captions cut at the picture's edge, first screen without the app; watch words brown to cream; rating thin.
+
+Not to be lost: the hero, Al HaNissim opening, menorah to leather, letter to windows, compass gold, the watch, books that open the right way, restraint, voice, stability.

@@ -1,4 +1,11 @@
-# Now: release 37 (v124): passages tied to the hand, one steady bar, equal stops
+# Now: release 38 (v125): time for the best moments, words bound to pictures
+
+- Answers blind reviewer AB (7.7 on live v124). **Rollback: release 37, v124, main `95b3a892df6f60f05aa4e1360bba4dc00f3ca9e6`** ([pull request 45](https://github.com/MuttyRab/davenapp-site/pull/45)). Sources: `next25/`, generators `build25/`.
+- `scroll.js`: `ZONES` (by screen form) with `SAY` inside them: wherever the page rests, one scene has its words and they fit the picture. `SLOW` is longer for all three. `film.gentle = [from, to, ms]`: a stretch of a film that never plays faster than that (the change of nusach). While a passage runs, the coming scene has the words of its beginning (`only`). `PASS.lay` goes through the dark glass of the phone; `held()` keeps the edges of a picture out of the window.
+- `film.js` shelf: `early` (1.6 screens) lets both lists hold their place longer than their stretch; `--book`/`--lists` in `film.css` are the lengths of the siddur and of the Premium lines. Zmanim: `near_` keeps the camera at the phone from Netz to Shkiah.
+- Tests: `tests/feel/span.cjs <port> <w> <h> <y0> <y1> <out>` films a part of the page with ordinary swipes, down and up; `pass.cjs` the same for one passage.
+
+# Before: release 37 (v124): passages tied to the hand, one steady bar, equal stops
 
 - Answers blind reviewer AA (8.2 on live v123). **Rollback: release 36, v123, main `07accda3a40c02811f7d339f4cb55e833a7a12ce`.** Sources of the candidate: `next24/`, generators `build24/`.
 - `scroll.js`: `tight(t, gaps, L, stays)` maps the scroll so that a stretch which goes on by itself takes only 84 px of page (64 on a phone); `stays` gives each stop its length. It must return exactly 1 at the end, or a passage never finishes. `film.gaps` holds these stretches for the scene's own way.

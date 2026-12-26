@@ -505,10 +505,10 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .crown--phone { width: 520px; height: 1130px; border-radius: 74px; } .crown--phone img { width: 520px !important; height: 1130px !important; } .crown--phone { background: #eae1d0; } .crown--phone > div img { clip-path: inset(82px 0 0); } .crown--phone > .crown__bar { position: absolute !important; inset: 0 auto auto 0; clip-path: inset(0 0 1048px); }
 .is-live .shelf-run__more li { color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .is-live .shelf-run__more li.is-on { color: var(--glow); } [data-leaf] { transition: color 0.25s; } [data-leaf].is-on { color: var(--glow); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) {
-  .is-live .shelf-run.is-taken .shelf-run__more { min-height: 235svh; }
+  .is-live .shelf-run.is-taken { --lists: 250svh; --book: 330svh; } .is-live .shelf-run.is-taken .shelf-run__more { min-height: calc(var(--lists) + var(--early, 0px)); }
   .is-live .shelf-run .act__see { grid-area: 1 / 1 / 3 / 2; } .is-live .shelf-run .shelf-run__cost { width: auto; min-height: 0; margin: 0; padding: 7vh var(--edge) 5vh; z-index: 6; background: var(--night); } .is-live .shelf-run .shelf-run__cost::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 16vh; background: linear-gradient(transparent, var(--night)); pointer-events: none; } .is-live .shelf-run__cost h2 { max-width: none; } .is-live .shelf-run__cost dl { max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 5vw, 96px); } .is-live .shelf-run .shelf-run__cost .fine { max-width: 60rem; }
   /* the siddur's own stretch: its words keep their place while it is opened and read */
-  .is-live .shelf-run.is-taken .shelf-run__free { display: block; min-height: 290svh; margin: 0 0 0 var(--edge); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__free .shelf-run__in { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } .is-live .shelf-run__more { display: block; min-height: max(168svh, 60rem); padding-block: 0; } .is-live .shelf-run__list { position: sticky; top: 0; min-height: min(100svh, 60rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .is-live .shelf-run.is-taken .shelf-run__free { display: block; min-height: calc(var(--book) + var(--early, 0px)); margin: 0 0 calc(-1 * var(--early, 0px)) var(--edge); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__free .shelf-run__in { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } .is-live .shelf-run__more { display: block; min-height: max(168svh, 60rem); padding-block: 0; } .is-live .shelf-run__list { position: sticky; top: 0; min-height: min(100svh, 60rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 }
 /* the watch keeps its place while its own screens go by under the crown */
 .is-live .beside-run.is-held { height: calc(var(--stand, 100svh) + var(--turns, 135svh)); } .is-live .beside-run.is-held > .beside { position: sticky; top: calc((100svh - var(--stand, 100svh)) / 2); }
@@ -549,8 +549,8 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   .is-live .shelf-run__more li { padding-block: 17px; color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .is-live .shelf-run__more li.is-on { color: var(--glow); }
   /* where the shelf and the five lines have the screen between them, both keep their places until the volumes have been taken down */
   .is-live .shelf-run.is-taken .act__see { height: calc(100svh - var(--lines, 280px)); } .is-live .shelf-run.is-taken .act__see > :is(.cine, .gap), .is-live .shelf-run.is-taken .reel__still { top: max(54px, 100% - 125vw); height: min(100% - 54px, 125vw); object-position: 78% 50%; } .is-live .shelf-run.is-taken .act__see::after { background: linear-gradient(0deg, var(--night), transparent 13%), linear-gradient(var(--night) max(54px, 100% - 125vw), transparent calc(max(54px, 100% - 125vw) + 14%)); } .is-live .shelf-run.is-taken .shelf-run__more { padding-top: 0 !important; }
-  .is-live .shelf-run.is-taken .shelf-run__free { min-height: calc(200svh + var(--lines, 280px)); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__in { display: block; position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 24px 0 14px; } .is-live .shelf-run.is-taken .shelf-run__in h2 { font-size: 1.625rem; } .is-live .shelf-run.is-taken .shelf-run__in p { font-size: 1rem; line-height: 1.45; } .is-live .shelf-run.is-taken .shelf-run__in > * + * { margin-top: 10px; }
-  .is-live .shelf-run.is-taken .shelf-run__lines { min-height: calc(205svh + var(--lines, 280px)); } .is-live .shelf-run.is-taken .shelf-run__lines > div { position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 22px 0 10px; } .is-live .shelf-run.is-taken .shelf-run__lines h2 { margin-bottom: 6px; font-size: 1.75rem; } .is-live .shelf-run.is-taken .shelf-run__lines li { padding-block: 7px; font-size: 1.0625rem; line-height: 1.3; }
+  .is-live .shelf-run.is-taken .shelf-run__free { min-height: calc(260svh + var(--lines, 280px) + var(--early, 0px)); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__in { display: block; position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 24px 0 14px; } .is-live .shelf-run.is-taken .shelf-run__in h2 { font-size: 1.625rem; } .is-live .shelf-run.is-taken .shelf-run__in p { font-size: 1rem; line-height: 1.45; } .is-live .shelf-run.is-taken .shelf-run__in > * + * { margin-top: 10px; }
+  .is-live .shelf-run.is-taken .shelf-run__lines { min-height: calc(225svh + var(--lines, 280px) + var(--early, 0px)); } .is-live .shelf-run.is-taken .shelf-run__lines > div { position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 22px 0 10px; } .is-live .shelf-run.is-taken .shelf-run__lines h2 { margin-bottom: 6px; font-size: 1.75rem; } .is-live .shelf-run.is-taken .shelf-run__lines li { padding-block: 7px; font-size: 1.0625rem; line-height: 1.3; }
 }
 /* a volume taken off the shelf and opened: a box of leather and paper with the app's own page between its covers. Its size is set in film.js, three points to a millimetre */
 .gap { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; pointer-events: none; } .gap.is-on { visibility: visible; }
@@ -601,7 +601,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (min-aspect-ratio: 1001/1000) and (max-height: 32em) { .shelf-run__free h2 { font-size: clamp(1.15rem, 6.2vh, 2rem); max-width: 30vw; } .is-live .shelf-run .shelf-run__free p { font-size: max(1rem, 3.6vh); line-height: 1.32; max-width: 29vw; } .shelf-run__free .get { margin-top: 12px; } .shelf-run__free { padding-bottom: 36px !important; } }
 @media (min-aspect-ratio: 1001/1000) and (max-width: 64em) { .is-live .shelf-run .shelf-run__cost dl > div, .is-live .shelf-run .shelf-run__cost dd, .is-live .shelf-run .shelf-run__cost dd :is(b, span) { display: block; margin-inline: 0; text-align: left; } }
 /* the same for the shelf: see .run */
-@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .is-live .shelf-run.is-taken .shelf-run__more { min-height: 390svh; } .is-live .shelf-run.is-taken .shelf-run__free { min-height: 340svh; } .is-live { --turns: 210svh; } }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .is-live .shelf-run.is-taken { --lists: 420svh; --book: 500svh; } .is-live { --turns: 210svh; } }
 /* Premium: the line that is lit says what is in it. Every line has room for the one that is open, so the list never moves under the hand */
 .shelf-run__more li small { display: block; font-family: var(--sans, inherit); font-size: 1rem; line-height: 1.4; color: #dccfb4; }
 /* a line opens its explanation without laying the page out again: the explanation stands under it already, and the lines after it glide down by its height */
@@ -623,8 +623,8 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 
 /* The words of the siddur and those of the seforim stand in one place: the second come where the first have been, and no picture goes by without any */
 .is-live .shelf-run.is-taken :is(.shelf-run__free, .shelf-run__more).is-away:not(:focus-within) { pointer-events: none; }
-@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .is-live .shelf-run.is-taken .shelf-run__free { margin-bottom: 0; } .is-live .shelf-run.is-taken .shelf-run__more { margin-top: calc(120px - 100svh); } }
-@media (max-width: 40em), (max-aspect-ratio: 1000/1000) { .is-live .shelf-run.is-taken .shelf-run__more { margin-top: calc(90px - var(--lines, 280px)); } }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .is-live .shelf-run.is-taken .shelf-run__free { margin-bottom: calc(-1 * var(--early, 0px)); } .is-live .shelf-run.is-taken .shelf-run__more { margin-top: calc(120px - 100svh - var(--early, 0px)); } }
+@media (max-width: 40em), (max-aspect-ratio: 1000/1000) { .is-live .shelf-run.is-taken .shelf-run__free { margin-bottom: calc(-1 * var(--early, 0px)); } .is-live .shelf-run.is-taken .shelf-run__more { margin-top: calc(90px - 50svh - var(--lines, 280px) - var(--early, 0px)); } }
 
 /* One bar, always in one place: its way to the app and its menu never come and go. Over a picture it is only a shade */
 .is-live .reels .nav, .is-live .reels .nav.is-stuck { position: fixed; inset: 0 0 auto; z-index: 60; animation: none; background: none; box-shadow: none; }
@@ -641,3 +641,26 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (min-width: 100em) and (min-aspect-ratio: 1001/1000) { .reels .act__say .fine, .reels .act__foot .fine, .reels .get, .shelf-run__more li small, .shelf-run__cost .fine, .shelf-run__cost dd span, .stars + p { font-size: clamp(1.0625rem, 1.02vw, 1.5rem) !important; } }
 @media (min-width: 60em) and (min-aspect-ratio: 1001/1000) { .is-live .is-taken .shelf-run__more ul { --say: 1.0625rem; } }
 @media (min-width: 100em) and (min-aspect-ratio: 1001/1000) { .is-live .is-taken .shelf-run__more ul { --say: clamp(1.0625rem, 1.02vw, 1.5rem); } }
+/* the small print stands beside the badge on every phone from 320 up: under it, it took the picture's place (an iPhone SE lost its scene to it) */
+@media (max-width: 24.35em) { .act--open .get { gap: 10px 14px; font-size: 1rem; } } @media (max-width: 22.5em) { .act--open .get { font-size: 0.9375rem; } } @media (max-width: 21.1em) { .act--open .get { gap: 8px 9px; } .act--open .badge img { width: 8.375rem; } }
+
+/* the words beside the siddur have the height that the list after them needs: on a tall phone they are set larger, not left with an empty strip below */
+@media (max-width: 40em) and (min-height: 740px) { .is-live .shelf-run.is-taken .shelf-run__in { padding-top: 30px; } .is-live .shelf-run.is-taken .shelf-run__in h2 { font-size: 1.875rem; } .is-live .shelf-run.is-taken .shelf-run__in p { font-size: 1.125rem; line-height: 1.5; } .is-live .shelf-run.is-taken .shelf-run__in > * + * { margin-top: 16px; } }
+/* small phones: what the picture says for itself stands whole within it, and is not said a second time below */
+@media (max-width: 40em), (max-aspect-ratio: 1/1) {
+  .is-flow .daymark--say.is-on { inset: auto 0 0; padding: 52px var(--m) 14px; background: linear-gradient(transparent, rgb(13 10 6 / 0.88) 50px, var(--night)); } .is-flow .daymark--say.is-on b { text-wrap: balance; }
+  .is-live .is-flow:not(.is-told) > .act--days .takes { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+}
+@media (min-width: 19.9em) and (max-width: 21.5625em) { .is-stuck .nav__brand { gap: 5px; font-size: 1rem; } }
+
+/* what everybody has and what Premium adds, side by side */
+.both-ways { width: 100%; max-width: none; } .both-ways > div { min-width: 0; }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) {
+  .both-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 5vw, 96px); margin-top: 6px; } .both-ways > div + div { grid-column: span 2; }
+  .shelf-run .shelf-run__cost .both-ways .also { max-width: none; grid-template-columns: minmax(0, 1fr); } .shelf-run .shelf-run__cost .both-ways > div + div .also { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 5vw, 96px); }
+}
+/* the line whose page is open is the largest of the list */
+@media (min-width: 60em) and (min-aspect-ratio: 1001/1000) { .is-live .is-taken .shelf-run__more ul { --say: 1.125rem; } .is-live .is-taken .shelf-run__more li small, .shelf-run__more li small { font-size: 1.125rem; color: #e6dac4; } .is-live .shelf-run.is-taken .shelf-run__more li { font-size: clamp(1.25rem, 1.75vw, 2.1rem); } .plan .fine { font-size: 1.0625rem; } }
+@media (min-width: 100em) and (min-aspect-ratio: 1001/1000) { .is-live .is-taken .shelf-run__more ul { --say: clamp(1.125rem, 1.1vw, 1.6rem); } }
+/* the small print stands beside the badge from the first moment, whichever letters are there yet: nothing moves when the page's own have come */
+@media (min-width: 19.9em) and (max-width: 24.35em) { .act--open .get { flex-wrap: nowrap; } .act--open .get > span { min-width: 0; } }

@@ -113,16 +113,16 @@ body=f'''
   </div></div>
   <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
     <h2>The daily siddur is free, and it stays free</h2>
-    <p><span data-leaf>Shacharis</span>, <span data-leaf>Mincha</span> and <span data-leaf>Maariv</span>. <span data-leaf>All 150 Tehillim</span>, <span data-leaf>the megillos</span> and the Pesach Haggadah. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
+    <p><span data-leaf>Shacharis</span>, <span data-leaf>Mincha</span> and <span data-leaf>Maariv</span>. <span data-leaf>All 150 Tehillim</span>, <span data-leaf>the megillos</span> and the Pesach Haggadah. Local zmanim, the calendar and the weekly parsha. No account, no ads, and every text names its source.</p>
     <div class="get">{badge()}</div>
   </div></div>
   <div class="act__say shelf-run__more" id="premium"><div class="shelf-run__list">
     <div class="shelf-run__lines"><div>
     <h2>Premium benefits</h2>
     <ul>
-      <li>Machzorim for Rosh Hashanah and Yom Kippur <small>From Kol Nidrei through Ne’ilah, in nusach Ashkenaz.</small></li>
+      <li>Machzorim for Rosh Hashanah and Yom Kippur <small>Nusach Ashkenaz, from Kol Nidrei through Ne’ilah.</small></li>
       <li>Selichos <small>A set of its own for each day, up to Erev Yom Kippur.</small></li>
-      <li>Kinnos, as a volume of their own <small>The night of Tisha B’Av and the whole of the day.</small></li>
+      <li>Kinnos as a full volume <small>The night and the whole day. Inside the Tisha B’Av davening they are free.</small></li>
       <li>Daf Yomi, in beta <small>Today’s daf as the printed page, with English line by line.</small></li>
       <li>English with the Hebrew <small>A translation under the Hebrew, or the Hebrew written out in English letters.</small></li>
       <li>Yahrzeits by their Hebrew date <small>Enter it once, and the day is marked every year.</small></li>
@@ -140,8 +140,15 @@ body=f'''
       <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
     </dl>
     <div class="get">{badge()}</div>
-    <h3>Also in Premium</h3>
-    <ul class="also"><li>The Prayer Compass</li><li>Six zmanim opinions, side by side</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
+    <div class="both-ways">
+     <div>
+      <h3>Free for everyone</h3>
+      <ul class="also"><li>The daily siddur in four nusachim</li><li>All 150 Tehillim</li><li>Zmanim and the Jewish calendar</li><li>The megillos and the Haggadah</li><li>Kinnos inside the Tisha B’Av davening</li><li>Daven on Apple Watch</li></ul>
+     </div><div>
+      <h3>Also in Premium</h3>
+      <ul class="also"><li>The Prayer Compass</li><li>Six zmanim opinions, side by side</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
+     </div>
+    </div>
     <p class="fine">US prices; the app shows your local price and trial eligibility before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically unless you cancel in your Apple Account settings at least 24 hours before the trial or billing period ends.</p>
   </div>
 </section>
