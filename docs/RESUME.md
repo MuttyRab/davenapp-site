@@ -1,4 +1,13 @@
-# Now: release 36 (v123) is live: one room from Chanukah to Kedusha
+# Now: release 37 (v124): passages tied to the hand, one steady bar, equal stops
+
+- Answers blind reviewer AA (8.2 on live v123). **Rollback: release 36, v123, main `07accda3a40c02811f7d339f4cb55e833a7a12ce`.** Sources of the candidate: `next24/`, generators `build24/`.
+- `scroll.js`: `tight(t, gaps, L, stays)` maps the scroll so that a stretch which goes on by itself takes only 84 px of page (64 on a phone); `stays` gives each stop its length. It must return exactly 1 at the end, or a passage never finishes. `film.gaps` holds these stretches for the scene's own way.
+- `film.js`: words change in the middle of a changeover (`quiet`), never a blank; `BAR` keeps pictures under the bar; `.daymark--say` and `.daymark--zman` are the lines on the smallest phones; the shelf film goes on when a book has gone back, though the hand is still (`out_`).
+- `film.css`: the bar of the home page is always there (`is-stuck` from 90 px, `is-early` hides its button on the first phone screen). The Premium list opens by `transform`: nothing is laid out again. The floating button is gone.
+- Tests: `tools/updown.cjs <port> <w> <h> <step>` with `updown.py` (the same place from above and from below), `tools/gate2.cjs` (shift on the lower part of the page).
+- **Checkpoints:** the branch is joined with its earlier checkpoints and never cut off from them. A push from a branch that starts anew at `main` sends all 2.2 GB again, which GitHub refuses (limit 2 GB). `ship.sh` makes the joining commit after each merge.
+
+# Before: release 36 (v123) is live: one room from Chanukah to Kedusha
 
 ## Live since 26 December 2026, 03:45 UTC
 

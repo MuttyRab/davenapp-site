@@ -604,8 +604,12 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .is-live .shelf-run.is-taken .shelf-run__more { min-height: 390svh; } .is-live .shelf-run.is-taken .shelf-run__free { min-height: 340svh; } .is-live { --turns: 210svh; } }
 /* Premium: the line that is lit says what is in it. Every line has room for the one that is open, so the list never moves under the hand */
 .shelf-run__more li small { display: block; font-family: var(--sans, inherit); font-size: 1rem; line-height: 1.4; color: #dccfb4; }
-.is-live .is-taken .shelf-run__more li small { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.3s, opacity 0.2s; }
-.is-live .is-taken .shelf-run__more li.is-on small, .is-live .is-taken .shelf-run__more ul:not(:has(.is-on)) li:first-child small { max-height: 2.9em; min-height: 2.8em; opacity: 1; transition: max-height 0.3s, opacity 0.25s 0.1s; }
+/* a line opens its explanation without laying the page out again: the explanation stands under it already, and the lines after it glide down by its height */
+.is-live .is-taken .shelf-run__more ul { --say: 1rem; --open: calc(2.8 * var(--say) + 4px); padding-bottom: var(--open); }
+.is-live .is-taken .shelf-run__more li { position: relative; border-bottom: 0; transition: color 0.25s, transform 0.3s; } .is-live .is-taken .shelf-run__more li + li { border-top: 1px solid var(--rule); }
+.is-live .is-taken .shelf-run__more li small { position: absolute; left: 0; right: 0; top: calc(100% - 5px); font-size: var(--say) !important; opacity: 0; transition: opacity 0.12s; }
+.is-live .is-taken .shelf-run__more li.is-on small, .is-live .is-taken .shelf-run__more ul:not(:has(.is-on)) li:first-child small { opacity: 1; transition: opacity 0.25s 0.1s; }
+.is-live .is-taken .shelf-run__more li.is-on ~ li, .is-live .is-taken .shelf-run__more ul:not(:has(.is-on)) li:first-child ~ li { transform: translateY(var(--open)); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .shelf-run .shelf-run__cost > p { max-width: 60rem; } .is-live .shelf-run .shelf-run__cost > .get { margin-block: 26px 22px; } }
 /* the last words of the page keep their contrast while the sky behind them grows light */
 .act--last .act__note { color: #efe4cd; text-shadow: 0 1px 10px rgb(13 10 6 / 0.7); }
@@ -635,3 +639,5 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (max-width: 40em) { .shelf-run .shelf-run__cost .also { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; } .shelf-run .shelf-run__cost .also li { font-size: 1.0625rem; } }
 @media (max-width: 18em) { .shelf-run .shelf-run__cost .also { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 100em) and (min-aspect-ratio: 1001/1000) { .reels .act__say .fine, .reels .act__foot .fine, .reels .get, .shelf-run__more li small, .shelf-run__cost .fine, .shelf-run__cost dd span, .stars + p { font-size: clamp(1.0625rem, 1.02vw, 1.5rem) !important; } }
+@media (min-width: 60em) and (min-aspect-ratio: 1001/1000) { .is-live .is-taken .shelf-run__more ul { --say: 1.0625rem; } }
+@media (min-width: 100em) and (min-aspect-ratio: 1001/1000) { .is-live .is-taken .shelf-run__more ul { --say: clamp(1.0625rem, 1.02vw, 1.5rem); } }

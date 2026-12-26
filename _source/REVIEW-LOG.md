@@ -399,3 +399,8 @@ Wow and craft 9.0, 3D 9.0, motion 7.9, control under the hand 7.3, information a
 3. **Pace of the phone, room for Premium**: Al HaNissim one swipe to open, one to read; every main benefit its own stop; six opinions, cycles, Yizkor and sync out of the small paragraph.
 
 Smaller: words of the days blank between two days (43.5, 54.0); shelf without words 177.4, 238.4; "The day changes" flashes over Kedusha going up 268.6; the "Get the app" pill comes and goes; small text at 1280; Kinnos of Tisha B'Av not said to be free; small phone: the words of the days after all three pictures, first screen shows only the candles' tips, no label for the phone's date.
+
+
+## Release 37 (v124), measured before it went live (26 December 2026)
+
+Dead scroll (page that moves while the picture plays alone): 390 wide 2,720 px in v123, 720 now; 1280 wide 2,320 and 1,360. Layout shift 0.000 at six sizes over the whole page (`gate`, `gate2`). Against the hand: 390 none down, 0.9 % once up; 1280 none down, 1.0 % once up; 1440 3.3 % once down (first picture of the watch), none up. 234 resting places, none dark; 600 jumps, none left behind. Emulated slow phones, same hour, v123 against v124: 390 wide 6.7 / 7.4 pictures a second, 320 wide 14.3 / 16.0. A fresh blind review follows.
