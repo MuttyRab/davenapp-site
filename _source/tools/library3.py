@@ -37,6 +37,7 @@ def where(folder,i):
     return S+f'{folder}/{k//2:03d}' if k%2==0 else f'{NEW}/{"port" if folder==DP else "desk"}-{k:03d}'
 def pic(folder,i):
     f=where(folder,i);a=tone(rd(f+'.png'));a=a.astype(np.float32);return under(a,json.load(open(f+'.json')),AT[i][0])
+if os.environ.get('SOME'):AT=[a for a in AT if not isinstance(a[1],str) or all(os.path.exists(f'{SID}/{q}-{a[1]}.json') for q in('desk','port'))] # a trial with the moments there are
 def flat(c):return [round(float(v),4) for q in c for v in q]
 if __name__=='__main__':
     assert STEP==1;n=len(AT)
