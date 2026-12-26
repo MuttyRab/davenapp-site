@@ -4,7 +4,7 @@
 (function scroll() {
   const { calm, near, onto, scale, EDGE } = window.DAVEN;
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
-  const V = '126'; const link = navigator.connection;
+  const V = '127'; const link = navigator.connection;
   const thin = () => Boolean(link?.saveData) || /2g/.test(link?.effectiveType || '');
   const small = () => tall.matches && innerWidth * devicePixelRatio <= 640; // the smallest phones have a cut of their own, a third of the weight
   const cut = () => (tall.matches ? (small() ? 'mini' : 'port') : 'desk');
@@ -323,13 +323,13 @@
   const ZONES = { night: () => [0.29, 0.81], cover: () => (tall.matches ? [0.16, 0.64] : [0.16, 0.73]), lay: () => (tall.matches ? [0.15, 0.56] : [0.12, 0.56]) }; const zoneOf = (j) => (ZONES[j.kind] ? ZONES[j.kind]() : null); const SLOW = { night: 3600, cover: 3700, lay: 3600 }; // the part that goes through by itself, and what the whole passage would take at its pace
   // when the words of the one scene go, and when those of the next are there: before the picture is, so that no passage is without them
   // both changes lie within the part where nobody can stop, so wherever the page rests one of the two has its words, and they are those of the picture that is there
-  const SAY = { night: [0.82, 0.02], down: [0.43, 0.47], cover: [0.16, 0.62], lay: [0.15, 0.49] };
+  const SAY = { night: [0.58, 0.02], down: [0.43, 0.47], cover: [0.16, 0.62], lay: [0.15, 0.49] };
   // What cannot stand half way goes through by itself, so it needs only a short stretch of the page (SHORT, in points): whoever goes over it sees all of it, the stops before and after it lie near each other in both directions, and no swipe is spent on a picture that has long come to its end. The rest of the way is the hand's.
   const brisk = (j, g) => { const z = j.kind === 'down' ? [(DOWN * 22) / 48, (DOWN * 29) / 48] : zoneOf(j); const p = z ? tight(g, [z], j.long * 0.95, null, tall.matches ? 96 : 150) : g; if (j.kind !== 'down' || p <= z[1]) return p; /* coming down, the camera is soon where both golden words are whole in the window: the long half of what is left belongs to them */ const s = (p - z[1]) / (1 - z[1]); return z[1] + (1 - z[1]) * (s < 0.36 ? (s / 0.36) * 0.6 : 0.6 + ((s - 0.36) / 0.64) * 0.4); };
   const STILL = 0.0004; // a passage that has taken hold of both scenes and has not yet moved
   // The words of the next scene lie under everything a passage draws. While it runs, the same words stand above it in the same place, and are taken away when the scene itself is on the screen
   const ahead_ = made('ahead'); let said = null; let gone_ = 0;
-  /* lying down, the words of the next scene stand where the flames of the menorah go by: they wait until those are out of the window */ const say_ = (j) => (j.kind === 'down' && !tall.matches ? [0.46, 0.49] : !tall.matches && j.kind === 'cover' ? [0.16, heading < 0 ? 0.8 : 0.7] : !tall.matches && j.kind === 'lay' ? [0.12, 0.5] : SAY[j.kind]);
+  /* lying down, the words of the next scene stand where the flames of the menorah go by: they wait until those are out of the window */ const say_ = (j) => (j.kind === 'night' && tall.matches ? [0.47, 0.02] : j.kind === 'down' && !tall.matches ? [0.46, 0.49] : !tall.matches && j.kind === 'cover' ? [0.16, heading < 0 ? 0.8 : 0.7] : !tall.matches && j.kind === 'lay' ? [0.12, 0.5] : SAY[j.kind]);
   const tellAhead = (j, on_) => {
     if (!j) { clearTimeout(gone_); ahead_.classList.remove('is-on'); ahead_.replaceChildren(); said = null; return; }
     if (said !== j) { said = j; /* a scene that is only coming, or going, has the words of its beginning, whatever its film still has to go through behind a quick hand */ j.two.tell(0); j.two.u = NaN; const act = j.two.act.cloneNode(false); act.removeAttribute('id'); act.style.cssText = ''; act.style.setProperty('--room', j.two.act.style.getPropertyValue('--room')); const say = j.two.act.querySelector(':scope > .act__say').cloneNode(true); say.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id')); say.querySelectorAll('a, button').forEach((e) => { e.tabIndex = -1; }); [...j.two.act.children].forEach((e) => { if (e.matches('.act__say')) act.append(say); else { const shell = e.cloneNode(false); shell.removeAttribute('id'); act.append(shell); } }); /* the others only keep their room */ ahead_.className = 'ahead is-pinned'; ahead_.replaceChildren(act); void ahead_.offsetWidth; }
@@ -371,7 +371,7 @@
   // and the scenes come after it as a camera on a heavy head does: they set out at once, gather way, never go faster than can be followed, and come softly to rest. The harder the page is thrown, the further
   // the eye may stay behind, up to LAGS screens; from there on it is taken along. It goes back the same way. It never moves by itself: it only goes to where the page stands.
   // Which way the hand goes: 1 down, -1 up. A finger that gives a little as it is lifted does not turn it round
-  let heading = 1; let turn = 0; const steer = (y) => { if (heading > 0 ? y > turn : y < turn) turn = y; else if (Math.abs(y - turn) > 8) { heading = -heading; turn = y; } };
+  let heading = 1; let turn = 0; const steer = (y) => { if (heading > 0 ? y > turn : y < turn) turn = y; else if (Math.abs(y - turn) > Math.min(48, innerHeight * 0.06)) { /* a hand that only trembles has not turned round */ heading = -heading; turn = y; } };
   const LAGS = 1.5; let gaze = 0; let speed = 0; let rests = true; let calms = true; /* the hand has let go and the eye has all but come after: a page that is half turned goes on by itself */ let stirred = -1e4;
   const look = (page, vh, dt) => {
     for (let left = dt; left > 0; left -= 8) { const t = Math.min(8, left); const gap = page - gaze; const far = Math.abs(gap) / vh; const most = vh * (1.05 + 3.4 * Math.max(0, far - 0.85) ** 1.5); const want = Math.max(-most, Math.min(most, gap * 0.0052 * 1000)); speed += (want - speed) * (1 - Math.exp(-t / 48)); const by = (speed * t) / 1000; gaze = Math.abs(by) >= Math.abs(gap) && by * gap >= 0 ? page : gaze + by; }
@@ -431,5 +431,5 @@
   // Words that belong to a stretch of the way stand there while the page is in it: [[from, to], ...], one for each, and they change half way between two, so there is always a caption. As a still, the first one stands.
   const cues = (list, spans, quiet) => { let was = -2; return (u) => { let k = 0; const g = u !== null && quiet?.find(([a, b]) => u > a && u < b); /* quiet: one day gives way to the next, and its name with it in the middle of that */ if (g) u = u < (g[0] + g[1]) / 2 ? g[0] - 0.01 : g[1]; if (u !== null) spans.forEach(([a], i) => { if (i && u >= (spans[i - 1][1] + a) / 2) k = i; }); if (k === was) return; was = k; list.forEach((one, i) => one.classList.toggle('is-on', i === k)); }; };
 
-  window.DAVEN.roll = { live, through, tight, gaze: () => gaze, calm, runs, carry, lay3, square, joins, roll, run, pacer, spot, lay, wake, ease, clamp, cues, tall, cut, thin, outline, onto, scale, EDGE };
+  window.DAVEN.roll = { get heavy() { return heavy; }, live, through, tight, gaze: () => gaze, calm, runs, carry, lay3, square, joins, roll, run, pacer, spot, lay, wake, ease, clamp, cues, tall, cut, thin, outline, onto, scale, EDGE };
 })();
