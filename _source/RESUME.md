@@ -1,4 +1,12 @@
-# Now: release 38 (v125) is live: time for the best moments, words bound to pictures
+# Now: release 39 (v126), from blind reviewer AC (8.1 on live v125)
+
+- **Rollback: release 38, v125, main `882c087a2abf8b434ad27523076bdbc3e38d29b4`** ([pull request 46](https://github.com/MuttyRab/davenapp-site/pull/46)). Sources: `next26/`, generators `build26/`.
+- `scroll.js`: `PASS.night` is one shaft of sun that goes across the room and leaves Purim behind it (both scenes are cut along the edge of the light, so there is one headline at any moment). `PASS.lay` brings the ring of the compass before the list is gone. `calms`: when the hand has let go and the eye is nearly there, a page that is half turned goes on by itself. A scene that a passage leads into stands at its own beginning until it is over.
+- `film.js` days: `one.lens` goes up to the phone on all three days (`which`, `data-day`): Purim to the added lines, Tisha B'Av and Rosh Chodesh Chanukah to the app's own first page (`app/add-av`, `app/add-chan`). Zmanim: `film.stays` gives each zman its length; the words change when the new list has reached its first line (`spans_`). Shelf: covers and pages move slower (`dt / 1050`, `dt / 760`).
+- `film.css` shelf on phones: the Premium lines begin where the siddur's end (the 960 px in which nothing moved are gone).
+- Tests: `v/tmp/still.cjs <port> <w> <h> <y0> <y1> <step>` lists how far the page goes while the picture stays the same.
+
+# Before: release 38 (v125): time for the best moments, words bound to pictures
 
 - **Live since 26 December 2026, 07:58 UTC: main `882c087a2abf8b434ad27523076bdbc3e38d29b4`** ([pull request 46](https://github.com/MuttyRab/davenapp-site/pull/46)); 518 files the same, shift 0.000 on davenapp.com.
 - Answers blind reviewer AB (7.7 on live v124). **Rollback: release 37, v124, main `95b3a892df6f60f05aa4e1360bba4dc00f3ca9e6`** ([pull request 45](https://github.com/MuttyRab/davenapp-site/pull/45)). Sources: `next25/`, generators `build25/`.
