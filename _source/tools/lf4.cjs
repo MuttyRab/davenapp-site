@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const [W,H,d]=JSON.parse(process.argv[2]);const b=await chromium.launch();const p=await(await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:d,isMobile:W<700,hasTouch:W<700})).newPage();
+await p.goto('https://davenapp.com/');await p.waitForTimeout(3000);await p.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';window.__s={};setInterval(()=>document.querySelectorAll('video.cine').forEach(v=>{const k=v.closest('section').className.split('--').pop();if(v.classList.contains('is-on')&&!v.paused&&v.currentTime>.1)__s[k]=1}),100)});
+const T=await p.evaluate(()=>document.documentElement.scrollHeight);for(let y=0;y<T;y+=H/30){await p.evaluate(y=>scrollTo(0,y),y);await p.waitForTimeout(33)}
+console.log(W,'played while scrolling through:',Object.keys(await p.evaluate(()=>__s)).join(', '));await b.close()})()
