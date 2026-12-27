@@ -1,8 +1,21 @@
-# State, 27 December 2026, 03:30 UTC: release 44 (v131) in the making
+# State, 27 December 2026: v132 answers blind review AH (8.0 on live v131)
+
+- Candidate `w32`/`build32` (kept in `next32/`, `build32/`), preview 8814. Rollback for it: release 44, v131, main `06471a0fe0b65e887cecb7c92110c1512e3e86e1`.
+- **One headline and one prayer text at a time.** The old words go in 0.16 s (`.is-hush`), the next come after that. A prayer text on the phone changes only while its screen is dark: `gpu-passage/put.py` (`TURN`, `MID`, `lit`; run with `ONLY='(19,32)'` for those pictures alone) for the way from the menorah to the leather, `tools/dark.py` for the Kedusha film (from the scene's own pictures) and for putting both into the packed films (`ROLLS=... python tools/dark.py days|kedusha desk|port`), `.add__sleep` in `film.js` for Ya'aleh V'yavo, whose page begins with a Name and so is never slid in. Nothing was rendered again.
+- **Zmanim:** the words and the glass show the same five hours. The film still passes sunrise and early afternoon, so there the pane lies on the glass however far away the camera is (`over_`); where there is no pane the words wait for the film (`spans`).
+- **Today's letters:** never another day's beside today's date (`was` only when a day is chosen).
+- **Free to Premium:** nobody rests between the two books (`GAPS` P(68) to P(91)), and the words follow the picture (77, 86).
+- **The yahrzeit tool** stands in a picture of its own: `evening3d/alone.py` (the candle and the Tehillim without the phone; masters in `evening3d/alone/`), `show.py` for the look. The answer comes beside the flame.
+- `assets/tome` is gone. `v/tmp/fps9.cjs` compares two versions in alternating order, gesture by gesture; `fps8.cjs` always measured one of them first and made it look 18 % slower.
+- Both rounds ended 11:29 and 11:47 UTC. `back.cjs` counts films outside the window too: the evening sets itself to its end about 1,000 px below the window on the way back up (seen by nobody; `v/tmp/eveup.cjs`); v131 the same.
+- Next, from AH: a scene for the six opinions side by side; the second half shorter; very small phones; the older shelf layers (`go.sh`).
+
+# Release 44 (v131), live 09:39 UTC 27 December 2026
 
 **Release 44 (v131), 27 December 2026.** All 358 pictures of the siddur and the machzor are rendered (`sid3/full`, masters on this branch) and the film is packed from them. Two rounds of tests ended 08:52 and 09:10 UTC. What the rounds taught: `o28`, `o29`, `t2` and `t10` must stay in the film (without them the letters stood double as the page came down); `v/tmp/jump.cjs` is a test of the gate, never a name for a helper (it had been overwritten; the test was restored and run by itself: no shift); `feel/back.cjs` beside other work shows movements that are not there, so it is run alone. Next: a fresh blind review of v131 with real recordings; take `assets/tome` out; the older shelf layers go on (`v/tmp/go.sh`).
 
-- Live: release 43, v130, main `cc5f47fc7b6c3e981f7d4dc68bd550ba5e27aa62` (its rollback `ae6a61e927f81e98664798c034b3ef02d21633ec`). Blind review AG of it: 8.4.
+- Live: release 44, v131, main `06471a0fe0b65e887cecb7c92110c1512e3e86e1` (rollback: release 43, v130, `cc5f47fc7b6c3e981f7d4dc68bd550ba5e27aa62`). The kit for the next blind review, AH, is `critic-ah/` (`v/tmp/kitah.sh`).
+- Before it: v130. Blind review AG of it: 8.4.
 - v131 is in `w31`/`build31` (kept in `next31/`, `build31/`), preview on port 8812. Done there: the shelf scene for the rendered machzor (`film.js` shelf(), units in `siddur3d/film.py`, TOTAL 131), the flat CSS volume removed, a name in the picture for every opening, three times the way between siddur and shelf, Tisha B'Av opens at Kinnos and Chanukah at Ya'aleh V'yavo (`assets/app/add-kin`, `add-yaa`), zmanim five stops, the desktop middle shorter, the edge of the old room no longer seen when the sun thins out, words at every resting place going up, larger notes.
 - Rendering: `siddur3d/cpu2.sh` (siddur between), then `cpu3.sh` (machzor) into `sid3/full`; 358 json files in all when done. Then: `python film.py sid3/full sid3/tex sid3/fin2 desk` and `port`; hold.sh; `bash v/tmp/sidfilm.sh sid3/fin2`; full gate; ship.
 - Also done: a jump lands at once even while a film is still loading; test `tools/shelft.cjs` in place of `tomet.cjs` (`all131.sh`, `re131.sh`); early functional checks clean on the draft. To do at the release: take `assets/tome` out of `w31` and of the repository (nothing names it any more).
