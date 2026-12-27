@@ -5,7 +5,7 @@ import sys,os,json
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from frames import *
 NAMES=['shach','teh','est','hag'];OPEN,LEAF,WAY,BACK=31,12,24,40;TOTAL=OPEN+3*LEAF+WAY+BACK
-STILL={'o28','o29','o30','t1','t2','t10','t11'}                                                   # hardly a point of movement: rendered, and left out of the film for its weight
+STILL={'o30','t1','t11'}   # hardly a point of movement: rendered, and left out of the film for its weight (o28, o29, t2 and t10 were left out at first: the letters of the page that comes down stood double)
 def moments():                                                                               # (place, picture, spread, name)
     L=[(k,nm('o',k),0,nm('o',k)) for k in O if nm('o',k) not in STILL]
     for s in range(3):L+=[(OPEN+LEAF*s+k,nm('t',k),s,nm('t',k)+f'-{s}') for k in T if nm('t',k) not in STILL]+[(OPEN+LEAF*(s+1),'o31',s+1,f'o31-{s+1}')]
