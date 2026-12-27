@@ -1,6 +1,8 @@
-# State, 27 December 2026: v132 answers blind review AH (8.0 on live v131)
+# State, 27 December 2026: release 45 (v132) is LIVE since 12:00 UTC, pull request 53, main `ee69dcfd2f5791e07baa8e8b37ddf5d681ee315c`
 
-- Candidate `w32`/`build32` (kept in `next32/`, `build32/`), preview 8814. Rollback for it: release 44, v131, main `06471a0fe0b65e887cecb7c92110c1512e3e86e1`.
+- It answers blind review AH (8.0 on v131). Live check: 503 files equal, no broken link, no layout shift on six screens. Phone captures `out33/`. Blind review AI is next: kit `critic-ai/` (`v/tmp/kitai.sh`), one new reviewer, no scores or history.
+
+- Candidate `w32`/`build32` (kept in `next32/`, `build32/`), preview 8814. Rollback: release 44, v131, main `06471a0fe0b65e887cecb7c92110c1512e3e86e1`.
 - **One headline and one prayer text at a time.** The old words go in 0.16 s (`.is-hush`), the next come after that. A prayer text on the phone changes only while its screen is dark: `gpu-passage/put.py` (`TURN`, `MID`, `lit`; run with `ONLY='(19,32)'` for those pictures alone) for the way from the menorah to the leather, `tools/dark.py` for the Kedusha film (from the scene's own pictures) and for putting both into the packed films (`ROLLS=... python tools/dark.py days|kedusha desk|port`), `.add__sleep` in `film.js` for Ya'aleh V'yavo, whose page begins with a Name and so is never slid in. Nothing was rendered again.
 - **Zmanim:** the words and the glass show the same five hours. The film still passes sunrise and early afternoon, so there the pane lies on the glass however far away the camera is (`over_`); where there is no pane the words wait for the film (`spans`).
 - **Today's letters:** never another day's beside today's date (`was` only when a day is chosen).
