@@ -1,6 +1,0 @@
-// still.cjs <base> <w> <h> <touch> <step> <from> <to> <out.json> : the page at rest at every step: how much of the picture has changed since the last one (mean of 255, and the share of the picture that changed at all)
-const {chromium}=require('playwright');const [,,B,W,H,T,S,A,Z,O]=process.argv;
-(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader']});const p=await (await b.newContext({viewport:{width:+W,height:+H},hasTouch:T==='1',isMobile:T==='1',deviceScaleFactor:+W>600?.4:1})).newPage();await p.addInitScript(()=>document.addEventListener('readystatechange',()=>{document.documentElement.dataset.chip=''},{once:true}));await p.goto(B);await p.waitForTimeout(900);
-const all=await p.evaluate(()=>document.documentElement.scrollHeight-innerHeight);const fs=require('fs');fs.mkdirSync(O,{recursive:true});const L=[];let y=Math.round(all*A/ +S)*S;for(let k=6;k>0;k--){await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),Math.max(0,y-k*S));await p.waitForTimeout(400)}
-for(;y<all*Z;y+=+S){await p.mouse.wheel?.(0,0).catch(()=>{});await p.evaluate(y=>{dispatchEvent(new WheelEvent('wheel',{deltaY:1}));scrollTo({top:y,behavior:'instant'})},y);await p.waitForTimeout(1150);await p.screenshot({path:`${O}/${String(y).padStart(6,'0')}.png`});}
-await b.close()})()
