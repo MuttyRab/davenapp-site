@@ -156,7 +156,7 @@
 .act--window .act__say { margin-inline-start: auto; margin-inline-end: var(--edge); width: calc((100% - 2 * var(--edge)) * 0.465); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--window .act__say { width: calc((100% - 2 * var(--edge)) * 0.4); } }
 .act--window .act__see::after { background: linear-gradient(270deg, rgb(13 10 6 / 0.66), rgb(13 10 6 / 0.72) 24%, rgb(13 10 6 / 0.82) 34%, rgb(13 10 6 / 0.7) 41%, rgb(13 10 6 / 0.42) 47%, rgb(13 10 6 / 0.16) 54%, transparent 64%); } /* the words stand on the wall beside the window, in its shade */
-.act__say .hour--note { display: block; margin-top: 10px; font-size: 1.0625rem; color: #cfc2a9; } .hour--note span { opacity: 1; }
+.act__say .hour--note { display: block; margin-top: 10px; font-size: clamp(1.0625rem, 1.32vw, 1.3rem); color: #e6dac4; } .hour--note span { opacity: 1; }
 .act--window .reel > *, .act--window .reel__still { object-position: 100% 70%; }
 .zman { padding-top: 4px; }
 .act__say .zman span:first-child { display: block; font-family: var(--serif); font-size: clamp(1.5rem, 2.1vw, 2.3rem); line-height: 1.2; color: var(--glow); }

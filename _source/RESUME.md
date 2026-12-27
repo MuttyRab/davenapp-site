@@ -3,6 +3,7 @@
 - Live: release 43, v130, main `cc5f47fc7b6c3e981f7d4dc68bd550ba5e27aa62` (its rollback `ae6a61e927f81e98664798c034b3ef02d21633ec`). Blind review AG of it: 8.4.
 - v131 is in `w31`/`build31` (kept in `next31/`, `build31/`), preview on port 8812. Done there: the shelf scene for the rendered machzor (`film.js` shelf(), units in `siddur3d/film.py`, TOTAL 131), the flat CSS volume removed, a name in the picture for every opening, three times the way between siddur and shelf, Tisha B'Av opens at Kinnos and Chanukah at Ya'aleh V'yavo (`assets/app/add-kin`, `add-yaa`), zmanim five stops, the desktop middle shorter, the edge of the old room no longer seen when the sun thins out, words at every resting place going up, larger notes.
 - Rendering: `siddur3d/cpu2.sh` (siddur between), then `cpu3.sh` (machzor) into `sid3/full`; 358 json files in all when done. Then: `python film.py sid3/full sid3/tex sid3/fin2 desk` and `port`; hold.sh; `bash v/tmp/sidfilm.sh sid3/fin2`; full gate; ship.
+- Also done: a jump lands at once even while a film is still loading; test `tools/shelft.cjs` in place of `tomet.cjs` (`all131.sh`, `re131.sh`); early functional checks clean on the draft. To do at the release: take `assets/tome` out of `w31` and of the repository (nothing names it any more).
 - A draft of the film (28 %, blurred) is packed in w31 now. It must never ship.
 
 # In the making (v130): the siddur opens on the table — `siddur3d/`
