@@ -17,6 +17,18 @@ An independent creative director reviewed each build from its own renders and ru
 | 10 | 9.9 | Rejected | A Tehillim tab left open overnight still showed the day before | Dates refresh when a tab is reopened and at sunset; 100 comparisons against fresh page loads |
 | Owner | – | **Direction rejected** | The bare gold sun line with dots on the zmanim guide; no wow factor; not agency quality. A separate assessment put the wow standard at 5.5 out of 10: an outsized date and ivory newspaper look instead of a product reveal, long beige text blocks, loose Watch strips | Whole visual direction retired. "Time, illuminated" started from zero: a modelled room, phone, watch and candlesticks, lit by a real sun path |
 
+## AI, blind, on live v132 (27 December 2026, 12:37 to 12:55 UTC): 8.2 overall
+
+Wow 8.8, 3D 8.7, motion and handovers 7.8, control 8.5, information 7.6, clarity and conversion 8.0, phone 8.4, small phone 7.4, type and copy 8.2, faithfulness 8.4.
+
+Three highest: (1) Watch to siddur (desktop 98.4 to 101 s) judders, nearly every second picture repeats; join it as the resh is joined. (2) The second half tells free and Premium twice: two spreads of the book instead of four, a shorter shelf, prices beside it (42 screens, 168 s of ordinary swiping). (3) "The day changes": Home flashes between prayers; on the phone Kinnos, Home, Kinnos again; the screen dims with a Name on it.
+
+Also, certain: flame behind the yahrzeit words on phones; the left half empty between the two books (desktop 117 s); "You are facing the Western Wall" and "Today is" in one column; small phone: caption stays at Alos in full day, and live 8:53 beside 5:49; black glass between screens looks like a fault (43.8, 51.2 s); gold Kedusha words partly behind the phone (phone 17.5 to 18.5 s). Taste: zmanim to compass nearly all dark; Ashkenaz Kedusha two swipes of slow drift; the machzor joins the shelf too quickly; summer date on the Watch; calculator dark and quiet; the free scene made it think all opinions are free.
+
+Checked afterwards: the judder of point 1 is the recorder's. Filmed at a sixth of the speed instead of a third, the same stretch moves in every picture (`hand.cjs` with FROM, N, SLOW=6), and the browser's own trace counts 55 to 60 pictures a second there. The score stands as given.
+
+Not to be lost: the day passing into Shabbos; the resh into windows; the compass and its line; the working date tools; Premium labels beside each feature; exact way back, native scroll, stillness.
+
 ## AH, blind, on live v131 (27 December 2026, 10:17 to 10:30 UTC): 8.0 overall
 
 New reviewer, not told version, changes or earlier scores; true scroll recordings of davenapp.com (laptop 1280x800, phone 390x844, small phone 320x427), then own tests in Chromium. Not verified: real iPhone, Safari, touch momentum, the lower half of the phone page live, reduced motion.
