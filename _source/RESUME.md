@@ -7,6 +7,7 @@
 - **Free to Premium:** nobody rests between the two books (`GAPS` P(68) to P(91)), and the words follow the picture (77, 86).
 - **The yahrzeit tool** stands in a picture of its own: `evening3d/alone.py` (the candle and the Tehillim without the phone; masters in `evening3d/alone/`), `show.py` for the look. The answer comes beside the flame.
 - `assets/tome` is gone. `v/tmp/fps9.cjs` compares two versions in alternating order, gesture by gesture; `fps8.cjs` always measured one of them first and made it look 18 % slower.
+- Both rounds ended 11:29 and 11:47 UTC. `back.cjs` counts films outside the window too: the evening sets itself to its end about 1,000 px below the window on the way back up (seen by nobody; `v/tmp/eveup.cjs`); v131 the same.
 - Next, from AH: a scene for the six opinions side by side; the second half shorter; very small phones; the older shelf layers (`go.sh`).
 
 # Release 44 (v131), live 09:39 UTC 27 December 2026
