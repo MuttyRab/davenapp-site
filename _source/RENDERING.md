@@ -50,6 +50,8 @@ Render the whole picture afresh with the new screen for the hardest frames: the 
 
 One frame refused means that the pass it depends on is rendered again. Nothing may be waved through, and a picture that was not compared is not called equal.
 
+**The open siddur (26 December 2026)**, whose pages are laid in by the same way: one frame, a turning leaf on a laptop (`t6`), against a render of the whole scene with the pages in it, of 255: mean difference 0.71, 95 of 100 points within 2, 99 within 8, the greatest 149 at the edges of letters. That is one frame against one ordinary render, not the full judging above, so it is **not** yet called equal; the pages may be exchanged by `film.py`, and the hardest angles have still to be judged with `between.py` and `equal.py`.
+
 ## Films
 
 - Look at the movement before asking for more frames: `tests/feel/src.py`, `ghost.py` and `gmap.py` show where the picture made between two frames does not hold. More frames are rendered only there.
