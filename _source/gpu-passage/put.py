@@ -10,7 +10,7 @@ bpy.context.scene.view_settings.view_transform='AgX'
 lin=lambda p:np.where(p<=.04045,p/12.92,((p+.055)/1.055)**2.4).astype(np.float32)
 MEAN=[glass.means(lin(p)) for p in P];CREAM=np.array(lin(np.array([247,241,230],np.float32)/255))    # the lit page of the Kedusha film was one plain colour
 soft=lambda q:(lambda q:q*q*(3-2*q))(float(np.clip(q,0,1)))
-TURN=(22,29);turned=lambda i:soft((i-TURN[0])/(TURN[1]-TURN[0]))                                          # the page changes between these two pictures of the way, in both forms alike; scroll.js lets nobody rest between them (22/48, 29/48), glasspack.py takes the edge from here
+TURN=(20,31);MID=sum(TURN)/2;DARK=1.5;lit=lambda i:soft((abs(i-MID)-DARK)/(MID-DARK-TURN[0]))                # between these two pictures of the way the screen goes dark, as a phone's does, and comes on again with the other page: two prayers are never seen through each other or beside each other on one glass. The light it throws goes with it. scroll.js lets nobody rest between them (20/48, 31/48)
 def ked(a):                                                                                                 # as roll.py: KG.grade
     a=np.clip(tone(a),0,1);g=cv2.GaussianBlur(np.clip((a[...,0]-a[...,2]-.10)/.18,0,1),(0,0),.6)[...,None];l=a**1.16*np.array([.97,1.,.88],np.float32);y=l.mean(2,keepdims=True);l=y+(l-y)*1.12;return np.clip(a*np.array([1.05,.985,.86],np.float32)*g+(1-g)*l,0,1)
 def edge(a,b,q):                                                                                            # as cine.py: dates.edge
@@ -35,11 +35,11 @@ def land(img,f,j):                                                              
     if f not in LAND:LAND[f]=np.load(f'{out}/{f}-land.npy').astype(np.float32)
     return img+LAND[f]*v
 def one(p):
-    j=json.load(open(p[:-3]+'json'));D=read(p);a=rgb(D,'base');h,w=a.shape[:2];t=j['strength']
+    j=json.load(open(p[:-3]+'json'));D=read(p);a=rgb(D,'base');h,w=a.shape[:2];no=int(os.path.basename(p)[5:8]);on=lit(no);t=j['strength']*on
     for i in range(3):a=a+rgb(D,f'spill{i}')*CREAM*t/j['full']
     q=out+'/'+os.path.basename(p)[:-4];view(np.maximum(a,0),j,q+'.raw.png');a=rd(q+'.raw.png');os.remove(q+'.raw.png');a=ease_in(a,j['u']) if 'port-' in os.path.basename(p) else a;n=float(j['u']);k=soft((j['come']-.25)/.7)
     a=np.clip(tone(a),0,1)*(1-k)+ked(a)*k;c=[tuple(v) for v in j['c']];mk=cv2.warpPerspective(ns['rmask'](1311,603,90),cv2.getPerspectiveTransform(np.float32([[0,0],[603,0],[603,1311],[0,1311]]),np.float32([[X*w,Y*h] for X,Y in c])),(w,h),flags=cv2.INTER_AREA)[...,None]
-    img=ns['onto'](a*(1-mk*(.9-.05*k)),edge(P[0],P[1],turned(int(os.path.basename(p)[5:8])))*(1-.06*k),c)
+    dark=a*(1-mk*(.9-.05*k));img=ns['onto'](dark,P[no>MID]*(1-.06*k),c);img=dark+(img-dark)*on**.8
     for i,(X,Y,hh,far) in enumerate(j['fl']):
         if far<=0 or not -.1<X<1.1 or not -.2<Y<1.3:continue
         fh=max(8,int(round(hh/.70*h)));fw=max(4,int(round(fh*.4)));u=flame((660+n*30)/756,fw,fh,i);far0,j0=START(p);sft=w*.00143*min(1.6,coc(j,far)/coc(j0,far0));u=cv2.GaussianBlur(cv2.copyMakeBorder(u,8,8,8,8,cv2.BORDER_CONSTANT),(0,0),sft) if sft>.6 else u;halo(img,X*w,Y*h-fh*.36,fh*1.5,.17)
@@ -49,5 +49,6 @@ def one(p):
     Image.fromarray((np.clip(img,0,1)*255+.5).astype(np.uint8)).save(q+'.png');json.dump(dict(c=j['c'],u=j['u'],ked=j['ked']),open(q+'.json','w'))
 for f in forms:
     for p in sorted(glob.glob(src+f'/passage/{f}-*.exr'),reverse=True):   # the last one first: the others need what it finds
+        if os.environ.get('ONLY') and not eval(os.environ['ONLY'])[0]<=int(os.path.basename(p)[5:8])<=eval(os.environ['ONLY'])[1]:continue
         q=out+'/'+os.path.basename(p)[:-4]
         if not os.path.exists(q+'.json') or os.path.getmtime(q+'.json')<os.path.getmtime(p):one(p);print(os.path.basename(q),flush=True)

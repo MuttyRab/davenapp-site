@@ -1,4 +1,15 @@
-# State, 27 December 2026, 09:45 UTC: release 44 (v131) is live
+# State, 27 December 2026: v132 answers blind review AH (8.0 on live v131)
+
+- Candidate `w32`/`build32` (kept in `next32/`, `build32/`), preview 8814. Rollback for it: release 44, v131, main `06471a0fe0b65e887cecb7c92110c1512e3e86e1`.
+- **One headline and one prayer text at a time.** The old words go in 0.16 s (`.is-hush`), the next come after that. A prayer text on the phone changes only while its screen is dark: `gpu-passage/put.py` (`TURN`, `MID`, `lit`; run with `ONLY='(19,32)'` for those pictures alone) for the way from the menorah to the leather, `tools/dark.py` for the Kedusha film (from the scene's own pictures) and for putting both into the packed films (`ROLLS=... python tools/dark.py days|kedusha desk|port`), `.add__sleep` in `film.js` for Ya'aleh V'yavo, whose page begins with a Name and so is never slid in. Nothing was rendered again.
+- **Zmanim:** the words and the glass show the same five hours. The film still passes sunrise and early afternoon, so there the pane lies on the glass however far away the camera is (`over_`); where there is no pane the words wait for the film (`spans`).
+- **Today's letters:** never another day's beside today's date (`was` only when a day is chosen).
+- **Free to Premium:** nobody rests between the two books (`GAPS` P(68) to P(91)), and the words follow the picture (77, 86).
+- **The yahrzeit tool** stands in a picture of its own: `evening3d/alone.py` (the candle and the Tehillim without the phone; masters in `evening3d/alone/`), `show.py` for the look. The answer comes beside the flame.
+- `assets/tome` is gone. `v/tmp/fps9.cjs` compares two versions in alternating order, gesture by gesture; `fps8.cjs` always measured one of them first and made it look 18 % slower.
+- Next, from AH: a scene for the six opinions side by side; the second half shorter; very small phones; the older shelf layers (`go.sh`).
+
+# Release 44 (v131), live 09:39 UTC 27 December 2026
 
 **Release 44 (v131), 27 December 2026.** All 358 pictures of the siddur and the machzor are rendered (`sid3/full`, masters on this branch) and the film is packed from them. Two rounds of tests ended 08:52 and 09:10 UTC. What the rounds taught: `o28`, `o29`, `t2` and `t10` must stay in the film (without them the letters stood double as the page came down); `v/tmp/jump.cjs` is a test of the gate, never a name for a helper (it had been overwritten; the test was restored and run by itself: no shift); `feel/back.cjs` beside other work shows movements that are not there, so it is run alone. Next: a fresh blind review of v131 with real recordings; take `assets/tome` out; the older shelf layers go on (`v/tmp/go.sh`).
 

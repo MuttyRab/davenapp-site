@@ -17,6 +17,18 @@ An independent creative director reviewed each build from its own renders and ru
 | 10 | 9.9 | Rejected | A Tehillim tab left open overnight still showed the day before | Dates refresh when a tab is reopened and at sunset; 100 comparisons against fresh page loads |
 | Owner | – | **Direction rejected** | The bare gold sun line with dots on the zmanim guide; no wow factor; not agency quality. A separate assessment put the wow standard at 5.5 out of 10: an outsized date and ivory newspaper look instead of a product reveal, long beige text blocks, loose Watch strips | Whole visual direction retired. "Time, illuminated" started from zero: a modelled room, phone, watch and candlesticks, lit by a real sun path |
 
+## AH, blind, on live v131 (27 December 2026, 10:17 to 10:30 UTC): 8.0 overall
+
+New reviewer, not told version, changes or earlier scores; true scroll recordings of davenapp.com (laptop 1280x800, phone 390x844, small phone 320x427), then own tests in Chromium. Not verified: real iPhone, Safari, touch momentum, the lower half of the phone page live, reduced motion.
+
+| wow | 3D | motion | control | information | clarity, conversion | phone | small phone | type | faithfulness | **overall** |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 8.4 | 8.5 | 7.3 | 8.6 | 7.1 | 8.5 | 7.8 | 7.0 | 8.0 | 7.9 | **8.0** |
+
+What would raise it most: (1) handovers: one headline and one prayer text at a time (phone 17.50, desktop 45.5: two headlines over each other at Chanukah to Kedusha; the text on the phone wiped while it is seen; the enlarged Amidah cut at the word before the Name's place, desktop 35.1, phone 15.1); (2) the words of the zmanim and the phone from one step (Sunrise and Mincha on the phone while the words say Alos and Latest Shema; the gold date letters show another day before today's are ready); (3) the second half shorter and livelier (2.5 s with no words between the siddur and Premium; Kol Nidrei nearly still; six opinions only a line in a list; the yahrzeit tool plain).
+Must not be lost: the candles and Shabbos closing the app; the page making room for Al HaNissim; light into Purim; the gold letter into windows; the compass turning gold; the siddur opening the right way with pages without the Name; native scrolling.
+What was wrong with v131 itself: the five stops of the zmanim left the phone going past two pages without words; the words between siddur and Premium were taken away too early.
+
 ## AG, blind, on live v130 (27 December 2026, 02:10 to 03:00 UTC): 8.4 overall
 
 New reviewer, not told version, changes or earlier scores; true scroll recordings of davenapp.com (laptop 1280x800, phone 390x844, small phone 320x427), then own tests in Chromium. Not verified: real iPhone, Safari, touch momentum, inner pages' motion, reduced motion.

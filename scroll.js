@@ -4,7 +4,7 @@
 (function scroll() {
   const { calm, near, onto, scale, EDGE } = window.DAVEN;
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
-  const V = '131'; const link = navigator.connection;
+  const V = '132'; const link = navigator.connection;
   const thin = () => Boolean(link?.saveData) || /2g/.test(link?.effectiveType || '');
   const small = () => tall.matches && innerWidth * devicePixelRatio <= 640; // the smallest phones have a cut of their own, a third of the weight
   const cut = () => (tall.matches ? (small() ? 'mini' : 'port') : 'desk');
@@ -325,7 +325,7 @@
   // both changes lie within the part where nobody can stop, so wherever the page rests one of the two has its words, and they are those of the picture that is there
   const SAY = { night: [0.5, 0.72], down: [0.43, 0.47], cover: [0.17, 0.62], lay: [0.16, 0.49] }; // a little beyond the place where a passage may come to rest: whoever stops there has the words
   // What cannot stand half way goes through by itself, so it needs only a short stretch of the page (SHORT, in points): whoever goes over it sees all of it, the stops before and after it lie near each other in both directions, and no swipe is spent on a picture that has long come to its end. The rest of the way is the hand's.
-  const brisk = (j, g) => { const z = j.kind === 'down' ? [(DOWN * 22) / 48, (DOWN * 29) / 48] : zoneOf(j); const p = z ? tight(g, [z], j.long * 0.95, null, tall.matches ? 96 : 150) : g; if (j.kind !== 'down' || p <= z[1]) return p; /* coming down, the camera is soon where both golden words are whole in the window: the long half of what is left belongs to them */ const s = (p - z[1]) / (1 - z[1]); return z[1] + (1 - z[1]) * (s < 0.36 ? (s / 0.36) * 0.6 : 0.6 + ((s - 0.36) / 0.64) * 0.4); };
+  const brisk = (j, g) => { const z = j.kind === 'down' ? [(DOWN * 20) / 48, (DOWN * 31) / 48] : zoneOf(j); const p = z ? tight(g, [z], j.long * 0.95, null, tall.matches ? 96 : 150) : g; if (j.kind !== 'down' || p <= z[1]) return p; /* coming down, the camera is soon where both golden words are whole in the window: the long half of what is left belongs to them */ const s = (p - z[1]) / (1 - z[1]); return z[1] + (1 - z[1]) * (s < 0.36 ? (s / 0.36) * 0.6 : 0.6 + ((s - 0.36) / 0.64) * 0.4); };
   const STILL = 0.0004; // a passage that has taken hold of both scenes and has not yet moved
   // The words of the next scene lie under everything a passage draws. While it runs, the same words stand above it in the same place, and are taken away when the scene itself is on the screen
   const ahead_ = made('ahead'); let said = null; let gone_ = 0;
@@ -362,7 +362,7 @@
     one.element.classList.toggle('is-gone', q >= 1); one.element.classList.toggle('is-past', q > 0.6); j.moving = moving; const held = (e) => joins.some((x) => (x.moving || x.due) && (x.one === e || x.two === e)); // a scene may be in the hands of two passages at once, when the page is flung
     [one, two].forEach((e) => { const yes = held(e); e.act.classList.toggle('is-joining', yes); e.see.classList.toggle('is-rolling', yes && e.film.on); });
     if (!moving) { if (said === j) tellAhead(null, false, q >= 1); if (had || j.fresh) { ({ night: gleam, cover: foil, lay: slab })[j.kind]?.classList.remove('is-on'); [one, two].forEach((e) => { if (!joins.some((x) => x.moving && (x.one === e || x.two === e))) { /* one that is only waiting its turn has not set it anywhere yet */ loose(e); e.z = -1; if (e.u !== undefined) camera(e, e.u); } }); if (!joins.some((x) => x.moving)) [dusk, gleam, foil, slab].forEach((e) => e.classList.remove('is-on')); } j.fresh = false; one.act.style.removeProperty('--say'); /* what has been passed stands whole behind the next, words and all: a page that comes back before the script does uncovers a scene, not a dark wall */ two.root.style.setProperty('--say', q >= 1 ? 1 : 0); return had; } // once more round, so both scenes go on from where the page now stands
-    /* words are there or they are not: a hand that stops half way never leaves them half lit on the picture. The turn itself is a quarter of a second (film.css) */ one.act.style.setProperty('--say', q < say_(j)[0] ? 1 : 0); two.root.style.setProperty('--say', q > say_(j)[1] ? 1 : 0); tellAhead(j, q > say_(j)[1]); if (j.kind !== 'night') ahead_.style.clipPath = ''; dusk.classList.add('is-on');
+    /* words are there or they are not: a hand that stops half way never leaves them half lit on the picture. The turn itself is a quarter of a second (film.css) */ one.act.style.setProperty('--say', q < say_(j)[0] ? 1 : 0); one.act.classList.toggle('is-hush', q >= say_(j)[0]); /* they go quicker than they come: two headlines are never read through each other */ two.root.style.setProperty('--say', q > say_(j)[1] ? 1 : 0); tellAhead(j, q > say_(j)[1]); if (j.kind !== 'night') ahead_.style.clipPath = ''; dusk.classList.add('is-on');
     const room = { one, two, W: root.clientWidth, H: one.act.offsetHeight }; const [, , out] = one.pics[form()]; const [, into] = two.pics[form()]; if (out) room.a = spot(one, glass(one, out)); if (into) room.b = spot(two, glass(two, into)); PASS[j.kind](j, q, room);
     return q !== goal;
   };

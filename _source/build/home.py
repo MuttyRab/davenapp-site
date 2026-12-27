@@ -145,7 +145,7 @@ body=f'''
   </div>
 </div></section>
 
-<section class="keepday" data-yahrzeit aria-labelledby="keep-title"><div class="wrap">
+<section class="keepday" data-yahrzeit aria-labelledby="keep-title"><picture class="keepday__see" aria-hidden="true"><source media="(max-width: 40em), (max-aspect-ratio: 1/1)" srcset="assets/film/yahrzeit-port.avif?v={V}" width="1080" height="900" /><img src="assets/film/yahrzeit-desk.avif?v={V}" width="2000" height="1000" alt="" loading="lazy" decoding="async" /></picture><i class="keepday__glow"></i><div class="wrap">
   <div>
     <h2 id="keep-title">When is the yahrzeit?</h2>
     <p>Choose the day of the petirah. It stays on this page and is sent nowhere.</p>
