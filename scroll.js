@@ -4,7 +4,7 @@
 (function scroll() {
   const { calm, near, onto, scale, EDGE } = window.DAVEN;
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
-  const V = '130'; const link = navigator.connection;
+  const V = '131'; const link = navigator.connection;
   const thin = () => Boolean(link?.saveData) || /2g/.test(link?.effectiveType || '');
   const small = () => tall.matches && innerWidth * devicePixelRatio <= 640; // the smallest phones have a cut of their own, a third of the weight
   const cut = () => (tall.matches ? (small() ? 'mini' : 'port') : 'desk');
@@ -186,7 +186,7 @@
       if (!film.seen || film.under) film.x = to; /* nobody sees it under the scene that covers it: there it goes to its place at once */ else if (wait && film.drawn < 0) { /* this first picture is the still's own */ } else { const slow = fresh && performance.now() - fresh < 900 ? 320 : rests ? 130 : 55; const by = gap * (1 - Math.exp(-dt / slow)); const [ga, gb, gt] = film.gentle || [2, 2, 1]; const at_ = film.when(film.x); /* what is worth seeing slowly: from, to, and how long it takes */ const most = at_ >= ga && at_ < gb ? (dt * (gb - ga) * film.last()) / gt : (film.x > film.last() ? (dt * (film.head.n - 1 - film.last())) / 1050 : (dt * (film.last() + 1)) / film.least) * (1 + 0.8 * clamp((Math.abs(gap) / film.head.n - 0.3) / 0.35)); /* however the page is thrown, the whole of a scene takes about this long */ stride += (Math.min(most, Math.abs(by)) - stride) * 0.3; film.x = onward(film.x + Math.max(-most, Math.min(most, by))); if (rests && Math.abs(to - film.x) < 0.03) { film.x = to; fresh = 0; } }
       if (film.leapt && film.on && film.seen && film.drawn >= 0) { // after a true jump, to a link or by a key, it does not run through all that lies between. What is on screen stays, words and all, until the picture that is wanted is open
         film.x = to; way = Math.sign(to - film.drawn) || way; work(); if (Math.abs(to - film.drawn) < 2 || performance.now() - film.leapt > 4000) film.leapt = 0; else if (nearest(to, 4) < 0) return true; else film.leapt = 0;
-      } else { film.leapt = 0; if (gap) way = Math.sign(gap); work(); }
+      } else { if (film.on || !film.seen) film.leapt = 0; /* one that is not there yet jumps as soon as it is */ if (gap) way = Math.sign(gap); work(); }
       const a = Math.floor(film.x); const f = film.x - a;
       let i = a; let mix = 0;
       if (clear.has(a) && (f < 0.004 || clear.has(a + 1))) mix = f < 0.004 ? 0 : f; else i = nearest(Math.round(film.x), 10);
@@ -289,10 +289,10 @@
     // with that day on its glass, and the words of that day. The room is never dark, there is a headline at every moment, and where the one room ends and the other begins there is nothing to see but sun
     night(j, q, { one, two, a, b, W, H }) {
       const here = mix(a, b, ease((q - 0.06) / 0.4)); carry(one, a, here); carry(two, b, here); one.layers.forEach((e) => e.style.setProperty('--e', (1 - 0.8 * ease(q / 0.2)).toFixed(3))); one.act.classList.add('is-open'); two.act.classList.add('is-open');
-      const t = clamp((q - 0.3) / 0.5); const go = t * t * (3 - 2 * t) * 0.35 + t * 0.65; const wide_ = Math.max(W * 0.95, 430); const lean = H * 0.0615; const x = W + lean + wide_ * 0.2 - (W + 2 * lean + wide_ * 0.2) * go; // x: where the one room ends, at half the height
-      one.act.style.clipPath = t <= 0 ? '' : t >= 1 ? 'inset(0 100% 0 0)' : 'polygon(0 0,' + (x + lean).toFixed(1) + 'px 0,' + (x - lean).toFixed(1) + 'px 100%,0 100%)';
+      const t = clamp((q - 0.3) / 0.5); const go = (t * t * (3 - 2 * t) * 0.35 + t * 0.65) * 1.2; /* the edge of the old room is out of the window before the sun over it thins out */ const wide_ = Math.max(W * 0.95, 430); const lean = H * 0.0615; const x = W + lean + wide_ * 0.2 - (W + 2 * lean + 4 + wide_ * 0.2) * go; // x: where the one room ends, at half the height
+      one.act.style.clipPath = t <= 0 ? '' : go >= 1 ? 'inset(0 100% 0 0)' : 'polygon(0 0,' + (x + lean).toFixed(1) + 'px 0,' + (x - lean).toFixed(1) + 'px 100%,0 100%)';
       ahead_.style.clipPath = ''; /* no words in the light: those of the old day have gone before it, and those of the new one come when it has passed */ dusk.style.clipPath = ''; dusk.style.background = '#080604'; dusk.style.opacity = 0;
-      const lit = Math.min(ease(t / 0.12), 1 - ease((t - 0.8) / 0.2)); gleam.classList.toggle('is-on', lit > 0); gleam.firstElementChild.style.cssText = 'width:' + wide_.toFixed(0) + 'px;opacity:' + lit.toFixed(3) + ';transform:translateX(' + (x - wide_ * 0.3).toFixed(1) + 'px) skewX(-7deg)';
+      const lit = Math.min(ease(t / 0.12), 1 - ease((t - 0.83) / 0.17)); gleam.classList.toggle('is-on', lit > 0); gleam.firstElementChild.style.cssText = 'width:' + wide_.toFixed(0) + 'px;opacity:' + lit.toFixed(3) + ';transform:translateX(' + (x - wide_ * 0.3).toFixed(1) + 'px) skewX(-7deg)';
     },
     // the phone is taken from its place by the menorah and laid down: the table goes on, and on it lies the siddur with the gold words. One take, rendered whole; here it only comes to stand where the next scene has it
     down(j, q, { one, two, W, H }) {
@@ -323,13 +323,13 @@
   const ZONES = { night: () => [0.29, 0.81], cover: () => (tall.matches ? [0.16, 0.64] : [0.16, 0.73]), lay: () => (tall.matches ? [0.15, 0.56] : [0.12, 0.56]) }; const zoneOf = (j) => (ZONES[j.kind] ? ZONES[j.kind]() : null); const SLOW = { night: 3600, cover: 3700, lay: 3600 }; // the part that goes through by itself, and what the whole passage would take at its pace
   // when the words of the one scene go, and when those of the next are there: before the picture is, so that no passage is without them
   // both changes lie within the part where nobody can stop, so wherever the page rests one of the two has its words, and they are those of the picture that is there
-  const SAY = { night: [0.5, 0.72], down: [0.43, 0.47], cover: [0.16, 0.62], lay: [0.15, 0.49] };
+  const SAY = { night: [0.5, 0.72], down: [0.43, 0.47], cover: [0.17, 0.62], lay: [0.16, 0.49] }; // a little beyond the place where a passage may come to rest: whoever stops there has the words
   // What cannot stand half way goes through by itself, so it needs only a short stretch of the page (SHORT, in points): whoever goes over it sees all of it, the stops before and after it lie near each other in both directions, and no swipe is spent on a picture that has long come to its end. The rest of the way is the hand's.
   const brisk = (j, g) => { const z = j.kind === 'down' ? [(DOWN * 22) / 48, (DOWN * 29) / 48] : zoneOf(j); const p = z ? tight(g, [z], j.long * 0.95, null, tall.matches ? 96 : 150) : g; if (j.kind !== 'down' || p <= z[1]) return p; /* coming down, the camera is soon where both golden words are whole in the window: the long half of what is left belongs to them */ const s = (p - z[1]) / (1 - z[1]); return z[1] + (1 - z[1]) * (s < 0.36 ? (s / 0.36) * 0.6 : 0.6 + ((s - 0.36) / 0.64) * 0.4); };
   const STILL = 0.0004; // a passage that has taken hold of both scenes and has not yet moved
   // The words of the next scene lie under everything a passage draws. While it runs, the same words stand above it in the same place, and are taken away when the scene itself is on the screen
   const ahead_ = made('ahead'); let said = null; let gone_ = 0;
-  /* lying down, the words of the next scene stand where the flames of the menorah go by: they wait until those are out of the window */ const say_ = (j) => (j.kind === 'night' && tall.matches ? [0.4, 0.68] : j.kind === 'down' && !tall.matches ? [0.46, 0.49] : !tall.matches && j.kind === 'cover' ? [0.16, heading < 0 ? 0.8 : 0.7] : !tall.matches && j.kind === 'lay' ? [0.12, 0.5] : SAY[j.kind]);
+  /* lying down, the words of the next scene stand where the flames of the menorah go by: they wait until those are out of the window */ const say_ = (j) => (j.kind === 'night' && tall.matches ? [0.4, 0.68] : j.kind === 'down' && !tall.matches ? [0.46, 0.49] : !tall.matches && j.kind === 'cover' ? [0.17, 0.72] : !tall.matches && j.kind === 'lay' ? [0.13, 0.5] : SAY[j.kind]);
   const tellAhead = (j, on_) => {
     if (!j) { clearTimeout(gone_); ahead_.classList.remove('is-on'); ahead_.replaceChildren(); said = null; return; }
     if (said !== j) { said = j; /* a scene that is only coming, or going, has the words of its beginning, whatever its film still has to go through behind a quick hand */ j.two.tell(0); j.two.u = NaN; const act = j.two.act.cloneNode(false); act.removeAttribute('id'); act.style.cssText = ''; act.style.setProperty('--room', j.two.act.style.getPropertyValue('--room')); const say = j.two.act.querySelector(':scope > .act__say').cloneNode(true); say.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id')); say.querySelectorAll('a, button').forEach((e) => { e.tabIndex = -1; }); [...j.two.act.children].forEach((e) => { if (e.matches('.act__say')) act.append(say); else { const shell = e.cloneNode(false); shell.removeAttribute('id'); act.append(shell); } }); /* the others only keep their room */ ahead_.className = 'ahead is-pinned'; ahead_.replaceChildren(act); void ahead_.offsetWidth; }
