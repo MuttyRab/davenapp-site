@@ -123,6 +123,22 @@ def onward(q):                                                                  
     for i,(q_,bx,by) in enumerate(R):q_.location=(bx*M,(by-out[i](UE)*soft((q-.45)/.55))*M,0)
     e=1-soft((q-.12)/.8);p.location=((PX+A(230,190)*e)*M,(PY-A(120,60)*e)*M,PZ*M);edge.data.energy=10*(1-e)
     x=kx(U)+(kx(UE)-kx(U))*k;key.location=((x-150)*M,-420*M,430*M);key.rotation_euler=(Vector((x*M,0,120*M))-key.location).to_track_quat('-Z','Y').to_euler();key.data.energy=key0[0]*.75+(ke(UE)-key0[0]*.75)*k
+# while the cover tips back it throws the window straight at the reader and would go white: its leather then takes less of that light. At the shelf, and once it lies, it is as it was
+def skins():
+    r=[]
+    for o in [E]+list(E.children_recursive):
+        if o.type!='MESH':continue
+        for m in o.data.materials:
+            if m and m.use_nodes:
+                for n in m.node_tree.nodes:
+                    if n.type=='BSDF_PRINCIPLED' and n.inputs['Metallic'].default_value<.5 and not n.inputs['Metallic'].is_linked and n not in [x[0] for x in r]:r.append((n,n.inputs['Specular IOR Level'].default_value,n.inputs['Coat Weight'].default_value,m.name))
+    return r
+SK=None;TAME=float(os.environ.get('TAME','.12'))
+def tame(k):
+    global SK
+    if SK is None:SK=skins()
+    f=1-(1-TAME)*soft(k/3.2)*(1-soft((k-8.5)/3.5))
+    for n,a,b,_ in SK:n.inputs['Specular IOR Level'].default_value=a*f;n.inputs['Coat Weight'].default_value=b*f
 D1f=A(7,8);GO=eval(os.environ.get('GO','(%d,-165,0)'%A(-89,65)));rim0=rim.data.energy;sun0=su.data.energy
 def pose(v,leaf=None):
     m=soft((v-.0)/.62);w=soft((v-.34)/.62);k=soft(v/.86);q=q0.slerp(ql,m);E.rotation_mode='QUATERNION';E.rotation_quaternion=q
@@ -156,7 +172,8 @@ import time
 for n in want:
     dst=f'{O}/{F}-{n}';t0=time.time()
     if os.path.exists(dst+'.json'):continue
-    k=int(n[1:])
+    k=float(n[1:])
+    tame(k if n[0]=='o' else 99)
     if n[0]=='o':pose(k/(NO-1))
     elif n[0]=='c':onward(k/NC)
     else:pose(1,k/NT if k else None)

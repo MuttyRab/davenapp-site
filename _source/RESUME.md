@@ -1,3 +1,10 @@
+# State, 27 December 2026, 03:30 UTC: release 44 (v131) in the making
+
+- Live: release 43, v130, main `cc5f47fc7b6c3e981f7d4dc68bd550ba5e27aa62` (its rollback `ae6a61e927f81e98664798c034b3ef02d21633ec`). Blind review AG of it: 8.4.
+- v131 is in `w31`/`build31` (kept in `next31/`, `build31/`), preview on port 8812. Done there: the shelf scene for the rendered machzor (`film.js` shelf(), units in `siddur3d/film.py`, TOTAL 131), the flat CSS volume removed, a name in the picture for every opening, three times the way between siddur and shelf, Tisha B'Av opens at Kinnos and Chanukah at Ya'aleh V'yavo (`assets/app/add-kin`, `add-yaa`), zmanim five stops, the desktop middle shorter, the edge of the old room no longer seen when the sun thins out, words at every resting place going up, larger notes.
+- Rendering: `siddur3d/cpu2.sh` (siddur between), then `cpu3.sh` (machzor) into `sid3/full`; 358 json files in all when done. Then: `python film.py sid3/full sid3/tex sid3/fin2 desk` and `port`; hold.sh; `bash v/tmp/sidfilm.sh sid3/fin2`; full gate; ship.
+- A draft of the film (28 %, blurred) is packed in w31 now. It must never ship.
+
 # In the making (v130): the siddur opens on the table — `siddur3d/`
 
 - `open.py` renders the bare pictures (scene-linear EXR with bare paper, and `-uv.npz`: for nine points in a pixel which page lies there and where on it), `page.py` lays any page on them, `film.py` puts them in order, `cpu.sh <folder> 4 40` makes what is missing (57 pictures a form). Pages: `tools/set20.cjs` (captures) and `v/tmp/tex.py`; they hold no Name, so no leaf ever goes over it.

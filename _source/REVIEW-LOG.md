@@ -17,6 +17,22 @@ An independent creative director reviewed each build from its own renders and ru
 | 10 | 9.9 | Rejected | A Tehillim tab left open overnight still showed the day before | Dates refresh when a tab is reopened and at sunset; 100 comparisons against fresh page loads |
 | Owner | – | **Direction rejected** | The bare gold sun line with dots on the zmanim guide; no wow factor; not agency quality. A separate assessment put the wow standard at 5.5 out of 10: an outsized date and ivory newspaper look instead of a product reveal, long beige text blocks, loose Watch strips | Whole visual direction retired. "Time, illuminated" started from zero: a modelled room, phone, watch and candlesticks, lit by a real sun path |
 
+## AG, blind, on live v130 (27 December 2026, 02:10 to 03:00 UTC): 8.4 overall
+
+New reviewer, not told version, changes or earlier scores; true scroll recordings of davenapp.com (laptop 1280x800, phone 390x844, small phone 320x427), then own tests in Chromium. Not verified: real iPhone, Safari, touch momentum, inner pages' motion, reduced motion.
+
+| wow, craft | 3D | motion | control | information | clarity, conversion | phone | small phone | type, copy | faithfulness | **overall** |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 9.0 | 8.5 | 8.0 | 8.2 | 7.7 | 8.7 | 8.8 | 7.2 | 8.5 | 9.2 | **8.4** |
+
+1. The siddur's fall and opening tear between the pictures (desktop 191.8 to 192.2 s, phone 47.8 to 48.5): real in-between pictures, no warp of what moves far; hold back the white glare on the cover (191.0, scroll 20330 to 20370); page turns double (205.5, 320.5). The machzor is a leather spine on flat brown card with a grey slab for pages: one modelled book. Siddur to shelf three times as long, first text gone before the second comes (207.0).
+2. Desktop middle a quarter shorter, every stop something new: Purim whole; Tisha B'Av and Chanukah open on what differs (Nachem, Hallel, Yaaleh V'yavo), not on the same home card; zmanim four or five stops instead of seven; six opinions side by side; every opening of the siddur labelled in the picture.
+3. Small phone: each scene changes while its picture is between header and foot (Kedusha's gold letters, 18 to 20 s); the siddur under its own heading, Premium with its own shelf.
+
+Smaller: hard flick Shabbos to Purim shows a straight cut (398.37); going up, zmanim and Kedusha stand without words (scroll 10520 to 10340); grey bead behind the compass paragraph going up (486); Premium to yahrzeit half empty (234 to 240); phone black between Mincha and Shabbos (22.5); compass, date, Watch crowded (151 to 158); captions small and dim at 1280; Watch in summer beside Teves; prices in the compass before what is free; the yahrzeit form a bare field before the pricing; Alos 5:50 and 5:49 on the small phone.
+
+Must not be lost: Friday opening, Al HaNissim making room, resh into windows, table into leather, compass gold, legible real screens, Watch with its sentence, quiet copy and free and Premium table, native scrolling, one palette and one light.
+
 ## AF, blind, on live v129 (26 December 2026, 17:10 UTC): 8.6 overall
 
 New reviewer, not told version or earlier scores; true scroll recordings of davenapp.com (laptop 1280x800, phone 390x844, small phone 320x427), then own tests in Chromium. Not verified: real iPhone, Watch, Safari, trackpad; phone touch at three places only.
