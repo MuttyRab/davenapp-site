@@ -1,6 +1,15 @@
-# State, 27 December 2026: v132 answers blind review AH (8.0 on live v131)
+# State, 27 December 2026, afternoon: v133 in its tests, v132 LIVE (main `ee69dcfd2f5791e07baa8e8b37ddf5d681ee315c`)
 
-- Candidate `w32`/`build32` (kept in `next32/`, `build32/`), preview 8814. Rollback for it: release 44, v131, main `06471a0fe0b65e887cecb7c92110c1512e3e86e1`.
+- **Blind review AI of v132: 8.2** (REVIEW-LOG.md). Its judder was the recorder's; record with `SLOW=6`.
+- **v133** (`w33`/`build33`, kept in `next33/`): three faults mended. On phones the empty answer of the yahrzeit tool took no room and the candle stood behind the words; Ya'aleh V'yavo is shown from a line without a Name, because that page is dimmed; the caption under the zmanim picture on the smallest phones stood still at Alos (`says` had the array in place of the function that chooses it). Text of the pull request: `v/tmp/body62.md`. Ship only after `ended.sh` agrees.
+- **v134 in the making** (`w34`/`build34`, kept in `next34/`, preview 8818). Written, not yet looked at: "The day changes" keeps a page on the glass from Purim to the end, and pages change through blank paper (`film.js` days(), `.add__paper`); the siddur rests at Shacharis and at the Haggadah only, and both shelf lists are shorter; the price under the Premium list; the line on six opinions; the compass words go before "Today is" comes.
+- Still to do for v134: a Kedusha page without a Name (and without "Adonoy" in the English) as `ked2-a`, both `yaa2-page` and it in `cap3/` at 1206 x 2622; then `pas34/put.py` (`next34/put.py`) with `ONLY='(19,32)'` into `pas34/out`, then `ROLLS=... tools/paper.py days|kedusha desk|port`. Look at every state empty and filled, on phones too.
+
+# State, 27 December 2026: release 45 (v132) is LIVE since 12:00 UTC, pull request 53, main `ee69dcfd2f5791e07baa8e8b37ddf5d681ee315c`
+
+- It answers blind review AH (8.0 on v131). Live check: 503 files equal, no broken link, no layout shift on six screens. Phone captures `out33/`. Blind review AI is next: kit `critic-ai/` (`v/tmp/kitai.sh`), one new reviewer, no scores or history.
+
+- Candidate `w32`/`build32` (kept in `next32/`, `build32/`), preview 8814. Rollback: release 44, v131, main `06471a0fe0b65e887cecb7c92110c1512e3e86e1`.
 - **One headline and one prayer text at a time.** The old words go in 0.16 s (`.is-hush`), the next come after that. A prayer text on the phone changes only while its screen is dark: `gpu-passage/put.py` (`TURN`, `MID`, `lit`; run with `ONLY='(19,32)'` for those pictures alone) for the way from the menorah to the leather, `tools/dark.py` for the Kedusha film (from the scene's own pictures) and for putting both into the packed films (`ROLLS=... python tools/dark.py days|kedusha desk|port`), `.add__sleep` in `film.js` for Ya'aleh V'yavo, whose page begins with a Name and so is never slid in. Nothing was rendered again.
 - **Zmanim:** the words and the glass show the same five hours. The film still passes sunrise and early afternoon, so there the pane lies on the glass however far away the camera is (`over_`); where there is no pane the words wait for the film (`spans`).
 - **Today's letters:** never another day's beside today's date (`was` only when a day is chosen).
