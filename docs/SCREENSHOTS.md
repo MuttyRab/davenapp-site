@@ -65,9 +65,19 @@ Four captures of Daven 1.0.11, its web build at 402 x 874 with Premium on, New Y
 
 The same four captures are the pages of the volumes that are taken off the shelf and opened (`assets/tome/page-*.webp`, `tools/tome.py`). Each is the app's own screen from its top down to the end of a line above the app's toolbar; nothing on it is changed but the tone. For `m-daf` the picture is cut to the page of Gemara and its heading. A volume with an app screen between its covers is this site's own staging: the app shows the page on the phone.
 
-## The free siddur that opens
+## The free siddur that opens (release 43)
 
-Five captures of Daven 1.0.11, its web build, New York, nusach Ashkenaz, Hebrew, without Premium (`tools/capture2.cjs`, `tools/set17.cjs`): Shacharis, Mincha and Maariv with the clock at 23 December 2026 (8:10 AM, 3:10 PM and 6:10 PM), Tehillim 1 at the same day, and Megillas Esther with the clock at 22 March 2027, 7:10 PM. `tools/sid.py` cuts each into the pages of a book: on the left the app's own screen from its top down, on the right the lines that follow in the same capture, each ending at the end of a line. Nothing on them is changed but the tone. A siddur with app screens between its covers is this site's own staging: the app shows the pages on the phone, one under the other.
+Five passages of Daven 1.0.11, its web build, New York, nusach Ashkenaz, Hebrew, without Premium (`tools/set20.cjs`): Shacharis (Eizehu mekoman) at 23 December 2026, 8:10 AM; Maariv (Adon olam) the same day, 6:10 PM; Tehillim 119 (from "gemol"); the Haggadah (Ha lachma anya and Mah nishtanah); and Megillas Esther (Ish yehudi) at 22 March 2027, 7:10 PM. They are passages in which the Name does not stand, so no leaf and no cover ever goes over it. `siddur3d/tex.py` cuts each between two lines into a right and a left page and puts ink on the paper of the book; not a word is changed or left out within a page. A printed siddur is this site's own staging: the app shows its pages on the phone, one under the other.
+
+## English with the Hebrew (release 43)
+
+Shalom Aleichem of Daven 1.0.11 with Premium, 23 December 2026, 3:40 PM, twice from one build (`tools/set21.cjs`): Hebrew alone, and with the English under it. The page goes from the first to the second line by line; both ends are the app's own pictures, and the lines between them are cut from these two.
+
+## The day you keep, and the names you carry (release 43)
+
+The app's calendar and its list for the sick, Daven 1.0.11 with Premium in the dark theme, New York, 29 December 2026, 6:20 PM (`tools/set19.cjs`). The yahrzeit and the three names are made up, and the page says so. The candle, the Tehillim and the iPhone are a 3D scene (`evening3d/`); the screens are laid into it with the light they throw.
+
+"When is the yahrzeit?" (`yahrzeit.js`) reckons on the visitor's own device by the rules of the app's calendar: compared with the app's own code for 91,429 dates, none different. Nothing that is typed there leaves the page.
 
 ## Everything else
 
