@@ -126,6 +126,7 @@ body=f'''
       <li>Daf Yomi, in beta <small>Today’s daf as the printed page, with English line by line.</small></li>
       <li>English with the Hebrew <small>A translation under the Hebrew, or the Hebrew written out in English letters.</small></li>
     </ul>
+    <p class="shelf-run__price">$3.99 a month, $29.99 a year, or $79.99 once.</p>
     </div></div>
   </div></div>
   </div>

@@ -5,16 +5,16 @@ S='/tmp/claude-0/s/286183541315/scratchpad/';sys.path[:0]=[H+'/../gpu-between',S
 import glass;glass.ZONES=((0,1,0,.4),(0,1,.4,.8),(0,1,.8,1))
 import swap;from swap import read,rgb,view;import bpy
 import cine as C;from cine import *;ns=C.ns;cv2.setNumThreads(4)
-src,out=A[:2];forms=A[2:] or['desk','port'];os.makedirs(out,exist_ok=True);PAGES=('yaa2-page','ked2-a');P=[ns['screen'](n) for n in PAGES]
+src,out=A[:2];forms=A[2:] or['desk','port'];os.makedirs(out,exist_ok=True);PAGES=('yaa2-page','kedusha-a');P=[ns['screen'](n) for n in PAGES]
 bpy.context.scene.view_settings.view_transform='AgX'
 lin=lambda p:np.where(p<=.04045,p/12.92,((p+.055)/1.055)**2.4).astype(np.float32)
 MEAN=[glass.means(lin(p)) for p in P];CREAM=np.array(lin(np.array([247,241,230],np.float32)/255))    # the lit page of the Kedusha film was one plain colour
 soft=lambda q:(lambda q:q*q*(3-2*q))(float(np.clip(q,0,1)))
-TURN=(20,31);MID=sum(TURN)/2;DARK=1.5;lit=lambda i:soft((abs(i-MID)-DARK)/(MID-DARK-TURN[0]))                # between these two pictures of the way the page empties to its paper and the next stands on it: never two prayers at once, never a dark glass. Neither page has a Name in sight. scroll.js lets nobody rest between them (20/48, 31/48)
-PAPER=np.linspace(np.float32([250,247,238]),np.float32([244,239,230]),2622)[:,None,:].astype(np.float32)/255;TOP=186              # under the clock, which stays
+TURN=(20,31);MID=sum(TURN)/2;DARK=1.5;lit=lambda i:soft((abs(i-MID)-DARK)/(MID-DARK-TURN[0]))                # between these two pictures of the way the page empties to its paper and the next stands on it: never two prayers at once, never a dark glass. The first page has no Name in sight; the head of the second, where the English has one, is never faded (WHOLE). scroll.js lets nobody rest between them (20/48, 31/48)
+PAPER=np.linspace(np.float32([250,247,238]),np.float32([244,239,230]),2622)[:,None,:].astype(np.float32)/255;TOP=186;WHOLE=(186,580)              # under the clock, which stays. The first lines of the Kedusha page are there or they are not
 def shown(k,v):
     if v>=1:return P[k]
-    q=P[k].copy();q[TOP:]=q[TOP:]*v+PAPER[TOP:]*(1-v);return q
+    q=P[k].copy();h=q.shape[0];t=round(WHOLE[k]*h/2622);q[t:]=q[t:]*v+(PAPER if h==2622 else cv2.resize(PAPER,(1,h)).reshape(h,1,3))[t:]*(1-v);return q
 def ked(a):                                                                                                 # as roll.py: KG.grade
     a=np.clip(tone(a),0,1);g=cv2.GaussianBlur(np.clip((a[...,0]-a[...,2]-.10)/.18,0,1),(0,0),.6)[...,None];l=a**1.16*np.array([.97,1.,.88],np.float32);y=l.mean(2,keepdims=True);l=y+(l-y)*1.12;return np.clip(a*np.array([1.05,.985,.86],np.float32)*g+(1-g)*l,0,1)
 def edge(a,b,q):                                                                                            # as cine.py: dates.edge
