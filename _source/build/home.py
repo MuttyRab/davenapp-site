@@ -39,7 +39,7 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" id="features" data-days style="--len: 2.8; --wide: 4.4"><div class="act act--days act__stage" data-stay="1.5" data-room=".7" data-full="1.22">
+<section class="run" id="features" data-days style="--len: 2.8; --wide: 3.7"><div class="act act--days act__stage" data-stay="1.5" data-room=".7" data-full="1.22">
   <div class="act__say">
     <h2>The day changes, and the siddur changes with it</h2>
     <div class="takes" data-stay>
@@ -75,7 +75,7 @@ body=f'''
     <h2>Face the right way from anywhere</h2>
     <p>The Prayer Compass is part of Daven Premium. Hold your iPhone flat and turn with the arrow: the moment you face the Western Wall, the whole screen goes gold.</p>
     <p class="facing" data-facing aria-hidden="true"><b>The Western Wall is to your left</b><b>A little more to your left</b><b class="is-on">You are facing the Western Wall</b></p>
-    <p class="act__note">Premium is $3.99 a month, $29.99 a year, or $79.99 once.<span class="turns"> Here, your scrolling does the turning.</span></p>
+    <p class="act__note turns">Here, your scrolling does the turning.</p>
   </div>
   <div class="act__see reel">
     <picture><source media="{TALL}" srcset="assets/film/compass-port.avif" type="image/avif" width="880" height="1320" /><img class="reel__still" src="assets/film/compass-desk.avif" width="1600" height="900" alt="An iPhone lies on Jerusalem stone with Daven’s Prayer Compass open. The arrow points straight ahead, to the Western Wall, and the screen has turned gold: Facing the Western Wall." loading="lazy" decoding="async" /></picture>
@@ -113,7 +113,7 @@ body=f'''
   </div></div>
   <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
     <h2>The daily siddur is free, and it stays free</h2>
-    <p><span data-leaf>Shacharis</span>, Mincha and <span data-leaf>Maariv</span>. <span data-leaf>All 150 Tehillim</span>, <span data-leaf>the megillos</span> and the <span data-leaf>Pesach Haggadah</span>. Local zmanim, the calendar and the weekly parsha. No account, no ads, and every text names its source.</p>
+    <p><span data-leaf>Shacharis</span>, Mincha and Maariv. <span data-leaf>All 150 Tehillim</span>, <span data-leaf>the megillos</span> and the <span data-leaf>Pesach Haggadah</span>. Local zmanim, the calendar and the weekly parsha. No account, no ads, and every text names its source.</p>
     <div class="get">{badge()}</div>
   </div></div>
   <div class="act__say shelf-run__more" id="premium"><div class="shelf-run__list">

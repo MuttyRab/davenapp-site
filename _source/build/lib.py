@@ -1,7 +1,7 @@
 import math,re,json
 OUT='/home/user/davenapp-site/'
 APP='https://apps.apple.com/app/id6791022012'
-V='130'
+V='131'
 WALT={'now':'Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button.','siddur':'Siddur on the watch: Shacharis, Mincha, marked now, and Maariv.','zmanim':'Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52.','brachos':'Brachos on the watch: Birchas Hamazon, blessings before eating and blessings after eating.'}
 def watch(n): return f'<img src="assets/app/watch-{n}.webp" width="396" height="484" alt="{WALT[n]}" loading="lazy" decoding="async" />'
 def pic(n,w,h,alt,lazy=True,sizes='(max-width: 53.75em) 90vw, 32vw',cls=''):
@@ -160,7 +160,7 @@ FRI=[341,364,429,525,569,616,709,739,872,930,970,988,1033]
 TALLF='(max-width: 40em), (max-aspect-ratio: 1/1)'
 def window(say,id='zmanim',tag='section',lazy=True,after='',shot='zman',sees='late sun'):
     l=' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return f'''<{tag} class="run" id="{id}" data-window style="--len: 1.9; --wide: 3.3"><div class="act act--window act__stage"{' data-stay="0.9"' if tag == 'section' else ''} data-room="{'.66' if tag == 'section' else '.74'}">
+    return f'''<{tag} class="run" id="{id}" data-window style="--len: 1.9; --wide: 2.4"><div class="act act--window act__stage"{' data-stay="0.9"' if tag == 'section' else ''} data-room="{'.66' if tag == 'section' else '.74'}">
   <div class="act__say">
     {say}
   </div>
@@ -184,7 +184,7 @@ def opening(k,say,alt,len_):
 def nights(say): return opening('nights',say,'A low silver menorah on the first night of Chanukah: the shamash and one candle burn. As the page moves on, a candle is added each night until all eight are lit.',2.2)
 def morning(say): return opening('morning',say,'Daven’s reader at the start of Shacharis on an iPhone, leaning on three leather-bound seforim as the morning light comes round.',0.8)
 # one new thing with every list, and each can be read on the phone beside it
-DAYZ=[('Alos','5:49 AM','Every time says how it is reckoned. This one is when the sun is 16.1° below the horizon.'),('Netz','7:17 AM','Earliest tallis and tefillin was at 6:14, so the list has moved on to sunrise.'),('Latest Shema, Vilna Gaon','9:36 AM','The Magen Avraham’s time was 8:52. Daven lists both, each by name.'),('Mincha Ketanah','2:37 PM','What is still to come stands on top. What has passed moves below.'),('Shkiah','4:32 PM','Reckoned for the place where you are, on your phone, even offline.'),('Tzeis','5:18 PM','Nightfall by three small stars. When your phone goes dark for the night, Daven does too.'),('Alos, tomorrow','5:49 AM','The day is over, and tomorrow’s first zman is already there.')]
+DAYZ=[('Alos','5:49 AM','Every time says how it is reckoned. This one is when the sun is 16.1° below the horizon.'),('Latest Shema, Vilna Gaon','9:36 AM','The Magen Avraham’s time was 8:52. Daven lists both, each by name.'),('Shkiah','4:32 PM','What is still to come stands on top. All of it is reckoned for where you are, even offline.'),('Tzeis','5:18 PM','Nightfall by three small stars. When your phone goes dark for the night, Daven does too.'),('Alos, tomorrow','5:49 AM','The day is over, and tomorrow’s first zman is already there.')]
 ZMAN='<div class="when" data-stay><div class="zman zman--day" data-zman-day aria-hidden="true">'+''.join(f'<p{" class=is-on" if i==0 else ""}><span>{n}</span> <b>{t}</b> <small>{f}</small></p>' for i,(n,t,f) in enumerate(DAYZ))+'</div><p class="zman zman--now" data-zman hidden><span data-z="name">Latest Shema, Magen Avraham</span> <b data-z="at">10:56 AM</b> <span data-z="left">in 12 hours 44 min, New York, tomorrow</span></p><p class="hour hour--note">The phone shows New York on 23 December</p></div>'
 def times():
     return f'''<section class="times" aria-labelledby="times-title"><div class="wrap">

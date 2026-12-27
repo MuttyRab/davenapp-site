@@ -79,6 +79,16 @@ The app's calendar and its list for the sick, Daven 1.0.11 with Premium in the d
 
 "When is the yahrzeit?" (`yahrzeit.js`) reckons on the visitor's own device by the rules of the app's calendar: compared with the app's own code for 91,429 dates, none different. Nothing that is typed there leaves the page.
 
+## Pages new in release 44
+
+| Used as | Capture | Where in the app | Moment, settings |
+|---|---|---|---|
+| Pages of the rendered machzor | `kol2` (`set27.cjs`, `tex.py`) | Yom Kippur machzor, Kol Nidrei | 10 October 2027, 15:20 New York, Premium on, type 1.5; the lines shown carry no Name |
+| `assets/app/add-kin` | `n-av0` (`set7.cjs`) | Shacharis, Kinnos of the day | 9 Av 5787, 12 August 2027, Hebrew, type 1.5, no Premium |
+| `assets/app/add-yaa` | `n-yaaleh` (`set26.cjs`) | Shacharis, the Amidah, Ya'aleh V'yavo | 1 Teves 5787, 11 December 2026, Hebrew, type 1.5, no Premium |
+
+The status bar above the two reader pages is the one of the other pictures of that scene.
+
 ## Everything else
 
 The App Store badges are Apple's own artwork, English and Hebrew, used unaltered.
