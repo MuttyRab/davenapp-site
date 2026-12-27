@@ -1,0 +1,13 @@
+// real touch flings, forwards, back and in quick reversals: which scenes were seen, and whether a scene ever stood over a place that is not its own. fling.cjs <base> <w> <h> <out prefix> [cpu]
+const {chromium}=require('playwright');const fs=require('fs');const [,,base,W,H,out,cpu]=process.argv;(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:+W,height:+H},deviceScaleFactor:1,isMobile:true,hasTouch:true});const p=await c.newPage();const s=await c.newCDPSession(p);
+await p.goto(base,{waitUntil:'load'});await p.waitForTimeout(2500);if(cpu)await s.send('Emulation.setCPUThrottlingRate',{rate:+cpu});
+// everything is brought in first, by a calm walk
+const HH=await p.evaluate(()=>document.documentElement.scrollHeight);for(let y=0;y<HH;y+=500){await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),y);await p.waitForTimeout(160)}await p.waitForTimeout(1500);await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.waitForTimeout(1500);
+let n=0;const T=[];s.on('Page.screencastFrame',async f=>{const k=n++;T.push(f.metadata.timestamp);fs.writeFileSync(`${out}-${String(k).padStart(3,'0')}.jpg`,Buffer.from(f.data,'base64'));await s.send('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{})});
+await p.evaluate(()=>{window.__f=[];const R=DAVEN.roll;(function t(){__f.push([Math.round(performance.now()),Math.round(scrollY),...R.joins.map(j=>+(j.q??-1).toFixed(3)),...R.runs.slice(0,4).map(r=>+((r.film?.drawn??0)/((r.film?.head?.n||2)-1)).toFixed(2))]);requestAnimationFrame(t)})()});
+await s.send('Page.startScreencast',{format:'jpeg',quality:70,everyNthFrame:1});const x=Math.round(W/2),y0=Math.round(H*.6);
+const f=async(d,v)=>s.send('Input.synthesizeScrollGesture',{x,y:d>0?y0:Math.round(H*.4),yDistance:-d,speed:v,preventFling:true});
+await f(1300,3500);await f(1500,3500);await f(1600,3500);await p.waitForTimeout(500);await f(-1800,3500);await f(1500,3500);await f(-2600,3500);await p.waitForTimeout(700);
+await s.send('Page.stopScreencast');const F=await p.evaluate(()=>__f);const J=await p.evaluate(()=>DAVEN.roll.joins.map(j=>[j.two.top,j.long,j.end,j.slack]));fs.writeFileSync(out+'.json',JSON.stringify({F,J,T}));
+let bad=0;const lagMax=J.map(()=>0);for(const f of F)J.forEach(([t,l,e,sl],i)=>{const q=f[2+i];const y=f[1];if(y>t+l*.95+(sl||1e9)+40&&q<1)bad++;if(y<t-(sl||1e9)-40&&q>0)bad++;});
+const g=F.slice(1).map((f,i)=>f[0]-F[i][0]).sort((a,b)=>a-b);console.log(W,H,'frames',F.length,'pictures',n,'passage out of its place',bad,'frame ms median',g[g.length>>1],'p95',g[Math.floor(g.length*.95)],'seen q strictly between:',J.map((_,i)=>F.filter(f=>f[2+i]>0&&f[2+i]<1).length).join('/'));await b.close()})()
