@@ -1,5 +1,13 @@
 # State, 28 December 2026: release 51 (v138) is LIVE since about 17:58 UTC, pull request 59, main `fbf9c5f63be32d6001bf8fc07ae81d50e790c557`. Rollback: v137, main `ce5646b96e11882caa8569f42683c75c796de7fe`
 
+## v139 (`w39`, `build39`, preview 8828), answers blind review AN (8.7 on v138)
+
+- **Siddur** (`film.js` shelf(): `WAY`, `BOOK` stays and leaf length; `film.css` `--drop`, `--book`, the overlap of `.shelf-run__more`): opening longer, closed book, Haggadah and machzor shorter. `v/tmp/share.cjs` lists which picture stands at which place of the page.
+- **Words in the sink**: `on_` remembers which way it goes (`shown_`, `rising`); `lend()` hands the words back without a transition. Tests: `v/tmp/flk.cjs` (switches per way: 1), `v/tmp/blink.cjs` (lowest opacity: 1).
+- **Evening**: `COME` brings the phone in within the first quarter; `leaf-eve-chosen.webp` (`tools/set39b.cjs`, `tools/chosen39.py`) comes out of the touched day; `me.lean` in `leaves()` is the camera going in.
+- **Kedusha**: new captures (`tools/set39.cjs`), laid into the same renders (`tools/push39.py`), passage pictures from `_source/gpu-passage`.
+- **Resting pictures by direction** (`v/tmp/same.cjs`: the page at rest at the same places from above and below): what is left are the stretches that finish by themselves.
+
 ## v138 (`w38`, `build38`, preview 8826), answers blind review AM (8.6 on v137)
 
 - **Zmanim to compass** (`scroll.js` `PASS.lay`, `join()`): on wide windows the phone keeps its left side and grows to the right, so its edge never crosses the words; the old words leave at contact, the new come on clear ground (`j.marks`, `j.parts`). The compass film starts inside the passage (`one.before.long * 0.38`, and the passage lets go of it at q 0.82): nothing stands still. `pace` gives "A little more to your left" its time.
