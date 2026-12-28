@@ -3,7 +3,9 @@
 ## LIVE: v137 (release 50), main ce5646b96e11882caa8569f42683c75c796de7fe, pull request 58, 28 Dec ~15:00 UTC. Rollback: v136, main 89f709c035c4620f90393eecb5a158bf1e960bea
 
 - 512 files equal to the repo, 14 pages answer 200, live gate 0.000 at six screens, problems 0. 36 phone captures looked over and sent.
-- OPEN after the kit (no browser beside a recording): (1) run `tools/through.cjs` on v136 (8822) and v137 (8824), also with ROLLS=1, and look at the places v137 adds; with films blocked at 768x1024, page 10455, the compass words stand dim behind the passing phone. (2) trace `evening` 4.0% back at 4% going down at 1290x800 (seen once, page 23842; `v/tmp/trc.cjs` is the pattern).
+- Overlap test settled (16:50 UTC): with films on and a rest at each step v136 names 47 places, v137 43; 19 photographed on v137. One is real and older than v137: the note under "Kinnos as a full volume" runs into "Daf Yomi" at 344x882 with 20px letters (19 px; also 25 px at 1290x800 with 24px letters). Fixed in v138 (`w38/film.js` shelf(): `roomy()` measures the longest note). The rest are words of a scene that another scene covers.
+- `evening` 4.0% back at the start (1290x800, seen once in v137's rounds): not seen in nine traced runs (`tre.cjs`); cause unknown.
+- v138 in work: `w38`, `build38`, server 8826.
 - Next: blind review AM (`critic-am`, kit by `kitam.sh`, being recorded), log its score; then its points. After the kit: go on with the older shelf layers (21 of 56; `kill -CONT` the `between.py` worker or start night2.sh again).
 
 ## v137 in work (28 Dec, 12:50 UTC); live is v136, main 89f709c0
