@@ -1,4 +1,4 @@
-# State, 28 December 2026: release 50 (v137) is LIVE, main `ce5646b96e11882caa8569f42683c75c796de7fe`. v138 is landed on the branch and in its tests (17:00 UTC); it ships when `ended.sh` says so
+# State, 28 December 2026: release 51 (v138) has passed both rounds and is being shipped. Rollback: v137, main `ce5646b96e11882caa8569f42683c75c796de7fe`
 
 ## v138 (`w38`, `build38`, preview 8826), answers blind review AM (8.6 on v137)
 
