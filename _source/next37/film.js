@@ -309,7 +309,7 @@
   (function evening() {
     const root = document.querySelector('[data-evening]'); if (!root) return; const film = roll(root.querySelector('.reel'), 'evening'); const pages = leaves(film, ['eve-yahrzeit', 'eve-cholim'], [[2, 3]], 0.3); near(root, '1400px', pages.fetch);
     const items = all(root, '[data-eve] > li'); let at = 0; let lit = -1; const mark = (k) => { if (k !== lit) { lit = k; items.forEach((e, i) => e.classList.toggle('is-on', i === k)); } }; mark(0);
-    let far_ = 0; film.whole_ = (w, rests) => (far_ = through(w, 0.02, 0.36, far_, rests)); /* the phone comes in from the side of the picture: nobody is left with half of it */ const one = run(root, { film, from: 0.3, to: 0.08, pass: tall.matches ? [0.75, 0.2] : [0.6, 0.3] }); // the camera has come to the phone by 0.6 (the film's own places); then the calendar is read, the page turns, and the names are read, while the camera still goes nearer
+    let far_ = 0; film.whole_ = (w, rests) => (far_ = through(w, 0.01, 0.48, far_, rests)); /* the phone comes in from the side of the picture: nobody is left with half of it */ const one = run(root, { film, from: 0.55, to: 0.08, pass: tall.matches ? [0.75, 0.2] : [0.6, 0.3] }); // the camera has come to the phone by 0.6 (the film's own places); then the calendar is read, the page turns, and the names are read, while the camera still goes nearer
     one.also = (p, _, dt, rests) => { at = through(p, 0.72, 0.84, at, rests); pages.extra = ease((at - 0.72) / 0.12); mark(pages.extra > 0.5 ? 1 : 0); pages.near = clamp((p - 0.45) / 0.55) * (tall.matches ? 0.7 : 1); pages.lay(); };
   })();
   window.DAVEN.roll.set = true; lay();

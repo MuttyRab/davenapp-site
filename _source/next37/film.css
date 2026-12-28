@@ -155,7 +155,7 @@
 .act--window { background: var(--night); color: var(--ivory); --focus: var(--glow); }
 .act--window .act__say { margin-inline-start: auto; margin-inline-end: var(--edge); width: calc((100% - 2 * var(--edge)) * 0.465); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--window .act__say { width: calc((100% - 2 * var(--edge)) * 0.4); } }
-.act--window .act__see::after { background: linear-gradient(270deg, rgb(13 10 6 / 0.66), rgb(13 10 6 / 0.72) 24%, rgb(13 10 6 / 0.82) 34%, rgb(13 10 6 / 0.7) 41%, rgb(13 10 6 / 0.42) 47%, rgb(13 10 6 / 0.16) 54%, transparent 64%); } /* the words stand on the wall beside the window, in its shade */
+.act--window .act__see::after { background: linear-gradient(270deg, rgb(13 10 6 / 0.8), rgb(13 10 6 / 0.82) 24%, rgb(13 10 6 / 0.84) 34%, rgb(13 10 6 / 0.7) 41%, rgb(13 10 6 / 0.42) 47%, rgb(13 10 6 / 0.16) 54%, transparent 64%); } /* the words stand on the wall beside the window, in its shade */
 .act__say .hour--note { display: block; margin-top: 10px; font-size: clamp(1.0625rem, 1.32vw, 1.3rem); color: #e6dac4; } .hour--note span { opacity: 1; }
 .act--window .reel > *, .act--window .reel__still { object-position: 100% 70%; }
 .zman { padding-top: 4px; }
@@ -267,7 +267,7 @@ body .plans .ask h2 { color: var(--ivory); }
 @media (hover: hover) { .act--last .get__free { display: none; } }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--last .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.86), rgb(13 10 6 / 0.74) 30%, rgb(13 10 6 / 0.44) 41%, transparent 56%), linear-gradient(rgb(13 10 6 / 0.5), transparent 15%); } }
 .act--last .scan { display: flex; align-items: center; gap: 16px; color: #fbf3e2; line-height: 1.35; text-shadow: 0 0 14px rgb(13 10 6 / 0.9), 0 1px 3px rgb(13 10 6 / 0.7); }
-.act--last .scan img { padding: 7px; background: #fff; border-radius: 8px; }
+.act--last .scan span { margin: -26px -36px; padding: 26px 36px; background: radial-gradient(closest-side, rgb(13 10 6 / 0.62), rgb(13 10 6 / 0.4) 55%, transparent); } .act--last .scan img { position: relative; padding: 7px; background: #fff; border-radius: 8px; }
 @media (hover: none) { .act--last .scan { display: none; } }
 
 @media (max-width: 40em), (max-aspect-ratio: 1/1) {
@@ -662,7 +662,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .is-live .is-pinned#compass + .today .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.94), rgb(13 10 6 / 0.86) 36%, transparent 54%); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) {
   .is-live .today:not([hidden]) + .is-held#watch { position: relative; z-index: 28 !important; /* above the date, which the script lays at 27 */ margin-top: calc(-1 * var(--seam)); --seam: 24svh; } .is-live .today:not([hidden]) + .is-held#watch > .beside { background: none; }
-  .is-live .today:not([hidden]) + .is-held#watch .act__see { background: none; -webkit-mask-image: linear-gradient(transparent, #000 var(--seam)); mask-image: linear-gradient(transparent, #000 var(--seam)); }
+  .is-live .today:not([hidden]) + .is-held#watch .act__see { background: none; -webkit-mask-image: linear-gradient(transparent calc(0.54 * var(--seam)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam)), #000 var(--seam)); mask-image: linear-gradient(transparent calc(0.54 * var(--seam)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam)), #000 var(--seam)); } /* it begins under the App Store button, which stays white */
   .is-live .today:not([hidden]) + .is-held#watch .act__see::after { background: linear-gradient(transparent 87%, rgb(13 10 6 / 0.45) 95%, var(--night)); }
 }
 @media (max-width: 40em), (max-aspect-ratio: 1000/1000) {
@@ -687,7 +687,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 /* behind the Watch it is dark from the seam with the date to where the shelf comes up: what has gone before is never seen through it */
 .is-live .today:not([hidden]) + .is-held#watch { --lift: 17svh; background: linear-gradient(transparent var(--seam, 0px), var(--night) var(--seam, 0px), var(--night) calc(100% - var(--lift)), transparent calc(100% - var(--lift))); }
 .is-live .is-held#watch + .shelf-run { --rise: 17svh; margin-top: calc(-1 * var(--rise)); }
-.is-live .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent, #000 var(--seam), #000 70%, transparent 93%); mask-image: linear-gradient(transparent, #000 var(--seam), #000 70%, transparent 93%); }
+.is-live .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent calc(0.54 * var(--seam, 0px)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam, 0px)), #000 var(--seam, 0px), #000 70%, transparent 93%); mask-image: linear-gradient(transparent calc(0.54 * var(--seam, 0px)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam, 0px)), #000 var(--seam, 0px), #000 70%, transparent 93%); }
 .is-live .today:not([hidden]) + .is-held#watch .act__see::after { background: linear-gradient(transparent 66%, rgb(13 10 6 / 0.55) 88%); }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) {
   .is-live .is-held#watch + .shelf-run { --rise: 11svh; } .is-live .today:not([hidden]) + .is-held#watch { --lift: 11svh; }
@@ -727,7 +727,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .is-live.is-sunk #watch.is-held { height: calc(var(--stand, 100svh) + var(--turns, 135svh) + var(--sunk)); }
 .is-live.is-sunk .is-held#watch + .shelf-run { z-index: 27; background: var(--night); margin-top: calc(var(--drop) - 100svh - 2 * var(--sunk)); scroll-margin-top: calc(-1 * var(--sunk) - 26svh); } .is-live.is-sunken .is-held#watch + .shelf-run { z-index: 29; }
 .is-live.is-sunk .shelf-run.is-taken .shelf-run__free { margin-top: var(--sunk); }
-.is-live.is-sunk .today:not([hidden]) + .is-held#watch { --lift: 0px; } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent, #000 var(--seam)); mask-image: linear-gradient(transparent, #000 var(--seam)); } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see::after { background: none; }
+.is-live.is-sunk .today:not([hidden]) + .is-held#watch { --lift: 0px; } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent calc(0.54 * var(--seam, 0px)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam, 0px)), #000 var(--seam, 0px)); mask-image: linear-gradient(transparent calc(0.54 * var(--seam, 0px)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam, 0px)), #000 var(--seam, 0px)); } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see::after { background: none; }
 .is-sunk .beside > div:last-child { transition: opacity 0.3s; } .is-sunk .beside.is-hush > div:last-child { opacity: 0; transition: opacity 0.18s; }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-sunk { --drop: 100svh; } .is-live.is-sunk .shelf-run.is-taken .shelf-run__free { margin-top: calc(var(--sunk) - 21px); } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent, #000 13%); mask-image: linear-gradient(transparent, #000 13%); }
   .sink > i:first-of-type { background: linear-gradient(var(--night) var(--top), transparent calc(var(--top) + 0.13 * var(--high))); } }
