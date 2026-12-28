@@ -168,6 +168,12 @@ def uvpass(name):                                                               
     import OpenEXR
     ch=OpenEXR.File(f'{O}/{name}-uv.exr',separate_channels=True).parts[0].channels;R_,G_,B_=[ch[k].pixels.astype(np.float32) for k in 'RGB'];np.savez_compressed(f'{O}/{name}-uv.part.npz',id=np.round(B_*4).astype(np.uint8),u=np.clip(R_*65535+.5,0,65535).astype(np.uint16),v=np.clip(G_*65535+.5,0,65535).astype(np.uint16));os.replace(f'{O}/{name}-uv.part.npz',f'{O}/{name}-uv.npz');os.remove(f'{O}/{name}-uv.exr')
 im=s.render.image_settings;im.file_format='OPEN_EXR';im.color_depth='16';im.exr_codec='ZIP';NO=32;NT=12;NC=18
+# the reader bends over the right page, until its lines can be read (28 December 2026): q = 0 is the reader's place of o31, 1 the nearest. n0..n12 go there with the book lying open; r1..r11 come back from there while the first leaf goes over (r5 = t5 with the camera at 1 - 5/12)
+NN=12;NEAR=eval(os.environ.get('NEAR','None')) or A(((X1+68,-128,25),(0,-262,352)),((X1+80,-122,25),(0,-168,250)));SH=A((-.165,-.012),(0,.0))
+def near(q):
+    e=q*q*(3-2*q)*.5+q*.5;a=Vector(eye)-Vector(look);b=Vector(NEAR[1]);to=Vector(look).lerp(Vector(NEAR[0]),e);r=a.length*(b.length/a.length)**e;at=to+a.normalized().lerp(b.normalized(),e).normalized()*r
+    c.location=at*M;c.rotation_quaternion=(to-at).to_track_quat('-Z','Y');c.data.shift_x=D1[0]+(SH[0]-D1[0])*e;c.data.shift_y=D1[1]+(SH[1]-D1[1])*e
+    bpy.context.view_layer.update();ctr=E.matrix_world@Vector((0,Dp/2*M,H/2*M));f0=(ctr-Vector(eye)*M).length;c.data.dof.focus_distance=f0+((to-at).length*M-f0)*soft(q/.5);c.data.dof.aperture_fstop=D1f+(16-D1f)*soft(q/.6)
 import time
 for n in want:
     dst=f'{O}/{F}-{n}';t0=time.time()
@@ -176,6 +182,8 @@ for n in want:
     tame(k if n[0]=='o' else 99)
     if n[0]=='o':pose(k/(NO-1))
     elif n[0]=='c':onward(k/NC)
+    elif n[0]=='n':pose(1);near(k/NN)
+    elif n[0]=='r':pose(1,k/NT);near(1-k/NT)
     else:pose(1,k/NT if k else None)
     s.render.filepath=dst+'.part.exr';bpy.ops.render.render(write_still=True);t1=time.time();uvpass(f'{F}-{n}');os.replace(dst+'.part.exr',dst+'.exr')
     json.dump({'view':[s.view_settings.view_transform,s.view_settings.look,s.view_settings.exposure,s.view_settings.gamma],'camera':[list(r) for r in c.matrix_world],'lens':c.data.lens,'shift':[c.data.shift_x,c.data.shift_y],'spp':spp,**({'c':corners(sc),'f':smooth([(0,0),(1,1)])(1) if k>=NC else ease((k/NC-.55)/.45)} if n[0]=='c' else {}),'seconds':round(time.time()-t0)},open(dst+'.json','w'));print('SID',n,round(t1-t0),round(time.time()-t1),flush=True)

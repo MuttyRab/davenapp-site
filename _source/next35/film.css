@@ -498,6 +498,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 }
 
 .pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .pick input { min-height: 44px; padding: 6px 12px; font: 500 1em/1.2 inherit; font-family: inherit; color: var(--ivory); color-scheme: dark; background: rgb(242 233 215 / 0.07); border: 1px solid rgb(233 187 109 / 0.55); border-radius: 8px; } .pick input:is(:focus, :focus-within) { outline: 3px solid var(--glow); outline-offset: 3px; } .pick button { min-height: 44px; padding: 0; font: inherit; color: var(--glow); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; } .pick button[hidden] { display: none; }
+.today .pick--next { margin-top: 0; gap: 0 20px; }
 @media print { .pick { display: none; } }
 
 /* the watch's own screens, on its glass */

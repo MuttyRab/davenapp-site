@@ -89,6 +89,7 @@ body=f'''
     <p data-day="wish" hidden></p>
     <ul data-day="adds"></ul>
     <p class="pick"><label for="pick-day">Choose another day</label> <input id="pick-day" type="date" data-day="pick" min="2026-12-01" max="2031-12-31" /> <button type="button" data-day="back" hidden>Back to today</button></p>
+    <p class="pick pick--next">Or go to <button type="button" data-next="Rosh Chodesh">Rosh Chodesh</button> <button type="button" data-next="Purim">Purim</button> <button type="button" data-next="Chol HaMoed Pesach">Chol HaMoed</button></p>
     <p data-day="ready">Open Daven now and all of it is in its place.</p>
     <div class="get">{badge()}</div>
   </div>
