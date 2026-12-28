@@ -127,9 +127,32 @@ body=f'''
       <li>Daf Yomi, in beta <small>Today’s daf as the printed page, with English line by line.</small></li>
       <li>English with the Hebrew <small>A translation under the Hebrew, or the Hebrew written out in English letters.</small></li>
     </ul>
-    <p class="shelf-run__price">$3.99 a month, $29.99 a year, or $79.99 once.</p>
     </div></div>
   </div></div>
+  </div>
+</section>
+
+<section class="shelf-run shelf-run--cost">
+  <div class="act__say shelf-run__cost plan">
+    <h2>What’s free, and what’s Premium</h2>
+    <div class="both-ways">
+     <div>
+      <h3>Free for everyone</h3>
+      <ul class="also"><li>The daily siddur in four nusachim</li><li>All 150 Tehillim</li><li>Zmanim and the Jewish calendar</li><li>The megillos and the Haggadah</li><li>Kinnos inside the Tisha B’Av davening</li><li>Daven on Apple Watch</li></ul>
+     </div><div>
+      <h3>In Premium</h3>
+      <ul class="also"><li>Machzorim, Selichos and Kinnos</li><li>Daf Yomi, in beta</li><li>The Prayer Compass</li><li>English with the Hebrew</li><li>Six zmanim opinions, side by side</li><li>Yahrzeits and a cholim list</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
+     </div>
+    </div>
+    <h2 class="costs">What Premium costs</h2>
+    <p>Free to download. Yearly and monthly begin with 7 days free, for eligible new subscribers.</p>
+    <dl>
+      <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
+      <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7 days free</span></dd></div>
+      <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
+    </dl>
+    <div class="get">{badge()}</div>
+    <p class="fine">US prices; the app shows your local price and trial eligibility before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically unless you cancel in your Apple Account settings at least 24 hours before the trial or billing period ends.</p>
   </div>
 </section>
 
@@ -147,42 +170,17 @@ body=f'''
   </div>
 </div></section>
 
-<section class="keepday" data-yahrzeit aria-labelledby="keep-title"><picture class="keepday__see" aria-hidden="true"><source media="(max-width: 40em), (max-aspect-ratio: 1/1)" srcset="assets/film/yahrzeit-port.avif?v={V}" width="1080" height="900" /><img src="assets/film/yahrzeit-desk.avif?v={V}" width="2000" height="1000" alt="" loading="lazy" decoding="async" /></picture><i class="keepday__glow"></i><div class="wrap">
+<section class="keepday" data-yahrzeit aria-labelledby="keep-title"><i class="keepday__glow"></i><div class="wrap">
   <div>
     <h2 id="keep-title">When is the yahrzeit?</h2>
     <p>Choose the day of the petirah. It stays on this page and is sent nowhere.</p>
+  </div>
+  <div>
     <p class="pick"><label for="keep-day">The day</label> <input id="keep-day" type="date" min="1800-01-01" /></p>
     <p class="keepday__night"><label><input type="checkbox" /> <span>It was after sunset</span></label></p>
+    <output for="keep-day" hidden><b data-hebrew></b><span>Next on <span data-next></span>, from sunset on <span data-eve></span>.</span><small data-adar hidden>In a leap year this shows Adar I. Customs differ; ask your rav.</small></output>
   </div>
-  <output for="keep-day" hidden><b data-hebrew></b><span>Next on <span data-next></span>, from sunset on <span data-eve></span>.</span><small data-adar hidden>In a leap year this shows Adar I. Customs differ; ask your rav.</small></output>
 </div></section>
-
-<section class="shelf-run shelf-run--cost">
-  <div class="act__say shelf-run__cost plan">
-    <h2>What’s free, and what’s Premium</h2>
-    <img class="volumes" src="assets/film/table.avif" width="2400" height="960" alt="On one table: Tehillim and the siddur, which are free, and the Premium volumes: machzor, Selichos, Kinnos, Daf Yomi and Perek Shirah." loading="lazy" decoding="async" />
-    <div class="both-ways">
-     <div>
-      <img class="volumes volumes--part" src="assets/film/table.avif" width="2400" height="960" alt="Tehillim and the siddur." loading="lazy" decoding="async" />
-      <h3>Free for everyone</h3>
-      <ul class="also"><li>The daily siddur in four nusachim</li><li>All 150 Tehillim</li><li>Zmanim and the Jewish calendar</li><li>The megillos and the Haggadah</li><li>Kinnos inside the Tisha B’Av davening</li><li>Daven on Apple Watch</li></ul>
-     </div><div>
-      <img class="volumes volumes--part" src="assets/film/table.avif" width="2400" height="960" alt="The Premium volumes: machzor, Selichos, Kinnos, Daf Yomi and Perek Shirah." loading="lazy" decoding="async" />
-      <h3>In Premium</h3>
-      <ul class="also"><li>Machzorim, Selichos and Kinnos</li><li>Daf Yomi, in beta</li><li>The Prayer Compass</li><li>English with the Hebrew</li><li>Six zmanim opinions, side by side</li><li>Yahrzeits and a cholim list</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
-     </div>
-    </div>
-    <h2 class="costs">What Premium costs</h2>
-    <p>Free to download. Yearly and monthly begin with 7 days free, for eligible new subscribers.</p>
-    <dl>
-      <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
-      <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7 days free</span></dd></div>
-      <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
-    </dl>
-    <div class="get">{badge()}</div>
-    <p class="fine">US prices; the app shows your local price and trial eligibility before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically unless you cancel in your Apple Account settings at least 24 hours before the trial or billing period ends.</p>
-  </div>
-</section>
 
 <section class="plans"><div class="wrap">
   <div class="ask" id="faq">

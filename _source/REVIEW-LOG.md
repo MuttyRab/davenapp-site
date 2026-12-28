@@ -1121,3 +1121,16 @@ Seconds refer to the film named: D = desktop.mp4, P = phone.mp4, S = small-phone
 
 I changed nothing outside `/tmp/claude-0/s/286183541315/scratchpad/critic-ad/own/`. The evidence is there: `recall.md`, plus `z/book.png` (torn leaf), `live/prem.png` (Premium link), `live/cmpd.png` and `live/cmpp.png` (same position, two different pictures), and `live/nud.png` (30 px nudge test).
 
+
+## Blind reviewer AK, live release 48 (v135), 28 December 2026: 8.5
+
+Wow 9.0, 3D 9.1, motion and handovers 8.3, control by the scroll 8.4, information per screen 7.7, clarity and conversion 8.8, phone 8.4, small phone 7.4, typography 8.3, faithfulness 9.1. (Saw the working rules of the repository in its context, no earlier score.)
+
+Holding it back:
+- **A. Handovers that rest on nothing.** One swipe can end inside one: the Watch cut by the bar over bare stone without words; the words "Western Wall" cut, without words; two half scenes; a cut candle over a second one like it. On a phone the lower half black.
+- **B. Facts an ordinary swipe skips.** Latest Shema with the six opinions, Tehillim and Megillas Esther in the siddur, Kinnos.
+- **C. The second half is long and says things twice.** The free list and the price stand there twice; the daf, calendar and cholim pages are too small or dark to read. About a quarter less.
+
+Smaller: on a phone Al HaNissim stands double in Ya'aleh V'yavo for a moment, and the phone covers the last word of the gold Kedusha line; the last scene shows behind the Kedusha heading; on the smallest phone Alos stands over daylight; the compass arrow cut at the right edge; a calendar phone cut at the right; Kol Nidrei or the Haggadah at one position, by direction.
+
+Must not be lost: the letter becoming lit windows, the opening's light and "Good Shabbos", Al HaNissim opening, the siddur opening, the compass turning gold, the accuracy, native scrolling, restraint, "no account, no ads".
