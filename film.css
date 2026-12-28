@@ -513,7 +513,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   .is-live .shelf-run.is-taken .shelf-run__free { display: block; min-height: calc(var(--book) + var(--early, 0px)); margin: 0 0 calc(-1 * var(--early, 0px)) var(--edge); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__free .shelf-run__in { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } .is-live .shelf-run__more { display: block; min-height: max(168svh, 60rem); padding-block: 0; } .is-live .shelf-run__list { position: sticky; top: 0; min-height: min(100svh, 60rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 }
 /* the watch keeps its place while its own screens go by under the crown */
-.is-live .beside-run.is-held { height: calc(var(--stand, 100svh) + var(--turns, 135svh)); } .is-live .beside-run.is-held > .beside { position: sticky; top: calc((100svh - var(--stand, 100svh)) / 2); }
+.is-live .beside-run.is-held { height: calc(var(--stand, 100svh) + var(--turns, 146svh)); } .is-live .beside-run.is-held > .beside { position: sticky; top: calc((100svh - var(--stand, 100svh)) / 2); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .is-live .beside-run.is-held > .beside { min-height: 100svh; } }
 [data-face] { transition: color 0.3s; } [data-face].is-on { color: var(--glow); }
 
@@ -554,7 +554,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   .is-live .shelf-run.is-taken .act__see { height: calc(100svh - var(--lines, 280px)); } .is-live .shelf-run.is-taken .act__see > .cine, .is-live .shelf-run.is-taken .reel__still { top: max(54px, 100% - 125vw); height: min(100% - 54px, 125vw); object-position: 78% 50%; } .is-live .shelf-run.is-taken .act__see::after { background: linear-gradient(0deg, var(--night), transparent 13%), linear-gradient(var(--night) max(54px, 100% - 125vw), transparent calc(max(54px, 100% - 125vw) + 14%)); } .is-live .shelf-run.is-taken .shelf-run__more { padding-top: 0 !important; }
   /* the film has the whole width of its picture here, also where the window shows only a part of it: the camera can stand back from it with nothing but a transform. It hangs from the same point as the still picture */
   .is-live .shelf-run.is-taken .act__see > .cine { inset-inline: 78% auto; width: auto; min-width: 100%; aspect-ratio: 27 / 25; translate: -78% 0; transform-origin: 78% 50%; }
-  .is-live .shelf-run.is-taken .shelf-run__free { min-height: calc(250svh + var(--lines, 280px) + var(--early, 0px)); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__in { display: block; position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 24px 0 14px; } .is-live .shelf-run.is-taken .shelf-run__in h2 { font-size: 1.625rem; } .is-live .shelf-run.is-taken .shelf-run__in p { font-size: 1rem; line-height: 1.45; } .is-live .shelf-run.is-taken .shelf-run__in > * + * { margin-top: 10px; }
+  .is-live .shelf-run.is-taken .shelf-run__free { min-height: calc(290svh + var(--lines, 280px) + var(--early, 0px)); padding: 0; } .is-live .shelf-run.is-taken .shelf-run__in { display: block; position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 24px 0 14px; } .is-live .shelf-run.is-taken .shelf-run__in h2 { font-size: 1.625rem; } .is-live .shelf-run.is-taken .shelf-run__in p { font-size: 1rem; line-height: 1.45; } .is-live .shelf-run.is-taken .shelf-run__in > * + * { margin-top: 10px; }
   .is-live .shelf-run.is-taken .shelf-run__lines { min-height: calc(270svh + var(--lines, 280px) + var(--early, 0px)); } .is-live .shelf-run.is-taken .shelf-run__lines > div { position: sticky; top: calc(100svh - var(--lines, 280px)); padding: 22px 0 10px; } .is-live .shelf-run.is-taken .shelf-run__lines h2 { margin-bottom: 6px; font-size: 1.75rem; } .is-live .shelf-run.is-taken .shelf-run__lines li { padding-block: 7px; font-size: 1.0625rem; line-height: 1.3; }
 }
 /* which sefer lies open, under it in the picture */
@@ -588,7 +588,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (min-aspect-ratio: 1001/1000) and (max-height: 32em) { .shelf-run__free h2 { font-size: clamp(1.15rem, 6.2vh, 2rem); max-width: 30vw; } .is-live .shelf-run .shelf-run__free p { font-size: max(1rem, 3.6vh); line-height: 1.32; max-width: 29vw; } .shelf-run__free .get { margin-top: 12px; } .shelf-run__free { padding-bottom: 36px !important; } }
 @media (min-aspect-ratio: 1001/1000) and (max-width: 64em) { .is-live .shelf-run .shelf-run__cost dl > div, .is-live .shelf-run .shelf-run__cost dd, .is-live .shelf-run .shelf-run__cost dd :is(b, span) { display: block; margin-inline: 0; text-align: left; } }
 /* the same for the shelf: see .run */
-@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .is-live .shelf-run.is-taken { --lists: 370svh; --book: 350svh; } .is-live { --turns: 210svh; } }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .is-live .shelf-run.is-taken { --lists: 370svh; --book: 405svh; } .is-live { --turns: 222svh; } }
 /* Premium: the line that is lit says what is in it. Every line has room for the one that is open, so the list never moves under the hand */
 .shelf-run__more li small { display: block; font-family: var(--sans, inherit); font-size: 1rem; line-height: 1.4; color: #dccfb4; }
 /* a line opens its explanation without laying the page out again: the explanation stands under it already, and the lines after it glide down by its height */
@@ -610,8 +610,8 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 
 /* The words of the siddur and those of the seforim stand in one place: the second come where the first have been, and no picture goes by without any */
 .is-live .shelf-run.is-taken :is(.shelf-run__free, .shelf-run__more).is-away:not(:focus-within) { pointer-events: none; }
-@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .is-live .shelf-run.is-taken .shelf-run__free { margin-bottom: calc(-1 * var(--early, 0px)); } .is-live .shelf-run.is-taken .shelf-run__more { margin-top: calc(-10svh - var(--early, 0px)); } }
-@media (max-width: 40em), (max-aspect-ratio: 1000/1000) { .is-live .shelf-run.is-taken .shelf-run__free { margin-bottom: calc(-1 * var(--early, 0px)); } .is-live .shelf-run.is-taken .shelf-run__more { margin-top: calc(-90svh - var(--lines, 280px) - var(--early, 0px)); } }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .is-live .shelf-run.is-taken .shelf-run__free { margin-bottom: calc(-1 * var(--early, 0px)); } .is-live .shelf-run.is-taken .shelf-run__more { margin-top: calc(-58svh - var(--early, 0px)); } }
+@media (max-width: 40em), (max-aspect-ratio: 1000/1000) { .is-live .shelf-run.is-taken .shelf-run__free { margin-bottom: calc(-1 * var(--early, 0px)); } .is-live .shelf-run.is-taken .shelf-run__more { margin-top: calc(-122svh - var(--lines, 280px) - var(--early, 0px)); } }
 
 /* One bar, always in one place: its way to the app and its menu never come and go. Over a picture it is only a shade */
 .is-live .reels .nav, .is-live .reels .nav.is-stuck { position: fixed; inset: 0 0 auto; z-index: 60; animation: none; background: none; box-shadow: none; }
@@ -699,7 +699,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-live [data-gold] { --out: 145svh; } .is-live #zmanim { --in: 145svh; } .is-live #zmanim.is-under { scroll-margin-top: calc(-1.02 * var(--in) - var(--lag, 0px)); } }
 /* The evening: a candle, the calendar and the names; and under it the day a visitor keeps */
 .crown__write { position: absolute; left: 0; width: 520px !important; height: 1130px !important; clip-path: inset(82px 0 0); }
-[data-evening] .crown--phone { background: #101410; }
+[data-evening] .crown--phone { background: #101410; } .crown--phone > div .crown__chosen { position: absolute !important; left: 0; top: 0; }
 .act--evening .act__say ul { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 18px; } .act--evening li { font: 500 clamp(1.3125rem, 1.7vw, 2rem)/1.25 var(--serif); color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .act--evening li small { display: block; margin-top: 4px; font: 400 clamp(1.125rem, 1.3vw, 1.625rem)/1.45 var(--sans, inherit); color: #dccfb6; } .is-live .act--evening li.is-on { color: var(--glow); }
 .keepday { position: relative; isolation: isolate; overflow: clip; padding: clamp(20px, 3vw, 56px) 0 clamp(36px, 4vw, 72px); background: var(--night); color: var(--ivory); --focus: var(--glow); }
 /* the candle above gives it its light: there is one flame, and the question stands under it. When there is an answer it is brighter */
@@ -726,13 +726,13 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .sink__say { position: absolute; z-index: 1; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.22s, visibility 0s 0.22s; } .sink__say.is-on { opacity: 1; visibility: visible; transition: opacity 0.36s; } .sink__say.is-lent { transition: none !important; } .is-live .shelf-run.is-taken .shelf-run__free.is-lent { opacity: 0 !important; transition: none !important; } .sink__say > div, .sink__say > div > div { display: contents !important; } .sink__say .shelf-run__in { position: absolute !important; margin: 0 !important; }
 .sink > .act__see::before, .sink > .act__see::after { content: none !important; }
 .sink > i:first-of-type { inset: 0; background: linear-gradient(var(--night), transparent 24svh); } .sink > i:last-of-type { box-shadow: 0 0 0 200vmax var(--night); }
-.is-sunk { --drop: 110svh; }
-.is-live.is-sunk #watch.is-held { height: calc(var(--stand, 100svh) + var(--turns, 135svh) + var(--sunk)); }
+.is-sunk { --drop: 92svh; }
+.is-live.is-sunk #watch.is-held { height: calc(var(--stand, 100svh) + var(--turns, 146svh) + var(--sunk)); }
 .is-live.is-sunk .is-held#watch + .shelf-run { z-index: 27; background: var(--night); margin-top: calc(var(--drop) - 100svh - 2 * var(--sunk)); scroll-margin-top: calc(-1 * var(--sunk) - 26svh); } .is-live.is-sunken .is-held#watch + .shelf-run { z-index: 29; }
 .is-live.is-sunk .shelf-run.is-taken .shelf-run__free { margin-top: var(--sunk); }
 .is-live.is-sunk .today:not([hidden]) + .is-held#watch { --lift: 0px; } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent calc(0.54 * var(--seam, 0px)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam, 0px)), #000 var(--seam, 0px)); mask-image: linear-gradient(transparent calc(0.54 * var(--seam, 0px)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam, 0px)), #000 var(--seam, 0px)); } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see::after { background: none; }
 .is-sunk .beside > div:last-child { transition: opacity 0.3s; } .is-sunk .beside.is-hush > div:last-child { opacity: 0; transition: opacity 0.18s; }
-@media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-sunk { --drop: 100svh; } .is-live.is-sunk .shelf-run.is-taken .shelf-run__free { margin-top: calc(var(--sunk) - 21px); } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent, #000 13%); mask-image: linear-gradient(transparent, #000 13%); }
+@media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-sunk { --drop: 86svh; } .is-live.is-sunk .shelf-run.is-taken .shelf-run__free { margin-top: calc(var(--sunk) - 21px); } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent, #000 13%); mask-image: linear-gradient(transparent, #000 13%); }
   .sink > i:first-of-type { background: linear-gradient(var(--night) var(--top), transparent calc(var(--top) + 0.13 * var(--high))); } }
 /* without motion the two lists have the whole width too */
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { html:not(.is-live) .shelf-run .shelf-run__cost { width: auto; margin-inline: var(--edge); } html:not(.is-live) .shelf-run__cost h2 { max-width: none; } html:not(.is-live) .shelf-run__cost dl { max-width: 60rem; } }

@@ -4,7 +4,7 @@
 (function scroll() {
   const { calm, near, onto, scale, EDGE } = window.DAVEN;
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
-  const V = '138'; const link = navigator.connection;
+  const V = '139'; const link = navigator.connection;
   const thin = () => Boolean(link?.saveData) || /2g/.test(link?.effectiveType || '');
   const small = () => tall.matches && innerWidth * devicePixelRatio <= 640; // the smallest phones have a cut of their own, a third of the weight
   const cut = () => (tall.matches ? (small() ? 'mini' : 'port') : 'desk');
@@ -240,7 +240,7 @@
       if (one.also) { one.v ??= p; const gap = p - one.v; one.v = Math.abs(gap) < 0.0006 ? p : one.v + gap * (1 - Math.exp(-dt / 45)); if (one.v !== one.w || film?.drawn !== one.x || one.busy || one.calm !== rests) { one.w = one.v; one.x = film?.drawn; one.calm = rests; one.also(one.v, one, dt, rests); } if (one.v !== p || one.busy) more = true; }
       camera(one, u);
       // what goes on after the last picture, on the same screen
-      if (after && one.pinned) { const far = clamp((y - a) / Math.max(1, b - a)); const raw = after.gap ? through(far, ...after.gap, one.on ?? far, rests) : far; one.on = one.on === undefined || !film.on ? raw : one.on + Math.max(-dt / 900, Math.min(dt / 900, (raw - one.on) * (1 - Math.exp(-dt / 95)))); if (Math.abs(raw - one.on) < 0.0008) one.on = raw; after(film.on && film.x >= film.last() - 0.01 ? one.on : 0, one); if (one.lens) camera(one, u); if (one.on !== raw) more = true; }
+      if (after && one.pinned) { const far = clamp((y - a) / Math.max(1, b - a)); const go_ = after.way ? after.way(far) : far; const raw = after.gap ? through(go_, ...after.gap, one.on ?? go_, rests) : go_; one.on = one.on === undefined || !film.on ? raw : one.on + Math.max(-dt / 900, Math.min(dt / 900, (raw - one.on) * (1 - Math.exp(-dt / 95)))); if (Math.abs(raw - one.on) < 0.0008) one.on = raw; after(film.on && film.x >= film.last() - 0.01 ? one.on : 0, one); if (one.lens) camera(one, u); if (one.on !== raw) more = true; }
       return more;
     };
     runs.push(one); if (film) { const place = runs.length; film.first = place === 1; near(watch, first ? '0px' : '2600px', () => { (place < 3 ? Promise.resolve() : moved).then(() => { one.close = true; settled(film.load); }); }); }
