@@ -206,5 +206,12 @@
     const at = pick.value && Math.round((Date.parse(pick.value + 'T00:00:00Z') - START) / DAY);
     if (!pick.value) turn(null); else if (read(at).codes) turn(at * DAY + START === civil() ? null : at);
   });
+  // three days nobody has to look up: a Rosh Chodesh, Purim and Chol HaMoed, the first one ahead that is not Shabbos, so that what is added can be seen
+  root.querySelectorAll('[data-next]').forEach((button) => button.addEventListener('click', () => {
+    for (let at = Math.round((civil() - START) / DAY) + 1; at < rows.length; at += 1) {
+      const day = read(at); if (/[SX]/.test(day.codes) || (button.dataset.next === 'Rosh Chodesh' ? !/^Rosh Chodesh/.test(day.event) : day.event !== button.dataset.next)) continue;
+      pick.value = day.date.toISOString().slice(0, 10); turn(at); return;
+    }
+  }));
   root.querySelector('[data-day="back"]').addEventListener('click', () => { pick.value = new Date(civil()).toISOString().slice(0, 10); turn(null); pick.focus({ preventScroll: true }); });
 })();

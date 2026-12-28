@@ -1,8 +1,22 @@
-# State, 27 December 2026, afternoon: release 46 (v133) is LIVE since 13:36 UTC, pull request 54, main `69a758c6e4de94ba8989833861b0b7253940645e`. Rollback: v132, `ee69dcfd2f5791e07baa8e8b37ddf5d681ee315c`
+# Working on v135 (28 December 2026)
+
+- 28 Dec, 03:00 UTC: the open siddur begins at the Shema (pictures `sid3/fin3`, textures `sid3/tex3`, packed with `sidfilm35.sh sid3/fin3`); no Name on any page. Hairline in the compass passage gone (`veil`). `#siddur` lands where its heading stands. Top bar solid behind its words. Links, keyboard, reduced motion, missing film: looked at, as in v134 or better.
+- Rendering: `sinkrun.sh` (98 pictures of the Watch-to-siddur shot), then `nearrun.sh` (n1..n12, r1..r11: the camera bends over the page of the Shema and draws back while the first leaf turns; for the release after v135), then the older shelf layers.
+- Left for v135: the film of the join from the finished layers (`put.py`, `sinkfilm.sh`), look at all sizes, frame rate, both rounds, ship.
+
+- Candidate `w35`/`build35` (kept in `next35/`, `build35/`), preview 8820. It answers blind review AJ (8.2 on v134, REVIEW-LOG.md).
+- **From the Watch to the siddur in one shot:** `gpu-sink/` (`sink.py` one picture, `run.py` the worker, 49 moments, desk and port; `put.py` puts the Watch's page on the glass and lands on both neighbours' pictures; `tools/sink_roll.py` and `sinkfilm.sh` pack it as `assets/roll/sink-*`). Scene in `film.js` sink(). While the render runs, `sink-*` in `w35` are small drafts and must not ship. Start again after a stop: `sinkrun.sh` (goes on where it was).
+- **Pages go by to the side** instead of through blank paper: `film.js` days(), flow mode `k = [4, d]` in the lens (`scroll.js`), `next35/put.py` for the passage, `tools/push.py days|kedusha desk|port` for the packed films.
+- **To the compass through the glass** (`PASS.lay`): a hole of the shape of the glass in the one scene, the other behind it; `veil()` opens the soft edge of the picture.
+- `PASS.down` gives way only when both films stand at the picture they share. The opening's last change of page has no dark glass any more. Still page: Shkiah beside Shkiah, lists over the whole width. 18 ratings.
+
+# State, 27 December 2026: release 47 (v134) is LIVE since 14:51 UTC, pull request 55, main `ec33ecd8db48e597bd24dad50bfb8fb680d7baba`. Rollback: v133, `69a758c6e4de94ba8989833861b0b7253940645e`
+
+- Both rounds clean, live check clean (503 files equal, no shift). Blind review AJ is next: kit `critic-aj/` (`v/tmp/kitaj.sh`).
 
 - **Blind review AI of v132: 8.2** (REVIEW-LOG.md). Its judder was the recorder's; record with `SLOW=6`.
 - **v133** (`w33`/`build33`, kept in `next33/`): three faults mended. On phones the empty answer of the yahrzeit tool took no room and the candle stood behind the words; Ya'aleh V'yavo is shown from a line without a Name, because that page is dimmed; the caption under the zmanim picture on the smallest phones stood still at Alos (`says` had the array in place of the function that chooses it). Text of the pull request: `v/tmp/body62.md`. Both rounds clean, live check clean.
-- **v134** (`w34`/`build34`, kept in `next34/`, preview 8818) is in its two rounds (`all134.sh`, `re134.sh`; text `v/tmp/body63.md`, fill `@@`). In it: one page on the glass from Purim to the end (`film.js` days(), `.add__paper`, `one.trail` in `scroll.js` camera(): the overlay stays until the passage's own pictures come); pages change through blank paper, in the passage (`gpu-passage/put.py`, run whole) and in the Kedusha film (`tools/paper.py`); picture 209 of the days keeps its old page for the smallest phones; the siddur rests at two openings; shorter lists; the price under the Premium list, set tighter on low landscape screens; six opinions named at Latest Shema; the compass words go before the date.
+- **v134** (`w34`/`build34`, kept in `next34/`, preview 8818) is live. In it: one page on the glass from Purim to the end (`film.js` days(), `.add__paper`, `one.trail` in `scroll.js` camera(): the overlay stays until the passage's own pictures come); pages change through blank paper, in the passage (`gpu-passage/put.py`, run whole) and in the Kedusha film (`tools/paper.py`); picture 209 of the days keeps its old page for the smallest phones; the siddur rests at two openings; shorter lists; the price under the Premium list, set tighter on low landscape screens; six opinions named at Latest Shema; the compass words go before the date.
 - After it: blind review AJ (new reviewer, `SLOW=6` recordings, no scores or history), then a joined way from the Watch to the siddur (AI's first point), the dark way from the zmanim to the compass, and the older shelf layers.
 
 # State, 27 December 2026: release 45 (v132) is LIVE since 12:00 UTC, pull request 53, main `ee69dcfd2f5791e07baa8e8b37ddf5d681ee315c`
