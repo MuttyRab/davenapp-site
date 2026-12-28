@@ -70,6 +70,8 @@ The same four captures are the pages of the volumes that are taken off the shelf
 
 Five passages of Daven 1.0.11, its web build, New York, nusach Ashkenaz, Hebrew, without Premium (`tools/set20.cjs`): Shacharis (Eizehu mekoman) at 23 December 2026, 8:10 AM; Maariv (Adon olam) the same day, 6:10 PM; Tehillim 119 (from "gemol"); the Haggadah (Ha lachma anya and Mah nishtanah); and Megillas Esther (Ish yehudi) at 22 March 2027, 7:10 PM. They are passages in which the Name does not stand, so no leaf and no cover ever goes over it. `siddur3d/tex.py` cuts each between two lines into a right and a left page and puts ink on the paper of the book; not a word is changed or left out within a page. A printed siddur is this site's own staging: the app shows its pages on the phone, one under the other.
 
+Since release 48 the siddur opens at the Shema, from "V'hayu hadevarim ha'eleh" to "u'vish'arecha", with the lines after it in the app's own Shacharis ("Atah hu ad shelo nivra ha'olam") on the facing page. Same app, day, hour and settings; reader text at 125% (`tools/set31.cjs`). The first verse and the line that carries the Name are not on these pages, so again no leaf and no cover goes over it. Eizehu mekoman is no longer shown.
+
 ## English with the Hebrew (release 43)
 
 Shalom Aleichem of Daven 1.0.11 with Premium, 23 December 2026, 3:40 PM, twice from one build (`tools/set21.cjs`): Hebrew alone, and with the English under it. The page goes from the first to the second line by line; both ends are the app's own pictures, and the lines between them are cut from these two.

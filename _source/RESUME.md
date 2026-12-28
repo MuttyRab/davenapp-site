@@ -1,5 +1,9 @@
 # Working on v135 (28 December 2026)
 
+- 28 Dec, 03:00 UTC: the open siddur begins at the Shema (pictures `sid3/fin3`, textures `sid3/tex3`, packed with `sidfilm35.sh sid3/fin3`); no Name on any page. Hairline in the compass passage gone (`veil`). `#siddur` lands where its heading stands. Top bar solid behind its words. Links, keyboard, reduced motion, missing film: looked at, as in v134 or better.
+- Rendering: `sinkrun.sh` (98 pictures of the Watch-to-siddur shot), then `nearrun.sh` (n1..n12, r1..r11: the camera bends over the page of the Shema and draws back while the first leaf turns; for the release after v135), then the older shelf layers.
+- Left for v135: the film of the join from the finished layers (`put.py`, `sinkfilm.sh`), look at all sizes, frame rate, both rounds, ship.
+
 - Candidate `w35`/`build35` (kept in `next35/`, `build35/`), preview 8820. It answers blind review AJ (8.2 on v134, REVIEW-LOG.md).
 - **From the Watch to the siddur in one shot:** `gpu-sink/` (`sink.py` one picture, `run.py` the worker, 49 moments, desk and port; `put.py` puts the Watch's page on the glass and lands on both neighbours' pictures; `tools/sink_roll.py` and `sinkfilm.sh` pack it as `assets/roll/sink-*`). Scene in `film.js` sink(). While the render runs, `sink-*` in `w35` are small drafts and must not ship. Start again after a stop: `sinkrun.sh` (goes on where it was).
 - **Pages go by to the side** instead of through blank paper: `film.js` days(), flow mode `k = [4, d]` in the lens (`scroll.js`), `next35/put.py` for the passage, `tools/push.py days|kedusha desk|port` for the packed films.
