@@ -1144,3 +1144,84 @@ What holds it back: (1) hard flicks upward: shelf to Watch cuts and the siddur's
 Smaller: 320x427 first scroll, headline collides with the logo because the header has no backing yet; the App Store button under Today is dulled to grey on desktop; list of Today cut at the fold on landing; zmanim paragraph over the bright sill; Watch heading unreadable for a moment between light and dark (75.9); the same place shows Zmanim going down and Brachos going up on the Watch (1440x900); Kedusha mid-sweep neither wording can be read, device over the gold words on phones; "Or scan with your iPhone" washes out against the sunrise; without JavaScript most scenes are empty.
 
 Not to be lost: opening and the day turning into Shabbos, Al HaNissim pushing the text open, sweep into Purim, gold into windows, ledge down to the bookshelf, siddur opening, correct menorah, the Today picker, the phone composition, honest wording, reduced motion stills.
+
+## AM: blind review of live v137 (28 December), overall 8.6
+
+Fresh reviewer, no earlier scores, films of the live site.
+
+**1. Recall after one viewing**
+
+*Does:* knows the hour and the day, and closes for Shabbos. Puts in Al HaNissim, Kinnos and Ya'aleh V'yavo. Four nusachim with their Kedusha; zmanim offline with the next on top; a compass that turns gold; today's additions with a date picker; a siddur on the Watch; yahrzeits and a cholim list.
+
+*Free or Premium:* I had the split and all three prices right ($79.99, $29.99, $3.99).
+
+*Watch:* siddur, brachos, zmanim, countdown, offline.
+
+*Wanted again:* the sun crossing to candle lighting; the gold resh becoming lit windows; the drop from Watch to books; the compass going gold. *Wished over:* the tables, the Premium list, Rosh Chodesh on Chanukah.
+
+*Missed:* Hebrew written in English letters (desktop about 103.5–105, phone about 55). "A little more to your left" was never readable going down on desktop (about 65.0). I got nothing wrong.
+
+**2. Scores**
+
+| | |
+|---|---|
+| Visual wow | 9.0 |
+| 3D craft | 9.1 |
+| Motion and handovers | 8.3 |
+| Scroll control | 8.8 |
+| Information per screen | 8.2 |
+| Clarity and conversion | 8.7 |
+| Phone | 8.8 |
+| Small phone | 7.7 |
+| Typography and layout | 8.3 |
+| Faithfulness | 9.2 |
+| Accessibility and robustness | 8.5 |
+| **Overall** | **8.6** |
+
+*Scroll control:* the page moved exactly with every wheel step. In emulated touch, ten 40 px drags and ten 350 px swipes each way also moved it exactly. One tiny movement plays a small part of a scene, an ordinary swipe about one step, a flick one or two. No scene trapped me.
+
+**3. What holds it back most**
+
+**First: words and pictures collide in the handovers.** This is the first fault I noticed.
+- Desktop 57.0–59.75, zmanim to compass: no words for about 1.6 s. Then "Face the right way" fades in cut by the phone's edge, a bright vertical edge crosses heading and paragraph, and the glowing ball sits on the text. The same going up (about 160). On the phone, the copy lies over the phone's top edge (28.5–29.1; upward about 90).
+- Desktop 80.2–81.7, Watch: the copy goes out, returns and goes again while the picture barely moves.
+- Desktop upward 150.8–153.3: "The daily siddur is free" slides down until its App Store badge is cut off, then reappears at the top. The cream heading also crosses pale stone.
+- Two lines cross-fade on top of each other: compass status (desktop 65.0); Purim and Tisha B'Av (phone, about 95.8).
+
+*Do:* one rule everywhere. Old words leave fully, the object passes, new words arrive on a clear ground. Swap status lines without overlap. Fade the Watch copy once.
+
+**Second: it is long and repeats itself.** The desktop page is about 38 screens of 800 px.
+- Rosh Chodesh on Chanukah holds about 28.5–37 on desktop (phone 14.3–18) with one app screen and one line of copy; only the camera moves.
+- Premium is told as a scene (95–107), then again as a table with prices (108–110.5). A third Premium scene, yahrzeits and cholim, comes after the prices (111–121).
+
+*Do:* halve the Chanukah hold, or use it to show Hallel or Musaf. Put the yahrzeit scene before the prices. Let the table carry only what the scenes did not show.
+
+**Third: the app itself is often too small to read, and the second half goes dark and wordy.**
+- Phone screens are small beside the copy: the hero, the "Good Shabbos" explanation (desktop 14.5–16), the Alos list (desktop 48–50, phone 23.25).
+- Desktop 107.75–110.5 and 120–125 are near-black text.
+- Copy left, device right, amber on brown recurs until scenes blur together.
+
+*Do:* bring each screen close once, as Al HaNissim and the midday zmanim on phone already do. Give the lower half one light scene and one different composition.
+
+**4. Smaller faults**
+- Desktop 111–113.5: the calendar scene starts under the previous section's badge and legal lines.
+- Phone about 29.33: compass copy dips almost to nothing and returns.
+- Desktop upward 163.7–163.8: a gold pane covers half the zmanim heading.
+- Small phone (320×427), 42.7–55.3: text only. At 18.7–19.3 Kedusha changes wording while the letters are off screen. The "Purim" label is pale on gold (9.7–11.7).
+- At 1280×800, scroll position 17680 rests on the books going down but on the Watch coming back.
+- Handovers finish themselves after the hand stops. My machine took 1.5–2.9 s, which its slowness may stretch.
+
+**5. What must not be lost**
+- The first screen: what it is, free, rating and App Store at once.
+- The sun reaching candle lighting, then the app closing for Shabbos. This is the best idea here.
+- Al HaNissim opening in its place; the embossed Kedusha; resh into windows; the compass turning gold into today's real date; the drop to the books; the turning pages.
+- Real screens and plain Free and Premium labels.
+- Native scrolling both ways, and the steady "Get the app".
+- Reduced motion: whole, readable still scenes on a page about a third as long.
+- The subpages. The Chanukah menorah and the live zmanim table are useful in themselves.
+
+**6. What I could not judge**
+- Safari, a real iPhone, real trackpad or finger momentum: this was Chromium with emulated phones, and my touch tool produced no momentum. True smoothness I judged only from the films.
+- Screen readers and measured contrast. I saw a skip link, sensible headings, hidden canvases and a sensible Tab order.
+- Subpages in motion (stills only), the contact form (not sent), and whether every app screen matches the current app.
+- Once, after a scripted jump, the compass showed no words for over 3 s. I could not repeat it in three tries, so I do not count it.

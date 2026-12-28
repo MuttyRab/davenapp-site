@@ -39,7 +39,7 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" id="features" data-days style="--len: 2.8; --wide: 3.7"><div class="act act--days act__stage" data-stay="1.5" data-room=".7" data-full="1.22">
+<section class="run" id="features" data-days style="--len: 2.5; --wide: 3.25"><div class="act act--days act__stage" data-stay="1.5" data-room=".7" data-full="1.22">
   <div class="act__say">
     <h2>The day changes, and the siddur changes with it</h2>
     <div class="takes" data-stay>
@@ -70,7 +70,7 @@ body=f'''
 
 {window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later act__later--once">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__foot" data-late><p><span class="act__where">The phone shows New York on 23 December. </span><span class="act__off">Worked out on your phone, offline. </span><a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
 
-<section class="run" id="compass" data-compass style="--len: 1.2; --wide: 2.1"><div class="act act--compass act__stage" data-stay="0.9" data-room=".67">
+<section class="run" id="compass" data-compass style="--len: 1; --wide: 1.8"><div class="act act--compass act__stage" data-stay="0.9" data-room=".67">
   <div class="act__say">
     <h2>Face the right way from anywhere</h2>
     <p>The Prayer Compass is part of Daven Premium. Hold your iPhone flat and turn with the arrow: the moment you face the Western Wall, the whole screen goes gold.</p>
@@ -132,30 +132,6 @@ body=f'''
   </div>
 </section>
 
-<section class="shelf-run shelf-run--cost">
-  <div class="act__say shelf-run__cost plan">
-    <h2>What’s free, and what’s Premium</h2>
-    <div class="both-ways">
-     <div>
-      <h3>Free for everyone</h3>
-      <ul class="also"><li>The daily siddur in four nusachim</li><li>All 150 Tehillim</li><li>Zmanim and the Jewish calendar</li><li>The megillos and the Haggadah</li><li>Kinnos inside the Tisha B’Av davening</li><li>Daven on Apple Watch</li></ul>
-     </div><div>
-      <h3>In Premium</h3>
-      <ul class="also"><li>Machzorim, Selichos and Kinnos</li><li>Daf Yomi, in beta</li><li>The Prayer Compass</li><li>English with the Hebrew</li><li>Six zmanim opinions, side by side</li><li>Yahrzeits and a cholim list</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
-     </div>
-    </div>
-    <h2 class="costs">What Premium costs</h2>
-    <p>Free to download. Yearly and monthly begin with 7 days free, for eligible new subscribers.</p>
-    <dl>
-      <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
-      <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7 days free</span></dd></div>
-      <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
-    </dl>
-    <div class="get">{badge()}</div>
-    <p class="fine">US prices; the app shows your local price and trial eligibility before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically unless you cancel in your Apple Account settings at least 24 hours before the trial or billing period ends.</p>
-  </div>
-</section>
-
 <section class="run" id="names" data-evening style="--len: 1.1; --wide: 1.8"><div class="act act--evening act__stage" data-stay="0.9" data-room=".74">
   <div class="act__say">
     <h2>The day you keep, and the names you carry</h2>
@@ -182,6 +158,31 @@ body=f'''
     <output for="keep-day" hidden><b data-hebrew></b><span>Next on <span data-next></span>, from sunset on <span data-eve></span>.</span><small data-adar hidden>In a leap year this shows Adar I. Customs differ; ask your rav.</small></output>
   </div>
 </div></section>
+
+<section class="shelf-run shelf-run--cost">
+  <picture class="onstone"><source media="(max-width: 40em), (max-aspect-ratio: 1/1)" srcset="assets/film/onstone-port.avif" type="image/avif" width="1000" height="2400" /><source srcset="assets/film/onstone-desk.avif" type="image/avif" /><img src="assets/film/onstone-desk.jpg" width="2000" height="1300" alt="" loading="lazy" decoding="async" /></picture>
+  <div class="act__say shelf-run__cost plan">
+    <h2>What’s free, and what’s Premium</h2>
+    <div class="both-ways">
+     <div>
+      <h3>Free for everyone</h3>
+      <ul class="also"><li>The daily siddur in four nusachim</li><li>All 150 Tehillim</li><li>Zmanim and the Jewish calendar</li><li>The megillos and the Haggadah</li><li>Kinnos inside the Tisha B’Av davening</li><li>Daven on Apple Watch</li></ul>
+     </div><div>
+      <h3>In Premium</h3>
+      <ul class="also"><li>Machzorim, Selichos and Kinnos</li><li>Daf Yomi, in beta</li><li>The Prayer Compass</li><li>English with the Hebrew</li><li>Six zmanim opinions, side by side</li><li>Yahrzeits and a cholim list</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
+     </div>
+    </div>
+    <h2 class="costs">What Premium costs</h2>
+    <p>Free to download. Yearly and monthly begin with 7 days free, for eligible new subscribers.</p>
+    <dl>
+      <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
+      <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7 days free</span></dd></div>
+      <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
+    </dl>
+    <div class="get">{badge()}</div>
+    <p class="fine">US prices; the app shows your local price and trial eligibility before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically unless you cancel in your Apple Account settings at least 24 hours before the trial or billing period ends.</p>
+  </div>
+</section>
 
 <section class="plans"><div class="wrap">
   <div class="ask" id="faq">
