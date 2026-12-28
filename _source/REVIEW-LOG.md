@@ -17,6 +17,16 @@ An independent creative director reviewed each build from its own renders and ru
 | 10 | 9.9 | Rejected | A Tehillim tab left open overnight still showed the day before | Dates refresh when a tab is reopened and at sunset; 100 comparisons against fresh page loads |
 | Owner | – | **Direction rejected** | The bare gold sun line with dots on the zmanim guide; no wow factor; not agency quality. A separate assessment put the wow standard at 5.5 out of 10: an outsized date and ivory newspaper look instead of a product reveal, long beige text blocks, loose Watch strips | Whole visual direction retired. "Time, illuminated" started from zero: a modelled room, phone, watch and candlesticks, lit by a real sun path |
 
+## AJ, blind, on live v134 (27 December 2026, evening UTC): 8.2 overall
+
+Wow 8.6, 3D 8.5, motion 7.9, control of the scroll 8.2, information 7.9, clarity and conversion 8.6, phone 8.5, small phone 7.3, type 8.3, faithfulness 9.0. Evidence: `critic-aj/own/`.
+
+1. **Never a blank phone and never two scenes over each other.** The "empty paper" between two prayer pages (v134) reads as a fault; a flick back up shows two Kedushas; the phone of the opening goes black at candle lighting.
+2. **The middle as one continuous shot:** zmanim, compass, today, Watch, siddur. The phone stays lit and the compass rises out of its glass; the Watch's ledge leads to the siddur in the same light; the new headline only after the old one has gone.
+3. **The second half with fewer, brighter, larger moments:** a page of the siddur that people know, the Tehillim open, the Premium shelf with two or three stops and a phone as large as the English one, the names and the yahrzeit tool as one candle scene, one scene by daylight.
+
+Also: the same place shows different pictures by direction in the opening; small phones: the change of the Kedusha outside the window; the still page shows Alos beside a phone at Shkiah, and lists pressed into a third of the width; words small on laptops; "Choose another day" should offer days to tap; 18 ratings, not 16. Not to be lost: the one day of the opening, the blade of sun, Al HaNissim unfolding, the light over the gold Kedusha, the compass going gold, the Watch turning with its words, the live Hebrew date, the yahrzeit tool, the plain table, native scrolling.
+
 ## AI, blind, on live v132 (27 December 2026, 12:37 to 12:55 UTC): 8.2 overall
 
 Wow 8.8, 3D 8.7, motion and handovers 7.8, control 8.5, information 7.6, clarity and conversion 8.0, phone 8.4, small phone 7.4, type and copy 8.2, faithfulness 8.4.

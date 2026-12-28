@@ -1,3 +1,11 @@
+# Working on v135 (28 December 2026)
+
+- Candidate `w35`/`build35` (kept in `next35/`, `build35/`), preview 8820. It answers blind review AJ (8.2 on v134, REVIEW-LOG.md).
+- **From the Watch to the siddur in one shot:** `gpu-sink/` (`sink.py` one picture, `run.py` the worker, 49 moments, desk and port; `put.py` puts the Watch's page on the glass and lands on both neighbours' pictures; `tools/sink_roll.py` and `sinkfilm.sh` pack it as `assets/roll/sink-*`). Scene in `film.js` sink(). While the render runs, `sink-*` in `w35` are small drafts and must not ship. Start again after a stop: `sinkrun.sh` (goes on where it was).
+- **Pages go by to the side** instead of through blank paper: `film.js` days(), flow mode `k = [4, d]` in the lens (`scroll.js`), `next35/put.py` for the passage, `tools/push.py days|kedusha desk|port` for the packed films.
+- **To the compass through the glass** (`PASS.lay`): a hole of the shape of the glass in the one scene, the other behind it; `veil()` opens the soft edge of the picture.
+- `PASS.down` gives way only when both films stand at the picture they share. The opening's last change of page has no dark glass any more. Still page: Shkiah beside Shkiah, lists over the whole width. 18 ratings.
+
 # State, 27 December 2026: release 47 (v134) is LIVE since 14:51 UTC, pull request 55, main `ec33ecd8db48e597bd24dad50bfb8fb680d7baba`. Rollback: v133, `69a758c6e4de94ba8989833861b0b7253940645e`
 
 - Both rounds clean, live check clean (503 files equal, no shift). Blind review AJ is next: kit `critic-aj/` (`v/tmp/kitaj.sh`).
