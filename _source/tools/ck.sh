@@ -8,6 +8,7 @@ mkdir -p $R/next35 $R/build35 $R/gpu-sink/layers; for f in w35/*.js w35/*.css w3
 mkdir -p $R/next36 $R/build36; for f in w36/*.js w36/*.css w36/index.html; do cp $f $R/next36/; done; cp build36/*.py $R/build36/; cp v/tmp/{rest.cjs,vid.cjs,strip.py,keep.cjs,yaf.cjs,fpsj.cjs,land36.sh} $R/tools/
 mkdir -p $R/next37 $R/build37; for f in w37/*.js w37/*.css w37/index.html; do cp $f $R/next37/; done; cp build37/*.py $R/build37/; cp sid37/film.py $R/next37/film-siddur3d.py; cp v/tmp/up.cjs $R/tools/
 mkdir -p $R/next38 $R/build38; for f in w38/*.js w38/*.css w38/index.html; do cp $f $R/next38/; done; cp build38/*.py $R/build38/; cp v/tmp/thr.cjs v/tmp/ths.cjs v/tmp/li.cjs v/tmp/tre.cjs v/tmp/trc.cjs $R/tools/
+mkdir -p $R/next40 $R/build40 $R/siddur3d/calm; for f in w40/*.js w40/*.css w40/index.html; do cp $f $R/next40/; done; cp build40/*.py $R/build40/; cp -u sid3/calm/* $R/siddur3d/calm/; cp v/tmp/{foc.cjs,wz.cjs,menu.cjs,ev40.cjs,see40.cjs,sidfilm40.sh,land40.sh,all140.sh,re140.sh} $R/tools/; cp tools/handlog.cjs $R/tools/
 [ -f bk/manifest.jsonl ] && { python3 -c "
 import json
 for l in open('bk/manifest.jsonl'):print(json.loads(l)['file'][:-4])" | while read b; do [ -f $R/gpu-sink/layers/$b.exr ] || { [ -f bk/sink/$b.exr ] && cp -l bk/sink/$b.exr bk/sink/$b.json $R/gpu-sink/layers/; }; done; cp bk/manifest.jsonl $R/gpu-sink/layers/; }

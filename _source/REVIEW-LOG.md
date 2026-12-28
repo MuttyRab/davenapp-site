@@ -17,6 +17,14 @@ An independent creative director reviewed each build from its own renders and ru
 | 10 | 9.9 | Rejected | A Tehillim tab left open overnight still showed the day before | Dates refresh when a tab is reopened and at sunset; 100 comparisons against fresh page loads |
 | Owner | – | **Direction rejected** | The bare gold sun line with dots on the zmanim guide; no wow factor; not agency quality. A separate assessment put the wow standard at 5.5 out of 10: an outsized date and ivory newspaper look instead of a product reveal, long beige text blocks, loose Watch strips | Whole visual direction retired. "Time, illuminated" started from zero: a modelled room, phone, watch and candlesticks, lit by a real sun path |
 
+## Review AO, live v139 (main dad3b82), 28 December 2026: 8.4
+
+Independent, no earlier scores given. Wow 8.8, 3D 8.7, motion and handovers 8.3, scroll control 8.5, information 7.7, clarity and conversion 8.4, phone 8.7, small phone 7.8, typography 7.9, faithfulness 9.3, accessibility 8.3. "The first half is about a 9. The second half brings it down."
+
+Holds it back most: (1) the shelf (desktop film 82-105 s): one headline while four books turn, printed pages and not the app, words blink at 82.0 s, the green cover jumps colour in single frames (82.5-82.9 s, phone 42.4-42.7 s), then machzor, shelf, phone, Kol Nidrei and Selichos in one swipe (96.7-97.3 s); do: two page turns, each book becomes its app screen, the machzor its own step. (2) Craft drops after the shelf: dark app in a dark room, words touch the candle's glass at 1280 and 1440 (109-112 s), prices in small serif on mottled stone, small phone almost all text there. (3) Uneven pace: hero four swipes with only a small caption changing; Tzeis passes in one swipe; Purim to Tisha B'Av and to Rosh Chodesh are 2-3 pictures. Thin social proof.
+Smaller: after a jump to the top and a click on Guides the siddur's words stayed over the Guides (2 of 3 scripted runs); an empty dark page 0.5-0.7 s after a menu click; y 11,600 rests on Alos or Tzeis by direction; phone Kedusha rests half and half; the white page ends in a hard edge (phone 45 s); the plain home screen shows under Tisha B'Av's words on the small phone; 844x390 Kedusha shows only the tops of the letters; a dark smudge behind the QR label; Watch in summer times; focus on "See today's zmanim" while it cannot be seen (y 7,834); personal mailbox on the contact page.
+Not to be lost: letter into windows; through the phone to the compass; ledge to shelf; Purim's light; exact Jewish detail; the hero; native scrolling; honest labels; Today; yahrzeit calculator; dawn; reduced motion; guides.
+
 ## Review AN, live v138 (main fbf9c5f), 28 December 2026: 8.7
 
 Independent, no earlier scores given. Wow 9.0, 3D 8.6, motion and handovers 8.5, scroll control 8.3, information 8.3, clarity and conversion 8.7, phone 8.8, small phone 8.0, typography 8.8, faithfulness 9.1, accessibility 8.6.
