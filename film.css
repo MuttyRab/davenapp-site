@@ -56,7 +56,7 @@
 .dusk { width: 100%; height: 100vh; height: 100lvh; background: #080604; opacity: 0; }
 .gleam { z-index: 25; width: 100%; height: 100vh; height: 100lvh; } .gleam i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, transparent, rgb(255 206 134 / 0.16) 12%, rgb(255 218 156 / 0.62) 22%, rgb(255 236 199 / 0.97) 28.5%, rgb(255 236 199 / 0.97) 31.5%, rgb(255 220 162 / 0.66) 39%, rgb(255 206 134 / 0.3) 58%, rgb(255 206 134 / 0.1) 80%, transparent); } /* its two sides are not alike: before it the dark of the room, behind it the warmth it leaves */
 .foil { width: 100%; height: 100vh; height: 100lvh; } .foil.is-near > i { background: #a9731f url(assets/gold-near.avif) center / cover; } .foil i { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
-.slab { z-index: 26; width: 402px; height: 874px; border-radius: 58px; overflow: hidden; background: #0c100c; box-shadow: 0 0 0 11px #08090b, 0 0 0 13px #59606c; will-change: transform; } .slab > * { position: absolute; inset: 0; width: 402px; height: 874px; max-width: none; } .slab i { opacity: 0; background: linear-gradient(#081019, #04080c); }
+.slab { z-index: 26; width: 402px; height: 874px; border-radius: 58px; overflow: hidden; box-shadow: 0 0 0 11px #08090b, 0 0 0 13px #59606c; will-change: transform; } .slab > * { position: absolute; inset: 0; width: 402px; height: 874px; max-width: none; } .slab > i { left: 139px; top: 13.5px; width: 124px; height: 36px; border-radius: 18px; background: #000; }
 /* the words of the next scene, above everything a passage draws, until the scene itself is there. They come when those of the last one have gone: never two headlines through each other */
 .ahead { opacity: 0; visibility: hidden; } .ahead.is-on, .dusk.is-on { will-change: opacity; } /* layers of their own as long as they are there: when the words had come in, the browser drew both anew as one and lost the opening for the phone */
 .ahead.is-pinned { position: fixed; top: 0; left: 0; z-index: 27; width: 100%; height: 100vh; height: 100lvh; margin: 0 !important; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.12s, visibility 0s 0.12s; } .ahead.is-on { opacity: 1; visibility: visible; transition: opacity 0.26s 0.16s; }
@@ -164,7 +164,7 @@
 /* with the scroll, the large words are the day's own, one zman after another; as a still, they are the zman that is next right now */
 .zman--day { display: none; }
 .is-live .zman--day { display: grid; }
-.is-live .zman--now { display: none; } /* without motion the picture stands at one hour of its own day, and so do the words beside it */ html:not(.is-live) .zman--day { display: grid; } html:not(.is-live) .zman--day p { opacity: 0; } html:not(.is-live) :is(section .zman--day p:nth-child(5), header.run[data-window] .zman--day p:nth-child(2), header.run[data-nights] .zman--day p:nth-child(1)) { opacity: 1; } html:not(.is-live) .zman--now { display: none; }
+.is-live .zman--now { display: none; } /* without motion the picture stands at one hour of its own day, and so do the words beside it */ html:not(.is-live) .zman--day { display: grid; } html:not(.is-live) .zman--day p { opacity: 0; } html:not(.is-live) :is(section .zman--day p:nth-child(3), header.run[data-window] .zman--day p:nth-child(2), header.run[data-nights] .zman--day p:nth-child(1)) { opacity: 1; } html:not(.is-live) .zman--now { display: none; }
 .zman--day p { grid-area: 1 / 1; opacity: 0; }
 .zman--day .is-on { opacity: 1; }
 .zman--day small { display: block; max-width: 27em; margin-top: 0.7em; font-size: clamp(1.125rem, 1.35vw, 1.5rem); line-height: 1.45; color: var(--ivory); text-wrap: pretty; }
@@ -498,6 +498,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 }
 
 .pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .pick input { min-height: 44px; padding: 6px 12px; font: 500 1em/1.2 inherit; font-family: inherit; color: var(--ivory); color-scheme: dark; background: rgb(242 233 215 / 0.07); border: 1px solid rgb(233 187 109 / 0.55); border-radius: 8px; } .pick input:is(:focus, :focus-within) { outline: 3px solid var(--glow); outline-offset: 3px; } .pick button { min-height: 44px; padding: 0; font: inherit; color: var(--glow); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; } .pick button[hidden] { display: none; }
+.today .pick--next { margin-top: 0; gap: 0 20px; }
 @media print { .pick { display: none; } }
 
 /* the watch's own screens, on its glass */
@@ -613,7 +614,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 
 /* One bar, always in one place: its way to the app and its menu never come and go. Over a picture it is only a shade */
 .is-live .reels .nav, .is-live .reels .nav.is-stuck { position: fixed; inset: 0 0 auto; z-index: 60; animation: none; background: none; box-shadow: none; }
-.is-live .reels .nav::before { content: ""; position: absolute; inset: 0 0 -14px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.35s; background: linear-gradient(rgb(12 9 6 / 0.97) 58%, rgb(12 9 6 / 0.8) 78%, transparent); } .is-live .reels .nav.is-stuck::before { opacity: 1; } .is-live .reels .nav:has(.nav__sheet:not([hidden]))::before { opacity: 1; background: rgb(12 9 6); }
+.is-live .reels .nav::before { content: ""; position: absolute; inset: 0 0 -14px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.35s; background: linear-gradient(rgb(12 9 6 / 0.995) calc(100% - 20px), rgb(12 9 6 / 0.9) calc(100% - 13px), rgb(12 9 6 / 0.4) calc(100% - 6px), transparent); } .is-live .reels .nav.is-stuck::before { opacity: 1; } .is-live .reels .nav:has(.nav__sheet:not([hidden]))::before { opacity: 1; background: rgb(12 9 6); }
 .is-live .reels .nav .nav__inner { transition: min-height 0.3s; }
 @media (min-width: 17.55em) and (max-width: 63.75em) { .is-live .reels .nav .nav__cta--bar { display: inline-flex; flex: none; white-space: nowrap; align-items: center; min-height: 44px; margin-inline-start: auto; padding: 6px 15px 7px; border-radius: 9px; background: var(--glow); color: #1a130a; font-weight: 600; text-decoration: none; transition: opacity 0.3s; } .is-live .reels .nav:is(.is-early, :not(.is-stuck)) .nav__cta--bar { opacity: 0; visibility: hidden; } }
 @media (max-width: 21.5625em) { .is-live .reels .nav:not(.is-stuck) .nav__cta--bar { display: none; } }
@@ -651,7 +652,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (min-width: 19.9em) and (max-width: 24.35em) { .act--open .get { flex-wrap: nowrap; } .act--open .get > span { min-width: 0; } }
 
 /* the first page of the app on Tisha B'Av and on Rosh Chodesh Chanukah: whole, over what Purim has on the glass */
-.add > img:is(.add__kin, .add__yaa) { z-index: 4; visibility: hidden; } .add > .add__paper { z-index: 5; inset: 62px 0 0; background: linear-gradient(#faf7ee, #f4efe6); opacity: 0; }
+.add > img:is(.add__kin, .add__yaa) { z-index: 4; visibility: hidden; } .add > .add__isle { z-index: 6; left: 139px; top: 13.5px; width: 124px; height: 36px; border-radius: 18px; background: #000; } .add > img:is(.add__kin, .add__yaa) { box-shadow: -2px 0 26px rgb(40 30 12 / 0.28); }
 .act--last .act__note { max-width: 25em; }
 
 /* From the compass to the date and to the watch it is one sunlit wall: each comes up through the light of the last, and there is no dark between them */
@@ -704,7 +705,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 /* The evening: a candle, the calendar and the names; and under it the day a visitor keeps */
 .crown__write { position: absolute; left: 0; width: 520px !important; height: 1130px !important; clip-path: inset(82px 0 0); }
 [data-evening] .crown--phone { background: #101410; }
-.act--evening .act__say ul { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 18px; } .act--evening li { font: 500 clamp(1.3125rem, 1.7vw, 2rem)/1.25 var(--serif); color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .act--evening li small { display: block; margin-top: 4px; font: 400 clamp(1.0625rem, 1.1vw, 1.375rem)/1.45 var(--sans, inherit); color: #dccfb6; } .is-live .act--evening li.is-on { color: var(--glow); }
+.act--evening .act__say ul { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 18px; } .act--evening li { font: 500 clamp(1.3125rem, 1.7vw, 2rem)/1.25 var(--serif); color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .act--evening li small { display: block; margin-top: 4px; font: 400 clamp(1.125rem, 1.3vw, 1.625rem)/1.45 var(--sans, inherit); color: #dccfb6; } .is-live .act--evening li.is-on { color: var(--glow); }
 .keepday { position: relative; isolation: isolate; overflow: clip; display: grid; align-items: center; min-height: clamp(35rem, 50vw, 96svh); padding: 48px 0; background: var(--night); color: var(--ivory); --focus: var(--glow); }
 /* the candle of the scene before, by itself: the question stands on one side of the flame and its answer on the other */
 .keepday__see, .keepday__glow { position: absolute; inset: 0; z-index: -1; } .keepday__see img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; -webkit-mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
@@ -722,3 +723,19 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .shelf-run__price { margin: 18px 0 0; font-size: 1.0625rem; line-height: 1.45; color: var(--ivory); } .shelf-run__price a { white-space: nowrap; } @media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-live .shelf-run.is-taken .shelf-run__lines .shelf-run__price { margin-top: 8px; font-size: 1rem; } }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .is-live .act--compass .act__say { transition: opacity 0.32s; } .is-live .act--compass .act__say.is-past { opacity: 0; } }
 @media (max-height: 500px) and (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .is-live .shelf-run.is-taken .shelf-run__list { justify-content: flex-start; padding-top: 66px; } .is-live .shelf-run.is-taken .shelf-run__lines h2 { font-size: 1.375rem; margin-bottom: 2px; } .is-live .shelf-run.is-taken .shelf-run__lines li { padding-block: 3px; font-size: 0.9375rem; line-height: 1.25; } .is-live .shelf-run.is-taken .shelf-run__more ul { --say: 0.8125rem; } .is-live .shelf-run.is-taken .shelf-run__lines li small { line-height: 1.3; } .is-live .shelf-run.is-taken .shelf-run__lines .shelf-run__price { margin-top: 6px; font-size: 0.875rem; line-height: 1.35; } }
+
+/* From the Watch down to the siddur (film.js, sink): one film over both. Under it the Watch keeps its place for longer (--sunk) and the shelf takes its own as much sooner, so no hand is ever ahead of the picture */
+.sink { position: fixed; z-index: 30 !important; inset: 0; height: 100lvh; overflow: hidden; background: var(--night); visibility: hidden; } .sink.is-on { visibility: visible; }
+.sink > .act__see { position: absolute; inset: 0; width: auto; height: auto; min-height: 0; max-height: none; margin: 0; } .sink .cine { inset: 0 auto auto 0; object-fit: fill; clip-path: none; transform-origin: 0 0; will-change: transform; } .sink > i { position: absolute; }
+.sink > .act__see::before, .sink > .act__see::after { content: none !important; }
+.sink > i:first-of-type { inset: 0; background: linear-gradient(var(--night), transparent 24svh); } .sink > i:last-of-type { box-shadow: 0 0 0 200vmax var(--night); }
+.is-sunk { --drop: 150svh; }
+.is-live.is-sunk #watch.is-held { height: calc(var(--stand, 100svh) + var(--turns, 135svh) + var(--sunk)); }
+.is-live.is-sunk .is-held#watch + .shelf-run { z-index: 27; background: var(--night); margin-top: calc(var(--drop) - 100svh - 2 * var(--sunk)); scroll-margin-top: calc(-1 * var(--sunk) - 26svh); } .is-live.is-sunken .is-held#watch + .shelf-run { z-index: 29; }
+.is-live.is-sunk .shelf-run.is-taken .shelf-run__free { margin-top: var(--sunk); }
+.is-live.is-sunk .today:not([hidden]) + .is-held#watch { --lift: 0px; } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent, #000 var(--seam)); mask-image: linear-gradient(transparent, #000 var(--seam)); } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see::after { background: none; }
+.is-sunk .beside > div:last-child { transition: opacity 0.3s; } .is-sunk .beside.is-hush > div:last-child { opacity: 0; transition: opacity 0.18s; }
+@media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-sunk { --drop: 125svh; } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent, #000 13%); mask-image: linear-gradient(transparent, #000 13%); }
+  .sink > i:first-of-type { background: linear-gradient(var(--night) var(--top), transparent calc(var(--top) + 0.13 * var(--high))); } }
+/* without motion the two lists have the whole width too */
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { html:not(.is-live) .shelf-run .shelf-run__cost { width: auto; margin-inline: var(--edge); } html:not(.is-live) .shelf-run__cost h2 { max-width: none; } html:not(.is-live) .shelf-run__cost dl { max-width: 60rem; } }
