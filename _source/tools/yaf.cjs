@@ -1,0 +1,4 @@
+// yaf.cjs <port> <w> <h> <out> : pictures of the glass, a frame at a time, as the hand goes from Chanukah into Kedusha
+const {chromium}=require('playwright');(async()=>{const [q,w,h]=process.argv.slice(2).map(Number);const out=process.argv[5];const b=await chromium.launch();const c=await b.newContext({viewport:{width:w,height:h},isMobile:w<700,hasTouch:w<700});const p=await c.newPage();await p.goto(`http://localhost:${q}/`);await p.waitForTimeout(1200);
+const [y0,y1,st]=process.argv.slice(6).map(Number);const go=async(y,t=900)=>{await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),y);await p.waitForTimeout(t)};for(const y of[y0-1500,y0,y1,y0])await go(y,1500);
+let n=0;for(let y=y0;y<y1;y+=st){await go(y,140);await p.screenshot({path:`${out}-${String(n++).padStart(3,'0')}.png`,clip:w<700?{x:0,y:h*.3,width:w,height:h*.7}:{x:w*.4,y:0,width:w*.6,height:h}})}await b.close()})()
