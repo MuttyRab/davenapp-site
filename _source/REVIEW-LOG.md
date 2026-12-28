@@ -17,6 +17,14 @@ An independent creative director reviewed each build from its own renders and ru
 | 10 | 9.9 | Rejected | A Tehillim tab left open overnight still showed the day before | Dates refresh when a tab is reopened and at sunset; 100 comparisons against fresh page loads |
 | Owner | – | **Direction rejected** | The bare gold sun line with dots on the zmanim guide; no wow factor; not agency quality. A separate assessment put the wow standard at 5.5 out of 10: an outsized date and ivory newspaper look instead of a product reveal, long beige text blocks, loose Watch strips | Whole visual direction retired. "Time, illuminated" started from zero: a modelled room, phone, watch and candlesticks, lit by a real sun path |
 
+## Review AN, live v138 (main fbf9c5f), 28 December 2026: 8.7
+
+Independent, no earlier scores given. Wow 9.0, 3D 8.6, motion and handovers 8.5, scroll control 8.3, information 8.3, clarity and conversion 8.7, phone 8.8, small phone 8.0, typography 8.8, faithfulness 9.1, accessibility 8.6.
+
+Holds it back most: (1) the best beats pass too fast while quiet ones hold: Al HaNissim on the phone (11.2-11.6 s), the Watch countdown (phone 39 s), Shema to Tehillim (desktop 86.9 s), while the closed siddur creeps for 800 px; (2) the siddur opening is the least smooth passage (desktop 83.5-84.6 s, phone 41.6-42.2 s); (3) one position rests on different pictures by direction (1280x800: 2600, 24500, 28800; 9900 finishes by itself).
+Smaller: "Adonoy" in English letters cut by the edge as the Kedusha phone slides away (desktop 42.5-42.9 s, phone 19.3 s), thin seams on that screen; "The daily siddur is free" flickers (desktop 81.0-81.5 s); machzor rests cropped (97.6 s); "Nusach Ashkenaz" small; yahrzeit scene dark, no marked yahrzeit to be seen; phone zmanim small before the near picture; 320x427 plain; long; social proof thin.
+Not to be lost: first screen; resh into windows; light sweep; shelf; compass; quiet accuracy; live today list and yahrzeit calculator; free/Premium table; reduced motion stills.
+
 ## AJ, blind, on live v134 (27 December 2026, evening UTC): 8.2 overall
 
 Wow 8.6, 3D 8.5, motion 7.9, control of the scroll 8.2, information 7.9, clarity and conversion 8.6, phone 8.5, small phone 7.3, type 8.3, faithfulness 9.0. Evidence: `critic-aj/own/`.
