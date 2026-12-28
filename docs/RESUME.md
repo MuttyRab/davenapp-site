@@ -1,3 +1,15 @@
+# State, 28 December 2026: release 49 (v136) is LIVE since about 11:35 UTC, pull request 57, main `89f709c035c4620f90393eecb5a158bf1e960bea`. Rollback: v135, `25db114c0b03e6a19b8a3a122b31cb4da441308b`
+
+## v137 in work (28 Dec, 12:50 UTC); live is v136, main 89f709c0
+
+- Candidate `next37` + `build37`. Done and looked at: hard flicks upward (shelf to Watch, Kedusha to the days) play as one shot with only their own words; words of the compass come in while the camera goes through the glass; compass `--wide` 3 -> 2.1, `--len` 1.4 -> 1.2; calculator shows an example answer; table and prices on one laptop screen; the yahrzeit phone is whole before its words are centred; the App Store button at Today is white (the Watch seam begins below it); shade under "Or scan" and the zmanim words.
+- **Not landed or tested yet.** The shelf scene in `next37` is timed for the NEW film (143 units) and is out of step until it is packed: when `sid3/near` has 70 `.exr`, `film.py` with `NEARS=sid3/near` for desk and port into `sid3/fin4`, then `sidfilm37.sh sid3/fin4`.
+- Then: land37, frame rate against v136, two full rounds (all137, re137), ship, live check, captures, blind review AM. After that the older shelf layers (21 of 56) go on.
+
+- Both rounds clean (11:02, 11:19 UTC), live check clean (512 files equal, 0 problems, no shift on six screens). Phone captures `out36/`. Blind review AL is next: kit `critic-al/` (`v/tmp/kital.sh`), one new reviewer, no scores or history.
+- `tap.cjs` reports "covered by" (empty) for the App Store badge under the passage's copy of the words: the copy is the same link (`tapb.cjs` shows what a tap opens). Not a fault.
+- To look at in the next version: the busiest part of the Watch-to-siddur shot on laptops runs at about 40 pictures a second (52 in v135), with the copy of the words over the moving picture.
+
 # Working on v136 (28 December 2026)
 
 - Candidate `w36`/`build36`, preview 8822. It answers blind review AK (8.5 on v135, REVIEW-LOG.md, at its end). Rollback: v135, main `25db114c0b03e6a19b8a3a122b31cb4da441308b`.

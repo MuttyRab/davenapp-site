@@ -1,5 +1,5 @@
-// fpsj.cjs <w> <h> <cpu> <n> : frame rate from the Watch over into the siddur, v134 against v135
-const {chromium}=require('playwright');(async()=>{const [w,h,cpu,N]=process.argv.slice(2).map(Number);const b=await chromium.launch();const R={},G={};const V=[['v136',8822],['v135',8820]];
+// fpsj.cjs <w> <h> <cpu> <n> : frame rate from the Watch over into the siddur, v134 against v136
+const {chromium}=require('playwright');(async()=>{const [w,h,cpu,N]=process.argv.slice(2).map(Number);const b=await chromium.launch();const R={},G={};const V=[['v137',8824],['v136',8822]];
 for(let r=0;r<N;r++)for(const [n,B] of r%2?[V[1],V[0]]:V){const m=w<700;const c=await b.newContext({viewport:{width:w,height:h},isMobile:m,hasTouch:m,deviceScaleFactor:m?2:1});const p=await c.newPage();await p.goto(`http://localhost:${B}/`);await p.waitForTimeout(2500);
 const Y=await p.evaluate(()=>{const e=document.querySelector('.beside-run').getBoundingClientRect();return e.bottom+scrollY});const top=Y-h*2.6;for(const y of[top-3000,top-1500,top,Y,Y+h*2,Y+h,Y,top]){await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),y);await p.waitForTimeout(900)}
 const s=await c.newCDPSession(p);await s.send('Emulation.setCPUThrottlingRate',{rate:cpu});await p.evaluate(()=>{window.F=[];let l=performance.now();const t=n=>{F.push(n-l);l=n;requestAnimationFrame(t)};requestAnimationFrame(t)});

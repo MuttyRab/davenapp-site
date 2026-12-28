@@ -215,7 +215,7 @@
   html:not(.is-live) .shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.97), rgb(13 10 6 / 0.96) 28%, rgb(13 10 6 / 0.72) 33%, transparent 45%), linear-gradient(var(--night), transparent 4%, transparent 98%, var(--night)); }
 }
 .shelf-run__cost dl { width: 100%; max-width: 25.5vw; }
-.shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.97), rgb(13 10 6 / 0.96) 28%, rgb(13 10 6 / 0.72) 33%, transparent 45%), linear-gradient(var(--night), transparent 12%, transparent 90%, var(--night)); }
+.shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.995), rgb(13 10 6 / 0.99) 29%, rgb(13 10 6 / 0.8) 34%, transparent 46%), linear-gradient(var(--night), transparent 12%, transparent 90%, var(--night)); }
 .shelf-run__more ul { max-width: 24.5vw; }
 .shelf-run__lines + p { margin-top: 20px; } .shelf-run__lines, .shelf-run__lines > div { width: 100%; }
 .shelf-run ul { padding: 0; list-style: none; }

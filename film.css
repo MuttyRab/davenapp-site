@@ -60,7 +60,7 @@
 /* the words of the next scene, above everything a passage draws, until the scene itself is there. They come when those of the last one have gone: never two headlines through each other */
 .ahead { opacity: 0; visibility: hidden; } .ahead.is-on, .dusk.is-on { will-change: opacity; } /* layers of their own as long as they are there: when the words had come in, the browser drew both anew as one and lost the opening for the phone */
 .ahead.is-pinned { position: fixed; top: 0; left: 0; z-index: 27; width: 100%; height: 100vh; height: 100lvh; margin: 0 !important; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.12s, visibility 0s 0.12s; } .ahead.is-on { opacity: 1; visibility: visible; transition: opacity 0.26s 0.16s; }
-.ahead > .act__stage { background: none !important; } .ahead > .act__stage::before, .ahead > .act__stage::after { content: none !important; } .ahead > .act__stage > :not(.act__say) { visibility: hidden !important; }
+.ahead.is-now.is-on { transition: none; } @media (max-width: 40em), (max-aspect-ratio: 1/1) { .ahead[data-kind="lay"] { background: linear-gradient(rgb(13 10 6 / 0.94), rgb(13 10 6 / 0.82) 26%, transparent 46%); } } .ahead > .act__stage { background: none !important; } .ahead > .act__stage::before, .ahead > .act__stage::after { content: none !important; } .ahead > .act__stage > :not(.act__say) { visibility: hidden !important; }
 .is-joining.is-open, .is-joining.is-open .act__see { overflow: visible; }
 
 /* where a line with the Name stands on a screen, before or behind the edge, the edge is a clean one: such a line is there or it is not, never half faded */
@@ -155,7 +155,7 @@
 .act--window { background: var(--night); color: var(--ivory); --focus: var(--glow); }
 .act--window .act__say { margin-inline-start: auto; margin-inline-end: var(--edge); width: calc((100% - 2 * var(--edge)) * 0.465); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--window .act__say { width: calc((100% - 2 * var(--edge)) * 0.4); } }
-.act--window .act__see::after { background: linear-gradient(270deg, rgb(13 10 6 / 0.66), rgb(13 10 6 / 0.72) 24%, rgb(13 10 6 / 0.82) 34%, rgb(13 10 6 / 0.7) 41%, rgb(13 10 6 / 0.42) 47%, rgb(13 10 6 / 0.16) 54%, transparent 64%); } /* the words stand on the wall beside the window, in its shade */
+.act--window .act__see::after { background: linear-gradient(270deg, rgb(13 10 6 / 0.8), rgb(13 10 6 / 0.82) 24%, rgb(13 10 6 / 0.84) 34%, rgb(13 10 6 / 0.7) 41%, rgb(13 10 6 / 0.42) 47%, rgb(13 10 6 / 0.16) 54%, transparent 64%); } /* the words stand on the wall beside the window, in its shade */
 .act__say .hour--note { display: block; margin-top: 10px; font-size: clamp(1.0625rem, 1.32vw, 1.3rem); color: #e6dac4; } .hour--note span { opacity: 1; }
 .act--window .reel > *, .act--window .reel__still { object-position: 100% 70%; }
 .zman { padding-top: 4px; }
@@ -215,7 +215,7 @@
   html:not(.is-live) .shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.97), rgb(13 10 6 / 0.96) 28%, rgb(13 10 6 / 0.72) 33%, transparent 45%), linear-gradient(var(--night), transparent 4%, transparent 98%, var(--night)); }
 }
 .shelf-run__cost dl { width: 100%; max-width: 25.5vw; }
-.shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.97), rgb(13 10 6 / 0.96) 28%, rgb(13 10 6 / 0.72) 33%, transparent 45%), linear-gradient(var(--night), transparent 12%, transparent 90%, var(--night)); }
+.shelf-run .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.995), rgb(13 10 6 / 0.99) 29%, rgb(13 10 6 / 0.8) 34%, transparent 46%), linear-gradient(var(--night), transparent 12%, transparent 90%, var(--night)); }
 .shelf-run__more ul { max-width: 24.5vw; }
 .shelf-run__lines + p { margin-top: 20px; } .shelf-run__lines, .shelf-run__lines > div { width: 100%; }
 .shelf-run ul { padding: 0; list-style: none; }
@@ -267,7 +267,7 @@ body .plans .ask h2 { color: var(--ivory); }
 @media (hover: hover) { .act--last .get__free { display: none; } }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--last .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.86), rgb(13 10 6 / 0.74) 30%, rgb(13 10 6 / 0.44) 41%, transparent 56%), linear-gradient(rgb(13 10 6 / 0.5), transparent 15%); } }
 .act--last .scan { display: flex; align-items: center; gap: 16px; color: #fbf3e2; line-height: 1.35; text-shadow: 0 0 14px rgb(13 10 6 / 0.9), 0 1px 3px rgb(13 10 6 / 0.7); }
-.act--last .scan img { padding: 7px; background: #fff; border-radius: 8px; }
+.act--last .scan span { margin: -26px -36px; padding: 26px 36px; background: radial-gradient(closest-side, rgb(13 10 6 / 0.62), rgb(13 10 6 / 0.4) 55%, transparent); } .act--last .scan img { position: relative; padding: 7px; background: #fff; border-radius: 8px; }
 @media (hover: none) { .act--last .scan { display: none; } }
 
 @media (max-width: 40em), (max-aspect-ratio: 1/1) {
@@ -614,7 +614,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 
 /* One bar, always in one place: its way to the app and its menu never come and go. Over a picture it is only a shade */
 .is-live .reels .nav, .is-live .reels .nav.is-stuck { position: fixed; inset: 0 0 auto; z-index: 60; animation: none; background: none; box-shadow: none; }
-.is-live .reels .nav::before { content: ""; position: absolute; inset: 0 0 -14px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.35s; background: linear-gradient(rgb(12 9 6 / 0.995) calc(100% - 20px), rgb(12 9 6 / 0.9) calc(100% - 13px), rgb(12 9 6 / 0.4) calc(100% - 6px), transparent); } .is-live .reels .nav.is-stuck::before { opacity: 1; } .is-live .reels .nav:has(.nav__sheet:not([hidden]))::before { opacity: 1; background: rgb(12 9 6); }
+.is-live .reels .nav::before { content: ""; position: absolute; inset: 0 0 -14px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.16s; background: linear-gradient(rgb(12 9 6 / 0.995) calc(100% - 20px), rgb(12 9 6 / 0.9) calc(100% - 13px), rgb(12 9 6 / 0.4) calc(100% - 6px), transparent); } .is-live .reels .nav.is-stuck::before { opacity: 1; } .is-live .reels .nav:has(.nav__sheet:not([hidden]))::before { opacity: 1; background: rgb(12 9 6); }
 .is-live .reels .nav .nav__inner { transition: min-height 0.3s; }
 @media (min-width: 17.55em) and (max-width: 63.75em) { .is-live .reels .nav .nav__cta--bar { display: inline-flex; flex: none; white-space: nowrap; align-items: center; min-height: 44px; margin-inline-start: auto; padding: 6px 15px 7px; border-radius: 9px; background: var(--glow); color: #1a130a; font-weight: 600; text-decoration: none; transition: opacity 0.3s; } .is-live .reels .nav:is(.is-early, :not(.is-stuck)) .nav__cta--bar { opacity: 0; visibility: hidden; } }
 @media (max-width: 21.5625em) { .is-live .reels .nav:not(.is-stuck) .nav__cta--bar { display: none; } }
@@ -662,7 +662,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .is-live .is-pinned#compass + .today .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.94), rgb(13 10 6 / 0.86) 36%, transparent 54%); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) {
   .is-live .today:not([hidden]) + .is-held#watch { position: relative; z-index: 28 !important; /* above the date, which the script lays at 27 */ margin-top: calc(-1 * var(--seam)); --seam: 24svh; } .is-live .today:not([hidden]) + .is-held#watch > .beside { background: none; }
-  .is-live .today:not([hidden]) + .is-held#watch .act__see { background: none; -webkit-mask-image: linear-gradient(transparent, #000 var(--seam)); mask-image: linear-gradient(transparent, #000 var(--seam)); }
+  .is-live .today:not([hidden]) + .is-held#watch .act__see { background: none; -webkit-mask-image: linear-gradient(transparent calc(0.54 * var(--seam)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam)), #000 var(--seam)); mask-image: linear-gradient(transparent calc(0.54 * var(--seam)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam)), #000 var(--seam)); } /* it begins under the App Store button, which stays white */
   .is-live .today:not([hidden]) + .is-held#watch .act__see::after { background: linear-gradient(transparent 87%, rgb(13 10 6 / 0.45) 95%, var(--night)); }
 }
 @media (max-width: 40em), (max-aspect-ratio: 1000/1000) {
@@ -676,7 +676,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-live .today:not([hidden]) + #watch { position: relative; z-index: 28 !important; margin-top: -36px; } .is-live .today:not([hidden]) + #watch > .beside { padding-top: 74px; } }
 
 /* what is free and what is Premium, on one table: the books stand over their own lists */
-.shelf-run .shelf-run__cost > h2:first-child { position: relative; z-index: 1; } .shelf-run .shelf-run__cost > .costs { margin-top: clamp(48px, 5vw, 92px); }
+.shelf-run .shelf-run__cost > h2:first-child { position: relative; z-index: 1; } .shelf-run .shelf-run__cost > .costs { margin-top: clamp(40px, 3.2vw, 72px); font-size: clamp(1.75rem, 2.3vw, 2.75rem); }
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .shelf-run .shelf-run__cost .both-ways { margin-top: 26px; } .shelf-run .shelf-run__cost .both-ways h3 { margin-top: 0; } }
 /* the link in the bar comes to where the Premium list has the screen, not to where its room begins */
 .is-live .shelf-run.is-taken #premium { scroll-margin-top: calc(-1 * var(--early, 0px) - 40px); }
@@ -687,7 +687,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 /* behind the Watch it is dark from the seam with the date to where the shelf comes up: what has gone before is never seen through it */
 .is-live .today:not([hidden]) + .is-held#watch { --lift: 17svh; background: linear-gradient(transparent var(--seam, 0px), var(--night) var(--seam, 0px), var(--night) calc(100% - var(--lift)), transparent calc(100% - var(--lift))); }
 .is-live .is-held#watch + .shelf-run { --rise: 17svh; margin-top: calc(-1 * var(--rise)); }
-.is-live .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent, #000 var(--seam), #000 70%, transparent 93%); mask-image: linear-gradient(transparent, #000 var(--seam), #000 70%, transparent 93%); }
+.is-live .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent calc(0.54 * var(--seam, 0px)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam, 0px)), #000 var(--seam, 0px), #000 70%, transparent 93%); mask-image: linear-gradient(transparent calc(0.54 * var(--seam, 0px)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam, 0px)), #000 var(--seam, 0px), #000 70%, transparent 93%); }
 .is-live .today:not([hidden]) + .is-held#watch .act__see::after { background: linear-gradient(transparent 66%, rgb(13 10 6 / 0.55) 88%); }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) {
   .is-live .is-held#watch + .shelf-run { --rise: 11svh; } .is-live .today:not([hidden]) + .is-held#watch { --lift: 11svh; }
@@ -703,10 +703,10 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .keepday { position: relative; isolation: isolate; overflow: clip; padding: clamp(20px, 3vw, 56px) 0 clamp(64px, 8vw, 150px); background: var(--night); color: var(--ivory); --focus: var(--glow); }
 /* the candle above gives it its light: there is one flame, and the question stands under it. When there is an answer it is brighter */
 .keepday__glow { position: absolute; inset: 0; z-index: -1; -webkit-mask-image: linear-gradient(transparent, #000 110px); mask-image: linear-gradient(transparent, #000 110px); background: radial-gradient(52vw 34vw at 58% -4vw, rgb(255 176 84 / 0.2), rgb(255 160 70 / 0.06) 48%, transparent 74%); opacity: 0.55; transition: opacity 0.9s cubic-bezier(0.3, 0, 0.2, 1); } .keepday:has(output:not([hidden])) .keepday__glow { opacity: 1; }
-.keepday .wrap { width: 100%; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 0 clamp(32px, 6vw, 120px); align-items: start; } .keepday h2 { margin: 0; } .keepday p { margin: 14px 0 0; max-width: 34em; } .keepday .pick { margin-top: 10px; } .keepday .pick input { max-width: 100%; min-width: 0; box-sizing: border-box; background-color: rgb(20 15 9 / 0.82); } .keepday__night label { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; } .keepday__night input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: #e9bb6d; }
-.keepday output { display: grid; gap: 10px; font-size: clamp(1.125rem, 1.4vw, 1.625rem); line-height: 1.45; } .keepday output { margin-top: 26px; } .keepday output[hidden] { display: none; } .keepday output b { font: 500 clamp(2.75rem, 4.6vw, 5.5rem)/1.05 var(--serif); color: var(--glow); min-height: 1.05em; text-wrap: balance; } .keepday output small { font-size: 1.0625rem; color: #dccfb6; } .keepday output small[hidden] { display: none; }
-@media (max-width: 40em), (max-aspect-ratio: 1/1) { .keepday { padding: 28px 0 56px; } .keepday__glow { background: radial-gradient(90vw 60vw at 24% -12vw, rgb(255 176 84 / 0.2), rgb(255 160 70 / 0.06) 48%, transparent 74%); } .keepday .wrap { grid-template-columns: minmax(0, 1fr); } .keepday .pick { margin-top: 22px; } .keepday output b { font-size: clamp(2rem, 10.4vw, 5rem); } }
-@media print { .keepday { display: none; } }
+.keepday .wrap { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(32px, 6vw, 120px); align-items: center; } .keepday h2 { margin: 0; } .keepday p { margin: 14px 0 0; max-width: 34em; } .keepday .pick { margin-top: 24px; } .keepday .pick input { max-width: 100%; min-width: 0; box-sizing: border-box; background-color: rgb(20 15 9 / 0.82); } .keepday__night label { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; } .keepday__night input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: #e9bb6d; }
+.keepday output { display: grid; gap: 10px; font-size: clamp(1.125rem, 1.4vw, 1.625rem); line-height: 1.45; } .keepday output[hidden], .keepday__eg[hidden] { display: none; } .keepday p.keepday__eg { display: grid; gap: 10px; margin: 0; max-width: none; font-size: clamp(1.125rem, 1.4vw, 1.625rem); line-height: 1.45; color: #cdbf9f; } .keepday__eg b { font: 500 clamp(2.75rem, 4.6vw, 5.5rem)/1.05 var(--serif); color: #b8935a; }  .keepday output b { font: 500 clamp(2.75rem, 4.6vw, 5.5rem)/1.05 var(--serif); color: var(--glow); min-height: 1.05em; text-wrap: balance; } .keepday output small { font-size: 1.0625rem; color: #dccfb6; } .keepday output small[hidden] { display: none; }
+@media (max-width: 40em), (max-aspect-ratio: 1/1) { .keepday { padding: 28px 0 56px; } .keepday__glow { background: radial-gradient(90vw 60vw at 24% -12vw, rgb(255 176 84 / 0.2), rgb(255 160 70 / 0.06) 48%, transparent 74%); } .keepday .wrap { grid-template-columns: minmax(0, 1fr); } .keepday .pick { margin-top: 22px; } .keepday output, .keepday p.keepday__eg { margin-top: 24px; } .keepday output b, .keepday__eg b { font-size: clamp(2rem, 10.4vw, 5rem); } }
+@media print { .keepday { display: none; } } @media (scripting: none) { .keepday { display: none; } } /* it can only answer with the script */
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--evening .act__say { width: min(29vw, 38rem); } .act--evening h2 { max-width: none; } }
 /* the names on the phone stand clear: no shade over the foot of the picture */
 .act--evening .act__see::after, .is-live .is-pinned > .act--evening.act__stage .act__see::after { background: linear-gradient(0deg, var(--night), transparent 6%), linear-gradient(90deg, rgb(13 10 6 / 0.86), rgb(13 10 6 / 0.7) 26%, transparent 44%); box-shadow: none; }
@@ -717,7 +717,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (max-height: 500px) and (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .is-live .shelf-run.is-taken .shelf-run__list { justify-content: flex-start; padding-top: 66px; } .is-live .shelf-run.is-taken .shelf-run__lines h2 { font-size: 1.375rem; margin-bottom: 2px; } .is-live .shelf-run.is-taken .shelf-run__lines li { padding-block: 3px; font-size: 0.9375rem; line-height: 1.25; } .is-live .shelf-run.is-taken .shelf-run__more ul { --say: 0.8125rem; } .is-live .shelf-run.is-taken .shelf-run__lines li small { line-height: 1.3; } .is-live .shelf-run.is-taken .shelf-run__lines .shelf-run__price { margin-top: 6px; font-size: 0.875rem; line-height: 1.35; } }
 
 /* From the Watch down to the siddur (film.js, sink): one film over both. Under it the Watch keeps its place for longer (--sunk) and the shelf takes its own as much sooner, so no hand is ever ahead of the picture */
-.sink { position: fixed; z-index: 30 !important; inset: 0; height: 100lvh; overflow: hidden; background: var(--night); visibility: hidden; } .sink.is-on { visibility: visible; }
+.sink { position: fixed; z-index: 30 !important; inset: 0; height: 100lvh; overflow: hidden; background: var(--night); visibility: hidden; } .sink.is-on { visibility: visible; } .sink.is-leaving { opacity: 0 !important; transition: opacity 0.34s, visibility 0s 0.34s; } .sink.is-leaving .sink__say { visibility: hidden; transition: none; }
 .sink > .act__see { position: absolute; inset: 0; width: auto; height: auto; min-height: 0; max-height: none; margin: 0; } .sink .cine { inset: 0 auto auto 0; object-fit: fill; clip-path: none; transform-origin: 0 0; will-change: transform; } .sink > i { position: absolute; }
 /* the siddur's own words come before its picture has quite arrived, and stand where they will stand: nobody who stops on the way is left with a picture that says nothing */
 .sink__say { position: absolute; z-index: 1; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.22s, visibility 0s 0.22s; } .sink__say.is-on { opacity: 1; visibility: visible; transition: opacity 0.36s; } .sink__say > div, .sink__say > div > div { display: contents !important; } .sink__say .shelf-run__in { position: absolute !important; margin: 0 !important; }
@@ -727,7 +727,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .is-live.is-sunk #watch.is-held { height: calc(var(--stand, 100svh) + var(--turns, 135svh) + var(--sunk)); }
 .is-live.is-sunk .is-held#watch + .shelf-run { z-index: 27; background: var(--night); margin-top: calc(var(--drop) - 100svh - 2 * var(--sunk)); scroll-margin-top: calc(-1 * var(--sunk) - 26svh); } .is-live.is-sunken .is-held#watch + .shelf-run { z-index: 29; }
 .is-live.is-sunk .shelf-run.is-taken .shelf-run__free { margin-top: var(--sunk); }
-.is-live.is-sunk .today:not([hidden]) + .is-held#watch { --lift: 0px; } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent, #000 var(--seam)); mask-image: linear-gradient(transparent, #000 var(--seam)); } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see::after { background: none; }
+.is-live.is-sunk .today:not([hidden]) + .is-held#watch { --lift: 0px; } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent calc(0.54 * var(--seam, 0px)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam, 0px)), #000 var(--seam, 0px)); mask-image: linear-gradient(transparent calc(0.54 * var(--seam, 0px)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam, 0px)), #000 var(--seam, 0px)); } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see::after { background: none; }
 .is-sunk .beside > div:last-child { transition: opacity 0.3s; } .is-sunk .beside.is-hush > div:last-child { opacity: 0; transition: opacity 0.18s; }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-sunk { --drop: 100svh; } .is-live.is-sunk .shelf-run.is-taken .shelf-run__free { margin-top: calc(var(--sunk) - 21px); } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent, #000 13%); mask-image: linear-gradient(transparent, #000 13%); }
   .sink > i:first-of-type { background: linear-gradient(var(--night) var(--top), transparent calc(var(--top) + 0.13 * var(--high))); } }

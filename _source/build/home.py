@@ -70,7 +70,7 @@ body=f'''
 
 {window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later act__later--once">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__foot" data-late><p><span class="act__where">The phone shows New York on 23 December. </span><span class="act__off">Worked out on your phone, offline. </span><a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
 
-<section class="run" id="compass" data-compass style="--len: 1.4; --wide: 3"><div class="act act--compass act__stage" data-stay="0.9" data-room=".67">
+<section class="run" id="compass" data-compass style="--len: 1.2; --wide: 2.1"><div class="act act--compass act__stage" data-stay="0.9" data-room=".67">
   <div class="act__say">
     <h2>Face the right way from anywhere</h2>
     <p>The Prayer Compass is part of Daven Premium. Hold your iPhone flat and turn with the arrow: the moment you face the Western Wall, the whole screen goes gold.</p>
@@ -156,7 +156,7 @@ body=f'''
   </div>
 </section>
 
-<section class="run" id="names" data-evening style="--len: 1.1; --wide: 2"><div class="act act--evening act__stage" data-stay="0.9" data-room=".74">
+<section class="run" id="names" data-evening style="--len: 1.1; --wide: 1.8"><div class="act act--evening act__stage" data-stay="0.9" data-room=".74">
   <div class="act__say">
     <h2>The day you keep, and the names you carry</h2>
     <ul data-eve>
@@ -174,10 +174,11 @@ body=f'''
   <div>
     <h2 id="keep-title">When is the yahrzeit?</h2>
     <p>Choose the day of the petirah. It stays on this page and is sent nowhere.</p>
-  </div>
-  <div>
     <p class="pick"><label for="keep-day">The day</label> <input id="keep-day" type="date" min="1800-01-01" /></p>
     <p class="keepday__night"><label><input type="checkbox" /> <span>It was after sunset</span></label></p>
+  </div>
+  <div>
+    <p class="keepday__eg" data-eg><b></b><span></span></p>
     <output for="keep-day" hidden><b data-hebrew></b><span>Next on <span data-next></span>, from sunset on <span data-eve></span>.</span><small data-adar hidden>In a leap year this shows Adar I. Customs differ; ask your rav.</small></output>
   </div>
 </div></section>

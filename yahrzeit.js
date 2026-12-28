@@ -20,8 +20,9 @@
   const field = root.querySelector('input[type="date"]'); const night = root.querySelector('input[type="checkbox"]'); const out = root.querySelector('output'); const say = (k) => out.querySelector('[data-' + k + ']');
   const today = () => { const t = new Date(); return Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5; };
   const civil = (n) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(n * 864e5);
+  const eg = root.querySelector('[data-eg]'); if (eg) { /* until a day is chosen it shows what it does, on a day of its own */ const n = Date.UTC(2019, 2, 12) / 864e5; const h = toHebrew(n); const at = next(h.d, h.m, today()); const [b, s] = eg.children; b.textContent = h.d + ' ' + NAMES[h.m]; s.textContent = 'For example: a petirah on March 12, 2019. Next on ' + civil(at) + ', from sunset on ' + civil(at - 1).split(',')[0] + '.'; }
   const tell = () => {
-    const n = field.valueAsNumber / 864e5; const ok = Number.isFinite(n) && n <= today() && n > -80000; out.hidden = !ok; if (!ok) return;
+    const n = field.valueAsNumber / 864e5; const ok = Number.isFinite(n) && n <= today() && n > -80000; out.hidden = !ok; if (eg) eg.hidden = ok; if (!ok) return;
     const h = toHebrew(n + (night.checked ? 1 : 0)); const name = h.m === 12 && leap(h.y) ? 'Adar I' : NAMES[h.m]; const at = next(h.d, h.m, today());
     say('hebrew').textContent = h.d + ' ' + name; say('next').textContent = civil(at); say('eve').textContent = civil(at - 1).split(',')[0]; say('adar').hidden = !(h.m === 12 && !leap(h.y));
     root.dispatchEvent(new CustomEvent('kept', { bubbles: true }));
