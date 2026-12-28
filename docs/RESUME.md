@@ -1,4 +1,4 @@
-# State, 28 December 2026: release 51 (v138) has passed both rounds and is being shipped. Rollback: v137, main `ce5646b96e11882caa8569f42683c75c796de7fe`
+# State, 28 December 2026: release 51 (v138) is LIVE since about 17:58 UTC, pull request 59, main `fbf9c5f63be32d6001bf8fc07ae81d50e790c557`. Rollback: v137, main `ce5646b96e11882caa8569f42683c75c796de7fe`
 
 ## v138 (`w38`, `build38`, preview 8826), answers blind review AM (8.6 on v137)
 

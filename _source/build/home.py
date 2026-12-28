@@ -39,7 +39,7 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" id="features" data-days style="--len: 2.5; --wide: 3.25"><div class="act act--days act__stage" data-stay="1.5" data-room=".7" data-full="1.22">
+<section class="run" id="features" data-days style="--len: 2.7; --wide: 3.25"><div class="act act--days act__stage" data-stay="1.5" data-room=".7" data-full="1.22">
   <div class="act__say">
     <h2>The day changes, and the siddur changes with it</h2>
     <div class="takes" data-stay>
@@ -132,7 +132,7 @@ body=f'''
   </div>
 </section>
 
-<section class="run" id="names" data-evening style="--len: 1.1; --wide: 1.8"><div class="act act--evening act__stage" data-stay="0.9" data-room=".74">
+<section class="run" id="names" data-evening style="--len: 1.1; --wide: 1.65"><div class="act act--evening act__stage" data-stay="0.9" data-room=".74">
   <div class="act__say">
     <h2>The day you keep, and the names you carry</h2>
     <ul data-eve>
