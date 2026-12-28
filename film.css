@@ -119,7 +119,7 @@
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .takes span:last-child { display: block; max-width: 20.5vw; } .act--days .act__say h2 { font-size: clamp(1.9rem, 3.05vw, 3.9rem); } }
 .takes { display: grid; }
 .takes p { grid-area: 1 / 1; opacity: 0; transition: opacity 0.12s; }
-.takes .is-on { opacity: 1; transition: opacity 0.24s 0.12s; }
+.takes .is-on { opacity: 1; transition: opacity 0.24s 0.16s; }
 .takes b { display: block; font: 500 clamp(1.5rem, 2.1vw, 2.3rem)/1.2 var(--serif); color: var(--glow); }
 .takes__date { display: block; margin-bottom: 0.5em; }
 
@@ -525,8 +525,9 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .daymark { display: none; }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) {
   .is-flow .daymark.is-on { position: absolute; z-index: 2; top: 13%; left: var(--m); display: grid; width: 42%; margin: 0; font: 500 min(1.4rem, 6.6vw)/1.15 var(--serif); color: var(--ivory); text-shadow: 0 1px 12px rgb(13 10 6 / 0.85), 0 0 3px rgb(13 10 6 / 0.6); }
+  .is-flow .daymark.is-on:not(.daymark--say)::before { content: ""; position: absolute; z-index: -1; inset: -34px -46px -38px calc(-1 * var(--m)); background: radial-gradient(closest-side, rgb(13 10 6 / 0.74), rgb(13 10 6 / 0.5) 52%, transparent); }
   .is-flow .daymark--say.is-on { top: auto; bottom: -10px; right: var(--m); width: auto; align-items: end; font: 400 1.0625rem/1.4 var(--sans); } .daymark--say strong { margin-right: 0.35em; font: 600 1.375rem/1 var(--serif); }
-  .daymark b { grid-area: 1 / 1; font-weight: 500; opacity: 0; transition: opacity 0.12s; } .daymark .is-on { opacity: 1; transition: opacity 0.24s 0.12s; }
+  .daymark b { grid-area: 1 / 1; font-weight: 500; opacity: 0; transition: opacity 0.12s; } .daymark .is-on { opacity: 1; transition: opacity 0.24s 0.16s; }
 }
 
 /* on a phone the three prices stand side by side, for as long as they have the width */
@@ -537,7 +538,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .ask__all { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .ask__all { grid-template-columns: minmax(0, 1fr); } }
 /* what the arrow says, in words that can be read from any phone; the still picture has the last of them */
-.act--compass .act__say .facing { display: grid; margin-top: 22px; font: 500 clamp(1.3125rem, 1.9vw, 2.125rem)/1.2 var(--serif); color: var(--glow); } .facing b { grid-area: 1 / 1; font-weight: 500; opacity: 0; transition: opacity 0.35s; } .facing .is-on { opacity: 1; transition: opacity 0.35s 0.15s; } .is-flow > .act--compass .act__say .facing { display: none; }
+.act--compass .act__say .facing { display: grid; margin-top: 22px; font: 500 clamp(1.3125rem, 1.9vw, 2.125rem)/1.2 var(--serif); color: var(--glow); } .facing b { grid-area: 1 / 1; font-weight: 500; opacity: 0; transition: opacity 0.14s; } .facing .is-on { opacity: 1; transition: opacity 0.26s 0.17s; } .is-flow > .act--compass .act__say .facing { display: none; }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .act--compass .act__say .facing { margin-top: 14px; font-size: 1.25rem; } }
 @media print { .facing { display: none !important; } }
 /* on a phone the shelf keeps the upper part of the screen while the list goes by under it, and each volume steps forward at its own line */
@@ -700,7 +701,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .crown__write { position: absolute; left: 0; width: 520px !important; height: 1130px !important; clip-path: inset(82px 0 0); }
 [data-evening] .crown--phone { background: #101410; }
 .act--evening .act__say ul { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 18px; } .act--evening li { font: 500 clamp(1.3125rem, 1.7vw, 2rem)/1.25 var(--serif); color: rgb(242 233 215 / 0.86); transition: color 0.25s; } .act--evening li small { display: block; margin-top: 4px; font: 400 clamp(1.125rem, 1.3vw, 1.625rem)/1.45 var(--sans, inherit); color: #dccfb6; } .is-live .act--evening li.is-on { color: var(--glow); }
-.keepday { position: relative; isolation: isolate; overflow: clip; padding: clamp(20px, 3vw, 56px) 0 clamp(64px, 8vw, 150px); background: var(--night); color: var(--ivory); --focus: var(--glow); }
+.keepday { position: relative; isolation: isolate; overflow: clip; padding: clamp(20px, 3vw, 56px) 0 clamp(36px, 4vw, 72px); background: var(--night); color: var(--ivory); --focus: var(--glow); }
 /* the candle above gives it its light: there is one flame, and the question stands under it. When there is an answer it is brighter */
 .keepday__glow { position: absolute; inset: 0; z-index: -1; -webkit-mask-image: linear-gradient(transparent, #000 110px); mask-image: linear-gradient(transparent, #000 110px); background: radial-gradient(52vw 34vw at 58% -4vw, rgb(255 176 84 / 0.2), rgb(255 160 70 / 0.06) 48%, transparent 74%); opacity: 0.55; transition: opacity 0.9s cubic-bezier(0.3, 0, 0.2, 1); } .keepday:has(output:not([hidden])) .keepday__glow { opacity: 1; }
 .keepday .wrap { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(32px, 6vw, 120px); align-items: center; } .keepday h2 { margin: 0; } .keepday p { margin: 14px 0 0; max-width: 34em; } .keepday .pick { margin-top: 24px; } .keepday .pick input { max-width: 100%; min-width: 0; box-sizing: border-box; background-color: rgb(20 15 9 / 0.82); } .keepday__night label { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; } .keepday__night input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: #e9bb6d; }
@@ -708,6 +709,8 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .keepday { padding: 28px 0 56px; } .keepday__glow { background: radial-gradient(90vw 60vw at 24% -12vw, rgb(255 176 84 / 0.2), rgb(255 160 70 / 0.06) 48%, transparent 74%); } .keepday .wrap { grid-template-columns: minmax(0, 1fr); } .keepday .pick { margin-top: 22px; } .keepday output, .keepday p.keepday__eg { margin-top: 24px; } .keepday output b, .keepday__eg b { font-size: clamp(2rem, 10.4vw, 5rem); } }
 @media print { .keepday { display: none; } } @media (scripting: none) { .keepday { display: none; } } /* it can only answer with the script */
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .act--evening .act__say { width: min(29vw, 38rem); } .act--evening h2 { max-width: none; } }
+/* From the shelf to the candle: the end of the one picture and the beginning of the other go into the same dark. The shade belongs to the page and not to the stage, so it has gone by when the scene stands */
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { .is-live .shelf-run[data-shelf].is-taken::after, .is-live [data-evening].is-pinned::before { content: ""; position: absolute; z-index: 3; left: 32%; right: 0; height: 22vh; pointer-events: none; } .is-live .shelf-run[data-shelf].is-taken::after { bottom: 0; height: 9vh; /* under the phone, never over what is written on it */ background: linear-gradient(transparent, rgb(13 10 6 / 0.55) 45%, rgb(13 10 6 / 0.94) 82%, var(--night)); } .is-live [data-evening].is-pinned::before { top: 0; background: linear-gradient(var(--night), rgb(13 10 6 / 0.92) 18%, rgb(13 10 6 / 0.5) 55%, transparent); } }
 /* the names on the phone stand clear: no shade over the foot of the picture */
 .act--evening .act__see::after, .is-live .is-pinned > .act--evening.act__stage .act__see::after { background: linear-gradient(0deg, var(--night), transparent 6%), linear-gradient(90deg, rgb(13 10 6 / 0.86), rgb(13 10 6 / 0.7) 26%, transparent 44%); box-shadow: none; }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .act--evening .act__see::after, .is-live .is-pinned > .act--evening.act__stage .act__see::after { background: linear-gradient(0deg, var(--night), transparent 5%), linear-gradient(var(--night), transparent 12%); } }
@@ -720,7 +723,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .sink { position: fixed; z-index: 30 !important; inset: 0; height: 100lvh; overflow: hidden; background: var(--night); visibility: hidden; } .sink.is-on { visibility: visible; } .sink.is-leaving { opacity: 0 !important; transition: opacity 0.34s, visibility 0s 0.34s; } .sink.is-leaving .sink__say { visibility: hidden; transition: none; }
 .sink > .act__see { position: absolute; inset: 0; width: auto; height: auto; min-height: 0; max-height: none; margin: 0; } .sink .cine { inset: 0 auto auto 0; object-fit: fill; clip-path: none; transform-origin: 0 0; will-change: transform; } .sink > i { position: absolute; }
 /* the siddur's own words come before its picture has quite arrived, and stand where they will stand: nobody who stops on the way is left with a picture that says nothing */
-.sink__say { position: absolute; z-index: 1; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.22s, visibility 0s 0.22s; } .sink__say.is-on { opacity: 1; visibility: visible; transition: opacity 0.36s; } .sink__say > div, .sink__say > div > div { display: contents !important; } .sink__say .shelf-run__in { position: absolute !important; margin: 0 !important; }
+.sink__say { position: absolute; z-index: 1; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.22s, visibility 0s 0.22s; } .sink__say.is-on { opacity: 1; visibility: visible; transition: opacity 0.36s; } .sink__say.is-lent { transition: none !important; } .is-live .shelf-run.is-taken .shelf-run__free.is-lent { opacity: 0 !important; transition: none !important; } .sink__say > div, .sink__say > div > div { display: contents !important; } .sink__say .shelf-run__in { position: absolute !important; margin: 0 !important; }
 .sink > .act__see::before, .sink > .act__see::after { content: none !important; }
 .sink > i:first-of-type { inset: 0; background: linear-gradient(var(--night), transparent 24svh); } .sink > i:last-of-type { box-shadow: 0 0 0 200vmax var(--night); }
 .is-sunk { --drop: 110svh; }
@@ -733,3 +736,10 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   .sink > i:first-of-type { background: linear-gradient(var(--night) var(--top), transparent calc(var(--top) + 0.13 * var(--high))); } }
 /* without motion the two lists have the whole width too */
 @media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) { html:not(.is-live) .shelf-run .shelf-run__cost { width: auto; margin-inline: var(--edge); } html:not(.is-live) .shelf-run__cost h2 { max-width: none; } html:not(.is-live) .shelf-run__cost dl { max-width: 60rem; } }
+
+/* What it costs stands in daylight: one slab of the Watch's own stone (gpu-watch/wallstill.py), the shade of an olive branch over its far corner, and the words dark on it. Between two dark rooms this is the open window */
+@media screen { .shelf-run--cost { position: relative; isolation: isolate; overflow: clip; --focus: #1b1107; --rule: rgb(27 17 7 / 0.3); color: #1b1107; background-color: #c9ad86; /* also where its picture never comes */ }
+.onstone { position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--night), #c9ad86 150px, #c9ad86 calc(100% - 150px), var(--night)); } .onstone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; } .onstone::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--night), rgb(13 10 6 / 0.62) 44px, rgb(13 10 6 / 0.2) 96px, transparent 150px, transparent calc(100% - 150px), rgb(13 10 6 / 0.2) calc(100% - 96px), rgb(13 10 6 / 0.62) calc(100% - 44px), var(--night)); }
+.shelf-run.shelf-run--cost > .shelf-run__cost { background: none !important; padding-block: clamp(150px, 13vw, 240px) clamp(140px, 11vw, 210px) !important; } .shelf-run.shelf-run--cost > .shelf-run__cost::before { content: none !important; }
+.shelf-run--cost :is(h2, li, p, .plan dd b, dd b) { color: #1b1107 !important; } .shelf-run--cost :is(h3, dt) { color: #5f2a00 !important; } .shelf-run--cost :is(dd span, .fine, dd) { color: #33220f !important; } .shelf-run--cost .fine { font-weight: 450; } }
+@media screen and (forced-colors: active) { .onstone { display: none; } } @media print { .onstone { display: none; } }

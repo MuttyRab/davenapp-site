@@ -1,4 +1,23 @@
+# State, 28 December 2026: release 50 (v137) is LIVE, main `ce5646b96e11882caa8569f42683c75c796de7fe`. v138 is landed on the branch and in its tests (17:00 UTC); it ships when `ended.sh` says so
+
+## v138 (`w38`, `build38`, preview 8826), answers blind review AM (8.6 on v137)
+
+- **Zmanim to compass** (`scroll.js` `PASS.lay`, `join()`): on wide windows the phone keeps its left side and grows to the right, so its edge never crosses the words; the old words leave at contact, the new come on clear ground (`j.marks`, `j.parts`). The compass film starts inside the passage (`one.before.long * 0.38`, and the passage lets go of it at q 0.82): nothing stands still. `pace` gives "A little more to your left" its time.
+- **Watch to siddur** (`film.js` sink()): the Watch's words leave once (`box.wordless`), and the camera sets out 170 ms later. Going up, the words of the siddur are lent to the layer of the camera (`lend`, `.is-lent`), so they stand still until the camera takes them.
+- **Order:** candle, names and the yahrzeit tool now stand before the prices. The two dark pictures meet in one dark (`.shelf-run[data-shelf]::after`, `[data-evening]::before`); that shade never lies on the page on the phone.
+- **Prices in daylight:** `assets/film/onstone-*`, from `gpu-watch/wallstill.py` (with and without leaves, lossless in `gpu-watch/slab/`) and `wallmix.py`.
+- Days scene a tenth shorter, and the third day no longer holds longer than the others. Status lines change without lying on each other. Note under "Kinnos as a full volume" (`roomy()`).
+- The older shelf layers are PAUSED at 22 of 56 for the recordings: `pkill -CONT -f "gpu-between/between.py"` when nothing is timed or filmed.
+
 # State, 28 December 2026: release 49 (v136) is LIVE since about 11:35 UTC, pull request 57, main `89f709c035c4620f90393eecb5a158bf1e960bea`. Rollback: v135, `25db114c0b03e6a19b8a3a122b31cb4da441308b`
+
+## LIVE: v137 (release 50), main ce5646b96e11882caa8569f42683c75c796de7fe, pull request 58, 28 Dec ~15:00 UTC. Rollback: v136, main 89f709c035c4620f90393eecb5a158bf1e960bea
+
+- 512 files equal to the repo, 14 pages answer 200, live gate 0.000 at six screens, problems 0. 36 phone captures looked over and sent.
+- Overlap test settled (16:50 UTC): with films on and a rest at each step v136 names 47 places, v137 43; 19 photographed on v137. One is real and older than v137: the note under "Kinnos as a full volume" runs into "Daf Yomi" at 344x882 with 20px letters (19 px; also 25 px at 1290x800 with 24px letters). Fixed in v138 (`w38/film.js` shelf(): `roomy()` measures the longest note). The rest are words of a scene that another scene covers.
+- `evening` 4.0% back at the start (1290x800, seen once in v137's rounds): not seen in nine traced runs (`tre.cjs`); cause unknown.
+- v138 in work: `w38`, `build38`, server 8826.
+- Next: blind review AM (`critic-am`, kit by `kitam.sh`, being recorded), log its score; then its points. After the kit: go on with the older shelf layers (21 of 56; `kill -CONT` the `between.py` worker or start night2.sh again).
 
 ## v137 in work (28 Dec, 12:50 UTC); live is v136, main 89f709c0
 
