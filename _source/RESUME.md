@@ -1,4 +1,4 @@
-# State, 28 December 2026: release 51 (v138) is LIVE since about 17:58 UTC, pull request 59, main `fbf9c5f63be32d6001bf8fc07ae81d50e790c557`. Rollback: v137, main `ce5646b96e11882caa8569f42683c75c796de7fe`
+# State, 28 December 2026: release 52 (v139) is LIVE since about 20:45 UTC, pull request 60, main `dad3b82d8c4c208aad18c971809184081ec5d714`. Rollback: v138, main `fbf9c5f63be32d6001bf8fc07ae81d50e790c557`
 
 ## v139 (`w39`, `build39`, preview 8828), answers blind review AN (8.7 on v138)
 
