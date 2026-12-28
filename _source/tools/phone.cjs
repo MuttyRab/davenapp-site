@@ -1,9 +1,0 @@
-// separate 1170x2532 phone screens: homepage scroll sequence + key subpages. usage: node phone.cjs <base url> <out dir> <label>
-const {chromium}=require('playwright');const [,,BASE,OUT,LAB]=process.argv;
-(async()=>{const b=await chromium.launch();const V={viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true,timezoneId:'America/New_York',locale:'en-US',userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'};
-const open=async p=>{const c=await b.newContext(V);const g=await c.newPage();await g.goto(BASE+p);await g.evaluate(async()=>{document.querySelectorAll('img').forEach(i=>i.loading='eager');await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))});await g.waitForTimeout(400);return g};
-const shot=async(g,y,name)=>{await g.evaluate(y=>scrollTo({top:y,behavior:'instant'}),y);await g.waitForTimeout(120);await g.screenshot({path:`${OUT}/${LAB}-${name}.png`})};
-const home=async()=>{const g=await open('index.html');const H=await g.evaluate(()=>document.documentElement.scrollHeight);const max=H-844;const n=Math.ceil(max/754)+1;for(let i=0;i<n;i++)await shot(g,Math.round(max*i/(n-1)),`home-${String(i+1).padStart(2,'0')}-of-${n}`);console.log('home',H,n,'overlap',Math.round(844-max/(n-1)));await g.close()};
-const S=[['siddur-for-iphone',2],['siddur-for-apple-watch',2],['zmanim-guide',2],['daily-tehillim',2],['chanukah-davening',2],['siddur-he',1],['faq',1],['support',1],['contact',1],['share',1]];
-const sub=async()=>{while(S.length){const [p,n]=S.shift();const g=await open(p+'.html');for(let i=0;i<n;i++)await shot(g,i*754,`${p}${n>1?'-'+(i+1):''}`);await g.close()}};
-await Promise.all([home(),sub(),sub(),sub()]);await b.close()})()
