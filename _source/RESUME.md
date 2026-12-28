@@ -1,5 +1,10 @@
 # State, 28 December 2026: release 49 (v136) is LIVE since about 11:35 UTC, pull request 57, main `89f709c035c4620f90393eecb5a158bf1e960bea`. Rollback: v135, `25db114c0b03e6a19b8a3a122b31cb4da441308b`
 
+## LIVE: v137 (release 50), main ce5646b96e11882caa8569f42683c75c796de7fe, pull request 58, 28 Dec ~15:00 UTC. Rollback: v136, main 89f709c035c4620f90393eecb5a158bf1e960bea
+
+- 512 files equal to the repo, 14 pages answer 200, live gate 0.000 at six screens, problems 0. 36 phone captures looked over and sent.
+- Next: blind review AM (`critic-am`, kit by `kitam.sh`, being recorded), log its score; then its points. After the kit: go on with the older shelf layers (21 of 56; `kill -CONT` the `between.py` worker or start night2.sh again).
+
 ## v137 in work (28 Dec, 12:50 UTC); live is v136, main 89f709c0
 
 - Candidate `next37` + `build37`. Done and looked at: hard flicks upward (shelf to Watch, Kedusha to the days) play as one shot with only their own words; words of the compass come in while the camera goes through the glass; compass `--wide` 3 -> 2.1, `--len` 1.4 -> 1.2; calculator shows an example answer; table and prices on one laptop screen; the yahrzeit phone is whole before its words are centred; the App Store button at Today is white (the Watch seam begins below it); shade under "Or scan" and the zmanim words.
