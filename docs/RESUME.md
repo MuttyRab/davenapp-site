@@ -1,3 +1,13 @@
+# Working on v136 (28 December 2026)
+
+- Candidate `w36`/`build36`, preview 8822. It answers blind review AK (8.5 on v135, REVIEW-LOG.md, at its end). Rollback: v135, main `25db114c0b03e6a19b8a3a122b31cb4da441308b`.
+- **Al HaNissim showed for one picture inside Ya'aleh V'yavo on phones.** Cause: `.is-joining .pane { visibility: hidden }` took the page off the glass the moment the passage began, while the film under it still had its older page for one picture. Now `.is-trailing` (scroll.js, camera()) keeps it until the passage's own pictures come. Do not put the exception on the pane itself: then the page of the days shows over the opening's passage.
+- **Nobody rests in an empty passage.** Watch to siddur (`film.js` sink(): `HOME`, `COME`, `had`, `since`): let go in its first 0.72 and the camera goes on the way the hand was going; what is left of the page takes it the rest of the way, so nothing stands still under a moving hand. The siddur's words are a copy in `.sink__say`, at the very place where the real ones will stand. Zmanim to compass: zone 0.03 to 0.82, same idea (`j.since`). Down to Kedusha: `LEAF_()`, and the words go by the page on the glass (`told_`).
+- **Four rests in the siddur** (`LIE`, `BOOK`): Shema, Tehillim, Megillas Esther, Haggadah. Latest Shema has the longest stay of the zmanim (`film.stays`).
+- **Second half:** table and prices directly under the shelf, without the second picture of it; the yahrzeit tool without a second candle, form and answer in one column.
+- Tools: `rest.cjs` (what stands there when the hand has let go, a stop every n points, down or up), `vid.cjs` (a film of ordinary swipes), `strip.py`, `keep.cjs`.
+- Still open: near camera on the Shema page (`nearrun.sh`, `sid3/near`: n1..n12 done for desk and port, r1..r11 being rendered), then the older shelf layers (21 of 56).
+
 # Working on v135 (28 December 2026)
 
 - 28 Dec, 03:00 UTC: the open siddur begins at the Shema (pictures `sid3/fin3`, textures `sid3/tex3`, packed with `sidfilm35.sh sid3/fin3`); no Name on any page. Hairline in the compass passage gone (`veil`). `#siddur` lands where its heading stands. Top bar solid behind its words. Links, keyboard, reduced motion, missing film: looked at, as in v134 or better.
