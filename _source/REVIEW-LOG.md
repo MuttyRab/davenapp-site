@@ -1134,3 +1134,13 @@ Holding it back:
 Smaller: on a phone Al HaNissim stands double in Ya'aleh V'yavo for a moment, and the phone covers the last word of the gold Kedusha line; the last scene shows behind the Kedusha heading; on the smallest phone Alos stands over daylight; the compass arrow cut at the right edge; a calendar phone cut at the right; Kol Nidrei or the Haggadah at one position, by direction.
 
 Must not be lost: the letter becoming lit windows, the opening's light and "Good Shabbos", Al HaNissim opening, the siddur opening, the compass turning gold, the accuracy, native scrolling, restraint, "no account, no ads".
+
+## Blind reviewer AL, live release 49 (v136), 28 December 2026: 8.8
+
+Wow 9.2, 3D 9.1, motion and handovers 8.7, scroll control 8.7, information 8.3, clarity and conversion 8.6, phone 9.1, small phone 7.8, typography 8.4, faithfulness 9.4, accessibility and robustness 8.8. Recalled no fact wrongly.
+
+What holds it back: (1) hard flicks upward: shelf to Watch cuts and the siddur's heading and button ghost over the stone (desktop 155.3, phone 86.2); Kedusha under the heading of Rosh Chodesh, over the gold letters (169.0, 93.2). (2) after the prices the page is a row of small dark blocks; the yahrzeit phone comes in half out of the frame; the calculator shows nothing of what it gives. (3) stretches that spend scroll: 39 screens on a laptop, the compass about nine movements for one point, a wordless rest between zmanim and compass (57.7 to 58.7).
+
+Smaller: 320x427 first scroll, headline collides with the logo because the header has no backing yet; the App Store button under Today is dulled to grey on desktop; list of Today cut at the fold on landing; zmanim paragraph over the bright sill; Watch heading unreadable for a moment between light and dark (75.9); the same place shows Zmanim going down and Brachos going up on the Watch (1440x900); Kedusha mid-sweep neither wording can be read, device over the gold words on phones; "Or scan with your iPhone" washes out against the sunrise; without JavaScript most scenes are empty.
+
+Not to be lost: opening and the day turning into Shabbos, Al HaNissim pushing the text open, sweep into Purim, gold into windows, ledge down to the bookshelf, siddur opening, correct menorah, the Today picker, the phone composition, honest wording, reduced motion stills.
