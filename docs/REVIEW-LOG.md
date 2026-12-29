@@ -1264,3 +1264,13 @@ Wow 9.2, 3D craft 9.1, motion and handovers 8.7, scroll control 8.9 (8.0 before)
 
 **Not to be lost:** the hero day, the beam into Purim, resh into windows, zmanim into compass, Watch down to the shelf, Al HaNissim in the Amidah, the compass turning gold, the book, the Watch's sentence, plain Premium labels and prices, native scrolling, focus, reduced motion.
 
+
+## Blind review AR, live v143, 29 December 2026: 8.7
+
+One new reviewer, live site and recordings only, no earlier scores. Wow 9.1, craft 9.0, motion and handovers 8.5, scroll control 9.1, information per screen 8.2, clarity and conversion 8.4, phone 8.6, small phone 7.8, typography 8.4, faithfulness 9.4, accessibility 8.8.
+
+Three biggest: (1) the Premium chapter is rushed on the phone (four benefits in under two seconds at 53.5 to 55.2, then the English page held for two); (2) joins below the best ones: near black before the candle, the zmanim words still beside the compass, a rest with the date cut by the bottom edge, menorah to Kedusha a lurch with cropped letters; (3) the second half repeats itself (four open spreads alike) and says the price too late (7.5 laptop screens after the menu's "Premium").
+
+Smaller: "Ashkenaz" on the gold letters at 1280 by 800; doubled times while the zmanim list changes; a grey smudge on the sill (73.5 to 75.25); Kedusha rests near black on the phone before the light; small phone: Watch leaves before the countdown, Sefard letters unseen, 5:51 beside 5:49, Premium mostly words; small supporting text on desktop; thin proof; personal mailbox; one H2 twice.
+
+Recalled everything important; missed that the machzor is nusach Ashkenaz, transliteration, the parsha, and that every text names its source.

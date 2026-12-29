@@ -53,7 +53,7 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" data-gold style="--len: 0.8; --wide: 1.1"><div class="act act--gold act__stage" data-plain data-room=".9">
+<section class="run" data-gold style="--len: 0.8; --wide: 1.1"><div class="act act--gold act__stage" data-stay="1.4" data-plain data-room=".9">
   <div class="act__say">
     <h2>Kedusha opens the way your shul says it</h2>
     <p>Ashkenaz, Sefard, Edot Mizrach or Chabad: choose once, and every service follows.</p>
@@ -121,6 +121,7 @@ body=f'''
   <div class="act__say shelf-run__more" id="premium"><div class="shelf-run__list">
     <div class="shelf-run__lines"><div>
     <h2>Premium benefits</h2>
+    <p class="from"><a href="#prices">From $3.99 a month, or $79.99 once</a></p>
     <ul>
       <li>Machzorim for Rosh Hashanah and Yom Kippur <small>Nusach Ashkenaz, from Kol Nidrei through Ne’ilah.</small></li>
       <li>Selichos and Kinnos <small>Selichos for each day, and Kinnos as a full volume. Kinnos inside the Tisha B’Av davening are free.</small></li>
@@ -172,7 +173,7 @@ body=f'''
       <ul class="also"><li>Machzorim, Selichos and Kinnos</li><li>Daf Yomi, in beta</li><li>The Prayer Compass</li><li>English with the Hebrew</li><li>Six zmanim opinions, side by side</li><li>Yahrzeits and a cholim list</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
      </div>
     </div>
-    <h2 class="costs">What Premium costs</h2>
+    <h2 class="costs" id="prices">What Premium costs</h2>
     <p>Free to download. Yearly and monthly begin with 7 days free, for eligible new subscribers.</p>
     <dl>
       <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
