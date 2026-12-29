@@ -1,5 +1,0 @@
-// the Amidah at Modim on Purim and on an ordinary weekday, on a very tall screen, so that what is added can be laid between the lines that are there every day
-const fs=require('fs');const src=fs.readFileSync(__dirname+'/set7.cjs','utf8').replace(/module\.exports\s*=/,'const L=');const L=new Function('require','module',src+';return L')(require,{});const P=L.find(x=>x.name==='n-purim');
-const dump=async g=>{const r=await g.evaluate(()=>{const o=[];for(const e of document.querySelectorAll('div,span')){if(e.children.length)continue;const t=(e.textContent||'').trim();if(!t)continue;const r=e.getBoundingClientRect();if(r.width&&r.top<innerHeight&&r.bottom>0)o.push([Math.round(r.top),Math.round(r.bottom),t.slice(0,60)])}return o});console.log(JSON.stringify(r))};
-const go=new Function('require','module',src+';return go')(require,{});
-module.exports=[['t-purim',P.at],['t-day','2027-03-16T08:40:00-04:00']].map(([name,at])=>({...P,name,at,h:2400,act:async g=>{await go(/^The Amidah$/,'^ועלכלם',1100)(g);await dump(g)}})).concat([{...P,name:'t-purim812'}]);
