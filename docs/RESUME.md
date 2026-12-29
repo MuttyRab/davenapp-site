@@ -1,4 +1,8 @@
-# State, 29 December 2026: release 57 (v144) shipped in the afternoon (`w44`, `build44`, preview 8834). Rollback: v143, main `6f50f6646c7596a0e231e049620877f71d70c8b4`. Review AR (v143) 8.7, answered in REVIEW-LOG; next blind review AS on the live v144, kit folder `critic-as`. Older shelf layers on CPU: count `S/bw/lib/*.exr` of 56.
+# State, 29 December 2026: v145 in work (`w45`, `build45`, preview 8835), landed in the working tree, both full rounds running (`v/tmp/all145.out`, `re145.out`, `fps145.out`). LIVE: release 57 (v144), pull request 65, main `b5e67903494a96c1f5deb4ea8c1c462c47d183d0`. Rollback for v144: v143, main `6f50f6646c7596a0e231e049620877f71d70c8b4`. In three quiet repeats v144's passage from the Watch to the siddur was about 7% slower on a laptop than v143's.
+
+Blind review AS (v144): 8.7, in REVIEW-LOG with what v145 answers. Edits: `v/tmp/ed30.py` to `ed36.py`. New tests: `drift.cjs <port> w h step` (does a picture go on or turn back after the hand has stopped), `strip.cjs` with `sheet.py` (a stretch of the page as resting pictures).
+
+## Before: State, 29 December 2026: release 57 (v144) shipped in the afternoon (`w44`, `build44`, preview 8834). Rollback: v143, main `6f50f6646c7596a0e231e049620877f71d70c8b4`. Review AR (v143) 8.7, answered in REVIEW-LOG; next blind review AS on the live v144, kit folder `critic-as`. Older shelf layers on CPU: count `S/bw/lib/*.exr` of 56.
 
 ## Before: 29 December 2026: release 56 (v143) is LIVE since about 09:58 UTC, pull request 64, main `6f50f6646c7596a0e231e049620877f71d70c8b4`. Rollback: v142, main `969d13435a84a2c3801a2eed887b914ccebb5424`. Blind review AR follows, kit `critic-ar` (`v/tmp/kitar.sh`)
 

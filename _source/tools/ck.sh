@@ -13,6 +13,7 @@ mkdir -p $R/next41 $R/build41; for f in w41/*.js w41/*.css w41/index.html; do cp
 mkdir -p $R/next42 $R/build42; for f in w42/*.js w42/*.css w42/index.html; do cp $f $R/next42/; done; cp build42/*.py $R/build42/; cp tools/early.cjs v/tmp/{dusk.cjs,ax41.cjs,all142.sh,re142.sh} $R/tools/
 mkdir -p $R/next43 $R/build43; for f in w43/*.js w43/*.css w43/index.html; do cp $f $R/next43/; done; cp build43/*.py $R/build43/; cp v/tmp/{nojs.cjs,sm.cjs,day3.cjs,kf.cjs,nus.cjs,len.cjs,today.cjs,sm2.cjs,st.py,dbl.cjs,empty.cjs,land43.sh,all143.sh,re143.sh} $R/tools/
 mkdir -p $R/next44 $R/build44; for f in w44/*.js w44/*.css w44/index.html; do cp $f $R/next44/; done; cp build44/*.py $R/build44/; cp v/tmp/{restz.cjs,sml.cjs,shl.cjs,look.cjs,tt.cjs,land44.sh,all144.sh,re144.sh} $R/tools/
+mkdir -p $R/next45 $R/build45; for f in w45/*.js w45/*.css w45/index.html; do cp $f $R/next45/; done; cp build45/*.py $R/build45/; cp v/tmp/{drift.cjs,stops.cjs,strip.cjs,sheet.py,evg.cjs,upst.cjs,land45.sh,all145.sh,re145.sh} tools/leafdaf.py $R/tools/
 [ -f bk/manifest.jsonl ] && { python3 -c "
 import json
 for l in open('bk/manifest.jsonl'):print(json.loads(l)['file'][:-4])" | while read b; do [ -f $R/gpu-sink/layers/$b.exr ] || { [ -f bk/sink/$b.exr ] && cp -l bk/sink/$b.exr bk/sink/$b.json $R/gpu-sink/layers/; }; done; cp bk/manifest.jsonl $R/gpu-sink/layers/; }

@@ -1276,3 +1276,21 @@ Smaller: "Ashkenaz" on the gold letters at 1280 by 800; doubled times while the 
 Recalled everything important; missed that the machzor is nusach Ashkenaz, transliteration, the parsha, and that every text names its source.
 
 **Answered in v144:** Premium lines weighted alike and longer on the phone; one open spread less (`OVER`, `SPREAD(0)` to `SPREAD(LAST)`); the flame before the dark; zmanim words leave with the camera; the date waits until it can be read whole (`is-coming`); no rest on cropped letters; app pages laid over the last two zmanim changes; a price line under Premium benefits; Watch and Kedusha stay on the smallest phones. Open: the smudge on the sill (stone texture of the render), small text on a laptop, thin proof, the owner's mailbox.
+
+## Blind review AS, live v144 (main b5e6790), 29 December 2026: 8.7
+
+One new reviewer, live site and recordings only, no earlier scores. Wow 9.2, craft 9.1, motion and handovers 8.3, scroll control 7.8, information per screen 8.2, clarity and conversion 8.8, phone 8.8, small phone 8.0, typography 8.7, faithfulness 9.5, accessibility 8.7.
+
+Three biggest: (1) scenes do not always stop when the hand stops, and sometimes run backwards: desktop film 73.7 to 76.3 s the Watch pulls away, comes back and pulls away again; up 211.3 to 214.5 s the same; live at 1280 by 800, stopped at 16,263 px, the picture reversed after about a second; at 19,272 px the machzor shut, stood on the shelf and a phone slid in after the stop; also 8,994 and 10,279 px. Wants: never settle against the last direction, settle only over a few per cent, shorter passages. (2) long, with uneven weight: 28,054 px; the menorah holds 5.5 s with one sentence, the wordless Watch, the Shema zoom; Tehillim gets under a second. (3) the second half is quieter and darker: Premium benefits flat, the daf too small to read, the yahrzeit phone almost black on black, two date tools.
+
+Smaller: the zmanim phone slides behind the heading flicking up (149.3 to 149.7); lower half blank under the machzor flicking up (phone 85 to 86.7); the Watch rests with the date panel and a button still above it (65.5 to 67); the Watch heading changes from white to black by fading (65.8); the bright arch touches the hero heading at 4:04 PM; small phone hero shows only the top of the device; thin proof; "all free" beside Kinnos under Premium.
+
+Not to be lost: hero light, letter to windows, compass out of the phone, ledge to shelf, real screens, the date tool, plain Premium statements, reduced motion.
+
+### Answered in v145
+
+- (1) A scene stands where the hand stops. Every passage that used to finish by itself (Shabbos to Purim, Chanukah to Kedusha on a laptop, the gold letter to the windows, the zmanim to the compass, the Watch to the siddur, the phone beside the candle) now follows the scroll only. What still completes itself is what cannot stand half way: a turning leaf, a light going over two pages, the flame before the page goes dark. It completes the way the hand was going, never back. Measured with `drift.cjs` (stops every 220 px, both ways): places where a picture turned back or ran on, laptop 29 on v144 against 10, phone 33 against 6; the large ones left are scenes that are out of sight.
+- (2) Shorter where nothing changed: Tisha B'Av, the menorah, the open siddur, the candle. Laptop page 28,054 to 26,974 px. Tehillim has its own stop and its name.
+- (3) The camera goes up to the daf until the page can be read and back again; the yahrzeit phone is lighter and comes in under the hand.
+
+Not answered: two date tools, thin proof, the small phone's plain hero, the zmanim phone behind the heading on a hard flick up, the date panel above the resting Watch.
