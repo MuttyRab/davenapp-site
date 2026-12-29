@@ -1,0 +1,5 @@
+desk-064.png {'psnr': 61.31, 'ssim': 0.99973, 'light': 0.011, 'light_patch': 0.13, 'texture': 1.0001, 'fault_max': 1.12, 'fault_999': 0.58} ok
+desk-100.png {'psnr': 61.02, 'ssim': 0.99972, 'light': 0.009, 'light_patch': 0.1, 'texture': 1.0002, 'fault_max': 1.65, 'fault_999': 0.69} ok
+port-064.png {'psnr': 60.29, 'ssim': 0.99968, 'light': 0.008, 'light_patch': 0.16, 'texture': 1.0, 'fault_max': 0.86, 'fault_999': 0.51} ok
+port-100.png {'psnr': 60.09, 'ssim': 0.99968, 'light': 0.012, 'light_patch': 0.1, 'texture': 1.0001, 'fault_max': 1.33, 'fault_999': 0.64} ok
+GATE PASSED on all 4 pictures
