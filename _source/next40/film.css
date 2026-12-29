@@ -756,3 +756,12 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.26s; }
 /* the code to scan and its words are one white label */
 .act--last .scan { gap: 6px; padding-right: 18px; color: #1b1107; background: #fff; border-radius: 8px; text-shadow: none; } .act--last .scan span { margin: 0; padding: 0; background: none; }
+/* where the open books of the film are not seen (small and low phones, reduced motion on a phone), a still of each stands with its words */
+.bookpic { display: none; }
+@media screen and (max-width: 40em) and (max-height: 37.99em), screen and (max-width: 40em) and (min-aspect-ratio: 3/4), screen and (max-width: 40em) and (prefers-reduced-motion: reduce) { .bookpic { display: block; width: calc(100% + 2 * var(--m, 20px)); max-width: none; height: auto; margin: 18px calc(-1 * var(--m, 20px)) 10px; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 95%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 95%, transparent); } }
+/* under the shot from the watch only the words of the siddur stand */
+.is-sinking .shelf-run.is-taken .shelf-run__more { opacity: 0 !important; transition: none !important; }
+/* on a tall phone the longest hour takes two lines, and the second grows up over the foot of the picture: the picture keeps its height when the scene takes hold */
+@media (max-width: 40em) and (min-height: 38em) { [data-hour] { height: 1.76rem; align-content: end; align-items: end; } }
+/* on a tablet held upright the scene gets its measures from the script: its picture and its hour come when they have them (after a second and a half in any case), and nothing moves while the page loads */
+@media (min-width: 40.01em) and (max-aspect-ratio: 1/1) and (scripting: enabled) and (prefers-reduced-motion: no-preference) { html:not(.is-live) .run:not(.is-pinned, .is-flow, .is-plain) > .act--open :is(.act__see, .act__foot) { animation: held 1.5s step-end; } }

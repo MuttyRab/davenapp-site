@@ -62,3 +62,7 @@ One frame refused means that the pass it depends on is rendered again. Nothing m
 ## Always
 
 Authentic current app screens only, with their source written down. No name of Hashem is ever faded, cropped, covered or animated apart. No sun line with dots, no crossed window bars.
+
+## A light that is too strong in some pictures (siddur3d/calm.py)
+
+The cover of the siddur caught the window for a few pictures and went pale. Nothing was rendered whole again: only the direct light of the cover was made twice, as it was and damped, with the same seed, and the difference is kept per picture (`siddur3d/calm/<form>-<moment>.npz`). `film.py` adds it in linear light after the pages are laid. The masters stay as they are, and the pages can still be exchanged.

@@ -115,11 +115,13 @@ body=f'''
   <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
     <h2>The daily siddur is free, and it stays free</h2>
     <p><span data-leaf>Shacharis</span>, Mincha and Maariv. <span data-leaf>All 150 Tehillim</span>, the megillos and the <span data-leaf>Pesach Haggadah</span>. Local zmanim, the calendar and the weekly parsha. No account, no ads, and every text names its source.</p>
+    <img class="bookpic" src="assets/film/leaf-shema.avif" width="960" height="782" alt="The siddur open to the Shema in Shacharis, near enough to read." loading="lazy" decoding="async" />
     <div class="get">{badge()}</div>
   </div></div>
   <div class="act__say shelf-run__more" id="premium"><div class="shelf-run__list">
     <div class="shelf-run__lines"><div>
     <h2>Premium benefits</h2>
+    <img class="bookpic" src="assets/film/leaf-machzor.avif" width="960" height="661" alt="A machzor open to Kol Nidrei." loading="lazy" decoding="async" />
     <ul>
       <li>Machzorim for Rosh Hashanah and Yom Kippur <small>Nusach Ashkenaz, from Kol Nidrei through Ne’ilah.</small></li>
       <li>Selichos <small>A set of its own for each day, up to Erev Yom Kippur.</small></li>
