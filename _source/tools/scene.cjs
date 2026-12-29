@@ -1,0 +1,6 @@
+// pictures along one scene: scene.cjs <base> <w> <h> <selector> <out> <u,u,...>   u: 0 where its top meets the top of the screen, below 0 before that, 1 where it lets go
+const {chromium}=require('playwright');const [,,B,W,H,sel,O,U]=process.argv;require('fs').mkdirSync(O,{recursive:true});
+(async()=>{const m=+W<700,b=await chromium.launch();const c=await b.newContext({viewport:{width:+W,height:+H},deviceScaleFactor:1,isMobile:m,hasTouch:m});const g=await c.newPage();g.on('pageerror',e=>console.log('ERR',e.message));await g.goto(B);await g.waitForTimeout(2500);
+const go=async z=>{await g.evaluate(async z=>{const a=scrollY,k=Math.max(6,Math.round(Math.abs(z-a)/120));for(let i=1;i<=k;i++){scrollTo({top:a+(z-a)*i/k,behavior:'instant'});await new Promise(r=>setTimeout(r,30))}},z)};
+const [t,h]=await g.evaluate(s=>{const r=document.querySelector(s).getBoundingClientRect();return[r.top+scrollY,r.height]},sel);console.log('height in screens',(h/H).toFixed(2),'pinned',await g.evaluate(s=>document.querySelector(s).className,sel));
+await go(t-H);await g.waitForTimeout(5000);let i=0;for(const u of U.split(',').map(Number)){await go(u<0?t+u*H:t+u*Math.max(0,h-H));await g.waitForTimeout(1800);await g.screenshot({path:`${O}/${String(i++).padStart(2,'0')}.png`})}await b.close()})()

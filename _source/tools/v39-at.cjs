@@ -1,0 +1,3 @@
+// at <port> <w> <h> <out> <y…>: comes from above to y and rests; then from below
+const {chromium}=require('playwright');const [,,port,w,h,out,...ys]=process.argv;(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:+w,height:+h},isMobile:+w<700,hasTouch:+w<700});const p=await c.newPage();await p.goto('http://localhost:'+port+'/');await p.waitForTimeout(2000);let a=0;const go=async y=>{for(let i=1;i<=20;i++){await p.evaluate(v=>scrollTo(0,v),a+(y-a)*i/20);await p.waitForTimeout(30)}a=y;await p.waitForTimeout(1500)};
+for(const y of ys){await go(+y);await p.screenshot({path:`${out}-${y}-d.png`})}await go(+ys[ys.length-1]+900);for(const y of [...ys].reverse()){await go(+y);await p.screenshot({path:`${out}-${y}-u.png`})}await b.close()})()
