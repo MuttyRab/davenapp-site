@@ -588,7 +588,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (min-aspect-ratio: 1001/1000) and (max-height: 32em) { .shelf-run__free h2 { font-size: clamp(1.15rem, 6.2vh, 2rem); max-width: 30vw; } .is-live .shelf-run .shelf-run__free p { font-size: max(1rem, 3.6vh); line-height: 1.32; max-width: 29vw; } .shelf-run__free .get { margin-top: 12px; } .shelf-run__free { padding-bottom: 36px !important; } }
 @media (min-aspect-ratio: 1001/1000) and (max-width: 64em) { .is-live .shelf-run .shelf-run__cost dl > div, .is-live .shelf-run .shelf-run__cost dd, .is-live .shelf-run .shelf-run__cost dd :is(b, span) { display: block; margin-inline: 0; text-align: left; } }
 /* the same for the shelf: see .run */
-@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .is-live .shelf-run.is-taken { --lists: 424svh; --book: 356svh; } .is-live { --turns: 222svh; } }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .is-live .shelf-run.is-taken { --lists: 390svh; --book: 356svh; } .is-live { --turns: 222svh; } }
 /* Premium: the line that is lit says what is in it. Every line has room for the one that is open, so the list never moves under the hand */
 .shelf-run__more li small { display: block; font-family: var(--sans, inherit); font-size: 1rem; line-height: 1.4; color: #dccfb4; }
 /* a line opens its explanation without laying the page out again: the explanation stands under it already, and the lines after it glide down by its height */
@@ -765,3 +765,13 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (max-width: 40em) and (min-height: 38em) { [data-hour] { height: 1.76rem; align-content: end; align-items: end; } }
 /* on a tablet held upright the scene gets its measures from the script: its picture and its hour come when they have them (after a second and a half in any case), and nothing moves while the page loads */
 @media (min-width: 40.01em) and (max-aspect-ratio: 1/1) and (scripting: enabled) and (prefers-reduced-motion: no-preference) { html:not(.is-live) .run:not(.is-pinned, .is-flow, .is-plain) > .act--open :is(.act__see, .act__foot) { animation: held 1.5s step-end; } }
+
+/* the compass seen through the glass of the phone has no words in it: they come when the camera is there, and going back they are gone before the edge of the phone comes to them */
+.is-live .is-inside.act__stage :is(.act__say, .act__foot), .is-live .is-inside.act__stage::before { opacity: 0 !important; transition: none !important; }
+/* from the books to the candle (evening): the shelf stands a little longer, and the scene of the candle lies over it before its own stretch begins */
+[data-evening] { --dim: 92; } @media (max-width: 40em), (max-aspect-ratio: 1/1) { [data-evening] { --dim: 78; } }
+.is-live [data-evening].is-dusky.is-pinned { --more: var(--early, 0px); height: calc(100vh + var(--more) + var(--run) * 100vh); height: calc(100lvh + var(--more) + var(--run) * 100svh); margin-top: calc(-100vh - var(--early, 0px)); margin-top: calc(-100lvh - var(--early, 0px)); scroll-margin-top: calc(-1 * var(--early, 0px)); z-index: 29 !important; pointer-events: none; } .is-dusky > .act__stage { pointer-events: auto; }
+@media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-live [data-evening].is-dusky.is-pinned { height: calc(100lvh + var(--more) + var(--run) * 85svh); } }
+.is-dusky .act__say { opacity: var(--say, 1); transition: opacity 0.36s; } .is-live [data-evening].is-dusky.is-pinned::before { content: none; }
+.is-live .shelf-run.is-taken.is-dimmed .shelf-run__more { padding-bottom: 0; min-height: calc(var(--lists) + var(--early, 0px) + var(--dark, 0px)); } .is-live .shelf-run[data-shelf].is-taken.is-dimmed::after { content: none; }
+@media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-live .shelf-run.is-taken.is-dimmed .shelf-run__lines { min-height: calc(270svh + var(--lines, 280px) + var(--early, 0px) + var(--dark, 0px)); } }

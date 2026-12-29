@@ -124,8 +124,7 @@ body=f'''
     <img class="bookpic" src="assets/film/leaf-machzor.avif" width="960" height="661" alt="A machzor open to Kol Nidrei." loading="lazy" decoding="async" />
     <ul>
       <li>Machzorim for Rosh Hashanah and Yom Kippur <small>Nusach Ashkenaz, from Kol Nidrei through Ne’ilah.</small></li>
-      <li>Selichos <small>A set of its own for each day, up to Erev Yom Kippur.</small></li>
-      <li>Kinnos as a full volume <small>The night and the whole day. Inside the Tisha B’Av davening they are free.</small></li>
+      <li>Selichos and Kinnos <small>Selichos for each day, and Kinnos as a full volume. Kinnos inside the Tisha B’Av davening are free.</small></li>
       <li>Daf Yomi, in beta <small>Today’s daf as the printed page, with English line by line.</small></li>
       <li>English with the Hebrew <small>A translation under the Hebrew, or the Hebrew written out in English letters.</small></li>
     </ul>
