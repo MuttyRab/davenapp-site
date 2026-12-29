@@ -1,10 +1,18 @@
-# State, 29 December 2026: release 54 (v141) is LIVE since about 04:42 UTC, pull request 62, main `2f8bb41ec9ad6504d59c7a2eb395cd5353423456`. Rollback: v140, main `7d430c09df8c783409c8ccfef3bfcf512205bb90`
+# State, 29 December 2026: release 55 (v142) is LIVE since about 06:30 UTC, pull request 63, main `969d13435a84a2c3801a2eed887b914ccebb5424`. Rollback: v140, main `7d430c09df8c783409c8ccfef3bfcf512205bb90` (v141, main `2f8bb41ec9ad6504d59c7a2eb395cd5353423456`, shows the candle scene too early)
 
-## v142 (`w42`, `build42`, preview 8832): mends v141
+## v143 in work (`w43`, `build43`, preview 8833)
+
+- Smallest phones: no second open book under "Premium benefits" (the film above it already ends on the row of sefarim); in the candle scene the picture follows its heading, the two lines come after it.
+- Without JavaScript every picture is there (`nojs.cjs` scrolls through first): an earlier review took a full-page shot without scrolling, and pictures further down are loaded as one comes to them. Not a fault.
+- Blind review AQ (v142): 8.7, see REVIEW-LOG. Answered in v143: `trailing()` in scroll.js (page, camera and words go by the picture that is there when a flick has left the film behind); words cut, not faded, where a passage is skipped or entered from below (`is-cut`); second half of the last scene waits for its film (`then.free`); the Watch's wash leaves with its words; `--down` 160svh, Kedusha 1.1, zmanim 2.05 on laptops; `.unlit` keeps the leather dark until the golden words are clear of the iPhone; the caption stands in `.ahead` too; the compass's last words leave by measure, not by an observer; small phone: closed siddur first, shelf stays 1.1 screens, pictured hours name their day, no icon in the bar.
+- Landed in the working tree; both full rounds started 29 December about 08:15 UTC (`v/tmp/all143.out`, `re143.out`, `fps143.out`). The first rounds found the shelf's stay on ordinary phones too (tap 13 instead of 4); it is now set only where the shelf is not taken down (film.js fits()). The Premium and free lists change by the picture alone (`i_` 79/80). Rounds run again and clean, ended 09:19 and 09:38 UTC; shipped as v143. Rollback: v142, main 969d13435a84a2c3801a2eed887b914ccebb5424.
+- Still open from AQ: page length (only about 4% shorter), dark first zmanim phone, machzor closing beside an empty column on the way up, plain "Premium benefits".
+
+## v142 (LIVE; blind review AQ follows, kit `critic-aq`) (`w42`, `build42`, preview 8832): mends v141
 
 - v141 left the candle scene whole while it was out of `one.step`'s range, and the range began at 1.5 screens while the scene lies there from 1.92 (laptop) or 1.78 (phone): its heading stood at the foot of the shelf. Range now `1.5 vh + one.early`. The fade is also bounded by the real page, not by the smoothed eye (`share(page)`): `clamp()` takes ONE value. Test: `tools/early.cjs <url>`, in both rounds. A scene that lies over another must have such a test.
 
-## v141 (LIVE; blind review AQ follows, kit `critic-aq`) (`w41`, `build41`, preview 8831), answers blind review AP (8.8 on v140)
+## v141 (`w41`, `build41`, preview 8831), answers blind review AP (8.8 on v140)
 
 - **A place looks the same from above and from below.** When the hand is still, a scene settles by where the page stands alone (`through()`: under a quarter of the way it goes back, over it it goes on; `LET_GO` 420 ms). Measured with `tools/hyst.cjs`: v140 rested differently at 49 of 364 places at 1280x800 and 39 of 302 at 390x844; v141 at 1 and 1 (the compass by 0.041, not visible). The price: a hand that stops part of the way up may see the passage finish forward (`back.cjs` counts these).
 - **Words belong to the picture that is there** on fast ways up (`behind()`, `one.told`, the wait `late_`/`wait_` of at most 1.5 s).
