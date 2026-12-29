@@ -160,7 +160,7 @@ FRI=[341,364,429,525,569,616,709,739,872,930,970,988,1033]
 TALLF='(max-width: 40em), (max-aspect-ratio: 1/1)'
 def window(say,id='zmanim',tag='section',lazy=True,after='',shot='zman',sees='late sun'):
     l=' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return f'''<{tag} class="run" id="{id}" data-window style="--len: 1.9; --wide: 2.4"><div class="act act--window act__stage"{' data-stay="0.9"' if tag == 'section' else ''} data-room="{'.66' if tag == 'section' else '.74'}">
+    return f'''<{tag} class="run" id="{id}" data-window style="--len: 1.9; --wide: 2.05"><div class="act act--window act__stage"{' data-stay="0.9"' if tag == 'section' else ''} data-room="{'.66' if tag == 'section' else '.74'}">
   <div class="act__say">
     {say}
   </div>

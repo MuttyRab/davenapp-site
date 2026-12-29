@@ -1253,3 +1253,14 @@ Blind, from recordings and the live page, without earlier scores. Visual wow 9.2
 **Not to be lost:** the hero day of light, Al HaNissim opening in the Amidah, resh into windows, compass, Watch ledge to sefarim, authentic screens, the free line and plain prices, reduced motion, calm phone layout.
 
 **Answered in v141:** resting by place alone (`tools/hyst.cjs`: 49 of 364 and 39 of 302 places down to 1 and 1); words belong to the picture that is there on fast ways up; the shelf goes dark and the candle is lit in its place; four Premium lines instead of five; the machzor closes in 1.7 s; the sunrise takes 1.9 s. Not answered: the stretch of calculator, table, prices, questions and guides (about two and a half screens on a laptop), small phones, the plain "Premium benefits", pictures without JavaScript.
+
+## Review AQ, live v142 (main 969d134), 29 December 2026: 8.7
+
+Wow 9.2, 3D craft 9.1, motion and handovers 8.7, scroll control 8.9 (8.0 before), information per screen 7.9, clarity and conversion 8.7, phone 8.6, small phone 7.7, typography 8.6, faithfulness 9.1, accessibility 8.5. Recall: nothing wrong; missed Hebrew in English letters and "every text names its source". "The scroll truly drives the scenes", and going back is identical to the pixel.
+
+**The three biggest:** (1) stretches that bring nothing new: Rosh Chodesh on Chanukah holds one caption and passage (desktop 28-36 s), 9:36 AM (48-51 s) and "Alos, tomorrow" (54-57 s) outstay their news. (2) words and pictures part at speed: phone 110.0-110.3 s Tisha B'Av's words over the gold Ya'aleh V'yavo; desktop 206.7 s 9:36 and 4:32 beside the compass; phone 92.4 s the zman heading over the gold panes; desktop 125.37 s the phone of the last scene jumps in one frame; 78.87 and 221.2 s the wash behind the Watch's words switches in one frame. (3) phones are staged with less care: phone 17.0-17.9 s the iPhone lies across the gold words of Kedusha and rests there; small phone 38-42 s the open siddur before the closed one; small phone 21-27 s a live Alos 5:51 and a pictured 5:49.
+
+**Smaller:** `/#today` then Rosh Chodesh prints the date over the compass's words; choosing a day can leave the date heading under the header; "Ashkenaz" rests half faded (desktop 36.8-38.5 s) and Premium grey (phone 58.5-59 s); the first zmanim phone is small and dark; the machzor closes beside an empty column on the way up (desktop 145.5-147.5 s); at 320 px the header is squeezed; "Premium benefits" is flat.
+
+**Not to be lost:** the hero day, the beam into Purim, resh into windows, zmanim into compass, Watch down to the shelf, Al HaNissim in the Amidah, the compass turning gold, the book, the Watch's sentence, plain Premium labels and prices, native scrolling, focus, reduced motion.
+

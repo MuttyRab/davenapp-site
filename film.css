@@ -24,7 +24,7 @@
    words and the picture fit one screen together; otherwise the scene is an ordinary part of the page and moves as it passes. */
 .run { position: relative; --run: var(--len); }
 /* Under a trackpad or a wheel a scene is given far more of the page than under a finger: an ordinary swipe there moves the page by most of a screen, and it should carry the scene on by about one step, not through half of it. A tiny one moves it a little. */
-@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .run { --run: var(--wide, var(--len)); } .is-live { --join: 100svh !important; --down: 230svh !important; } }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .run { --run: var(--wide, var(--len)); } .is-live { --join: 100svh !important; --down: 160svh !important; } }
 .run > .act__stage { margin: 0; background: var(--night); }
 .is-pinned { height: calc(100vh + var(--run) * 100vh); height: calc(100lvh + var(--run) * 100svh); }
 .is-pinned > .act__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 0; max-height: none; padding-bottom: calc(100lvh - 100svh); }
@@ -60,7 +60,7 @@
 /* the words of the next scene, above everything a passage draws, until the scene itself is there. They come when those of the last one have gone: never two headlines through each other */
 .ahead { opacity: 0; visibility: hidden; } .ahead.is-on, .dusk.is-on { will-change: opacity; } /* layers of their own as long as they are there: when the words had come in, the browser drew both anew as one and lost the opening for the phone */
 .ahead.is-pinned { position: fixed; top: 0; left: 0; z-index: 27; width: 100%; height: 100vh; height: 100lvh; margin: 0 !important; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.12s, visibility 0s 0.12s; } .ahead.is-on { opacity: 1; visibility: visible; transition: opacity 0.26s 0.16s; }
-.ahead.is-now.is-on { transition: none; } @media (max-width: 40em), (max-aspect-ratio: 1/1) { .ahead[data-kind="lay"] { background: linear-gradient(rgb(13 10 6 / 0.94), rgb(13 10 6 / 0.82) 26%, transparent 46%); } } .ahead > .act__stage { background: none !important; } .ahead > .act__stage::before, .ahead > .act__stage::after { content: none !important; } .ahead > .act__stage > :not(.act__say) { visibility: hidden !important; }
+.ahead.is-now.is-on { transition: none; } .ahead .nusach { opacity: 0; transition: opacity 0.24s; } .ahead.is-set .nusach { opacity: 1; } .ahead.is-on .nusach { visibility: visible; } @media (max-width: 40em), (max-aspect-ratio: 1/1) { .ahead[data-kind="lay"] { background: linear-gradient(rgb(13 10 6 / 0.94), rgb(13 10 6 / 0.82) 26%, transparent 46%); } } .ahead > .act__stage { background: none !important; } .ahead > .act__stage::before, .ahead > .act__stage::after { content: none !important; } .ahead > .act__stage > :not(.act__say) { visibility: hidden !important; }
 .is-joining.is-open, .is-joining.is-open .act__see { overflow: visible; }
 
 /* where a line with the Name stands on a screen, before or behind the edge, the edge is a clean one: such a line is there or it is not, never half faded */
@@ -583,7 +583,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 /* what comes after the held scenes has a soft upper edge while one of them is still changing: a slow phone may show the page one picture ahead of them */
 .is-after::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 32svh; background: linear-gradient(to bottom, transparent, rgb(13 10 6 / 0.7) 55%, #0d0a06); visibility: hidden; pointer-events: none; } .is-passing .is-after::before { visibility: visible; }
 .today .get { margin-top: clamp(18px, 1.8vw, 30px); }
-.is-live :is(.is-lift, .is-under) :is(.act__say, .act__foot, .nusach, .shelf-run__free), .is-live .is-joining .act__see::after, .is-live .is-pinned > .act__stage::before { transition: opacity 0.36s 0.1s cubic-bezier(0.3, 0, 0.3, 1); } .is-live .is-hush.act__stage :is(.act__say, .act__foot, .nusach, .shelf-run__free), .is-live .is-hush :is(.act__say, .act__foot, .nusach, .shelf-run__free) { transition: opacity 0.16s; }
+.is-live :is(.is-lift, .is-under) :is(.act__say, .act__foot, .nusach, .shelf-run__free), .is-live .is-joining .act__see::after, .is-live .is-pinned > .act__stage::before { transition: opacity 0.36s 0.1s cubic-bezier(0.3, 0, 0.3, 1); } .is-live .act__stage.is-cut :is(.act__say, .act__foot, .nusach), .is-live .is-cut.act__stage::before, .is-live .is-cut .act__see::after, .ahead.is-cut, .ahead.is-cut * { transition: none !important; } .is-live .is-hush.act__stage :is(.act__say, .act__foot, .nusach, .shelf-run__free), .is-live .is-hush :is(.act__say, .act__foot, .nusach, .shelf-run__free) { transition: opacity 0.16s; }
 .hour--note { color: #e9dec8; }
 @media (min-aspect-ratio: 1001/1000) and (max-height: 32em) { .shelf-run__free h2 { font-size: clamp(1.15rem, 6.2vh, 2rem); max-width: 30vw; } .is-live .shelf-run .shelf-run__free p { font-size: max(1rem, 3.6vh); line-height: 1.32; max-width: 29vw; } .shelf-run__free .get { margin-top: 12px; } .shelf-run__free { padding-bottom: 36px !important; } }
 @media (min-aspect-ratio: 1001/1000) and (max-width: 64em) { .is-live .shelf-run .shelf-run__cost dl > div, .is-live .shelf-run .shelf-run__cost dd, .is-live .shelf-run .shelf-run__cost dd :is(b, span) { display: block; margin-inline: 0; text-align: left; } }
@@ -638,7 +638,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
   .is-flow .daymark--say.is-on { inset: auto 0 0; padding: 52px var(--m) 14px; background: linear-gradient(transparent, rgb(13 10 6 / 0.88) 50px, var(--night)); } .is-flow .daymark--say.is-on b { text-wrap: balance; }
   .is-live .is-flow:not(.is-told) > .act--days .takes { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 }
-@media (min-width: 19.9em) and (max-width: 21.5625em) { .is-stuck .nav__brand { gap: 5px; font-size: 1rem; } }
+@media (min-width: 19.9em) and (max-width: 21.5625em) { .is-stuck .nav__brand { font-size: 1.3125rem; } .is-stuck .nav__brand img { display: none; } } /* room for three things in the bar: the name without its picture */
 
 /* what everybody has and what Premium adds, side by side */
 .both-ways { width: 100%; max-width: none; } .both-ways > div { min-width: 0; }
@@ -731,7 +731,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .is-live.is-sunk .is-held#watch + .shelf-run { z-index: 27; background: var(--night); margin-top: calc(var(--drop) - 100svh - 2 * var(--sunk)); scroll-margin-top: calc(-1 * var(--sunk) - 26svh); } .is-live.is-sunken .is-held#watch + .shelf-run { z-index: 29; }
 .is-live.is-sunk .shelf-run.is-taken .shelf-run__free { margin-top: var(--sunk); }
 .is-live.is-sunk .today:not([hidden]) + .is-held#watch { --lift: 0px; } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent calc(0.54 * var(--seam, 0px)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam, 0px)), #000 var(--seam, 0px)); mask-image: linear-gradient(transparent calc(0.54 * var(--seam, 0px)), rgb(0 0 0 / 0.55) calc(0.78 * var(--seam, 0px)), #000 var(--seam, 0px)); } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see::after { background: none; }
-.is-sunk .beside > div:last-child { transition: opacity 0.3s; } .is-sunk .beside.is-hush > div:last-child { opacity: 0; transition: opacity 0.18s; }
+.is-sunk .beside > div:last-child { transition: opacity 0.3s; } .is-sunk .beside.is-hush > div:last-child { opacity: 0; transition: opacity 0.18s; } .is-sunk .beside.is-hush .act__see::before { opacity: 0; transition: opacity 0.17s; } /* the light behind the words goes with them: the camera's own picture has none */
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-sunk { --drop: 86svh; } .is-live.is-sunk .shelf-run.is-taken .shelf-run__free { margin-top: calc(var(--sunk) - 21px); } .is-live.is-sunk .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent, #000 13%); mask-image: linear-gradient(transparent, #000 13%); }
   .sink > i:first-of-type { background: linear-gradient(var(--night) var(--top), transparent calc(var(--top) + 0.13 * var(--high))); } }
 /* without motion the two lists have the whole width too */
@@ -775,3 +775,10 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 .is-dusky .act__say { opacity: var(--say, 1); transition: opacity 0.36s; } .is-live [data-evening].is-dusky.is-pinned::before { content: none; }
 .is-live .shelf-run.is-taken.is-dimmed .shelf-run__more { padding-bottom: 0; min-height: calc(var(--lists) + var(--early, 0px) + var(--dark, 0px)); } .is-live .shelf-run[data-shelf].is-taken.is-dimmed::after { content: none; }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-live .shelf-run.is-taken.is-dimmed .shelf-run__lines { min-height: calc(270svh + var(--lines, 280px) + var(--early, 0px) + var(--dark, 0px)); } }
+/* the smallest phones: the heading, then the candle, then the two lines (evening) */
+@media (max-width: 40em) { .is-flow > .act--evening .act__say { display: contents; } .is-flow > .act--evening h2 { margin: 0 var(--m); padding-top: 48px; } .is-flow > .act--evening .act__see { order: 1; } .is-flow > .act--evening .stay { order: 2; } .is-flow > .act--evening ul { order: 3; margin: 14px var(--m) 0; } .is-flow > .act--evening .act__note { order: 4; margin: 16px var(--m) 28px; } }
+/* the leather round the phone before the light comes to the golden words (film.js, days) */
+.unlit { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; background: linear-gradient(transparent calc(var(--top, 50%) - 22%), #050705 calc(var(--top, 50%) - 9%)); }
+/* a small phone: the shelf opens the siddur itself, so no open book stands before it; and a pictured hour says whose day it is */
+@media (max-width: 40em) { .is-live .shelf-run .bookpic { display: none; } } .shelf-run__stage.is-staying > .act__stage > .stay { display: block; height: calc(var(--stay) * 100svh); margin-top: calc(var(--after, 0px) * -1); } .shelf-run__stage.is-staying > .act__stage > .act__see { position: sticky; top: calc((100svh - min(100vw, 92svh)) / 2 + 20px); margin-bottom: var(--after, 0px); }
+.daymark--zman small { display: block; margin-top: 2px; font: 400 1rem/1.35 var(--sans); color: #d9cbb0; }

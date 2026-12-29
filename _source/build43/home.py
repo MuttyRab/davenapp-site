@@ -53,7 +53,7 @@ body=f'''
   </div>
 </div></section>
 
-<section class="run" data-gold style="--len: 0.8; --wide: 1.4"><div class="act act--gold act__stage" data-plain data-room=".9">
+<section class="run" data-gold style="--len: 0.8; --wide: 1.1"><div class="act act--gold act__stage" data-plain data-room=".9">
   <div class="act__say">
     <h2>Kedusha opens the way your shul says it</h2>
     <p>Ashkenaz, Sefard, Edot Mizrach or Chabad: choose once, and every service follows.</p>
@@ -106,7 +106,7 @@ body=f'''
 
 <section class="shelf-run" id="siddur" data-shelf>
   <div class="shelf-run__hold">
-  <div class="run shelf-run__stage"><div class="act__stage">
+  <div class="run shelf-run__stage"><div class="act__stage" data-stay="1.1">
   <div class="act__see reel">
     <picture class="reel__first"><source media="{TALLF}" srcset="assets/film/shelf-first-port.avif" width="1080" height="1000" /><img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" /></picture>
     <picture class="reel__end"><source media="{TALLF}" srcset="assets/film/shelf-last-port.avif" width="1080" height="1000" /><img class="reel__still reel__last" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="Further along the same shelf: a Machzor, Selichos, Kinnos, Daf Yomi and Perek Shirah, and beside them an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" /></picture>

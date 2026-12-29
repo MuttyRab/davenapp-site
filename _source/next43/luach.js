@@ -201,6 +201,9 @@
   const turn = (index) => {
     if (index === chosen) return;
     chosen = index; root.querySelector('.today__say').setAttribute('aria-live', 'polite'); draw(); root.dispatchEvent(new Event('turn'));
+    // a day with more to say has a higher heading: it is never left under the bar
+    const top = root.querySelector('h2').getBoundingClientRect().top; const bar = (document.querySelector('.masthead, .header, body > header')?.getBoundingClientRect().bottom || 0) + 16;
+    if (top < bar) scrollBy({ top: top - bar - 8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   pick.addEventListener('change', () => {
     const at = pick.value && Math.round((Date.parse(pick.value + 'T00:00:00Z') - START) / DAY);
