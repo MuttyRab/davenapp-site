@@ -147,13 +147,14 @@ body=f'''
   </div>
 </div></section>
 
-<section class="keepday" data-yahrzeit aria-labelledby="keep-title"><i class="keepday__glow"></i><div class="wrap">
+<section class="keepday" data-yahrzeit aria-labelledby="keep-title"><div class="wrap">
   <div>
     <h2 id="keep-title">When is the yahrzeit?</h2>
     <p>Choose the day of the petirah. It stays on this page and is sent nowhere.</p>
     <p class="pick"><label for="keep-day">The day</label> <input id="keep-day" type="date" min="1800-01-01" /></p>
     <p class="keepday__night"><label><input type="checkbox" /> <span>It was after sunset</span></label></p>
   </div>
+  <div class="keepday__candle" aria-hidden="true"><picture><source media="{TALLF}" srcset="assets/film/keepday-room-port.avif" width="960" height="768" /><img src="assets/film/keepday-room-desk.avif" width="2000" height="900" alt="" loading="lazy" decoding="async" /></picture><picture><source media="{TALLF}" srcset="assets/film/keepday-lit-port.avif" width="960" height="768" /><img src="assets/film/keepday-lit-desk.avif" width="2000" height="900" alt="" loading="lazy" decoding="async" /></picture></div>
   <div>
     <p class="keepday__eg" data-eg><b></b><span></span></p>
     <output for="keep-day" hidden><b data-hebrew></b><span>Next on <span data-next></span>, from sunset on <span data-eve></span>.</span><small data-adar hidden>In a leap year this shows Adar I. Customs differ; ask your rav.</small></output>
@@ -175,8 +176,8 @@ body=f'''
     </div>
     <h2 class="costs" id="prices">What Premium costs</h2>
     <p>Free to download. Yearly and monthly begin with 7 days free, for eligible new subscribers.</p>
-    <dl>
-      <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
+    <dl class="cost">
+      <div class="cost__one"><dt>Lifetime</dt><dd><b>$79.99</b> <span>Once, with no renewals. It comes to less than three years of the yearly plan.</span></dd></div>
       <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7 days free</span></dd></div>
       <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
     </dl>
@@ -198,7 +199,7 @@ body=f'''
   <ul>{''.join(tile(k,u,n) for k,u,n in TILES)}{tile('hebrew','siddur-he.html','מדריך בעברית',' lang="he" dir="rtl"')}</ul></div>
 </nav></section>
 
-<section class="run" id="start" data-dawn style="--len: 0.95; --wide: 1.6"><div class="act act--last act__stage" data-room=".74">
+<section class="run" id="start" data-dawn style="--len: 0.8; --wide: 1.2"><div class="act act--last act__stage" data-room=".74">
   <div class="act__say">
     <h2>Ready for the next tefillah</h2>
     <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch</span>

@@ -4,4 +4,5 @@ for k in 0 1 2; do node tools/gate2.cjs http://127.0.0.1:8836/ $k & done; wait
 node tools/between.cjs http://127.0.0.1:8836/index.html | tail -3
 for a in "390 844 1 1" "1290 800 1" "1440 900 1"; do echo "back $a"; node feel/back.cjs http://127.0.0.1:8836/ $a | tail -n 3 | cut -c1-300; done
 node tools/early.cjs http://127.0.0.1:8836/
+node v/tmp/early3.cjs 8836 | cut -c1-110
 date -u +%T
