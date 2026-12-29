@@ -1,4 +1,8 @@
-# State, 28 December 2026: release 51 (v138) is LIVE since about 17:58 UTC, pull request 59, main `fbf9c5f63be32d6001bf8fc07ae81d50e790c557`. Rollback: v137, main `ce5646b96e11882caa8569f42683c75c796de7fe`
+# State, 28 December 2026: release 52 (v139) is LIVE since about 20:45 UTC, pull request 60, main `dad3b82d8c4c208aad18c971809184081ec5d714`. Rollback: v138, main `fbf9c5f63be32d6001bf8fc07ae81d50e790c557`
+
+## v140: both test rounds passed 01:12 UTC 29 December, being shipped (`w40`, `build40`, preview 8830), answers blind review AO (8.4 on v139)
+- Done: words of the siddur left behind after a menu jump (`film.js` sink()), words that dimmed at the start of a swipe, far links no longer glide (`site.js`, view transition), focus on a hidden link moves the page on (`scroll.js`), large hour in the first scene, narrower words beside the candle, calmer stone and larger type for the prices, one white label for the code, day changes 0.85 s, longer stop for Tzeis, softer lower edge of the page on phones.
+- The siddur turns two leaves instead of three (film of 131 units) and the machzor and its page on the phone get longer. The film is packed; it was made so: `calm.py` (cover's shine even, `sid3/calm`), then `NEARS=sid3/near CALM=sid3/calm python film.py sid3/full sid3/tex3 sid3/fin5 desk|port`, then `sidfilm40.sh sid3/fin5`, then land40, all140, re140.
 
 ## v139 (`w39`, `build39`, preview 8828), answers blind review AN (8.7 on v138)
 

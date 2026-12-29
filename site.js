@@ -2,6 +2,15 @@
 document.documentElement.classList.add('js');
 // Section links glide once someone clicks. Until then the page must land at once, or late fonts leave it in the wrong place.
 document.addEventListener('click', () => document.documentElement.classList.add('glide'), { capture: true, once: true });
+// Far links do not glide: past twenty screens nothing on the way can be drawn, and the window would go dark. The page is there at once, and the old picture dissolves into the new one.
+document.addEventListener('click', (event) => {
+  const link = event.target.closest?.('a[href*="#"]'); if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.pathname !== location.pathname || link.origin !== location.origin) return;
+  const to = link.hash.length > 1 && document.getElementById(decodeURIComponent(link.hash.slice(1))); if (!to || Math.abs(to.getBoundingClientRect().top) < innerHeight * 3) return;
+  event.preventDefault(); const html = document.documentElement; const go = () => { html.style.scrollBehavior = 'auto'; if (location.hash !== link.hash) location.hash = link.hash; to.scrollIntoView({ behavior: 'instant' }); setTimeout(() => { html.style.scrollBehavior = ''; }, 300); };
+  // the new place has a moment to put up its picture before it is shown
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
+  document.startViewTransition(() => { go(); return new Promise((done) => setTimeout(done, 160)); }).finished.catch(() => {});
+});
 
 // A browser without AVIF (Safari before 16.4 on an older Mac) gets the same pictures as WebP, and its scenes stay still pictures (scroll.js). Nobody else asks for these files.
 (function pictures() {

@@ -4,7 +4,7 @@
 (function scroll() {
   const { calm, near, onto, scale, EDGE } = window.DAVEN;
   const tall = matchMedia('(max-width: 40em), (max-aspect-ratio: 1/1)');
-  const V = '139'; const link = navigator.connection;
+  const V = '140'; const link = navigator.connection;
   const thin = () => Boolean(link?.saveData) || /2g/.test(link?.effectiveType || '');
   const small = () => tall.matches && innerWidth * devicePixelRatio <= 640; // the smallest phones have a cut of their own, a third of the weight
   const cut = () => (tall.matches ? (small() ? 'mini' : 'port') : 'desk');
@@ -183,7 +183,7 @@
       if (wait && !clear.has(have(from))) { film.x = from; work(); return true; }
       if (wait && Math.abs(film.x - from) > 1) { film.x = from; fresh = performance.now(); }
       const way_ = film.place(film.goal); const to = rests ? Math.round(way_) : way_; const gap = to - film.x;
-      if (!film.seen || film.under) film.x = to; /* nobody sees it under the scene that covers it: there it goes to its place at once */ else if (wait && film.drawn < 0) { /* this first picture is the still's own */ } else { const slow = fresh && performance.now() - fresh < 900 ? 320 : rests ? 130 : 55; const by = gap * (1 - Math.exp(-dt / slow)); const [ga, gb, gt] = film.gentle || [2, 2, 1]; const at_ = film.when(film.x); /* what is worth seeing slowly: from, to, and how long it takes */ const most = at_ >= ga && at_ < gb ? (dt * (gb - ga) * film.last()) / gt : (film.x > film.last() ? (dt * (film.head.n - 1 - film.last())) / 1050 : (dt * (film.last() + 1)) / film.least) * (1 + 0.8 * clamp((Math.abs(gap) / film.head.n - 0.3) / 0.35)); /* however the page is thrown, the whole of a scene takes about this long */ stride += (Math.min(most, Math.abs(by)) - stride) * 0.3; film.x = onward(film.x + Math.max(-most, Math.min(most, by))); if (rests && Math.abs(to - film.x) < 0.03) { film.x = to; fresh = 0; } }
+      if (!film.seen || film.under) film.x = to; /* nobody sees it under the scene that covers it: there it goes to its place at once */ else if (wait && film.drawn < 0) { /* this first picture is the still's own */ } else { const slow = fresh && performance.now() - fresh < 900 ? 320 : rests ? 130 : 55; const by = gap * (1 - Math.exp(-dt / slow)); const at_ = film.when(film.x); const [ga, gb, gt] = film.gentle?.find((g) => at_ >= g[0] && at_ < g[1]) || [2, 2, 1]; /* what is worth seeing slowly: from, to, and how long it takes */ const most = at_ >= ga && at_ < gb ? (dt * (gb - ga) * film.last()) / gt : (film.x > film.last() ? (dt * (film.head.n - 1 - film.last())) / 1050 : (dt * (film.last() + 1)) / film.least) * (1 + 0.8 * clamp((Math.abs(gap) / film.head.n - 0.3) / 0.35)); /* however the page is thrown, the whole of a scene takes about this long */ stride += (Math.min(most, Math.abs(by)) - stride) * 0.3; film.x = onward(film.x + Math.max(-most, Math.min(most, by))); if (rests && Math.abs(to - film.x) < 0.03) { film.x = to; fresh = 0; } }
       if (film.leapt && film.on && film.seen && film.drawn >= 0) { // after a true jump, to a link or by a key, it does not run through all that lies between. What is on screen stays, words and all, until the picture that is wanted is open
         film.x = to; way = Math.sign(to - film.drawn) || way; work(); if (Math.abs(to - film.drawn) < 2 || performance.now() - film.leapt > 4000) film.leapt = 0; else if (nearest(to, 4) < 0) return true; else film.leapt = 0;
       } else { if (film.on || !film.seen) film.leapt = 0; /* one that is not there yet jumps as soon as it is */ if (gap) way = Math.sign(gap); work(); }
@@ -406,7 +406,9 @@
   }
   function wake() { on ||= requestAnimationFrame(frame); }
   // whoever goes through the page by keyboard and comes to a button of a scene that already lies under the next one is brought back to that scene
-  document.addEventListener('focusin', (event) => { const gone = event.target.closest?.('.is-pinned.is-gone'); if (gone) gone.scrollIntoView({ behavior: 'instant', block: 'start' }); });
+  document.addEventListener('focusin', (event) => { const gone = event.target.closest?.('.is-pinned.is-gone'); if (gone) gone.scrollIntoView({ behavior: 'instant', block: 'start' });
+    /* by keyboard: whatever has the focus is seen. While one scene goes over into the next its words are not there yet: the page goes on until they are */
+    const at = event.target; const say = at.matches?.(':focus-visible') && at.closest('.is-pinned .act__say'); if (!say) return; let n = 0; const from = scrollY; const look = () => { if (document.activeElement !== at || +getComputedStyle(say).opacity > 0.5) return; if (n++ < 7) { scrollBy({ top: innerHeight * 0.9, behavior: 'instant' }); setTimeout(look, 380); } else scrollTo({ top: from, behavior: 'instant' }); }; setTimeout(look, 380); });
   // whoever came by a link to a place on the page is brought there again when the scenes above it have been measured, until they move by themselves
   // and whoever reads the page anew, or comes back to it, finds the place they left: the part of the page and how far they were in it, not a number of pixels, for the page is another height until the scenes have been measured.
   // The browser puts nobody anywhere itself on that one visit; in between, back and forward among the places of this page are its own affair
