@@ -1,13 +1,17 @@
-# State, 29 December 2026: release 54 (v141) is tested (both rounds clean, ended 04:17 and 04:34 UTC) and ships next as a pull request; until then release 53 (v140) is LIVE since about 01:35 UTC, pull request 61, main `7d430c09df8c783409c8ccfef3bfcf512205bb90`. Rollback: v139, main `dad3b82d8c4c208aad18c971809184081ec5d714`
+# State, 29 December 2026: release 54 (v141) is LIVE since about 04:42 UTC, pull request 62, main `2f8bb41ec9ad6504d59c7a2eb395cd5353423456`. Rollback: v140, main `7d430c09df8c783409c8ccfef3bfcf512205bb90`
 
-## v141 (`w41`, `build41`, preview 8831), answers blind review AP (8.8 on v140)
+## v142 (`w42`, `build42`, preview 8832): mends v141
+
+- v141 left the candle scene whole while it was out of `one.step`'s range, and the range began at 1.5 screens while the scene lies there from 1.92 (laptop) or 1.78 (phone): its heading stood at the foot of the shelf. Range now `1.5 vh + one.early`. The fade is also bounded by the real page, not by the smoothed eye (`share(page)`): `clamp()` takes ONE value. Test: `tools/early.cjs <url>`, in both rounds. A scene that lies over another must have such a test.
+
+## v141 (LIVE; blind review AQ follows, kit `critic-aq`) (`w41`, `build41`, preview 8831), answers blind review AP (8.8 on v140)
 
 - **A place looks the same from above and from below.** When the hand is still, a scene settles by where the page stands alone (`through()`: under a quarter of the way it goes back, over it it goes on; `LET_GO` 420 ms). Measured with `tools/hyst.cjs`: v140 rested differently at 49 of 364 places at 1280x800 and 39 of 302 at 390x844; v141 at 1 and 1 (the compass by 0.041, not visible). The price: a hand that stops part of the way up may see the passage finish forward (`back.cjs` counts these).
 - **Words belong to the picture that is there** on fast ways up (`behind()`, `one.told`, the wait `late_`/`wait_` of at most 1.5 s).
 - **From the books to the candle** (`film.js` evening): the shelf keeps its place about one screen longer (`--dim`, `--dark`), the scene of the candle lies over it (`one.early`, `one.prelude`), the light goes off, the flame comes, its light spreads (a mask from the flame), then the words. The page on the phone as the room goes dark is Shalom Aleichem, chosen because no Name stands on it. Not on upright tablets, where the shelf is not taken over.
 - Shelf: four lines, not five (Selichos and Kinnos are one); the machzor's closing takes 1.7 s (`film.gentle`). Zmanim: the sunrise takes 1.9 s and Alos has a longer stop.
 
-## v140 (LIVE; blind review AP follows, kit `critic-ap`) (`w40`, `build40`, preview 8830), answers blind review AO (8.4 on v139)
+## v140 (`w40`, `build40`, preview 8830), answers blind review AO (8.4 on v139)
 - Done: words of the siddur left behind after a menu jump (`film.js` sink()), words that dimmed at the start of a swipe, far links no longer glide (`site.js`, view transition), focus on a hidden link moves the page on (`scroll.js`), large hour in the first scene, narrower words beside the candle, calmer stone and larger type for the prices, one white label for the code, day changes 0.85 s, longer stop for Tzeis, softer lower edge of the page on phones.
 - The siddur turns two leaves instead of three (film of 131 units) and the machzor and its page on the phone get longer. The film is packed; it was made so: `calm.py` (cover's shine even, `sid3/calm`), then `NEARS=sid3/near CALM=sid3/calm python film.py sid3/full sid3/tex3 sid3/fin5 desk|port`, then `sidfilm40.sh sid3/fin5`, then land40, all140, re140.
 
