@@ -1,5 +1,11 @@
 # State, 29 December 2026: release 55 (v142) is LIVE since about 06:30 UTC, pull request 63, main `969d13435a84a2c3801a2eed887b914ccebb5424`. Rollback: v140, main `7d430c09df8c783409c8ccfef3bfcf512205bb90` (v141, main `2f8bb41ec9ad6504d59c7a2eb395cd5353423456`, shows the candle scene too early)
 
+## v143 in work (`w43`, `build43`, preview 8833)
+
+- Smallest phones: no second open book under "Premium benefits" (the film above it already ends on the row of sefarim); in the candle scene the picture follows its heading, the two lines come after it.
+- Without JavaScript every picture is there (`nojs.cjs` scrolls through first): an earlier review took a full-page shot without scrolling, and pictures further down are loaded as one comes to them. Not a fault.
+- Next: the points of blind review AQ.
+
 ## v142 (LIVE; blind review AQ follows, kit `critic-aq`) (`w42`, `build42`, preview 8832): mends v141
 
 - v141 left the candle scene whole while it was out of `one.step`'s range, and the range began at 1.5 screens while the scene lies there from 1.92 (laptop) or 1.78 (phone): its heading stood at the foot of the shelf. Range now `1.5 vh + one.early`. The fade is also bounded by the real page, not by the smoothed eye (`share(page)`): `clamp()` takes ONE value. Test: `tools/early.cjs <url>`, in both rounds. A scene that lies over another must have such a test.
