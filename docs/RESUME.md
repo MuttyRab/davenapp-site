@@ -1,4 +1,6 @@
-# State, 29 December 2026: release 56 (v143) is LIVE since about 09:58 UTC, pull request 64, main `6f50f6646c7596a0e231e049620877f71d70c8b4`. Rollback: v142, main `969d13435a84a2c3801a2eed887b914ccebb5424`. Blind review AR follows, kit `critic-ar` (`v/tmp/kitar.sh`)
+# State, 29 December 2026: release 57 (v144) shipped in the afternoon (`w44`, `build44`, preview 8834). Rollback: v143, main `6f50f6646c7596a0e231e049620877f71d70c8b4`. Review AR (v143) 8.7, answered in REVIEW-LOG; next blind review AS on the live v144, kit folder `critic-as`. Older shelf layers on CPU: count `S/bw/lib/*.exr` of 56.
+
+## Before: 29 December 2026: release 56 (v143) is LIVE since about 09:58 UTC, pull request 64, main `6f50f6646c7596a0e231e049620877f71d70c8b4`. Rollback: v142, main `969d13435a84a2c3801a2eed887b914ccebb5424`. Blind review AR follows, kit `critic-ar` (`v/tmp/kitar.sh`)
 
 Before: State, 29 December 2026: release 55 (v142) is LIVE since about 06:30 UTC, pull request 63, main `969d13435a84a2c3801a2eed887b914ccebb5424`. Rollback: v140, main `7d430c09df8c783409c8ccfef3bfcf512205bb90` (v141, main `2f8bb41ec9ad6504d59c7a2eb395cd5353423456`, shows the candle scene too early)
 

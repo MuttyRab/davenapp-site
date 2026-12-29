@@ -1274,3 +1274,5 @@ Three biggest: (1) the Premium chapter is rushed on the phone (four benefits in 
 Smaller: "Ashkenaz" on the gold letters at 1280 by 800; doubled times while the zmanim list changes; a grey smudge on the sill (73.5 to 75.25); Kedusha rests near black on the phone before the light; small phone: Watch leaves before the countdown, Sefard letters unseen, 5:51 beside 5:49, Premium mostly words; small supporting text on desktop; thin proof; personal mailbox; one H2 twice.
 
 Recalled everything important; missed that the machzor is nusach Ashkenaz, transliteration, the parsha, and that every text names its source.
+
+**Answered in v144:** Premium lines weighted alike and longer on the phone; one open spread less (`OVER`, `SPREAD(0)` to `SPREAD(LAST)`); the flame before the dark; zmanim words leave with the camera; the date waits until it can be read whole (`is-coming`); no rest on cropped letters; app pages laid over the last two zmanim changes; a price line under Premium benefits; Watch and Kedusha stay on the smallest phones. Open: the smudge on the sill (stone texture of the render), small text on a laptop, thin proof, the owner's mailbox.
