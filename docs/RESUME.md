@@ -1,4 +1,8 @@
-# State, 29 December 2026: v145 in work (`w45`, `build45`, preview 8835), landed in the working tree, both full rounds running (`v/tmp/all145.out`, `re145.out`, `fps145.out`). LIVE: release 57 (v144), pull request 65, main `b5e67903494a96c1f5deb4ea8c1c462c47d183d0`. Rollback for v144: v143, main `6f50f6646c7596a0e231e049620877f71d70c8b4`. In three quiet repeats v144's passage from the Watch to the siddur was about 7% slower on a laptop than v143's.
+# State, 29 December 2026: release 59 (v146) shipped in the evening (`w46`, `build46`, preview 8836). Rollback: v145, main `8a2e043a0a28af91a5f09f01837f9e52221e6046`. Next: blind review AU on the live v146, kit `critic-au`. The older shelf layers are rendered, 56 of 56 (`S/bw/lib/*.exr`): checkpoint them, then put them together.
+
+## Before: State, 29 December 2026: release 58 (v145) is LIVE since about 16:20 UTC, pull request 66, main `8a2e043a0a28af91a5f09f01837f9e52221e6046` (`w45`, `build45`, preview 8835). Rollback: v144, main `b5e67903494a96c1f5deb4ea8c1c462c47d183d0`. Next: blind review AT on the live v145, kit `critic-at` (`v/tmp/kitat.sh`); `v/tmp/fpsm.cjs` tells moving frames from idle ones when an average looks slower.
+
+## Before: State, 29 December 2026: v145 in work (`w45`, `build45`, preview 8835), landed in the working tree, both full rounds running (`v/tmp/all145.out`, `re145.out`, `fps145.out`). LIVE: release 57 (v144), pull request 65, main `b5e67903494a96c1f5deb4ea8c1c462c47d183d0`. Rollback for v144: v143, main `6f50f6646c7596a0e231e049620877f71d70c8b4`. In three quiet repeats v144's passage from the Watch to the siddur was about 7% slower on a laptop than v143's.
 
 Blind review AS (v144): 8.7, in REVIEW-LOG with what v145 answers. Edits: `v/tmp/ed30.py` to `ed36.py`. New tests: `drift.cjs <port> w h step` (does a picture go on or turn back after the hand has stopped), `strip.cjs` with `sheet.py` (a stretch of the page as resting pictures).
 

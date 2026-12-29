@@ -1276,3 +1276,32 @@ Smaller: "Ashkenaz" on the gold letters at 1280 by 800; doubled times while the 
 Recalled everything important; missed that the machzor is nusach Ashkenaz, transliteration, the parsha, and that every text names its source.
 
 **Answered in v144:** Premium lines weighted alike and longer on the phone; one open spread less (`OVER`, `SPREAD(0)` to `SPREAD(LAST)`); the flame before the dark; zmanim words leave with the camera; the date waits until it can be read whole (`is-coming`); no rest on cropped letters; app pages laid over the last two zmanim changes; a price line under Premium benefits; Watch and Kedusha stay on the smallest phones. Open: the smudge on the sill (stone texture of the render), small text on a laptop, thin proof, the owner's mailbox.
+
+## Blind review AS, live v144 (main b5e6790), 29 December 2026: 8.7
+
+One new reviewer, live site and recordings only, no earlier scores. Wow 9.2, craft 9.1, motion and handovers 8.3, scroll control 7.8, information per screen 8.2, clarity and conversion 8.8, phone 8.8, small phone 8.0, typography 8.7, faithfulness 9.5, accessibility 8.7.
+
+Three biggest: (1) scenes do not always stop when the hand stops, and sometimes run backwards: desktop film 73.7 to 76.3 s the Watch pulls away, comes back and pulls away again; up 211.3 to 214.5 s the same; live at 1280 by 800, stopped at 16,263 px, the picture reversed after about a second; at 19,272 px the machzor shut, stood on the shelf and a phone slid in after the stop; also 8,994 and 10,279 px. Wants: never settle against the last direction, settle only over a few per cent, shorter passages. (2) long, with uneven weight: 28,054 px; the menorah holds 5.5 s with one sentence, the wordless Watch, the Shema zoom; Tehillim gets under a second. (3) the second half is quieter and darker: Premium benefits flat, the daf too small to read, the yahrzeit phone almost black on black, two date tools.
+
+Smaller: the zmanim phone slides behind the heading flicking up (149.3 to 149.7); lower half blank under the machzor flicking up (phone 85 to 86.7); the Watch rests with the date panel and a button still above it (65.5 to 67); the Watch heading changes from white to black by fading (65.8); the bright arch touches the hero heading at 4:04 PM; small phone hero shows only the top of the device; thin proof; "all free" beside Kinnos under Premium.
+
+Not to be lost: hero light, letter to windows, compass out of the phone, ledge to shelf, real screens, the date tool, plain Premium statements, reduced motion.
+
+### Answered in v145
+
+- (1) A scene stands where the hand stops. Every passage that used to finish by itself (Shabbos to Purim, Chanukah to Kedusha on a laptop, the gold letter to the windows, the zmanim to the compass, the Watch to the siddur, the phone beside the candle) now follows the scroll only. What still completes itself is what cannot stand half way: a turning leaf, a light going over two pages, the flame before the page goes dark. It completes the way the hand was going, never back. Measured with `drift.cjs` (stops every 220 px, both ways): places where a picture turned back or ran on, laptop 29 on v144 against 10, phone 33 against 6; the large ones left are scenes that are out of sight.
+- (2) Shorter where nothing changed: Tisha B'Av, the menorah, the open siddur, the candle. Laptop page 28,054 to 26,974 px. Tehillim has its own stop and its name.
+- (3) The camera goes up to the daf until the page can be read and back again; the yahrzeit phone is lighter and comes in under the hand.
+
+Not answered: two date tools, thin proof, the small phone's plain hero, the zmanim phone behind the heading on a hard flick up, the date panel above the resting Watch.
+
+## Blind review AT, live v145 (main 8a2e043), 29 December 2026: 8.7
+
+One new reviewer, live site and recordings only, no earlier scores. Wow 9.2, craft 9.2, motion and handovers 8.7, scroll control 8.3, information per screen 8.5, clarity and conversion 8.7, phone 9.0, small phone 8.3, typography 8.7, faithfulness 8.7, accessibility 8.8.
+
+Three biggest: (a) zmanim words and phone can disagree: `/zmanim-guide` at 1440 by 900 opens on "Latest Shema 9:36 AM" beside a phone at 6:50, its list caught between two lists; further down "Shkiah 4:32" beside a phone at 1:40; on the homepage a hard flick shows 9:10, 6:50, 5:20 in turn beside 9:36. (b) the best moments rush past (letter to windows 0.4 s, siddur lifting and opening 1 s, Tehillim 0.3 s, Kol Nidrei never rests) while weaker states rest (light beam, Watch without words, grey daf page D87.6 to 90, candle beside a sliver of phone); after a flick the picture runs on 2 to 6 s. (c) the second half loses force: dark, black between shelf and candle, text from calculator to guides.
+
+Smaller: Kedusha words cut by the bottom edge at D31.3; half words of two nusachos in the wipe can rest; sliver of the next scene at the phone's edge D48.5; compass arrow cropped above, badge cut by the fold D59; badge band over the Watch D62.5; Watch words weak brown on stone; last line of the Shema page half under the fade P44.75; yahrzeit heading partly under the header P60.5; small phone: words and pictures often apart.
+
+Answered in v146: (a) the app's own page lies on the glass wherever the scene has no camera of its own (`page_()` in film.js), checked with `zgm.cjs`; a hard flick leaves the zmanim from the hour shown (`parted()` in scroll.js, `zfl.cjs`). (b) `WAY`, `BOOK`, `--lists`, `--book`; `film.hurry` (catch-up after a flick, `chase.cjs`: longest 5.9 s to 3.7 s on a laptop, 5.3 s to 3.3 s on a phone); `--out`/`--in` 118svh between the letter and the windows; `DESCENT` for Kedusha. (c) `.act__shade`: the dark closes on a warm glow and the candle is lit from it. Smaller: badge and line of the date panel on laptops, Watch words, Shema close-up, names under the picture on the smallest phones (`.leafmark.is-under`). Not answered: two date tools, thin proof, the yahrzeit heading under the header while it scrolls, the compass arrow's crop.
+The first test rounds on v146 found the phone of the candle scene at the edge over the shelf (`early.cjs`: 378): the mask of the flame's light does not cover the phone, which lies outside it. Now the act has opacity 0 until its time and the phone comes with the light. `early3.cjs` compares pixels with and without the scene and is part of both rounds.
