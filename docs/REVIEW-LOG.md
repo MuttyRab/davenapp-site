@@ -1241,3 +1241,15 @@ Fresh reviewer, no earlier scores, films of the live site.
 - Screen readers and measured contrast. I saw a skip link, sensible headings, hidden canvases and a sensible Tab order.
 - Subpages in motion (stills only), the contact form (not sent), and whether every app screen matches the current app.
 - Once, after a scripted jump, the compass showed no words for over 3 s. I could not repeat it in three tries, so I do not count it.
+
+## Review AP: live v140, 29 December 2026: 8.8
+
+Blind, from recordings and the live page, without earlier scores. Visual wow 9.2, 3D 9.1, motion 8.7, scroll control 8.0, information per screen 8.5, clarity and conversion 8.8, phone 8.8, small phone 7.8, typography 8.7, faithfulness 9.4, accessibility 8.4.
+
+**Three biggest:** (1) some passages play themselves and do not run back at the same place: at 1280x800 one 20 px movement at 17,060 carried the whole Watch-to-sefarim passage while the page stood still, Kedusha at 8,590 the same; at rest 17,150-17,300, 20,900, 24,450 and 8,600 show another scene by direction. (2) Fast reversals on the phone collide words and pictures (phone film 91.3-97.1 s: compass copy cut by the phone, "Alos 5:49" over a screen of 9:36, gold windows over zman text, "Purim" over "Rosh Chodesh on Chanukah" and then over the Tisha B'Av screen). (3) The last third loses the film: five Premium items on one shelf (91-104 s), the yahrzeit scene comes by plain scroll through black (104-107), calculator, table, prices, FAQ and guides are one strip of text (113-124).
+
+**Smaller:** Alos jumps to 9:36 in a third of a second and sunrise is lost; the machzor closes and becomes a shelf in half a second (93.0-93.5); Rosh Chodesh Chanukah holds for several swipes (28-36); "19 Teves" rises while the compass words fade and the page rests on half-cropped numerals (64.3-66.8); small phone: "Premium benefits" between two similar open books (43-44), Alos 5:51 live over 5:49 sample (19-21.5), mostly text (45-47, 54-72); small supporting text on desktop; flat "Premium benefits"; without JavaScript most pictures after the second scene were black.
+
+**Not to be lost:** the hero day of light, Al HaNissim opening in the Amidah, resh into windows, compass, Watch ledge to sefarim, authentic screens, the free line and plain prices, reduced motion, calm phone layout.
+
+**Answered in v141:** resting by place alone (`tools/hyst.cjs`: 49 of 364 and 39 of 302 places down to 1 and 1); words belong to the picture that is there on fast ways up; the shelf goes dark and the candle is lit in its place; four Premium lines instead of five; the machzor closes in 1.7 s; the sunrise takes 1.9 s. Not answered: the stretch of calculator, table, prices, questions and guides (about two and a half screens on a laptop), small phones, the plain "Premium benefits", pictures without JavaScript.
