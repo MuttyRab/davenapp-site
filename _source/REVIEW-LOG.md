@@ -1294,3 +1294,11 @@ Not to be lost: hero light, letter to windows, compass out of the phone, ledge t
 - (3) The camera goes up to the daf until the page can be read and back again; the yahrzeit phone is lighter and comes in under the hand.
 
 Not answered: two date tools, thin proof, the small phone's plain hero, the zmanim phone behind the heading on a hard flick up, the date panel above the resting Watch.
+
+## Blind review AT, live v145 (main 8a2e043), 29 December 2026: 8.7
+
+One new reviewer, live site and recordings only, no earlier scores. Wow 9.2, craft 9.2, motion and handovers 8.7, scroll control 8.3, information per screen 8.5, clarity and conversion 8.7, phone 9.0, small phone 8.3, typography 8.7, faithfulness 8.7, accessibility 8.8.
+
+Three biggest: (a) zmanim words and phone can disagree: `/zmanim-guide` at 1440 by 900 opens on "Latest Shema 9:36 AM" beside a phone at 6:50, its list caught between two lists; further down "Shkiah 4:32" beside a phone at 1:40; on the homepage a hard flick shows 9:10, 6:50, 5:20 in turn beside 9:36. (b) the best moments rush past (letter to windows 0.4 s, siddur lifting and opening 1 s, Tehillim 0.3 s, Kol Nidrei never rests) while weaker states rest (light beam, Watch without words, grey daf page D87.6 to 90, candle beside a sliver of phone); after a flick the picture runs on 2 to 6 s. (c) the second half loses force: dark, black between shelf and candle, text from calculator to guides.
+
+Smaller: Kedusha words cut by the bottom edge at D31.3; half words of two nusachos in the wipe can rest; sliver of the next scene at the phone's edge D48.5; compass arrow cropped above, badge cut by the fold D59; badge band over the Watch D62.5; Watch words weak brown on stone; last line of the Shema page half under the fade P44.75; yahrzeit heading partly under the header P60.5; small phone: words and pictures often apart.
