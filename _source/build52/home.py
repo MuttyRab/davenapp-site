@@ -13,7 +13,7 @@ SCREENS=['fri-am','fri-pm','fri-late','fri-gate']
 BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','Eight minutes to candle lighting'),('Candle lighting','is at 4:12 PM'),('4:20 PM','Closed for Shabbos until nightfall')]
 DAYS=[('purim','Purim','14 Adar II','Al HaNissim is in its place. Tachanun is gone.','a megillah on a long table in the morning sun'),
 ('av','Tisha B’Av','9 Av','Kinnos, Aneinu and Nachem, all in place, and all free.','one low candle in a dim room'),
-('chan','Rosh Chodesh on Chanukah','1 Teves','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim, all there.','a silver menorah with seven lights and the shamash burning')]
+('chan','Rosh Chodesh on Chanukah','1 Teves, the seventh day','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim, all there.','a silver menorah with seven lights and the shamash burning')]
 faq=[('Does it work offline?','Yes: the prayers, the calendar, your bookmarks and core zmanim.'),
 ('Do I need an account?','No, only if you want to sync between your own devices.'),
 ('Where do the texts come from?','The app names every edition, with its source and license.')]
@@ -135,10 +135,10 @@ body=f'''
 
 <section class="run" id="names" data-evening style="--len: 1.1; --wide: 1.65"><div class="act act--evening act__stage" data-stay="0.9" data-room=".74">
   <div class="act__say">
-    <h2>The day you keep, and the names you carry</h2>
+    <h2>The names you carry, and the day you keep</h2>
     <ul data-eve>
-      <li class="is-on">Yahrzeits by their Hebrew date <small>Enter it once, and the calendar marks it every year.</small></li>
-      <li>A cholim list <small>The names you say, woven into a Mi Sheberach.</small></li>
+      <li class="is-on">A cholim list <small>The names you say, woven into a Mi Sheberach.</small></li>
+      <li>Yahrzeits by their Hebrew date <small>Enter it once, and the calendar marks it every year.</small></li>
     </ul>
     <p class="act__note">Both are part of Daven Premium. The name and dates shown are made up.</p>
   </div>
@@ -171,12 +171,12 @@ body=f'''
     </div>
     <div class="extra">
       <h2 id="prices">Premium benefits</h2>
-      <ul class="also"><li>Machzorim, Selichos and Kinnos</li><li>Daf Yomi, in beta</li><li>The Prayer Compass</li><li>English with the Hebrew</li><li>Six zmanim opinions, side by side</li><li>Yahrzeits and a cholim list</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
       <dl class="cost">
         <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
         <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7&nbsp;days&nbsp;free</span></dd></div>
         <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7&nbsp;days&nbsp;free</span></dd></div>
       </dl>
+      <ul class="also"><li>Machzorim, Selichos and Kinnos</li><li>Daf Yomi, in beta</li><li>The Prayer Compass</li><li>English with the Hebrew</li><li>Six zmanim opinions, side by side</li><li>Yahrzeits and a cholim list</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
     </div>
     <p class="fine">US prices; the app shows your local price and trial eligibility before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically unless you cancel in your Apple Account settings at least 24 hours before the trial or billing period ends.</p>
   </div>

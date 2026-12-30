@@ -20,6 +20,9 @@ mkdir -p $R/next48 $R/build48; for f in w48/*.js w48/*.css w48/index.html; do cp
 mkdir -p $R/next49 $R/build49 $R/keepday3d; for f in w49/*.js w49/*.css w49/index.html; do cp $f $R/next49/; done; cp build49/*.py $R/build49/; cp kcandle/{view2,enc2}.py $R/keepday3d/; cp v/tmp/{apart.cjs,land49.sh,all149.sh,re149.sh} $R/tools/
 mkdir -p $R/next50 $R/build50; for f in w50/*.js w50/*.css w50/index.html; do cp $f $R/next50/; done; cp build50/*.py $R/build50/; cp v/tmp/{short.cjs,mv.cjs,whe.cjs,gr.py,badge.cjs,shift.cjs,lnk.cjs,lens.cjs,evq.cjs,land50.sh,all150.sh,re150.sh} $R/tools/
 mkdir -p $R/next51 $R/build51; for f in w51/*.js w51/*.css w51/index.html; do cp $f $R/next51/; done; cp build51/*.py $R/build51/; cp v/tmp/{short.cjs,mv.cjs,whe.cjs,gr.py,badge.cjs,shift.cjs,lnk.cjs,lens.cjs,evq.cjs,land50.sh,all150.sh,re150.sh} $R/tools/
+mkdir -p $R/next52 $R/build52; for f in w52/*.js w52/*.css w52/index.html; do cp $f $R/next52/; done; cp build52/*.py $R/build52/; cp v/tmp/{short.cjs,mv.cjs,whe.cjs,gr.py,badge.cjs,shift.cjs,lnk.cjs,lens.cjs,evq.cjs,land50.sh,all150.sh,re150.sh} $R/tools/
+mkdir -p $R/hand3d/masters; cp handp/*.py handp/cpu.sh handp/s-hag.png handp/s-teh.png $R/hand3d/; cp v/tmp/{at,gap,half2,tz,jl,cst,tail}.cjs tools/library5.py cmp/corners-desk.json cmp/corners-port.json $R/tools/
+for j in handp/full/*.json; do [ -f $j ] || continue; b=$(basename $j .json); [ -f $R/hand3d/masters/$b.json ] || { cp -l handp/full/$b.exr handp/full/$b-lit.exr handp/full/$b-uv.npz $R/hand3d/masters/; cp -l $j $R/hand3d/masters/; }; done
 [ -f bk/manifest.jsonl ] && { python3 -c "
 import json
 for l in open('bk/manifest.jsonl'):print(json.loads(l)['file'][:-4])" | while read b; do [ -f $R/gpu-sink/layers/$b.exr ] || { [ -f bk/sink/$b.exr ] && cp -l bk/sink/$b.exr bk/sink/$b.json $R/gpu-sink/layers/; }; done; cp bk/manifest.jsonl $R/gpu-sink/layers/; }
