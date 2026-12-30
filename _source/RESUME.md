@@ -1,4 +1,10 @@
-# State, 30 December 2026: release 63 (v150) is LIVE since 2026-12-30T10:19:03Z, pull request 71, main `aa593d775dcb29810859a8b15365f9467535ae11` (`w50`, `build50`, preview 8840). Live check: 524 files equal, shift 0.000 at six sizes, 14 pages 200. Rollback: v149, main `780de3ba01f8ac8a2bda17facaad9c6643184737`. Both rounds ended 09:59 UTC (`v/tmp/all150.out`, `re150.out`, `fps150.out`). Next: blind review AY on the live v150, kit `critic-ay`.
+# State, 30 December 2026: release 64 (v151) is LIVE since 2026-12-30T14:04:22Z, pull request 73, main `310a0e7d822e95e9bab3348dbeb5283ecff5ce7a` (`w51`, `build51`, preview 8841). Live check: 524 files equal, shift 0.000 at six sizes, 14 pages 200, "Premium benefits" everywhere. Rollback: v150, main `aa593d775dcb29810859a8b15365f9467535ae11`
+
+Next: kit `critic-az` (`v/tmp/kitaz.sh`, on the live v151), then blind review AZ (`v/tmp/az-prompt.txt`).
+
+**The held phone (v152).** `handp/handphone.py` works: frames `r*` (leaf Shema to Tehillim), `h1`, `t*` (leaf to the Haggadah), `h2`, `a*` (the camera goes on to the machzor; loads `mach.py`). Drafts at 6 samples judged good; the light of the screen is to be about 0.75 of the stored strength and a little warm. App pages: `tools/set41.cjs` with `HAG=haggadah-pesach-haggadah-e22e5ef62f`, then `handp/screens.py` (Tehillim 119 and Ha Lachma Anya; no Name on either screen). Not yet rendered at full quality; never beside timing tests or recordings.
+
+## Before: State, 30 December 2026: release 63 (v150) is LIVE since 2026-12-30T10:19:03Z, pull request 71, main `aa593d775dcb29810859a8b15365f9467535ae11` (`w50`, `build50`, preview 8840). Live check: 524 files equal, shift 0.000 at six sizes, 14 pages 200. Rollback: v149, main `780de3ba01f8ac8a2bda17facaad9c6643184737`. Both rounds ended 09:59 UTC (`v/tmp/all150.out`, `re150.out`, `fps150.out`). Next: blind review AY on the live v150, kit `critic-ay`.
 
 **v151 in work** (`w51`, `build51`). Mandatory, asked for by the owner: the heading of the prices says "Premium benefits", never "Premium adds" (done in `build51`, with three sentences on inner pages). It ships together with the answers to blind review AY, not alone.
 
