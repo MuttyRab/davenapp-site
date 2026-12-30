@@ -170,12 +170,12 @@ body=f'''
       <div class="get">{badge()}</div>
     </div>
     <div class="extra">
-      <h2 id="prices">Premium adds</h2>
+      <h2 id="prices">Premium benefits</h2>
       <ul class="also"><li>Machzorim, Selichos and Kinnos</li><li>Daf Yomi, in beta</li><li>The Prayer Compass</li><li>English with the Hebrew</li><li>Six zmanim opinions, side by side</li><li>Yahrzeits and a cholim list</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
       <dl class="cost">
         <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
-        <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7 days free</span></dd></div>
-        <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
+        <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7&nbsp;days&nbsp;free</span></dd></div>
+        <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7&nbsp;days&nbsp;free</span></dd></div>
       </dl>
     </div>
     <p class="fine">US prices; the app shows your local price and trial eligibility before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically unless you cancel in your Apple Account settings at least 24 hours before the trial or billing period ends.</p>

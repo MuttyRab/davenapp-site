@@ -19,6 +19,7 @@ mkdir -p $R/next47 $R/build47; for f in w47/*.js w47/*.css w47/index.html; do cp
 mkdir -p $R/next48 $R/build48; for f in w48/*.js w48/*.css w48/index.html; do cp $f $R/next48/; done; cp build48/*.py $R/build48/; cp v/tmp/{dawnx.cjs,planx.cjs,plz.cjs,navf.cjs,evd.cjs,swipes.cjs,smallw.cjs,wk.cjs,cov.cjs,land48.sh,all148.sh,re148.sh} $R/tools/
 mkdir -p $R/next49 $R/build49 $R/keepday3d; for f in w49/*.js w49/*.css w49/index.html; do cp $f $R/next49/; done; cp build49/*.py $R/build49/; cp kcandle/{view2,enc2}.py $R/keepday3d/; cp v/tmp/{apart.cjs,land49.sh,all149.sh,re149.sh} $R/tools/
 mkdir -p $R/next50 $R/build50; for f in w50/*.js w50/*.css w50/index.html; do cp $f $R/next50/; done; cp build50/*.py $R/build50/; cp v/tmp/{short.cjs,mv.cjs,whe.cjs,gr.py,badge.cjs,shift.cjs,lnk.cjs,lens.cjs,evq.cjs,land50.sh,all150.sh,re150.sh} $R/tools/
+mkdir -p $R/next51 $R/build51; for f in w51/*.js w51/*.css w51/index.html; do cp $f $R/next51/; done; cp build51/*.py $R/build51/; cp v/tmp/{short.cjs,mv.cjs,whe.cjs,gr.py,badge.cjs,shift.cjs,lnk.cjs,lens.cjs,evq.cjs,land50.sh,all150.sh,re150.sh} $R/tools/
 [ -f bk/manifest.jsonl ] && { python3 -c "
 import json
 for l in open('bk/manifest.jsonl'):print(json.loads(l)['file'][:-4])" | while read b; do [ -f $R/gpu-sink/layers/$b.exr ] || { [ -f bk/sink/$b.exr ] && cp -l bk/sink/$b.exr bk/sink/$b.json $R/gpu-sink/layers/; }; done; cp bk/manifest.jsonl $R/gpu-sink/layers/; }

@@ -1373,3 +1373,19 @@ Must stay: the hero, Al HaNissim in gold, the exact dates, the Kedusha letters, 
 - **Kedusha to compass.** In low windows (1366x650) the caption stands under the letters, the blurred second phone beside the phone is gone, and the leather ends softly. The gold becomes lamplight and then the real windows, and the letter alone is shorter. From the zmanim to the compass the camera goes through the middle of the glass on a laptop as on a phone.
 - Smaller: the compass's caption keeps up with the arrow; the heading of the siddur stands under the header in windows up to 700 px high.
 - Left: half of the old compass above Today, the words-only stretches on the smallest phones, small captions at 1280 and 1920, pictures without scripts below the second section.
+
+## Blind review AY: v150, live, 30 December 2026: 8.5
+
+Wow 8.9, craft 8.8, motion and handovers 8.2, scroll control 8.5, information 8.0, clarity and conversion 8.4, phone 8.7, small phone 7.6, typography 8.3, faithfulness 9.3, accessibility 8.6. (The reviewer said that the wording "Premium adds" was also in background notes it had been handed, so that one finding was not blind.)
+
+1. Ordinary swipes come to rest where there is nothing to know: the gold letter alone on black (desktop film 36.7-38.6, about 720 px of the page without words), half a compass in a phone beside black (48-50.1), a gold bar on the phone (y 5940).
+2. The books and Premium are the weakest telling (73-93): three printed spreads of one kind, a book and not the app; a rest on a half-shut machzor (86.5); the daf a wall of small text without its phone (90.25-92.75), "English line by line" said and not shown.
+3. "Alos, tomorrow" is lost at ordinary speed (47.3-47.8): about 320 px, the list still rolling, back to Tzeis as the compass comes.
+
+Smaller: two states after a hard flick into Premium for 1.5 s; "Premium benefits" for a moment over "The day you keep" on a flick up (129.25); "free" alone on a line of the prices at 1280; the zmanim background ends in a vertical edge at the right (39-47); the nusach label tiny on phones (a fault of v150: its new rule for low windows reached phones too); cholim list arrives as its heading leaves (101.5-103); bright wall under the end of the hero's heading (10.75-13); small phone: picture 1.5-2 s after the words, caption on the edge of the phone (11-12), long dark screens of words (52-72).
+
+**Answered in v151:**
+- (1) The next heading and its hour come in while the gold still fills the window, in a shade that falls beside it (laptop: about 135 px of the page without words, was 720; the same on phones). The way into the compass waits until the last list is whole, then takes its wordless part in about 140 px. On phones the compass heading was missing for part of that way, also in v150: the layer that carries it was a copy of a scene whose words were hidden just then.
+- (3) "Alos, tomorrow" has a step of its own, as long as the others.
+- (2) In part: Tehillim is a page on the way, not a stop with its own camera move; Kol Nidrei stays open until the machzor closes in one movement; the daf begins with the head of the app's page and stays inside its phone. Still open: an app page in place of a printed spread in the free part (needs a render: the phone on the open siddur). The daf's English is not shown (licence, see before).
+- Smaller: "Premium benefits" over the prices too, as the owner asked, and in three guides; "7 days free" is never split; the zmanim picture has no edge at the right, and on every laptop the phone in it stands whole all day (it was cropped from the wrong side); the nusach label on phones has its size again; shade under the end of the hero's heading; the first zman on phones is near and readable.
