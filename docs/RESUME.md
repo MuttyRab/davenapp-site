@@ -1,4 +1,4 @@
-# State, 30 December 2026: release 63 (v150) ships from `w50`, `build50`, preview 8840. Rollback: v149, main `780de3ba01f8ac8a2bda17facaad9c6643184737`. Both rounds ended 09:59 UTC (`v/tmp/all150.out`, `re150.out`, `fps150.out`). Next: blind review AY on the live v150, kit `critic-ay`.
+# State, 30 December 2026: release 63 (v150) is LIVE since 2026-12-30T10:19:03Z, pull request 71, main `aa593d775dcb29810859a8b15365f9467535ae11` (`w50`, `build50`, preview 8840). Live check: 524 files equal, shift 0.000 at six sizes, 14 pages 200. Rollback: v149, main `780de3ba01f8ac8a2bda17facaad9c6643184737`. Both rounds ended 09:59 UTC (`v/tmp/all150.out`, `re150.out`, `fps150.out`). Next: blind review AY on the live v150, kit `critic-ay`.
 
 ## Before: State, 30 December 2026: release 61 (v148) is LIVE since 2026-12-30T02:58:31Z, pull request 69, main `dc42a70d0749a547a06d5c2697bc174bedb5a312` (`w48`, `build48`, preview 8838). Rollback: v147, main `c69d64e01808fe01479d4dd30d7a1eeb9bc95909`. Blind review AV (v147): 8.8, in REVIEW-LOG with what v148 answers. Next: blind review AW on the live v148, kit `critic-aw`.
 
