@@ -1,4 +1,8 @@
-# State, 30 December 2026: release 64 (v151) is LIVE since 2026-12-30T14:04:22Z, pull request 73, main `310a0e7d822e95e9bab3348dbeb5283ecff5ce7a` (`w51`, `build51`, preview 8841). Live check: 524 files equal, shift 0.000 at six sizes, 14 pages 200, "Premium benefits" everywhere. Rollback: v150, main `aa593d775dcb29810859a8b15365f9467535ae11`
+# State, 30 December 2026, 17:50 UTC: THE IPHONE COMES FIRST. The owner's real iPhone showed jumping scenes, black bars, a black and then a white screen (docs/iphone/README.md). Hotfix v1511 (`w51i`, `build51i`): still page on iPhone and iPad (`still.js`), and no phone measures the page anew when its bar moves. Rollback: v151, main `310a0e7d822e95e9bab3348dbeb5283ecff5ce7a`
+
+**Then v152** (`w52`, `build52`, served at 8852 during the hotfix): besides what stands below, a moving page made for the iPhone (`lean` in `scroll.js`): every scene in the flow, no WebGL, one light canvas for a scene that is near, pictures opened one at a time in a worker, at most six, and the picture goes by the place of the page alone. It is asked for with `?motion=1`; `?meter=1` puts a meter on the screen that says whether the phone stopped the page (`meter.js`, sends nothing). It becomes the ordinary one only after the owner has seen it run well on a real iPhone. New gate: `tools/iosgate.cjs`, part of `ended.sh`. The render of the held phone goes on by itself (`handp/full`, then `v/tmp/then52.sh`).
+
+## Before: State, 30 December 2026: release 64 (v151) is LIVE since 2026-12-30T14:04:22Z, pull request 73, main `310a0e7d822e95e9bab3348dbeb5283ecff5ce7a` (`w51`, `build51`, preview 8841). Live check: 524 files equal, shift 0.000 at six sizes, 14 pages 200, "Premium benefits" everywhere. Rollback: v150, main `aa593d775dcb29810859a8b15365f9467535ae11`
 
 Blind review AZ of v151: 8.6, in REVIEW-LOG. Next: v152 (below), then kit `critic-ba` and blind review BA.
 

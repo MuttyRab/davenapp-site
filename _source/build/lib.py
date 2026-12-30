@@ -1,7 +1,7 @@
 import math,re,json
 OUT='/home/user/davenapp-site/'
 APP='https://apps.apple.com/app/id6791022012'
-V='151'
+V='1511'
 WALT={'now':'Now on the watch: 58 minutes and 8 seconds to Plag Hamincha at 6:38 PM, and a Daven Mincha button.','siddur':'Siddur on the watch: Shacharis, Mincha, marked now, and Maariv.','zmanim':'Zmanim on the watch for New York: Plag Hamincha 6:38, Sunset 8:06, Tzeis Hakochavim 8:52.','brachos':'Brachos on the watch: Birchas Hamazon, blessings before eating and blessings after eating.'}
 def watch(n): return f'<img src="assets/app/watch-{n}.webp" width="396" height="484" alt="{WALT[n]}" loading="lazy" decoding="async" />'
 def pic(n,w,h,alt,lazy=True,sizes='(max-width: 53.75em) 90vw, 32vw',cls=''):
@@ -81,7 +81,7 @@ def page(name,title,desc,body,cur='',he=False,head='',og='assets/og.png',scripts
   <link rel="preload" href="{'/' if name=='404.html' else ''}assets/fonts/frank-{'hebrew' if he else 'latin'}.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="{'/' if name=='404.html' else ''}assets/fonts/{'assistant-hebrew' if he else 'frank-hebrew' if name=='index.html' else 'assistant-latin'}.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="{'/' if name=='404.html' else ''}styles.css?v={V}" />
-  <link rel="stylesheet" href="{'/' if name=='404.html' else ''}scenes.css?v={V}" />
+  <link rel="stylesheet" href="{'/' if name=='404.html' else ''}scenes.css?v={V}" />{'' if 'film.css' in head else chr(10)+'  <script src="'+('/' if name=='404.html' else '')+'still.js?v='+V+'"></script>'}
 {head}</head>
 <body{' class='+chr(34)+cls+chr(34) if cls else ''}>
 {nav(cur,he)}
@@ -194,7 +194,7 @@ def times():
 </div></section>'''
 SCENES='<script src="scenes.js?v='+V+'" defer></script>\n'
 FILM='<script src="scroll.js?v='+V+'" defer></script>\n<script src="film.js?v='+V+'" defer></script>\n'
-FILMCSS='  <link rel="stylesheet" href="film.css?v='+V+'" />\n'
+FILMCSS='  <link rel="stylesheet" href="film.css?v='+V+'" />\n  <script src="still.js?v='+V+'"></script>\n'
 def cover(h,lead='',extra='',name='faq',alt='',cls='',w=(1920,1080),p=(1000,1180),x=.5,y=.5,key=None):
     return f'<header class="cover {cls}"><div class="wrap cover__say"><h1>{h}</h1>'+(f'<p class="lead">{lead}</p>' if lead else '')+extra+'</div>'+shot(name,alt,False,"cover__shot",w,p,x,y,"",key)+'</header>'
 def phone(n,alt,cap=''): return f'<figure class="device"><img src="assets/art/phone-{n}.avif" width="620" height="1000" alt="{alt}" loading="lazy" decoding="async" />'+(f'<figcaption>{cap}</figcaption>' if cap else '')+'</figure>'
