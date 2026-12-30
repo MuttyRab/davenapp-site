@@ -99,7 +99,19 @@ Smaller: secondary text small on desktop; white zmanim copy over the pink sky; t
 
 Must not be lost: the Friday opening, "knows what today is", light into Purim, table into Kedusha, letter to windows, opinions named, compass gold, siddur opening the right way, machzor off the shelf, free and Premium table, dawn into Modeh Ani, native scrolling, restraint on the phone.
 
-## Blind reviewer W, live v119 (release 32), 25 December 2026: 8.4
+## Blind review BA, 30 December 2026, 22:00 UTC: candidate v153 as it stood at commit 956e99b and the one after (preview 8853), laptop, Android and iPhone apart: **8.5**
+
+Visual wow 9.0, 3D craft 9.0, motion and handovers 8.6, scroll control 8.3, information per screen 8.3, clarity and conversion 8.7, Android 8.7, **iPhone moving page 7.8, iPhone still page 6.9**, small phone 7.9, typography and layout 8.4, faithfulness 9.2, accessibility 8.5. The reviewer had the films, the page and a brief without versions or scores; Chromium and Playwright's WebKit only, no real iPhone.
+
+1. iPhone visitors get the weakest version. Still page: one morning hero, one Purim picture for three holidays, no Shabbos, one Watch screen, no bar that stays. Moving page: the flames of the hero never seen under the App Store row (2.5-3.75 s), dark gaps between chapters, no beam, no resh, no walk into the phone.
+2. The last third stops being cinema: calculator, prices, questions, guides; "Premium benefits" twice with much the same list; a candle after a candle.
+3. Pace and resting places: resh to gold to windows over in 0.75 s, Alos holds 2.5 s, Ashkenaz 2 s; compass on Android turns to gold in half a second; swipes end between states (two app screens side by side; Watch and Today; the machzor half closed); the same place settled on different pictures going down and coming back at 4 of 12 stops (1280x800: 3,500, 4,500, 15,000, 17,000).
+
+Smaller: Watch heading cream on tan, 3.4-3.8:1, and its colour flips word by word; cholim words over a candle and a sliver of phone (laptop 94-95.5); "The daily siddur is free" unchanged through three books; "the Western Wall" on the gold glass hardly legible; Kedusha comes through a nearly black screen on Android (17-17.5), another near 54.0; menorah partly behind the phone; the heading jumps about 8 px in the first quarter of a second on Android; hairlines at the seams of the iPhone film (10.0, 48.5); small phone: words and scene apart (40-56), empty band under the Watch, a caption touches the phone. Missed after one viewing: that every text names its source.
+
+Not to be lost: the hero's day going into Shabbos; the beam into Purim; Al HaNissim opening its place; gold Kedusha; resh to windows; walking into the phone; the compass going gold; the Watch turning with its list; the machzor going to its shelf; "Today is"; exact words about free and Premium.
+
+# Blind reviewer W, live v119 (release 32), 25 December 2026: 8.4
 
 Fresh context, no earlier scores. Dynamic wow 8.6; originality 8.7; motion 8.7; information per screen 7.9; clarity and conversion 8.5; typography 8.4; mobile 8.5; small phone and large text 7.8; Orthodox fit 9.3; subpages 8.3.
 

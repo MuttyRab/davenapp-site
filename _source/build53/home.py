@@ -2,6 +2,9 @@ from lib import *
 TALL='(max-width: 40em), (max-aspect-ratio: 1/1)'
 def hero():
     return f'<picture class="set__still"><source media="{TALL}" srcset="assets/film/friday-port.avif" type="image/avif" width="900" height="1350" /><source srcset="assets/film/friday-desk.avif" type="image/avif" /><img src="assets/film/friday-desk.jpg" width="1600" height="900" alt="Daven on an iPhone, standing between two silver candlesticks in morning light. The screen shows Shacharis, ready." fetchpriority="high" /></picture>'
+# what the moving page shows one after the other stands on the still one (an iPhone, or whoever asks for less motion) as pictures of its own. Hidden, and never fetched, anywhere else
+def plate(n,w,h,alt,say,cls=''):
+    return f'<figure class="plate{cls}"><img src="assets/film/{n}.avif" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async" /><figcaption>{say}</figcaption></figure>'
 def pic2(n,alt,w,p,lazy=True,cls='',port=True,x=''):
     a=f'<picture class="{cls}">'
     if port:a+=f'<source media="{TALL}" srcset="assets/art/{n}-port.avif" type="image/avif" width="{p[0]}" height="{p[1]}" />'
@@ -37,7 +40,8 @@ body=f'''
   <div class="act__foot">
     <p class="hour" data-hour>{''.join(f'<span{" class=is-on" if i==0 else ""}><b>{t}</b> {n}</span>' for i,(t,n) in enumerate(BEATS))}</p>
   </div>
-</div></section>
+</div>
+<div class="plates">{plate('still-shabbos-port',1080,1620,'The same iPhone at dusk, between the two candles, which are lit. The screen says Good Shabbos: Daven is closed until nightfall.','<p class="hour"><span class="is-on"><b>4:20 PM</b> Closed for Shabbos until nightfall</span></p>',' plate--shabbos')}</div></section>
 
 <section class="run" id="features" data-days style="--len: 2.7; --wide: 2.83"><div class="act act--days act__stage" data-stay="1.5" data-room=".7" data-full="1.22">
   <div class="act__say">
@@ -51,7 +55,8 @@ body=f'''
       <picture><source media="(prefers-reduced-motion: reduce) and (max-width: 40em), (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1)" srcset="assets/film/day-purim-page-port.avif" type="image/avif" width="880" height="1100" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/film/day-purim-page-desk.avif" type="image/avif" /><source media="{TALL}" srcset="assets/film/day-purim-port.avif" type="image/avif" width="880" height="1100" /><source srcset="assets/film/day-purim-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/day-purim-desk.jpg" width="1600" height="1000" alt="Daven on an iPhone on Purim, beside a megillah on a long table in window light." loading="lazy" decoding="async" /></picture>
     </div></div>
   </div>
-</div></section>
+</div>
+<div class="plates">{plate('still-av-port',1080,1350,'Daven on an iPhone on Tisha B’Av, open to Kinnos, beside one low candle in a dim room.',f'<p><b>{DAYS[1][1]}</b> <span class="takes__date">{DAYS[1][2]}</span> <span>{DAYS[1][3]}</span></p>')}{plate('still-chan-port',1080,1350,'Daven on an iPhone on Rosh Chodesh Teves, open to Ya’aleh V’yavo, beside a silver menorah with seven lights and the shamash.',f'<p><b>{DAYS[2][1]}</b> <span class="takes__date">{DAYS[2][2]}</span> <span>{DAYS[2][3]}</span></p>')}</div></section>
 
 <section class="run" data-gold style="--len: 0.8; --wide: 0.84"><div class="act act--gold act__stage" data-stay="1.4" data-plain data-room=".9">
   <div class="act__say">
@@ -70,7 +75,7 @@ body=f'''
 
 {window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later act__later--once">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__foot" data-late><p><span class="act__where">The phone shows New York on 23 December. </span><span class="act__off">Worked out on your phone, offline. </span><a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
 
-<section class="run" id="compass" data-compass style="--len: 1; --wide: 1.8"><div class="act act--compass act__stage" data-stay="0.9" data-room=".67">
+<section class="run" id="compass" data-compass style="--len: 1.6; --wide: 2"><div class="act act--compass act__stage" data-stay="0.9" data-room=".67">
   <div class="act__say">
     <h2>Face the right way from anywhere</h2>
     <p>The Prayer Compass is part of Daven Premium. Hold your iPhone flat and turn with the arrow: the moment you face the Western Wall, the whole screen goes gold.</p>
@@ -102,7 +107,7 @@ body=f'''
     <p>Daven on Apple Watch has its own <span data-face>siddur</span>, <span data-face>brachos</span> and <span data-face>zmanim</span>, <span data-face>counts down to the next one</span>, and works offline.</p>
     <p><a href="siddur-for-apple-watch.html">See what’s on the watch</a></p>
   </div>
-</section></div>
+</section><div class="plates">{plate('still-watch-port',1080,1000,'The same Apple Watch, turned a little: 58 minutes to Plag HaMincha, and a button to daven Mincha.','<p>58 minutes to plag, and Mincha is one tap away.</p>')}</div></div>
 
 <section class="shelf-run" id="siddur" data-shelf>
   <div class="shelf-run__hold">
@@ -154,7 +159,7 @@ body=f'''
     <p class="pick"><label for="keep-day">The day</label> <input id="keep-day" type="date" min="1800-01-01" /></p>
     <p class="keepday__night"><label><input type="checkbox" /> <span>It was after sunset</span></label></p>
   </div>
-  <div class="keepday__candle" aria-hidden="true"><picture><source media="{TALLF}" srcset="assets/film/keepday2-room-port.avif" width="960" height="768" /><img src="assets/film/keepday2-room-desk.avif" width="2000" height="900" alt="" loading="lazy" decoding="async" /></picture><picture><source media="{TALLF}" srcset="assets/film/keepday2-lit-port.avif" width="960" height="768" /><img src="assets/film/keepday2-lit-desk.avif" width="2000" height="900" alt="" loading="lazy" decoding="async" /></picture></div>
+  <div class="keepday__glow" aria-hidden="true"></div>
   <div>
     <p class="keepday__eg" data-eg><b></b><span></span></p>
     <output for="keep-day" hidden><b data-hebrew></b><span>Next on <span data-next></span>, from sunset on <span data-eve></span>.</span><small data-adar hidden>In a leap year this shows Adar I. Customs differ; ask your rav.</small></output>
@@ -170,13 +175,14 @@ body=f'''
       <div class="get">{badge()}</div>
     </div>
     <div class="extra">
-      <h2 id="prices">Premium benefits</h2>
+      <h2 id="prices">What Premium costs</h2>
       <dl class="cost">
         <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
         <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7&nbsp;days&nbsp;free</span></dd></div>
         <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7&nbsp;days&nbsp;free</span></dd></div>
       </dl>
-      <ul class="also"><li>Machzorim, Selichos and Kinnos</li><li>Daf Yomi, in beta</li><li>The Prayer Compass</li><li>English with the Hebrew</li><li>Six zmanim opinions, side by side</li><li>Yahrzeits and a cholim list</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
+      <p class="extra__all">All the Premium benefits above, from the machzorim to the Prayer Compass, and with them:</p>
+      <ul class="also"><li>Six zmanim opinions, side by side</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
     </div>
     <p class="fine">US prices; the app shows your local price and trial eligibility before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically unless you cancel in your Apple Account settings at least 24 hours before the trial or billing period ends.</p>
   </div>
