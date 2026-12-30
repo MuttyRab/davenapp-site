@@ -22,7 +22,7 @@ def room(k,t,h,line,what,first):
     s=s.replace('(max-width: 53.75em), (max-aspect-ratio: 1/1)',TALL)
     return s.replace('class="shot room"',f'class="shot room{" is-on" if first else ""}" data-room="{k}"')
 body=f'''
-<section class="run" id="friday" data-friday style="--len: 1.9; --wide: 3.5" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-stay="1.3" data-room=".7">
+<section class="run" id="friday" data-friday style="--len: 1.9; --wide: 3.1" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-stay="1.3" data-room=".7">
   <div class="act__say">
     <h1>The siddur that knows what today is</h1>
     <p>Open it and today’s davening is ready in your nusach, with every addition in its place. No account, no ads.</p>
@@ -164,7 +164,16 @@ body=f'''
 <section class="shelf-run shelf-run--cost">
   <picture class="onstone"><source media="(max-width: 40em), (max-aspect-ratio: 1/1)" srcset="assets/film/onstone-port.avif" type="image/avif" width="1000" height="2400" /><source srcset="assets/film/onstone-desk.avif" type="image/avif" /><img src="assets/film/onstone-desk.jpg" width="2000" height="1300" alt="" loading="lazy" decoding="async" /></picture>
   <div class="act__say shelf-run__cost plan">
-    <h2>What’s free, and what’s Premium</h2>
+    <h2 id="prices">What Premium costs</h2>
+    <p class="cost__say">Free to download. Yearly and monthly begin with 7 days free, for eligible new subscribers.</p>
+    <dl class="cost">
+      <div class="cost__one"><dt>Lifetime</dt><dd><b>$79.99</b> <span>Once, with no renewals. It comes to less than three years of the yearly plan.</span></dd></div>
+      <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7 days free</span></dd></div>
+      <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
+    </dl>
+    <div class="get">{badge()}</div>
+    <p class="fine">US prices; the app shows your local price and trial eligibility before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically unless you cancel in your Apple Account settings at least 24 hours before the trial or billing period ends.</p>
+    <h2 class="split">What’s free, and what’s Premium</h2>
     <div class="both-ways">
      <div>
       <h3>Free for everyone</h3>
@@ -174,15 +183,6 @@ body=f'''
       <ul class="also"><li>Machzorim, Selichos and Kinnos</li><li>Daf Yomi, in beta</li><li>The Prayer Compass</li><li>English with the Hebrew</li><li>Six zmanim opinions, side by side</li><li>Yahrzeits and a cholim list</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
      </div>
     </div>
-    <h2 class="costs" id="prices">What Premium costs</h2>
-    <p>Free to download. Yearly and monthly begin with 7 days free, for eligible new subscribers.</p>
-    <dl class="cost">
-      <div class="cost__one"><dt>Lifetime</dt><dd><b>$79.99</b> <span>Once, with no renewals. It comes to less than three years of the yearly plan.</span></dd></div>
-      <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7 days free</span></dd></div>
-      <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
-    </dl>
-    <div class="get">{badge()}</div>
-    <p class="fine">US prices; the app shows your local price and trial eligibility before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically unless you cancel in your Apple Account settings at least 24 hours before the trial or billing period ends.</p>
   </div>
 </section>
 
