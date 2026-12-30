@@ -19,6 +19,13 @@ Put them together in linear light, before the view transform. If a new screen ch
 - On a laptop one ordinary two-finger swipe plays about one step of a scene, and a tiny one a small part of a step. Longer desktop scenes are welcome as long as the picture keeps changing; never a frozen picture with only the words changing. Touch is tuned apart from the trackpad.
 - The page itself always scrolls natively. Nothing takes the scroll over, nothing plays by itself, everything goes back the way it came. Reduced motion gets whole still scenes.
 
+## iPhone Safari
+
+- A real iPhone decides. Emulation, even in WebKit, is evidence and never proof; say which one it was.
+- Every release passes `_source/tools/iosgate.cjs` and, for the moving page, `_source/tools/iosmove.cjs` on all four phones (see `docs/iphone/README.md`).
+- Nothing is laid out by the height of the window at the moment: Safari's bar changes it in the middle of a movement. Use `100svh`.
+- Memory is bounded: no WebGL on iPhones, one canvas for a scene that is near, a handful of open pictures, no `ImageBitmap` handed over from a worker.
+
 ## Content
 
 - App screens are authentic and current. Prices, platforms and what is free or Premium follow the app's own code.
