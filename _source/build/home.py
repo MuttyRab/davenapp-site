@@ -13,7 +13,7 @@ SCREENS=['fri-am','fri-pm','fri-late','fri-gate']
 BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','Eight minutes to candle lighting'),('Candle lighting','is at 4:12 PM'),('4:20 PM','Closed for Shabbos until nightfall')]
 DAYS=[('purim','Purim','14 Adar II','Al HaNissim is in its place. Tachanun is gone.','a megillah on a long table in the morning sun'),
 ('av','Tisha B’Av','9 Av','Kinnos, Aneinu and Nachem, all in place, and all free.','one low candle in a dim room'),
-('chan','Rosh Chodesh on Chanukah','1 Teves','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim, all there.','a silver menorah with seven lights and the shamash burning')]
+('chan','Rosh Chodesh on Chanukah','1 Teves, the seventh day','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim, all there.','a silver menorah with seven lights and the shamash burning')]
 faq=[('Does it work offline?','Yes: the prayers, the calendar, your bookmarks and core zmanim.'),
 ('Do I need an account?','No, only if you want to sync between your own devices.'),
 ('Where do the texts come from?','The app names every edition, with its source and license.')]
@@ -26,7 +26,7 @@ body=f'''
   <div class="act__say">
     <h1>The siddur that knows what today is</h1>
     <p>Open it and today’s davening is ready in your nusach, with every addition in its place. No account, no ads.</p>
-    <div class="get">{badge()} <span>Free for iPhone <br />and Apple Watch <br /><span class="get__rate">5.0 from 18 US ratings</span></span></div>
+    <div class="get">{badge()} <span>Free for iPhone <br />and Apple Watch <br /><span class="get__rate">5.0 from 19 US ratings</span></span></div>
   </div>
   <div class="act__see">
     <div class="set">
@@ -135,10 +135,10 @@ body=f'''
 
 <section class="run" id="names" data-evening style="--len: 1.1; --wide: 1.65"><div class="act act--evening act__stage" data-stay="0.9" data-room=".74">
   <div class="act__say">
-    <h2>The day you keep, and the names you carry</h2>
+    <h2>The names you carry, and the day you keep</h2>
     <ul data-eve>
-      <li class="is-on">Yahrzeits by their Hebrew date <small>Enter it once, and the calendar marks it every year.</small></li>
-      <li>A cholim list <small>The names you say, woven into a Mi Sheberach.</small></li>
+      <li class="is-on">A cholim list <small>The names you say, woven into a Mi Sheberach.</small></li>
+      <li>Yahrzeits by their Hebrew date <small>Enter it once, and the calendar marks it every year.</small></li>
     </ul>
     <p class="act__note">Both are part of Daven Premium. The name and dates shown are made up.</p>
   </div>
@@ -171,12 +171,12 @@ body=f'''
     </div>
     <div class="extra">
       <h2 id="prices">Premium benefits</h2>
-      <ul class="also"><li>Machzorim, Selichos and Kinnos</li><li>Daf Yomi, in beta</li><li>The Prayer Compass</li><li>English with the Hebrew</li><li>Six zmanim opinions, side by side</li><li>Yahrzeits and a cholim list</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
       <dl class="cost">
         <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
         <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7&nbsp;days&nbsp;free</span></dd></div>
         <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7&nbsp;days&nbsp;free</span></dd></div>
       </dl>
+      <ul class="also"><li>Machzorim, Selichos and Kinnos</li><li>Daf Yomi, in beta</li><li>The Prayer Compass</li><li>English with the Hebrew</li><li>Six zmanim opinions, side by side</li><li>Yahrzeits and a cholim list</li><li>Tehillim cycles</li><li>Yizkor and memorial prayers</li><li>Personal prayers</li><li>Perek Shirah</li><li>Printing and export</li><li>Sync between your devices</li></ul>
     </div>
     <p class="fine">US prices; the app shows your local price and trial eligibility before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically unless you cancel in your Apple Account settings at least 24 hours before the trial or billing period ends.</p>
   </div>
@@ -200,7 +200,7 @@ body=f'''
     <h2>Ready for the next tefillah</h2>
     <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch</span>
     <div class="scan"><img src="assets/daven-app-store-qr.png" width="116" height="116" alt="QR code for Daven on the App Store" loading="lazy" /> <span>Or scan with<br />your iPhone</span></div></div>
-    <p class="rated"><i aria-hidden="true"></i><span>Rated 5.0 on the US App Store, from 18 ratings</span></p>
+    <p class="rated"><i aria-hidden="true"></i><span>Rated 5.0 on the US App Store, from 19 ratings</span></p>
     <p class="act__note">The Hebrew siddur is free. The English shown with it is part of Daven Premium.</p>
   </div>
   <div class="act__see reel">
@@ -218,6 +218,6 @@ body=f'''
 '''
 head=f'''  <link rel="stylesheet" href="film.css?v={V}" />
   <script src="still.js?v={V}"></script>
-  <script type="application/ld+json">{{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Daven: Siddur & Zmanim", "operatingSystem": "iOS 16.4 or later", "applicationCategory": "ReferenceApplication", "url": "https://davenapp.com/", "downloadUrl": "https://apps.apple.com/app/id6791022012", "offers": {{"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download with optional in-app purchases"}}, "image": "https://davenapp.com/assets/icon-512.png"}}</script>
+  <script type="application/ld+json">{{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Daven: Siddur & Zmanim", "operatingSystem": ["iOS 16.4 or later", "watchOS 10 or later"], "applicationCategory": "ReferenceApplication", "url": "https://davenapp.com/", "downloadUrl": "https://apps.apple.com/app/id6791022012", "offers": {{"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download with optional in-app purchases"}}, "image": "https://davenapp.com/assets/icon-512.png"}}</script>
 '''
-page('index.html','Daven: Free Siddur, Tehillim &amp; Zmanim for iPhone','A free daily siddur and all 150 Tehillim for iPhone. Four nusachim, offline prayer, zmanim and the Hebrew calendar. Optional Premium has a 7-day trial.',body,head=head,cls='over reels" data-tall="'+TALL,theme='#0f0c08')
+page('index.html','Daven: Free Siddur App with Tehillim &amp; Zmanim for iPhone','Daven prepares today’s prayers in your nusach. Read offline on iPhone or Apple Watch, check local zmanim and get all 150 Tehillim on iPhone. Premium is optional.',body,head=head,cls='over reels" data-tall="'+TALL,theme='#0f0c08')
