@@ -102,3 +102,7 @@ Calendar text on the site comes from the app's own calendar and zmanim code:
 
 - `luach-data.js` covers 1 December 2026 to 31 December 2031. After that the pages still show the Hebrew date but list nothing for the day.
 - `ny-zmanim.js` covers New York from 20 December 2026 to 2 January 2032. After that date the section keeps its printed example times, labelled with their own date, and the live countdown stops.
+
+## The candle of the yahrzeit question (v147)
+
+`assets/film/keepday-room-*.avif` and `keepday-lit-*.avif`: an own render (Blender, `_source/keepday3d/keepday.py`), the candle of the evening scene alone. The light of the room and the light of the flame are kept apart as lossless linear layers (`keepday3d/masters`) and put together by `view.py`. There is no app screen and no text in it.
