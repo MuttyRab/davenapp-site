@@ -105,4 +105,4 @@ Calendar text on the site comes from the app's own calendar and zmanim code:
 
 ## The candle of the yahrzeit question (v147)
 
-`assets/film/keepday-room-*.avif` and `keepday-lit-*.avif`: an own render (Blender, `_source/keepday3d/keepday.py`), the candle of the evening scene alone. The light of the room and the light of the flame are kept apart as lossless linear layers (`keepday3d/masters`) and put together by `view.py`. There is no app screen and no text in it.
+`assets/film/keepday2-room-*.avif` and `keepday2-lit-*.avif` (since v149; the same two passes with more light, composed again in linear light by `keepday3d/view2.py 2.5 2.4`, nothing rendered again): an own render (Blender, `_source/keepday3d/keepday.py`), the candle of the evening scene alone. The light of the room and the light of the flame are kept apart as lossless linear layers (`keepday3d/masters`) and put together by `view.py`. There is no app screen and no text in it.
