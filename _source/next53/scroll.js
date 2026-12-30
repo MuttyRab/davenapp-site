@@ -472,7 +472,7 @@
     runs.forEach((one) => { one.measure(); const f = one.film?.canvas.parentElement; if (!f) return; const c = getComputedStyle(one.film.canvas).objectPosition.split(' ').map((v) => parseFloat(v) / 100); if (!one.pinned) { one.film.sit(null); return; } const box = one.act; const q = f.getBoundingClientRect(); const g = box.getBoundingClientRect(); if (g.width) one.film.sit({ W: g.width, H: g.height, x: q.left - g.left, y: q.top - g.top, w: q.width, h: q.height, px: c[0], py: c[1] }); });
     joins.forEach((j) => { j.long = Math.max(1, j.one.top + j.one.high - j.one.tall - j.two.top); j.end = j.two.element.getBoundingClientRect().bottom + scrollY; j.prev = joins.find((x) => x.two === j.one); j.next = joins.find((x) => x.one === j.two); seat(j.one); seat(j.two); });
     joins.forEach((j) => { j.slack = Math.max(60, Math.min(innerHeight * (LAGS + 0.05), (j.two.high - j.two.tall - j.long) * 0.95, ...[[j, j.next], [j.prev, j]].filter(([p, n]) => p && n).map(([p, n]) => (n.two.top - p.two.top - p.long) * 0.95))); }); // it has ended before the next one can begin
-    from = null; runs.forEach((one) => { if (one.after_all && one.pinned) seat(one); });
+    from = null; runs.forEach((one) => { if ((one.after_all || (lean && one.film)) && one.pinned) seat(one); /* elsewhere the passages do it; without them a scene still needs its own camera */ });
     if (wide !== innerWidth) { wide = innerWidth; runs.forEach((one) => { if (one.film && one.close) one.film.load(); }); }
     if (!live()) runs.forEach((one) => { one.film?.canvas.classList.remove('is-on'); one.tell(null); }); wake();
   };

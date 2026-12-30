@@ -838,3 +838,14 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 html:is([data-lean], .is-still) :is(.foil, .slab, .dusk, .gleam, .ahead, .sink) { display: none !important; } html:is([data-lean], .is-still) * { will-change: auto !important; }
 html[data-lean] .is-asleep :is(.crown, .pane, .glass, .cine, .daymark) { display: none !important; }
 @media (max-width: 40em) and (max-height: 520px) { html[data-lean] .is-flow > .act--open .act__see { margin-top: -36px; } } /* the line about the ratings stays on the dark */
+/* The iPhone's scenes come one after the other: each comes out of the dark and goes back into it, so that none ends in a straight cut. The shade belongs to the stretch of page, not to the stage, and so it goes by as the scene comes to stand */
+html[data-lean] .is-pinned { position: relative; } html[data-lean] .is-pinned::before, html[data-lean] .is-pinned::after { content: "" !important; position: absolute; z-index: 5; left: 0; right: 0; pointer-events: none; }
+html[data-lean] .is-pinned::before { top: 0; height: 96px; background: linear-gradient(var(--night), rgb(13 10 6 / 0.72) 38%, transparent); } html[data-lean] .is-pinned::after { bottom: 0; height: calc(100lvh - 100svh + 32px); background: linear-gradient(transparent, rgb(13 10 6 / 0.7) 48%, var(--night) 88%); }
+html[data-lean] header.is-pinned::before { content: none !important; }
+html[data-lean].is-live .today:not([hidden]) + .is-held#watch .act__see { -webkit-mask-image: linear-gradient(transparent, #000 13%); mask-image: linear-gradient(transparent, #000 13%); } /* the word under the Watch is as bright as anywhere */
+.pick input[type="date"] { min-width: 9.75rem; -webkit-appearance: none; appearance: none; text-align: start; } .pick input[type="date"]::-webkit-date-and-time-value { text-align: start; } /* Safari on an iPhone shows an empty day as a narrow empty box */
+/* The bar at the top, by how large the reader's type is: first the name goes without its picture, then the picture without the name, so that the three things in it never touch */
+.nav { container: nav / inline-size; }
+@container nav (max-width: 20.6rem) { .is-stuck .nav__brand img { display: none; } }
+@container nav (max-width: 17.9rem) { .is-stuck .nav__brand { font-size: 0 !important; } .is-stuck .nav__brand img { display: block; margin: 0; } .is-stuck .nav__inner { gap: 6px !important; } .is-stuck .nav__cta--bar { padding-inline: 10px !important; } }
+@container nav (max-width: 11.5rem) { .is-stuck .nav__brand { display: none; } .is-stuck :is(.nav__cta--bar, .nav__menu) { font-size: 0.84em; } .is-stuck .nav__cta--bar { margin-inline-start: 0 !important; } }

@@ -34,6 +34,8 @@ What it does otherwise than the page for computers:
 - Rules that ask for the height of the window are answered once, by the smallest window there is, and again only when the phone is turned. Otherwise Safari's bar changed the layout of the iPhone SE by 62 px.
 - Pictures are opened in a worker, one at a time, and come back as bare pixels.
 
+**What this WebKit cannot show.** Playwright's build on Linux has no compositor and paints every perspective flat: a plain `perspective(300px) rotateY(50deg)` box comes out as a parallelogram (`_source/tools/ios-flat.cjs`). Where the camera comes near to a phone, the page of the app that lies on its glass would stand askew there, and only there. `ios.cjs` therefore leaves those pages out in WebKit, and `ENGINE=chromium` runs the same iPhone page with real perspective. How Safari itself puts the two together is still to be seen on a real iPhone.
+
 **A fault of WebKit to know about.** `ImageBitmap`s that a worker hands over show *another* picture as soon as two films are open: Kedusha stood under the words about Chanukah (WebKit 26.6 on Linux). Chromium, and WebKit without the worker, showed the right ones. Bare pixels are always right, and the page goes on being drawn meanwhile: 81 frames against 20 for the same 20 pictures.
 
 | Playwright's WebKit 26.6, iPhone 402x714 | v151 | moving page for the iPhone | still page |
