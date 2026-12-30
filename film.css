@@ -24,7 +24,7 @@
    words and the picture fit one screen together; otherwise the scene is an ordinary part of the page and moves as it passes. */
 .run { position: relative; --run: var(--len); }
 /* Under a trackpad or a wheel a scene is given far more of the page than under a finger: an ordinary swipe there moves the page by most of a screen, and it should carry the scene on by about one step, not through half of it. A tiny one moves it a little. */
-@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .run { --run: var(--wide, var(--len)); } .is-live { --join: 100svh !important; --down: 140svh !important; } /* the letter fills with gold and breaks into the windows: a hand's own length for each */ [data-gold] { --out: 136svh; } [data-window] { --in: 136svh; } }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .run { --run: var(--wide, var(--len)); } .is-live { --join: 100svh !important; --down: 140svh !important; } /* the letter fills with gold and breaks into the windows: a hand's own length for each */ [data-gold] { --out: 186svh; } [data-window] { --in: 186svh; } }
 .run > .act__stage { margin: 0; background: var(--night); }
 .is-pinned { height: calc(100vh + var(--run) * 100vh); height: calc(100lvh + var(--run) * 100svh); }
 .is-pinned > .act__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 0; max-height: none; padding-bottom: calc(100lvh - 100svh); }
@@ -258,7 +258,7 @@ body .plans .ask h2 { color: var(--ivory); }
 /* the words stand in the sky, clear of the sefer below them */
 .act--last .act__say { z-index: 4; align-self: start; padding-top: clamp(76px, 13svh, 170px); }
 .act--last .get { gap: 18px 28px; } .rated { font-size: 1.0625rem !important; } .rated i { display: block; width: 6.25em; height: 1.15em; margin-bottom: 0.35em; background: linear-gradient(100deg, #f3cf88, #d9a24a 60%, #f0c676); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z'/%3E%3C/svg%3E") 0 50% / 1.25em 1.15em repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z'/%3E%3C/svg%3E") 0 50% / 1.25em 1.15em repeat-x; } @media (forced-colors: active) { .rated i { display: none; } }
-.wake { position: absolute; top: 0; left: 0; z-index: 3; width: 402px; height: 874px; overflow: hidden; border-radius: 58px; background: #faf6ef; opacity: 0; visibility: hidden; pointer-events: none; } .is-pinned .wake.is-on { visibility: visible; will-change: transform; }
+.wake { position: absolute; top: 0; left: 0; z-index: 3; width: 402px; height: 874px; overflow: hidden; border-radius: 58px; background: #f6f4e8; opacity: 0; visibility: hidden; pointer-events: none; } .is-pinned .wake.is-on { visibility: visible; will-change: transform; }
 .wake img { position: absolute; inset: 0; width: 402px; height: 874px; max-width: none; }
 .wake img:last-of-type { transform: translateX(101%); box-shadow: -14px 0 40px rgb(0 0 0 / 0.16); }
 .wake i { position: absolute; left: 44px; top: 341px; width: 314px; height: 55px; border-radius: 15px; background: rgb(60 36 0 / 0.34); opacity: 0; }
@@ -590,7 +590,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (min-aspect-ratio: 1001/1000) and (max-height: 32em) { .shelf-run__free h2 { font-size: clamp(1.15rem, 6.2vh, 2rem); max-width: 30vw; } .is-live .shelf-run .shelf-run__free p { font-size: max(1rem, 3.6vh); line-height: 1.32; max-width: 29vw; } .shelf-run__free .get { margin-top: 12px; } .shelf-run__free { padding-bottom: 36px !important; } }
 @media (min-aspect-ratio: 1001/1000) and (max-width: 64em) { .is-live .shelf-run .shelf-run__cost dl > div, .is-live .shelf-run .shelf-run__cost dd, .is-live .shelf-run .shelf-run__cost dd :is(b, span) { display: block; margin-inline: 0; text-align: left; } }
 /* the same for the shelf: see .run */
-@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .is-live .shelf-run.is-taken { --lists: 342svh; --book: 308svh; } .is-live { --turns: 222svh; } }
+@media (min-width: 40.01em) and (min-aspect-ratio: 1001/1000) and (hover: hover) and (pointer: fine) { .is-live .shelf-run.is-taken { --lists: 366svh; --book: 400svh; } .is-live { --turns: 204svh; } }
 /* Premium: the line that is lit says what is in it. Every line has room for the one that is open, so the list never moves under the hand */
 .shelf-run__more li small { display: block; font-family: var(--sans, inherit); font-size: 1rem; line-height: 1.4; color: #dccfb4; }
 /* a line opens its explanation without laying the page out again: the explanation stands under it already, and the lines after it glide down by its height */
@@ -814,3 +814,21 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 /* on the smallest screens the name of the day stands clear of the bar */
 @media (max-width: 40em) and (max-height: 520px) { .is-flow .daymark:not(.daymark--say) { top: 72px; } }
 .is-taken .shelf-run__hold > .shelf-run__more.is-gone.is-away, .is-taken .shelf-run__more.is-gone.is-away, .shelf-run__more.is-gone * { transition: none; } /* it is off the screen already: nothing of it lingers under the words that come */
+
+/* v148: what it costs and what it holds on one leaf. On a wide screen the price stands at the left and the two lists beside it, and all of it fits the window; on a phone the price comes first */
+.shelf-run .shelf-run__cost > .split { margin-top: clamp(40px, 3.2vw, 72px); font-size: clamp(1.75rem, 2.3vw, 2.75rem) !important; }
+@media screen and (min-width: 64em) and (min-aspect-ratio: 1001/1000) {
+  .shelf-run.shelf-run--cost > .shelf-run__cost.plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); grid-template-rows: auto auto auto auto 1fr auto; column-gap: clamp(56px, 6.5vw, 150px); padding-block: 104px 128px !important; align-items: start; }
+  .shelf-run--cost .shelf-run__cost.plan > * { grid-column: 1; margin-block: 0; }
+  .shelf-run--cost .shelf-run__cost.plan > #prices { grid-row: 1; }
+  .shelf-run--cost .shelf-run__cost.plan > .cost__say { grid-row: 2; margin-top: 10px; }
+  .shelf-run--cost .shelf-run__cost.plan > dl.cost { grid-row: 3; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: clamp(14px, 1.3vw, 26px) clamp(24px, 3vw, 64px); margin-top: clamp(14px, 1.4vw, 30px); }
+  .shelf-run--cost .plan .cost .cost__one { grid-area: 1 / 1 / 2 / -1; } .shelf-run--cost .plan .cost .cost__one b, .plan .cost .cost__one b { font-size: clamp(6rem, 11vw, 15rem); }
+  .plan .cost > div:not(.cost__one), .plan .cost > div:nth-child(2) { display: flex; flex-direction: column; gap: 2px; padding-block: 12px 0; border: 0; border-top: 1px solid var(--rule); } .plan .cost > div:not(.cost__one) b { align-self: flex-start; font-size: clamp(2rem, 2.9vw, 3.75rem); } .plan .cost > div:not(.cost__one) dd { display: flex; flex-direction: column; }
+  .shelf-run--cost .shelf-run__cost.plan > .get { grid-row: 4; margin-top: clamp(18px, 1.6vw, 32px); }
+  .shelf-run--cost .shelf-run__cost.plan > .split { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .shelf-run--cost .shelf-run__cost.plan > .both-ways { grid-column: 2; grid-row: 1 / 6; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 3vw, 64px); margin-top: 8px; } .shelf-run--cost .plan .both-ways > div + div { grid-column: auto; } .shelf-run .shelf-run__cost.plan .both-ways > div + div .also { grid-template-columns: minmax(0, 1fr); }
+  .shelf-run--cost .shelf-run__cost.plan > .fine { grid-column: 1 / -1; grid-row: 6; max-width: 76em; margin-top: clamp(22px, 2vw, 40px); }
+}
+.daymark--one b { font: 600 1.375rem/1.2 var(--serif); color: var(--glow); }
+#prices { scroll-margin-top: calc(var(--bar, 0px) + 28px); }

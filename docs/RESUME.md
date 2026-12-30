@@ -1,4 +1,6 @@
-# State, 30 December 2026: release 60 (v147) shipped in the night (`w47`, `build47`, preview 8837). Rollback: v146, main `c66354c7852b10ebbc3aa1c5f26a2e59ad398a3b`. Next: blind review AV on the live v147, kit `critic-av`.
+# State, 30 December 2026: release 61 (v148) shipped in the morning (`w48`, `build48`, preview 8838). Rollback: v147, main `c69d64e01808fe01479d4dd30d7a1eeb9bc95909`. Blind review AV (v147): 8.8, in REVIEW-LOG with what v148 answers. Next: blind review AW on the live v148, kit `critic-aw`.
+
+## Before: State, 30 December 2026: release 60 (v147) shipped in the night (`w47`, `build47`, preview 8837). Rollback: v146, main `c66354c7852b10ebbc3aa1c5f26a2e59ad398a3b`. Next: blind review AV on the live v147, kit `critic-av`.
 
 ## Before: State, 29 December 2026, 22:45 UTC: v147 in work, landed in the working tree (`w47`, `build47`, preview 8837); both full rounds follow (`v/tmp/all147.out`, `re147.out`, `fps147.out`). LIVE: release 59 (v146), pull request 67, main `c66354c7852b10ebbc3aa1c5f26a2e59ad398a3b`; it is also the rollback for v147. Rollback for v146: v145, main `8a2e043a0a28af91a5f09f01837f9e52221e6046`
 
