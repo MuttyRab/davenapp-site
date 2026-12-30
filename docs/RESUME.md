@@ -1,4 +1,4 @@
-# State, 30 December 2026: release 61 (v148) is LIVE since about 04:20 UTC, pull request 69, main `dc42a70d0749a547a06d5c2697bc174bedb5a312` (`w48`, `build48`, preview 8838). Rollback: v147, main `c69d64e01808fe01479d4dd30d7a1eeb9bc95909`. Blind review AV (v147): 8.8, in REVIEW-LOG with what v148 answers. Next: blind review AW on the live v148, kit `critic-aw`.
+# State, 30 December 2026: release 61 (v148) is LIVE since 2026-12-30T02:58:31Z, pull request 69, main `dc42a70d0749a547a06d5c2697bc174bedb5a312` (`w48`, `build48`, preview 8838). Rollback: v147, main `c69d64e01808fe01479d4dd30d7a1eeb9bc95909`. Blind review AV (v147): 8.8, in REVIEW-LOG with what v148 answers. Next: blind review AW on the live v148, kit `critic-aw`.
 
 ## Before: State, 30 December 2026: release 60 (v147) shipped in the night (`w47`, `build47`, preview 8837). Rollback: v146, main `c66354c7852b10ebbc3aa1c5f26a2e59ad398a3b`. Next: blind review AV on the live v147, kit `critic-av`.
 
