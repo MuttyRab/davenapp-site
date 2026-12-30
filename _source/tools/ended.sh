@@ -7,5 +7,6 @@ for k in all re; do f=$S/v/tmp/$k$V.out; if [ ! -f $f ]; then echo "NOT SHIPPED:
 g=$S/v/tmp/ig$V.out; if [ "$(grep -c "IPHONE GATE CLEAN" $g 2>/dev/null)" != 4 ]; then echo "NOT SHIPPED: the iPhone gate is not clean ($g)"; bad=1; fi
 for x in index.html film.js scroll.js still.js film.css; do [ -f $g ] && [ $R/$x -nt $g ] && { echo "NOT SHIPPED: $x is newer than the iPhone gate"; bad=1; }; done
 if grep -q "'lean' in root.dataset" $R/scroll.js; then m=$S/v/tmp/mv$V.out; [ "$(grep -c "IPHONE MOTION CLEAN" $m 2>/dev/null)" = 4 ] || { echo "NOT SHIPPED: the moving page is not clean on all four iPhones ($m)"; bad=1; }; for x in index.html film.js scroll.js still.js film.css; do [ -f $m ] && [ $R/$x -nt $m ] && { echo "NOT SHIPPED: $x is newer than $m"; bad=1; }; done; fi
+t=$S/v/tmp/tn$V.out; [ "$(grep -c "IPHONE TURN CLEAN" $t 2>/dev/null)" = 4 ] || { echo "NOT SHIPPED: a phone that is turned does not keep its place ($t)"; bad=1; }; for x in index.html film.js scroll.js still.js film.css; do [ -f $t ] && [ $R/$x -nt $t ] && { echo "NOT SHIPPED: $x is newer than $t"; bad=1; }; done
 if pgrep -f "v/tmp/(all|re)$V.sh|tools/(gate|gate2|between|through|loadall|tomet|tap|use|form)\.cjs|feel/back.cjs" >/dev/null; then echo "NOT SHIPPED: tests still running"; bad=1; fi
 [ $bad = 0 ] && echo "both rounds of $V have ended"; exit $bad

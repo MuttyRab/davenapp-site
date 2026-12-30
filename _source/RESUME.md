@@ -10,6 +10,8 @@
 
 **Playwright's WebKit on Linux has no compositor: it paints every perspective flat** (`perspective() rotateY()` comes out as a parallelogram), so a page of the app laid on the film's phone stands askew there and only there. `ios.cjs` hides those panes in WebKit (`GLASS=1` shows them) and `ENGINE=chromium` runs the same iPhone page with real perspective: look at both. `iosmove.cjs` now waits until the last scene's page has come to rest too, and asks that a held scene be held by `position: sticky` alone.
 
+A phone that is turned keeps its place (`held_`, `turning` in `scroll.js`; `tools/ios-turn.cjs`, now asked for by `ended.sh` as `tn<V>.out`). Kit BA is made by `v/tmp/kitba.sh` (gate, iPhone films, pictures, then the three true recordings alone); after `KIT DONE` start the blind reviewer with `v/tmp/ba-prompt.txt`. Then `land53.sh 152 153`, `rounds53.sh`, `ended.sh`, `ship.sh`.
+
 **After v152:** search figures from Search Console (28 full days before, by page and by query, and again after the pages have been read anew; there is no access from here); draft pull request 72 can be closed unmerged; then kit `critic-ba` and blind review BA, with real iPhone windows and WebKit; the matched comparison of v111 with the newest release is still owed.
 
 ## Before: State, 30 December 2026, 17:50 UTC: THE IPHONE COMES FIRST. The owner's real iPhone showed jumping scenes, black bars, a black and then a white screen (docs/iphone/README.md). Hotfix v1511 (`w51i`, `build51i`): still page on iPhone and iPad (`still.js`), and no phone measures the page anew when its bar moves. Rollback: v151, main `310a0e7d822e95e9bab3348dbeb5283ecff5ce7a`
