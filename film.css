@@ -820,6 +820,6 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (max-width: 21em) { .plan dl.cost { grid-template-columns: 1fr; gap: 14px; } }
 @media (min-width: 100em) and (min-aspect-ratio: 1001/1000) { .plan .cost dt { font-size: clamp(1.5rem, 1.45vw, 2.4rem); } .plan .cost dd span, .plan .fine { font-size: clamp(1.125rem, 1.08vw, 1.75rem); } }
 .shelf-run--cost .extra h2 { margin-top: 0; } @media screen and (min-width: 64em) and (min-aspect-ratio: 1001/1000) { #prices { scroll-margin-top: 44px; } }
-/* the hour is a line of its own on a phone too: it never breaks in the middle of what it says */ @media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-pinned [data-hour] b { display: block; margin: 0 0 0.1em; } }
+/* the hour is a line of its own on a phone too: it never breaks in the middle of what it says */ @media (max-width: 40em) and (min-height: 521px), (max-aspect-ratio: 1/1) and (min-height: 521px) { [data-hour] b { display: block; margin: 0 0 0.1em; } }
 /* on the smallest phones the picture follows the heading at once and names its own hour: no second clock beside it */ .is-live .is-flow > .act--window .zman--now, .is-live .is-flow > .act--window .zman--now[hidden] { display: none !important; }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { body .act--window p a, body .act__later a, .beside p a[href*="watch"]:only-child, .shelf-run a[href="#prices"] { display: inline-block; padding-block: 12px; margin-block: -12px; } }
