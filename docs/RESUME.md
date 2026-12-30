@@ -1,4 +1,6 @@
-# State, 29 December 2026, 22:45 UTC: v147 in work, landed in the working tree (`w47`, `build47`, preview 8837); both full rounds follow (`v/tmp/all147.out`, `re147.out`, `fps147.out`). LIVE: release 59 (v146), pull request 67, main `c66354c7852b10ebbc3aa1c5f26a2e59ad398a3b`; it is also the rollback for v147. Rollback for v146: v145, main `8a2e043a0a28af91a5f09f01837f9e52221e6046`
+# State, 30 December 2026: release 60 (v147) shipped in the night (`w47`, `build47`, preview 8837). Rollback: v146, main `c66354c7852b10ebbc3aa1c5f26a2e59ad398a3b`. Next: blind review AV on the live v147, kit `critic-av`.
+
+## Before: State, 29 December 2026, 22:45 UTC: v147 in work, landed in the working tree (`w47`, `build47`, preview 8837); both full rounds follow (`v/tmp/all147.out`, `re147.out`, `fps147.out`). LIVE: release 59 (v146), pull request 67, main `c66354c7852b10ebbc3aa1c5f26a2e59ad398a3b`; it is also the rollback for v147. Rollback for v146: v145, main `8a2e043a0a28af91a5f09f01837f9e52221e6046`
 
 Blind review AU (v146): 8.9, the highest so far, in REVIEW-LOG with what v147 answers. New: `keepday3d/` (the candle of the yahrzeit question, rendered apart by the light of the room and by its flame; no screen in it), tests `mixed.cjs` (two states of the letter's scene at once) and `voidx.cjs` (half a phone without words). All 56 older shelf layers are rendered and in the checkpoint.
 
