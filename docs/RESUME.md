@@ -1,5 +1,7 @@
 # State, 30 December 2026: release 63 (v150) is LIVE since 2026-12-30T10:19:03Z, pull request 71, main `aa593d775dcb29810859a8b15365f9467535ae11` (`w50`, `build50`, preview 8840). Live check: 524 files equal, shift 0.000 at six sizes, 14 pages 200. Rollback: v149, main `780de3ba01f8ac8a2bda17facaad9c6643184737`. Both rounds ended 09:59 UTC (`v/tmp/all150.out`, `re150.out`, `fps150.out`). Next: blind review AY on the live v150, kit `critic-ay`.
 
+**v151 in work** (`w51`, `build51`). Mandatory, asked for by the owner: the heading of the prices says "Premium benefits", never "Premium adds" (done in `build51`, with three sentences on inner pages). It ships together with the answers to blind review AY, not alone.
+
 ## Before: State, 30 December 2026: release 61 (v148) is LIVE since 2026-12-30T02:58:31Z, pull request 69, main `dc42a70d0749a547a06d5c2697bc174bedb5a312` (`w48`, `build48`, preview 8838). Rollback: v147, main `c69d64e01808fe01479d4dd30d7a1eeb9bc95909`. Blind review AV (v147): 8.8, in REVIEW-LOG with what v148 answers. Next: blind review AW on the live v148, kit `critic-aw`.
 
 **Release 62, v149, is live** since 2026-12-30T07:18:03Z: main `780de3ba01f8ac8a2bda17facaad9c6643184737` (pull request 70). Rollback: v148, main `dc42a70d0749a547a06d5c2697bc174bedb5a312`. Sources `next49`, `build49`. Both rounds ran twice (the first pair found a layout shift of 0.003, mended); live check: 524 files equal, shift 0.000. Blind review AX of v149: 8.7, in REVIEW-LOG. v150 in work: `next50`, `build50`.
