@@ -15,7 +15,7 @@ for l in list(bs.inputs['Emission Color'].links):scr.node_tree.links.remove(l)
 bs.inputs['Emission Color'].default_value=(1,1,1,1);bs.inputs['Emission Strength'].default_value=0
 # where the phone is, in the reader's own view: k = 0 below the edge of the picture, 1 held where it is read, and on to 2, down again. The hand is never quite still: it goes on turning a little all the time
 def held(k,drift=0):
-    e=soft(min(1,k));o=soft(max(0,k-1));u=e*(1-o);fx=A(.80,.69)+A(.03,.05)*(1-e)+A(.05,.06)*o;fy=A(.545,.555)+(1-e)*A(1.12,.98)+o*A(1.15,1.0);d=A(425,292)-A(48,26)*soft(drift)
+    e=soft(min(1,k));o=soft(max(0,k-1));u=e*(1-o);fx=A(.80,.69)+A(.03,.05)*(1-e)+A(.05,.06)*o;fy=A(.535,.52)+(1-e)*A(1.12,.98)+o*A(1.15,1.0);d=A(425,292)-A(48,26)*soft(drift)
     yaw=math.radians(A(-13,-12)+(1-e)*-26+o*22+drift*A(9,8));pitch=math.radians(-6+(1-e)*30-o*18+drift*2);roll=math.radians(A(-3.2,-3)-(1-e)*9+o*8+drift*1.2)
     cm=c.data;x=(fx-.5+cm.shift_x)*36/cm.lens*d;y=((.5-fy)*H__/W_+cm.shift_y)*36/cm.lens*d;q=c.rotation_quaternion.normalized();p.rotation_mode='QUATERNION';p.rotation_quaternion=q@Euler((pitch,yaw,roll),'XYZ').to_quaternion();p.location=c.location+q@(Vector((x,y,-d))*M)
     edge.location=p.location+q@(Vector((110,40,60))*M);edge.rotation_euler=(p.location-edge.location).to_track_quat('-Z','Y').to_euler();edge.data.energy=6*u+.01
@@ -26,7 +26,7 @@ def moment(n):
     elif n[0]=='r':pose(1,k/NT);near(1-k/NT);held((k-3)/9)
     elif n[0]=='t':pose(1,k/NT if k else None);held(1,k/NT)
     elif n[0]=='h':pose(1);held(1,k-1)                                                       # h1 over Tehillim, h2 over the Haggadah
-    elif n[0]=='a':draw(n);held(1+k/40,1)
+    elif n[0]=='a':draw(n);held(1+max(0,k-10)/38,1+k/25)
 BOX=json.loads(os.environ.get('BOX','null')) or A([.44,.0,1,1],[.22,.0,1,1])                  # left, top, right, bottom of the part
 def border():
     r=s.render;r.use_border=True;r.use_crop_to_border=True;x0,y0,x1,y1=[int(round(v*n)) for v,n in zip(BOX,(W_,H__,W_,H__))];r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=x0/W_,x1/W_,1-y1/H__,1-y0/H__;return [x0,y0,x1,y1]
