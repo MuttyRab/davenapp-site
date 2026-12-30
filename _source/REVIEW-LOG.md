@@ -1352,3 +1352,16 @@ Not to be lost: the hero into Shabbos; letter to windows, through the phone, Wat
 3. The price screen is led by the word "free" with what is free under it; Premium stands beside it with its twelve parts and three prices of one size. The candle of the yahrzeit question stands in more light.
 Small: links in the running text of a phone are 44 px high to the finger; the smallest phones no longer show a second Alos beside the one in the picture; the hour in the first scene is a line of its own.
 Open: the books' run still keeps one layout; English beside the Hebrew is named and not shown line by line.
+
+## Blind review AX: v149, live, 30 December 2026: 8.7
+
+A new independent reviewer, told no version and no earlier score. Visual wow 9.0, 3D craft 8.8, motion and handovers 8.6, scroll control 8.9, information 8.0, clarity and conversion 8.7, phone 9.0, small phone 7.8, typography and layout 8.0, faithfulness 9.5, accessibility 8.5. Overall 8.7.
+
+What holds it back, in the reviewer's order:
+1. The second half is long and even in tone (desktop 72 to 106 s): Tehillim and Haggadah pages too small to read, Kol Nidrei, the daf as a grey wall of text, English, a candle with a sliver of a phone. Cut it by about a third, give each Premium item one close, readable payoff, let one scene be bright.
+2. App screens often cannot be read where the visitor rests: the first zmanim phone small and nearly black (40 to 41.7 s), the list cut at its left edge (48.3 to 49.7 s), the yahrzeit and cholim phone dim and small (98.7 to 103.7 s), the zmanim phone at 320x427 a thumbnail.
+3. Kedusha to compass has the weakest joins. Defect: at 1366x650 the caption "Sefard, Edot Mizrach and Chabad" stands over the gold letters. The letter stands alone for 1.7 s, its squares look pasted on the windows, zmanim to compass is a hard upright seam at which one can stop; the phone's way through the glass is far better.
+
+Smaller: "A little more to your left" while the arrow already points ahead (53.7 to 54.8 s); half of the old compass above Today; the header clips "The daily siddur is free" at 1366x650 and 1280x720; upward flicks show Kedusha without its heading (151.2 s, phone 92.6 s); phone caption over the list in motion (92.0 s); Purim's push takes three pictures on a phone (10.4 s); on a small phone the Shacharis home still shows as Tisha B'Av and Chanukah arrive (12.5, 14 s), words-only dark stretches (29, 52 s); small captions at 1280 and 1920; pictures below the second section missing without JavaScript; the same place shows two pictures by direction (Watch 14,000 px, Kol Nidrei 18,500 px).
+
+Must stay: the hero, Al HaNissim in gold, the exact dates, the Kedusha letters, the compass, Watch to shelf to siddur, Today and the yahrzeit candle, native scroll, reduced motion, the inner pages, plain free and Premium.
