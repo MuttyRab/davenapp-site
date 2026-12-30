@@ -106,3 +106,7 @@ Calendar text on the site comes from the app's own calendar and zmanim code:
 ## The candle of the yahrzeit question (v147)
 
 `assets/film/keepday2-room-*.avif` and `keepday2-lit-*.avif` (since v149; the same two passes with more light, composed again in linear light by `keepday3d/view2.py 2.5 2.4`, nothing rendered again): an own render (Blender, `_source/keepday3d/keepday.py`), the candle of the evening scene alone. The light of the room and the light of the flame are kept apart as lossless linear layers (`keepday3d/masters`) and put together by `view.py`. There is no app screen and no text in it.
+
+## The phone held over the open siddur (v152, in work)
+
+`assets/app/leaf-teh.webp`, `leaf-hag.webp` and the same two pages inside the shelf's film: Daven 1.0.11, its web build at 402 x 874, Hebrew, without Premium, 23 December 2026, 8:10 AM New York (`tools/set41.cjs`): Tehillim 119 from "Gemol al avdecha", and the Pesach Haggadah (`haggadah-pesach-haggadah-e22e5ef62f`) at Ha Lachma Anya. The capture lists every Name on the screen: none on either. The status line, the island and the warm tone are laid on as for every phone of the site (`hand3d/screens.py`). Phone and light: own render (`hand3d/handphone.py`), screen apart from the picture.
