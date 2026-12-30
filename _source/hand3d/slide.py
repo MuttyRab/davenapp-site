@@ -7,4 +7,4 @@ def ease(v):v=min(1,max(0,v));return v*v*(3-2*v)
 def screen(v):
     global P
     if P is None:P=[cv2.imread(f'{H_}/s-{n}.png')[...,::-1] for n in('teh','hag')]
-    g=ease(v);h=P[0].shape[0];y=int(round(g*h));s=np.concatenate(P)[y:y+h].copy();s[:BAR]=P[int(g>.5)][:BAR];return lin(s.astype(np.float32)/255*WARM)
+    g=ease(v);h=P[0].shape[0];y=int(round(g*h));s=np.concatenate(P)[y:y+h].copy();s[:BAR]=P[int(g>.5)][:BAR];a=lin(s.astype(np.float32)/255*WARM);paper=np.median(a[::40,::40].reshape(-1,3),0);return a*np.clip(a/paper,.002,1)**.25   # this scene's view lifts black ink: it is laid on a little darker
