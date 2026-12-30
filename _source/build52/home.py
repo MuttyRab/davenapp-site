@@ -217,6 +217,7 @@ body=f'''
 <script src="luach.js?v={V}" defer></script>
 '''
 head=f'''  <link rel="stylesheet" href="film.css?v={V}" />
+  <script src="still.js?v={V}"></script>
   <script type="application/ld+json">{{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Daven: Siddur & Zmanim", "operatingSystem": ["iOS 16.4 or later", "watchOS 10 or later"], "applicationCategory": "ReferenceApplication", "url": "https://davenapp.com/", "downloadUrl": "https://apps.apple.com/app/id6791022012", "offers": {{"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download with optional in-app purchases"}}, "image": "https://davenapp.com/assets/icon-512.png"}}</script>
 '''
 page('index.html','Daven: Free Siddur App with Tehillim &amp; Zmanim for iPhone','Daven prepares today’s prayers in your nusach. Read offline on iPhone or Apple Watch, check local zmanim and get all 150 Tehillim on iPhone. Premium is optional.',body,head=head,cls='over reels" data-tall="'+TALL,theme='#0f0c08')
