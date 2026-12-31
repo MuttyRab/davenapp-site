@@ -1,0 +1,6 @@
+// the whole page as an iPhone's Safari would hold it: iosheet.cjs <port> <phone> <out.png> [page] [from] [n]
+const {open,PHONES}=require('./ios.cjs');const {execSync}=require('child_process');const [port,ph,out,page='',a='0',n='16']=process.argv.slice(2);const S='/tmp/claude-0/s/286183541315/scratchpad/v/tmp/';(async()=>{const {b,p}=await open(port,PHONES[ph],{query:page});p.on('pageerror',e=>console.log('ERR',e.message));const H=await p.evaluate(()=>document.documentElement.scrollHeight);const vh=PHONES[ph][1];console.log('height',H,'screens',(H/vh).toFixed(1),'too wide',await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth));let i=0;for(;i<+n;i++){const y=(+a+i)*vh*.92;if(y>H)break;await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),y);await p.waitForTimeout(450);await p.screenshot({path:`${S}io${ph}_${i}.png`,scale:'css'})}await b.close();execSync(`python3 -c "
+from PIL import Image
+L=[Image.open('${S}io${ph}_%d.png'%i) for i in range(${i})];w,h=[int(v*.62) for v in L[0].size];c=8;s=Image.new('RGB',(c*(w+6),-(-len(L)//c)*(h+6)),'#a33')
+for i,x in enumerate(L):s.paste(x.convert('RGB').resize((w,h)),(i%c*(w+6),i//c*(h+6)))
+s.save('${out}')"`)})().catch(e=>console.log(String(e).slice(0,400)))
