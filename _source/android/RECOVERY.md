@@ -53,3 +53,11 @@ Correction to 6 above: the page opens pictures on the page itself on Android (th
 Still over 26-27 at the two smallest: the names and the yahrzeit (3.8 screens) are newer than the 25 December page. Nearly black stayed at 12-13% there (mostly windows of words on the dark page). Chromium 103 shows every scene (`old.js`). Desktop and both iPhone pages: nothing placed otherwise, but one element of 598 on the moving iPhone page in one run of three: settle before a release.
 
 Preview 1 is at /preview-android.html (noindex, linked from nowhere, four files of its own: preview-android.html, film-preview.css, scroll-preview.js, old.js; main b98617f, before it a789aab). To go live: land `next/` as the next version, WITHOUT the v155 files in the root of the branch, run the whole gate, take the preview files away.
+
+## THE CAUSE (31 December, 15:23 correction: it was an ordinary good Android phone)
+
+Chrome keeps at most 8 WebGL surfaces alive on Android, 16 on a computer, and takes the oldest away. Every film opened one when the page loaded: 8 films until 26 December, 9 on 28 December (ec33ecd), 10 since v151 at the latest. So the first two scenes, the hero and the holidays, NEVER moved on any Android phone, and both are held for several swipes: stills, long scrolling for nothing, and a black gap before Kedusha. Every emulated test ran with the computer's limit and could not see it. ALWAYS test Android with `--max-active-webgl-contexts=8` (`gl.cjs`, `jour8.cjs`, `back.cjs`).
+
+412x780, limit 8, swipes in which a film moved: 07accda 77%, v154 60% (6 frozen swipes, 4% black), candidate 88% (0, 0%). Flick to the end, back and reverse twice: v154 hero and holidays never alive, candidate all alive at once. Cure: `film.open` / `film.shut` in `scroll.js`, at most five surfaces, only for scenes that are near.
+
+The iPhone's default page is still by design (0% moves); the moving one is `?motion=1`. Preview 2 holds the cure. Before a release: add the limit to `rounds55.sh`, whole gate, then land without v155.
