@@ -14,7 +14,7 @@
     if (wide === innerWidth) return; wide = innerWidth; var rod = document.createElement('i'); rod.style.cssText = 'position:fixed;top:0;height:100vh;height:100svh'; root.append(rod); var high = rod.offsetHeight; rod.remove();
     tall.forEach(function (one) { one[0].mediaText = one[1].replace(/\((min|max)-height:\s*([\d.]+)(px|em)\)/g, function (_, way, n, unit) { var limit = n * (unit === 'em' ? 16 : 1); return (way === 'min' ? high >= limit : high <= limit) ? '(min-width: 0px)' : '(max-width: 0px)'; }); });
   };
-  var steady = function () { sheets(function (media) { if (/(min|max)-height/.test(media.mediaText)) tall.push([media, media.mediaText]); }); stand(); addEventListener('resize', stand); };
+  var steady = function () { sheets(function (media) { if (/(min|max)-height/.test(media.mediaText)) tall.push([media, media.mediaText]); }); stand(); addEventListener('resize', stand); window.stand_ = stand; /* scroll.js asks for it before it measures: when a phone is turned, Safari may tell of its media queries before it tells of the new window */ };
   // the moving page made for the iPhone (scroll.js, lean) is shown to whoever asks for it with ?motion=1, until it has been seen to run well on real phones; ?motion=0 is the still one again
   var wish = /[?&]motion=([01])/.exec(location.search); try { if (wish) sessionStorage.setItem('motion', wish[1]); wish = sessionStorage.getItem('motion'); } catch (e) { wish = wish && wish[1]; }
   if (wish === '1' && /iP(hone|od)/.test(it.userAgent) && !matchMedia('(prefers-reduced-motion: reduce)').matches) { root.dataset.lean = ''; steady(); return; }
