@@ -884,3 +884,14 @@ html:not(.is-droid) .get .get__send { display: none; } .is-droid .get .get__send
 @media (max-width: 40em) { .pick--next > span { flex-basis: 100%; } }
 /* A window that lies down and is narrower than a laptop's (a phone on its side, a small browser window): what is free and what Premium costs have the whole width to themselves, and stand one beside the other as they do on a laptop */
 @media screen and (min-width: 40.01em) and (max-width: 63.99em) and (min-aspect-ratio: 1001/1000) { .shelf-run.shelf-run--cost > .shelf-run__cost.plan { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: clamp(32px, 5vw, 56px); align-items: start; width: auto; max-width: none; padding-block: 118px 96px !important; } .shelf-run--cost .plan > * { min-width: 0; max-width: none; } .shelf-run--cost .plan .extra__all { max-width: none; } .shelf-run--cost .plan :is(.gift, .extra) > h2 { margin-top: 0; } .shelf-run--cost .plan .also { grid-template-columns: minmax(0, 1fr) !important; } .shelf-run--cost .gift h2 b { font-size: clamp(6rem, 15vw, 9rem); } .shelf-run--cost .extra { margin-top: 0; } .plan dl.cost { gap: 0 14px; } .plan dl.cost dd b { font-size: clamp(1.375rem, 3vw, 1.75rem); } .plan dl.cost dd span { font-size: 1rem; line-height: 1.35; } .shelf-run--cost .plan .fine { grid-column: 1 / -1; margin-top: 28px; } #prices { scroll-margin-top: 44px; } }
+/* A small window on an Android phone (large type, a small screen): what is said twice is said once, and nothing is left empty between two parts. The bar keeps its button all the way, so the parts between the first and the last need none of their own */
+@media screen and (max-width: 40em) and (max-height: 37.99em) {
+  html.is-droid :is(.today, .shelf-run__free, .shelf-run__cost .gift) .get { display: none; }
+  html.is-droid .shelf-run__cost .gift .also { display: none; }
+  html.is-droid .today__say .pick ~ :is(.get, p:has(+ .get)) { display: none; }
+  html.is-droid .shelf-run .shelf-run__cost.plan { padding-block: 84px 72px; } html.is-droid .shelf-run__cost .extra { margin-top: 30px; }
+  html.is-droid .shelf-run__cost .extra .also { display: block; } html.is-droid .shelf-run__cost .extra .also li { display: inline; border: 0; padding: 0; } html.is-droid .shelf-run__cost .extra .also li:not(:last-child)::after { content: "; "; }
+  html.is-droid :is(.act:not(.act--open) > .act__say, .shelf-run__free) { padding-top: 26px; } html.is-droid .today { padding-bottom: 14px; }
+  html.is-droid .keepday { padding-block: 18px 30px; } html.is-droid .plans { padding-block: 28px; } html.is-droid .onward { padding-top: 24px; } html.is-droid .onward ul { margin-top: 12px; row-gap: 8px; }
+  html.is-droid .onward--home li img, html.is-droid .onward--home li picture { display: none; }
+}
