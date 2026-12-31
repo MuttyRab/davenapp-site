@@ -61,3 +61,7 @@ Chrome keeps at most 8 WebGL surfaces alive on Android, 16 on a computer, and ta
 412x780, limit 8, swipes in which a film moved: 07accda 77%, v154 60% (6 frozen swipes, 4% black), candidate 88% (0, 0%). Flick to the end, back and reverse twice: v154 hero and holidays never alive, candidate all alive at once. Cure: `film.open` / `film.shut` in `scroll.js`, at most five surfaces, only for scenes that are near.
 
 The iPhone's default page is still by design (0% moves); the moving one is `?motion=1`. Preview 2 holds the cure. Before a release: add the limit to `rounds55.sh`, whole gate, then land without v155.
+
+## v156, in test (31 December, 14:00 UTC)
+
+The root of the branch is v154 plus `next/` with the version number 156, and nothing of v155 (that is in `_source/next54`, and must be merged onto this: `scroll.js`, `film.css`, the line for `old.js` after the stylesheets in `build54/home.py`). Gate: `tools/rounds56.sh`, then `tools/ended56.sh`. New: `tools/android.cjs` (four ordinary phones, limit 8); v154 fails it, v156 is clean. Rollback of the release: main `b0658e1338bb622cfe23ccea94ca9bf9d49f3e13` (v154 with the hidden preview). The tests of the turned iPhone are those v154 was released with (`*-54.cjs`): the stricter ones belong to v155.

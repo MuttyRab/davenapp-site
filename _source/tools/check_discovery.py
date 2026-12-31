@@ -61,6 +61,7 @@ with ThreadingHTTPServer(('127.0.0.1',0), SimpleHTTPRequestHandler) as server, s
             p.locator('a[href="/#guides"]:visible').first.click()
             path = f'siddur-for-{guide}.html'
             p.locator(f'#guides a[href="{path}"]').click(timeout=8000)
+            p.wait_for_url(base+path); p.locator('main a[href^="https://apps.apple.com/app/id6791022012"]').first.wait_for(state='attached') # the click returns before the page is there
             assert p.url == base+path
             assert p.locator('main a[href^="https://apps.apple.com/app/id6791022012"]').count()
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
