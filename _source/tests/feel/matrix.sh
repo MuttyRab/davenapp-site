@@ -1,1 +1,0 @@
-cd /tmp/claude-0/s/286183541315/scratchpad/feel; B=http://127.0.0.1:8792/; mkdir -p mx; for k in "$@"; do IFS=, read n w h t kind <<<"$k"; bash all.sh $B $w $h $t $kind mx/$n > mx/$n.txt 2>&1; echo "done $n"; done; echo ALL

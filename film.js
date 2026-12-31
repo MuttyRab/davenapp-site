@@ -232,7 +232,7 @@
     };
     then.free = 0.36; then.gap = [0.7, 0.905]; then.way = pacer([[0, 0], [0.7, 0.7], [0.9, 0.905], [1, 1]]); // the first page has come in, or it has not
     const soon = () => [home, page, bar, foot].forEach((img) => { img.src ||= img.dataset.src; });
-    run(root, { film, from: 0.58, to: 0, pass: [0.85, 0.7], then, soon, pace: pacer([[0, 0.11], [0.12, 0.19], [0.355, 1], [1, 1]]) /* the last picture stands before the page on the glass may begin (then.free): between the two it would hang on the way one came */ /* the phone is already waking when it comes in: never a black slab; and its light comes up over a good part of a screen, not in one picture */ });
+    run(root, { film, from: 0.58, to: 0, pass: [0.85, 0.7], then, soon, pace: pacer([[0, 0.11], [0.12, 0.19], [0.4, 1], [1, 1]]) /* the phone is already waking when it comes in: never a black slab; and its light comes up over a good part of a screen, not in one picture */ });
   })();
 
   // ---- Along the shelf: the siddur comes down, opens and its leaves turn; the camera goes along the table to the machzor that lies open beside it; the machzor closes and goes back to its place, and one after the other the seforim step forward while their lines stand beside them.
