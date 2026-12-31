@@ -47,6 +47,8 @@ What it does otherwise than the page for computers:
 | moved by a script | up to 2,300 px | never | never |
 | own memory of the process after four passes | about 1,600 MB | about 1,150 MB | about 530 MB |
 
+**The budget is a test now**: `_source/tools/ios-layers.cjs` walks the moving page at 25 places and fails above 160 MB near the window. By its count (small canvases at their own size, masks as one more picture) the page that failed on a real iPhone has 284 to 310 MB, the moving page of v152 107 MB, the candidate v153 99 to 147 MB. The candidate had grown to 278 MB before it was looked at: masks, held scenes that nobody sees, and one blurred picture for every scene. The falling off of the edges is now drawn into the small pictures themselves, and a scene far away is not held.
+
 The last row counts this machine's software graphics and what its allocator keeps, which an iPhone does not have; only the order of the three says something. The speed of drawing cannot be judged here either: this WebKit draws without a graphics chip.
 
 **The second gate.** `_source/tools/iosmove.cjs <port> <se|i14|i17|max>`: every place shows the same picture down and up, thirteen hard flicks with turns while the bar comes and goes, the phone turned and back, nothing moved by a script, no WebGL, bounded pictures. Exit 0 on all four or no release.

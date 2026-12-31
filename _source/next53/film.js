@@ -35,7 +35,7 @@
       const matrix = onto(402, 874, scale(points, w, h)); if (matrix !== put) { put = matrix; screens.forEach((img) => { img.style.transform = matrix + EDGE; }); sheen.style.transform = matrix; sweep.style.transform = matrix; }
       // a light crosses the glass with the scroll, and the next screen stands where it has passed
       let q = 1; screens.forEach((img, i) => { const k = i ? ease((u - TURN[i] - 0.004) / (WIDE - 0.008)) : 1; /* the picture comes to rest a hair beside the end of its stretch: there is no light on the glass there yet */ const here = k > 0 && (i === 0 || img.complete && img.naturalWidth); if (here && k >= 1) screens.slice(0, i).forEach((under) => under.classList.remove('is-on')); /* nothing light may show at the rim of the one that covers it */ img.classList.toggle('is-on', Boolean(here)); img.style.clipPath = here && k < 1 ? 'inset(0 0 0 ' + (100 - k * 108).toFixed(2) + '%)' : ''; if (here && k < 1) { q = k; if (i) screens[i - 1].style.clipPath = 'inset(0 ' + Math.max(0, k * 108 - 1).toFixed(2) + '% 0 0)'; } });
-      sweep.firstElementChild.style.opacity = q < 1 ? 1 : 0; if (q < 1) sweep.firstElementChild.style.transform = 'translateX(' + (372 - q * 434).toFixed(1) + 'px)';
+      sweep.firstElementChild.style.opacity = q < 1 ? 1 : 0; sweep.style.visibility = q < 1 ? '' : 'hidden'; if (q < 1) sweep.firstElementChild.style.transform = 'translateX(' + (372 - q * 434).toFixed(1) + 'px)';
     };
     let at = 0; const tell = (u) => { at = u === null ? 0 : u; place(at); hour(u); };
     new ResizeObserver(() => { size(); place(at); }).observe(set); size(); screens[0].src ||= screens[0].dataset.src; place(0);
