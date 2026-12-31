@@ -1,0 +1,9 @@
+// fpsj.cjs <w> <h> <cpu> <n> : frame rate from the Watch over into the siddur, v134 against v136
+const {chromium}=require('playwright');(async()=>{const [w,h,cpu,N]=process.argv.slice(2).map(Number);const b=await chromium.launch();const R={},G={};const V=[['v137',8824],['v136',8822]];
+for(let r=0;r<N;r++)for(const [n,B] of r%2?[V[1],V[0]]:V){const m=w<700;const c=await b.newContext({viewport:{width:w,height:h},isMobile:m,hasTouch:m,deviceScaleFactor:m?2:1});const p=await c.newPage();await p.goto(`http://localhost:${B}/`);await p.waitForTimeout(2500);
+const Y=await p.evaluate(()=>{const e=document.querySelector('.beside-run').getBoundingClientRect();return e.bottom+scrollY});const top=Y-h*2.6;for(const y of[top-3000,top-1500,top,Y,Y+h*2,Y+h,Y,top]){await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),y);await p.waitForTimeout(900)}
+const s=await c.newCDPSession(p);await s.send('Emulation.setCPUThrottlingRate',{rate:cpu});await p.evaluate(()=>{window.F=[];let l=performance.now();const t=n=>{F.push(n-l);l=n;requestAnimationFrame(t)};requestAnimationFrame(t)});
+const go=(d,v)=>s.send('Input.synthesizeScrollGesture',{x:w/2,y:Math.round(d>0?h*.85:h*.15),yDistance:-Math.round(d),speed:v,preventFling:true});
+for(let i=0;i<5;i++){const a=await p.evaluate(()=>F.length),t0=Date.now();await go(h*.7,900);const z=await p.evaluate(()=>F.length);((G[n]??={})[i]??=[]).push(((z-a)*1000/(Date.now()-t0)).toFixed(1))}for(let i=0;i<5;i++)await go(-h*.7,900);
+(R[n]??=[]).push(...await p.evaluate(()=>F));await c.close()}
+for(const n in R){const F=R[n].sort((a,b)=>a-b),q=x=>F[Math.floor(F.length*x)].toFixed(0),sum=F.reduce((a,b)=>a+b,0);console.log(`${w}x${h} cpu/${cpu} ${n} per second ${(F.length*1000/sum).toFixed(1)} median ${q(.5)} p95 ${q(.95)} worst ${F.at(-1).toFixed(0)}; steps`,Object.values(G[n]).map(x=>x.join(' ')).join(' | '))}await b.close()})()

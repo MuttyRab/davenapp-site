@@ -1,0 +1,8 @@
+// the compass and watch parts in the odd cases: still.cjs <base> <out>
+const {chromium}=require('playwright');const [,,B,O]=process.argv;require('fs').mkdirSync(O,{recursive:true});
+(async()=>{const b=await chromium.launch();for(const [n,w,h,o,css] of [['still390',390,844,{reducedMotion:'reduce'}],['nojs390',390,844,{javaScriptEnabled:false}],['st1280',1280,800,{reducedMotion:'reduce'}],['q320',320,427,{}],['big320',320,427,{},'html{font-size:200%!important}'],['land',844,390,{}],['pad',820,1180,{}]]){
+ const c=await b.newContext({viewport:{width:w,height:h},isMobile:w<900,hasTouch:w<900,...o});const g=await c.newPage();await g.goto(B);if(css)await g.addStyleTag({content:css});await g.waitForTimeout(1200);
+ for(const s of ['#compass','#watch']){const e=await g.$(s);await e.scrollIntoViewIfNeeded();const y=await e.evaluate?.(x=>0).catch(()=>0);await g.waitForTimeout(400);const box=await e.boundingBox();console.log(n,s,'x',Math.round(box.x),'w',Math.round(box.width),'high in screens',(box.height/h).toFixed(2));
+  if(o.javaScriptEnabled!==false)await g.evaluate(s=>{const e=document.querySelector(s);scrollTo({top:e.getBoundingClientRect().top+scrollY,behavior:'instant'})},s);await g.waitForTimeout(3500);await g.screenshot({path:`${O}/${n}${s.replace('#','-')}.png`});
+  if(s==='#compass'&&n.match(/320|land/)){await g.mouse.move(100,100);await g.evaluate(k=>scrollBy({top:k,behavior:'instant'}),h*.8);await g.waitForTimeout(2000);await g.screenshot({path:`${O}/${n}-compass2.png`})}}
+ if(o.javaScriptEnabled!==false)console.log(n,'sideways',await g.evaluate(()=>document.documentElement.scrollWidth-innerWidth));await c.close()}await b.close()})()

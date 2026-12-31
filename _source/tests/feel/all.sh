@@ -1,0 +1,4 @@
+# all.sh <base> <w> <h> <touch> <kind> <out> : the whole page in four parts at once
+cd /tmp/claude-0/s/286183541315/scratchpad/feel; for q in 0:.25 .25:.5 .5:.75 .75:1; do (timeout 240 node feel.cjs $1 $2 $3 $4 $5 $6-${q%%:*} 12 ${q%%:*} ${q##*:} >$6-${q%%:*}.log 2>&1) & done; wait; cat $6-*.log | sort | uniq -c
+node -e "const fs=require('fs');const [k,o]=process.argv.slice(1);const a={};let g=0,t=0,out=null;const parts=k.endsWith(':up')?['.75','.5','.25','0']:['0','.25','.5','.75'];for(const q of parts){const f=o+'-'+q+'.json';if(!fs.existsSync(f)){console.log('missing',f);continue}const l=JSON.parse(fs.readFileSync(f));out??={...l,all:{[k]:[]}};const L=l.all[k];const t0=L[0].t;L.forEach(x=>{x.g+=g;x.t=x.t-t0+t});g=L[L.length-1].g+1;t=L[L.length-1].t+1000;out.all[k].push(...L)}fs.writeFileSync(o+'.json',JSON.stringify(out))" $5 $6
+node read.cjs $6.json

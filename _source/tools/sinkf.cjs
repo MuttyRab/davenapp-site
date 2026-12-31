@@ -1,0 +1,7 @@
+// sinkf.cjs <port> <w> <h> <prefix> [block] : a hard flick from the Watch over the join and back; with "block" the join's film cannot be had
+const {chromium}=require('playwright');(async()=>{const [port,w,h,pre,block]=process.argv.slice(2);const b=await chromium.launch();const p=await b.newPage({viewport:{width:+w,height:+h},hasTouch:+w<700,isMobile:+w<700});const errs=[];p.on('pageerror',e=>errs.push(e.message));if(block)await p.route('**/roll/sink-*',r=>r.abort());
+await p.goto('http://localhost:'+port+'/');await p.waitForTimeout(700);const at=()=>p.evaluate(()=>{const w=document.querySelector('#watch');const f=document.querySelector('.shelf-run__free');return{a:w.getBoundingClientRect().top+scrollY,h:w.offsetHeight,f:f.getBoundingClientRect().top+scrollY,y:scrollY,c:document.documentElement.className.replace(/is-live|js/g,'').trim()}});
+let j=await at();await p.evaluate(v=>scrollTo(0,v),j.a+100);await p.waitForTimeout(3500);j=await at();const s0=j.a+j.h*.35,z0=j.f+h*.1;let n=0;
+for(const [s,z] of [[s0,z0],[z0,s0]]){await p.evaluate(v=>scrollTo(0,v),s);await p.waitForTimeout(1800);await p.evaluate(([s,z])=>{const t0=performance.now();const f=()=>{const t=Math.min(1,(performance.now()-t0)/1000);scrollTo(0,s+(z-s)*(1-(1-t)**3));if(t<1)requestAnimationFrame(f)};f()},[s,z]);
+for(let i=0;i<14;i++){const q=await at();await p.screenshot({path:`${pre}${String(n).padStart(2,'0')}.png`});console.log(n++,Math.round(q.y),q.c)}}
+console.log('errors',errs);await b.close()})()
