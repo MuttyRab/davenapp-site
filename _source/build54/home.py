@@ -61,7 +61,7 @@ body=f'''
 <section class="run" data-gold style="--len: 0.8; --wide: 0.84"><div class="act act--gold act__stage" data-stay="1.4" data-plain data-room=".9">
   <div class="act__say">
     <h2>Kedusha opens the way your shul says it</h2>
-    <p>Ashkenaz, Sefard, Edot Mizrach or Chabad: choose once, and every service follows.</p>
+    <p><span class="far">Ashkenaz, Sefard, Edot Mizrach or Chabad: choose</span><span class="near">Choose</span> once, and every service follows.</p>
     <p class="act__note">English is part of Daven Premium.</p>
   </div>
   <div class="tooled">
