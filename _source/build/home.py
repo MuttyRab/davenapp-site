@@ -15,8 +15,8 @@ HJ=[dict(c=[[x,y] for x,y in zip(v[::2],v[1::2])]) for v in([0.59941,0.27064,0.7
 SCREENS=['fri-am','fri-pm','fri-late','fri-gate']
 BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','Eight minutes to candle lighting'),('Candle lighting','is at 4:12 PM'),('4:20 PM','Closed for Shabbos until nightfall')]
 DAYS=[('purim','Purim','14 Adar II','Al HaNissim is in its place. Tachanun is gone.','a megillah on a long table in the morning sun'),
-('av','Tisha B’Av','9 Av','Kinnos, Aneinu and Nachem, all in place, and all free.','one low candle in a dim room'),
-('chan','Rosh Chodesh on Chanukah','1 Teves, the seventh day','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim, all there.','a silver menorah with seven lights and the shamash burning')]
+('av','Tisha B’Av','9 Av','Kinnos, Aneinu and Nachem, all free.','one low candle in a dim room'),
+('chan','Rosh Chodesh on Chanukah','1 Teves, the seventh day','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim.','a silver menorah with seven lights and the shamash burning')]
 faq=[('Does it work offline?','Yes: the prayers, the calendar, your bookmarks and core zmanim.'),
 ('Do I need an account?','No, only if you want to sync between your own devices.'),
 ('Where do the texts come from?','The app names every edition, with its source and license.')]
@@ -71,9 +71,10 @@ body=f'''
   <p class="nusach" data-nusach data-stay aria-hidden="true"><b class="is-on">Ashkenaz</b><b>Sefard, Edot Mizrach and Chabad</b></p>
   </div>
   <p class="both"><span lang="he" dir="rtl">נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם</span> in nusach Ashkenaz, <span lang="he" dir="rtl">נַקְדִּישָׁךְ וְנַעֲרִיצָךְ</span> in Sefard, Edot Mizrach and Chabad.</p>
-</div></section>
+</div>
+<div class="plates">{plate('still-sefard-port',880,1024,'The same leather in nusach Sefard: other words of gold open Kedusha, and Daven’s Amidah on the phone opens with them.','<p><b>Sefard, Edot Mizrach and Chabad</b></p>')}</div></section>
 
-{window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later act__later--once">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__foot" data-late><p><span class="act__where">The phone shows New York on 23 December. </span><span class="act__off">Worked out on your phone, offline. </span><a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
+{window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later act__later--once">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__foot" data-late><p><span class="act__where">The phone shows New York on 23 December. </span><span class="act__off">Worked out on your phone, offline. </span><a href="zmanim-guide.html">See today’s zmanim</a></p></div>').replace('</div></section>','</div>\n<div class="plates">'+plate('still-tzeis-port',880,1100,'Daven on the same window sill at dusk. The screen is dark, and Tzeis Hakochavim at 5:18 PM stands on top.','<p><b>Tzeis</b> <span class="takes__date">5:18 PM</span> <span>Nightfall by three small stars. When your phone goes dark for the night, Daven does too.</span></p>')+'</div></section>')}
 
 <section class="run" id="compass" data-compass style="--len: 1.6; --wide: 2"><div class="act act--compass act__stage" data-stay="0.9" data-room=".67">
   <div class="act__say">
@@ -143,14 +144,14 @@ body=f'''
   </div>
 </section>
 
-<section class="run" id="names" data-evening style="--len: 1.1; --wide: 1.65"><div class="act act--evening act__stage" data-stay="0.9" data-room=".74">
+<section class="run" id="names" data-evening style="--len: 1.1; --wide: 1.4"><div class="act act--evening act__stage" data-stay="0.9" data-room=".74">
   <div class="act__say">
     <h2>The names you carry, and the day you keep</h2>
     <ul data-eve>
-      <li class="is-on">A cholim list <small>The names you say, woven into a Mi Sheberach.</small></li>
-      <li>Yahrzeits by their Hebrew date <small>Enter it once, and the calendar marks it every year.</small></li>
+      <li class="is-on">A cholim list <small>Your names, said in the Mi Sheberach.</small></li>
+      <li>Yahrzeits by their Hebrew date <small>Entered once, marked every year.</small></li>
     </ul>
-    <p class="act__note">Both are part of Daven Premium. The name and dates shown are made up.</p>
+    <p class="act__note">Daven Premium. Names and dates are made up.</p>
   </div>
   <div class="act__see reel">
     <picture><source media="{TALLF}" srcset="assets/film/evening-port.avif" width="1080" height="1000" /><img class="reel__still" src="assets/film/evening-desk.avif" width="1600" height="900" alt="A yahrzeit candle burns on a dark table. Beside it an iPhone leans on a Tehillim, open to the calendar in Daven, with a yahrzeit marked on 20 Teves." loading="lazy" decoding="async" /></picture>
@@ -161,7 +162,7 @@ body=f'''
   <div>
     <h2 id="keep-title">When is the yahrzeit?</h2>
     <p>Choose the day of the petirah. It stays on this page and is sent nowhere.</p>
-    <p class="pick"><label for="keep-day">The day</label> <input id="keep-day" type="date" min="1800-01-01" /></p>
+    <p class="pick"><label for="keep-day">Date of petirah</label> <input id="keep-day" type="date" min="1800-01-01" /></p>
     <p class="keepday__night"><label><input type="checkbox" /> <span>It was after sunset</span></label></p>
   </div>
   <div class="keepday__glow" aria-hidden="true"></div>
