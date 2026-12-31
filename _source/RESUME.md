@@ -1,5 +1,7 @@
 # State, 31 December 2026, evening: LIVE is release 67 (v153), main `f7575beb99423991a1c47017c1abae7860cee70a`, pull request 76. Rollback of v153, v152, main `b99d08787d3a87e9dbb6b177928cbfed9c916305`. Rollback for the next release (v154): `f7575beb`
 
+**v154 in work** (`w54`, `build54`, preview 8854; 8853 stays as it is while review BD reads it): on the still iPhone page the hour ends the first screen (or stands whole under it), the caption under Kedusha never breaks inside a phrase, and an unseen mark (U+200F) after a last khaf with a vowel keeps the word on its line in WebKit. Waiting for BD before the long middle is changed.
+
 Checked live: 539 files the same, 0 problems, iPhone gate clean on four sizes, movement clean on i17. Kit of review BD: `v/tmp/kitbd.sh`, prompt `bd-prompt.txt`, on 8853 (the same as live).
 
 **The iPhone comes first.** Ordinary iPhones get the still page. The moving page for the iPhone (`lean` in `scroll.js`, `html[data-lean]`) is only for `?motion=1`; `&meter=1` shows a meter, `?motion=0` goes back. Turn it on for everybody only after the owner has seen it run well on a real iPhone. Evidence and the two gates: `docs/iphone/README.md`. `ended.sh` lets nothing ship without `ig<V>.out` and `mv<V>.out` clean on four phones; `rounds52.sh` runs all of it.
