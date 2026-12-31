@@ -37,3 +37,19 @@ At 360x560, 274x330 and 240x270 v134, v151, v152 and v154 are alike within a few
 4. Length on small windows back towards 26-27 screens, from the second half, without taking away the content.
 5. Everything Android-only stays apart from the iPhone's `still.js`/`data-lean`. Base: v154 with these repairs, not a full rollback (v154 has the search texts, the shorter late scenes and the iPhone page). v151 (310a0e7) and v152 (b99d087) are the baselines.
 6. Out only when: moves and length are no worse than v120 at all four windows, no window without a picture in a scene, on both engines and in every fallback state; desktop and iPhone gates unchanged; and the owner has seen a preview on the phone.
+
+## Done, 31 December (after the plan)
+
+Live v154 fails these three, each with NO film running for the whole visit: the line called "2g" at 1.4 Mbit/s; one film damaged; every film failing to load once. The candidate (`next/`): 9, 8 and 9 of 9 films.
+
+Correction to 6 above: the page opens pictures on the page itself on Android (the worker is the iPhone's), and has a second way through an ordinary image; the first test never reached the failure. With really damaged files it does.
+
+| window | screens v154 -> candidate | moves |
+|---|---|---|
+| 360x560 | 31 -> 23 | 61 -> 71% |
+| 320x360 | 35 -> 30 | 46-47 -> 54% |
+| 274x330 | 39 -> 34 | 45 -> 53% |
+
+Still over 26-27 at the two smallest: the names and the yahrzeit (3.8 screens) are newer than the 25 December page. Nearly black stayed at 12-13% there (mostly windows of words on the dark page). Chromium 103 shows every scene (`old.js`). Desktop and both iPhone pages: nothing placed otherwise, but one element of 598 on the moving iPhone page in one run of three: settle before a release.
+
+Preview 1 is at /preview-android.html (noindex, linked from nowhere, four files of its own: preview-android.html, film-preview.css, scroll-preview.js, old.js; main b98617f, before it a789aab). To go live: land `next/` as the next version, WITHOUT the v155 files in the root of the branch, run the whole gate, take the preview files away.
