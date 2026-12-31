@@ -108,7 +108,7 @@
   // the other by the place alone, on past the first quarter and otherwise back, so the same place of the page always rests on the same picture, whichever way it was reached; and the next movement goes on from there. has is where it is now.
   const through = (p, a, b, has, settles, begun = false) => { if (p <= a || p >= b) return p; if (lean) return p < (a + b) / 2 ? a : b; /* one or the other, by the place alone; the film itself goes the way between them */ const down = heading > 0; const rim = (b - a) * 0.12; if (begun && (down ? has > a + rim : has < b - rim)) return down ? b : a; /* what has begun is finished, at its own pace, whether the hand goes on or not */ const there = clamp((down ? p - a - rim : p - a) / (b - a - rim)) * (b - a) + a; /* at its very edge nothing has begun yet, whichever way it is entered */ return settles ? (down ? (p < a + rim ? a : b) : p > b - rim ? b : a) /* it ends the way the hand was going, never back against it */ : down ? Math.max(there, Math.min(b, has)) : Math.min(there, Math.max(a, has)); };
   // Chrome keeps no more than 8 of these surfaces alive on Android (16 on a computer) and takes the oldest away without a word: the page had ten, so its first two scenes stood still, held for screen after screen. A scene now has one only while it is near, and there are never more than MOST
-  const MOST = 5; const alive = new Set(); let turn_ = 0;
+  const few = droid || (matchMedia('(pointer: coarse)').matches && !/Mac|iP/.test(navigator.platform)) /* an Android phone that asks for the computer's page does not say what it is */; const MOST = few ? 5 : 14; /* a computer has room for all of them, and there they stay open from the beginning */ const alive = new Set(); let turn_ = 0;
   function roll(box, name, { after = null, rest = 0 } = {}) {
     const canvas = document.createElement('canvas'); canvas.className = 'cine'; canvas.setAttribute('aria-hidden', 'true');
     let glass = !lean && !('nogl' in root.dataset); let pane = null; let pen = glass ? null : canvas.getContext('2d', { alpha: lean });
@@ -126,6 +126,7 @@
       pane.rests = false; if (pane.gl.isContextLost()) pane.lose?.restoreContext(); return !pane.gl.isContextLost(); // it comes back a moment later, and says so
     };
     film.shut = () => { if (!pane || pane.rests || !pane.lose) return; pane.rests = true; alive.delete(film); pane.forget(); film.on = false; film.drawn = -1; canvas.classList.remove('is-on'); pane.lose.loseContext(); };
+    if (glass && !few) film.open();
     film.last = () => (film.head.main || film.head.n) - 1; // beyond it lie the pictures of the passage into the next scene: from 1 to 2
     film.when = (x) => { const n = film.last(); if (x > n) return 1 + (x - n) / (film.head.n - 1 - n); const at = film.head.at; if (!at) return x / n; const i = Math.max(0, Math.min(n - 1, Math.floor(x))); return at[i] + (at[i + 1] - at[i]) * (x - i); };
     film.place = (u) => { const n = film.last(); if (u > 1 && film.head.n - 1 > n) return n + Math.min(1, u - 1) * (film.head.n - 1 - n); u = Math.min(1, u); const at = film.head.at; if (!at) return u * n; let a = 0; let b = n; while (b - a > 1) { const m = (a + b) >> 1; if (at[m] <= u) a = m; else b = m; } return a + clamp((u - at[a]) / (at[b] - at[a])); };

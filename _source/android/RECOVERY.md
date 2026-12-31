@@ -65,3 +65,5 @@ The iPhone's default page is still by design (0% moves); the moving one is `?mot
 ## v156, in test (31 December, 14:00 UTC)
 
 The root of the branch is v154 plus `next/` with the version number 156, and nothing of v155 (that is in `_source/next54`, and must be merged onto this: `scroll.js`, `film.css`, the line for `old.js` after the stylesheets in `build54/home.py`). Gate: `tools/rounds56.sh`, then `tools/ended56.sh`. New: `tools/android.cjs` (four ordinary phones, limit 8); v154 fails it, v156 is clean. Rollback of the release: main `b0658e1338bb622cfe23ccea94ca9bf9d49f3e13` (v154 with the hidden preview). The tests of the turned iPhone are those v154 was released with (`*-54.cjs`): the stricter ones belong to v155.
+
+First full gate of v156 (15:04 UTC): clean. After it the cure was limited to phones (`few` in `scroll.js`): on a computer all surfaces open at the start, as in v154. Whole gate again on the final file, then `v/tmp/ship56.sh` (copy: `_source/tools/ship56.sh`), which refuses anything not clean. `feel/back.cjs` at 1440x900 upwards: v154 twice 1 and 3 small steps (watch 1.7%, shelf 0.9%), v156 1 to 2: old, not new.
