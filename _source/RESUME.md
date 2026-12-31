@@ -1,4 +1,6 @@
-# State, 30 December 2026, night: LIVE is release 66 (v152), main `b99d08787d3a87e9dbb6b177928cbfed9c916305`, pull request 75. Rollback of v152: v1511, main `3139123ca80586e815836dd4e8ac450fcaa8f4a5`. Rollback for the next release (v153): `b99d0878`
+# State, 31 December 2026, evening: LIVE is release 67 (v153), main `f7575beb99423991a1c47017c1abae7860cee70a`, pull request 76. Rollback of v153, v152, main `b99d08787d3a87e9dbb6b177928cbfed9c916305`. Rollback for the next release (v154): `f7575beb`
+
+Checked live: 539 files the same, 0 problems, iPhone gate clean on four sizes, movement clean on i17. Kit of review BD: `v/tmp/kitbd.sh`, prompt `bd-prompt.txt`, on 8853 (the same as live).
 
 **The iPhone comes first.** Ordinary iPhones get the still page. The moving page for the iPhone (`lean` in `scroll.js`, `html[data-lean]`) is only for `?motion=1`; `&meter=1` shows a meter, `?motion=0` goes back. Turn it on for everybody only after the owner has seen it run well on a real iPhone. Evidence and the two gates: `docs/iphone/README.md`. `ended.sh` lets nothing ship without `ig<V>.out` and `mv<V>.out` clean on four phones; `rounds52.sh` runs all of it.
 
