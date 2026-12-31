@@ -1,0 +1,13 @@
+00:00.664  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+PIC /root/compass/out/bench/desk-000.png 4.9
+PIC /root/compass/out/bench/desk-008.png 2.7
+PIC /root/compass/out/bench/desk-020.png 2.7
+PIC /root/compass/out/bench/desk-060.png 3.1
+PIC /root/compass/out/bench/desk-096.png 3.2
+00:00.572  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+PIC /root/compass/out/bench/port-000.png 3.6
+PIC /root/compass/out/bench/port-012.png 2.4
+PIC /root/compass/out/bench/port-028.png 2.6
+PIC /root/compass/out/bench/port-056.png 2.6
+PIC /root/compass/out/bench/port-096.png 2.9
+10 files, 1.2 min; missing: 0
