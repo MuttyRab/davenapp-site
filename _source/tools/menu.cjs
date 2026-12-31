@@ -1,9 +1,0 @@
-// menu <port> <w> <h> <n>: stands somewhere, jumps to the top, clicks Guides (and others) from the menu; is the layer of the passage still to be seen where it has no place?
-const {chromium}=require('playwright');const [,,port,w,h,n]=process.argv;(async()=>{const b=await chromium.launch();let bad=0,all=0;const c=await b.newContext({viewport:{width:+w,height:+h}});const p=await c.newPage();await p.goto(port.startsWith('http')?port:'http://localhost:'+port+'/');await p.waitForTimeout(2500);const max=await p.evaluate(()=>document.documentElement.scrollHeight-innerHeight);const T=await p.evaluate(()=>document.querySelector('[data-shelf]').getBoundingClientRect().top+scrollY);
-const starts=[max*.3,T+h*.8,T+h*1.2,T+h*1.6,T+h*1.9,T+h*2.2,T+h*2.6,T+h*4,max*.9];
-for(const st of starts)for(let k=0;k<+n;k++)for(const link of ['#guides','#features','#premium','#faq']){
- if(k%2){await p.evaluate(v=>scrollTo({top:v,behavior:'instant'}),st)}else{const y=await p.evaluate(()=>scrollY);for(let i=1;i<=12;i++){await p.evaluate(v=>scrollTo({top:v,behavior:'instant'}),y+(st-y)*i/12);await p.waitForTimeout(25)}}
- await p.waitForTimeout([60,400,1300][(k+all)%3]);await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.waitForTimeout([30,250,900][(k*2+all)%3]);
- await p.evaluate(l=>document.querySelector(`.nav a[href$="${l}"]`)?.click(),link);await p.waitForTimeout(3500);all++;
- const s=await p.evaluate(()=>{const e=document.querySelector('.sink__say'),g=getComputedStyle(e),o=document.querySelector('.sink');return {say:g.visibility+' '+g.opacity,cls:e.className,over:o.className,vis:getComputedStyle(o).visibility,y:Math.round(scrollY),html:document.documentElement.className}});const shows=s.say.startsWith('visible')&&!s.say.endsWith(' 0');const near=s.y>T+h*.2&&s.y<T+h*3;if(shows&&!near){bad++;console.log(Math.round(st),k,link,JSON.stringify(s))}}
-console.log(all,'jumps',bad,'with the words left behind');await b.close()})()

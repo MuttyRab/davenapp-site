@@ -1,6 +1,0 @@
-// Kedusha in both nuschaos at a larger text size, scrolled so that no line with the Name is on the screen, above or below, in Hebrew or in English
-const L=require('./set11.cjs');const g=n=>L.find(x=>x.name===n);
-const mv=d=>async p=>{console.log(await p.evaluate(d=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n,h;while(n=w.nextNode())if(/^קדושה/.test(n.data.replace(/[֑-ׇ]/g,''))&&Math.abs(n.parentElement.getBoundingClientRect().top)<1500){h=n.parentElement}
- if(!h)return 'none';let e=h;while(e&&!(e.scrollHeight>e.clientHeight+300&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;e.scrollTop+=h.getBoundingClientRect().top-d;
- return [h.getBoundingClientRect().top,...[...document.querySelectorAll('div,span')].filter(e=>e.children.length===0&&e.textContent.trim().length>3&&e.getBoundingClientRect().bottom>60&&e.getBoundingClientRect().top<960).map(e=>Math.round(e.getBoundingClientRect().top)+'-'+Math.round(e.getBoundingClientRect().bottom)+' '+e.textContent.trim().slice(0,60))].join('\n')},d));await p.clock.runFor(800);await p.waitForTimeout(300)};
-module.exports=[];for(const [k,d] of [['a',112],['s',98],['s',146]])module.exports.push({...g('b-k'+k+'15'),w:375,h:757,name:'g-k'+k+d,act:async p=>{await g('b-k'+k+'15').act(p);await mv(d)(p)}});

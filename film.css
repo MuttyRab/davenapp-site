@@ -402,7 +402,7 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 }
 .is-pinned > .act--gold { --shade: 0.34; }
 .lay { display: none; }
-@media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-pinned > .act--gold { --shade: 0.12; } .is-pinned > .act--gold .lay { display: block; position: absolute; z-index: -2; inset: 0 auto auto -20%; width: 140%; height: 56%; margin: 0 !important; pointer-events: none; opacity: calc(var(--say, 1) * (0.42 + 0.38 * var(--shaft, 1))); background: url(assets/room/green.avif) 50% 40% / cover no-repeat; -webkit-mask-image: linear-gradient(#000 60%, transparent 96%); mask-image: linear-gradient(#000 60%, transparent 96%); } }
+@media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-pinned > .act--gold { --shade: 0.12; } .is-pinned > .act--gold .lay { display: block; position: absolute; z-index: -2; inset: 0 auto auto -20%; width: 140%; height: 56%; margin: 0 !important; pointer-events: none; opacity: calc(var(--say, 1) * 0.8 * var(--shaft, 1)); background: url(assets/room/green.avif) 50% 40% / cover no-repeat; -webkit-mask-image: linear-gradient(#000 60%, transparent 96%); mask-image: linear-gradient(#000 60%, transparent 96%); } }
 /* where the picture reaches the top and the bottom of the window, it runs to the edges, without a dark band above and below */
 @media (min-width: 40.01em) and (min-aspect-ratio: 154/100) {
   .act--days .act__see::after { background: linear-gradient(90deg, rgb(13 10 6 / 0.94), rgb(13 10 6 / 0.88) 24%, rgb(13 10 6 / 0.6) 30%, transparent 40%); }
@@ -884,10 +884,3 @@ html:not(.is-droid) .get .get__send { display: none; } .is-droid .get .get__send
 @media (max-width: 40em) { .pick--next > span { flex-basis: 100%; } }
 /* A window that lies down and is narrower than a laptop's (a phone on its side, a small browser window): what is free and what Premium costs have the whole width to themselves, and stand one beside the other as they do on a laptop */
 @media screen and (min-width: 40.01em) and (max-width: 63.99em) and (min-aspect-ratio: 1001/1000) { .shelf-run.shelf-run--cost > .shelf-run__cost.plan { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: clamp(32px, 5vw, 56px); align-items: start; width: auto; max-width: none; padding-block: 118px 96px !important; } .shelf-run--cost .plan > * { min-width: 0; max-width: none; } .shelf-run--cost .plan .extra__all { max-width: none; } .shelf-run--cost .plan :is(.gift, .extra) > h2 { margin-top: 0; } .shelf-run--cost .plan .also { grid-template-columns: minmax(0, 1fr) !important; } .shelf-run--cost .gift h2 b { font-size: clamp(6rem, 15vw, 9rem); } .shelf-run--cost .extra { margin-top: 0; } .plan dl.cost { gap: 0 14px; } .plan dl.cost dd b { font-size: clamp(1.375rem, 3vw, 1.75rem); } .plan dl.cost dd span { font-size: 1rem; line-height: 1.35; } .shelf-run--cost .plan .fine { grid-column: 1 / -1; margin-top: 28px; } #prices { scroll-margin-top: 44px; } }
-
-/* on a phone the words of Kedusha are few, for the gold and the phone under them need the room; the wordings are named beside the gold */
-.near { display: none; }
-@media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-pinned > .act--gold .far, .is-pinned > .act--gold .act__say > .act__note { display: none; } .is-pinned > .act--gold .near { display: inline; } }
-/* on an iPhone every wording and every hour has its own hand's width of the scroll */
-html[data-lean] #features { --len: 3 !important; } html[data-lean] [data-gold] { --len: 1.25 !important; } html[data-lean] #zmanim { --len: 3 !important; }
-html[data-lean] .is-hush .sheen { visibility: hidden; } /* the light has gone over that phone already: the glare on its glass is seen by nobody and would still cost its 12 MB */
