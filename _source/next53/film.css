@@ -869,6 +869,5 @@ html[data-lean].is-live .today:not([hidden]) + .is-held#watch .act__see { -webki
 /* The iPhone page keeps few pictures as large as the window. Every mask is one more, and so is every scene that is held while nobody sees it: the falling off is drawn into the small picture of the room, and what is far away is let go */
 html[data-lean] .is-asleep .act__see, html[data-lean] .is-asleep .table__in { -webkit-mask-image: none !important; mask-image: none !important; } html[data-lean] .is-asleep.act__stage, html[data-lean] .is-asleep.beside { position: relative; } html[data-lean] .is-asleep .sunup { display: none; }
 html[data-lean] .act__stage > .wall { -webkit-mask-image: none !important; mask-image: none !important; } html[data-lean] .set .glass img:not(.is-on) { visibility: hidden; }
-html[data-lean] .is-pinned > :is(.act--days, .act--gold) .act__see:not([style*="mask"]) { -webkit-mask-image: none; mask-image: none; }
 html[data-lean] .is-pinned > .act--gold .lay { background: url("assets/room/green-fall.avif") 0 0 / 100% 100% no-repeat; -webkit-mask-image: none; mask-image: none; }
 html[data-lean] .keepday__glow { -webkit-mask-image: none; mask-image: none; background: linear-gradient(var(--night), transparent 110px), radial-gradient(90vw 60vw at 24% -12vw, rgb(255 176 84 / 0.2), rgb(255 160 70 / 0.06) 48%, transparent 74%); }
