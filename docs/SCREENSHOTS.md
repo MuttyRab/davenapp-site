@@ -110,3 +110,5 @@ Calendar text on the site comes from the app's own calendar and zmanim code:
 ## The phone held over the open siddur (v152, in work)
 
 `assets/app/leaf-teh.webp`, `leaf-hag.webp` and the same two pages inside the shelf's film: Daven 1.0.11, its web build at 402 x 874, Hebrew, without Premium, 23 December 2026, 8:10 AM New York (`tools/set41.cjs`): Tehillim 119 from "Gemol al avdecha", and the Pesach Haggadah (`haggadah-pesach-haggadah-e22e5ef62f`) at Ha Lachma Anya. The capture lists every Name on the screen: none on either. The status line, the island and the warm tone are laid on as for every phone of the site (`hand3d/screens.py`). Phone and light: own render (`hand3d/handphone.py`), screen apart from the picture.
+
+- `assets/film/still-sefard-port.avif` and `still-tzeis-port.avif` (v154): single moments of the two films already described here, `kedusha-port` (picture 84: the Amidah in nusach Sefard) and `window-port` (picture 97: the zmanim of New York, 23 December, dark appearance). No new capture and no new render.
