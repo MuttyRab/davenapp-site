@@ -1,0 +1,181 @@
+from lib import *
+TALL='(max-width: 40em), (max-aspect-ratio: 1/1)'
+def hero():
+    return f'<picture class="set__still"><source media="{TALL}" srcset="assets/film/friday-port.avif" type="image/avif" width="900" height="1350" /><source srcset="assets/film/friday-desk.avif" type="image/avif" /><img src="assets/film/friday-desk.jpg" width="1600" height="900" alt="Daven on an iPhone, standing between two silver candlesticks in morning light. The screen shows Shacharis, ready." fetchpriority="high" /></picture>'
+def pic2(n,alt,w,p,lazy=True,cls='',port=True,x=''):
+    a=f'<picture class="{cls}">'
+    if port:a+=f'<source media="{TALL}" srcset="assets/art/{n}-port.avif" type="image/avif" width="{p[0]}" height="{p[1]}" />'
+    return a+f'<source srcset="assets/art/{n}-desk.avif" type="image/avif" /><img src="assets/art/{n}-desk.jpg" width="{w[0]}" height="{w[1]}" alt="{alt}"'+(' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"')+f'{x} /></picture>'
+    return f'<img class="reel__still" src="assets/film/{n}.avif" alt="{alt}" loading="lazy" decoding="async" />'
+# the phone's corners in the first picture of the opening scene
+HJ=[dict(c=[[x,y] for x,y in zip(v[::2],v[1::2])]) for v in([0.59941,0.27064,0.77299,0.26793,0.76437,0.96145,0.58749,0.94816],[0.31831,0.35458,0.69516,0.35307,0.6811,0.91522,0.2958,0.90843])]
+SCREENS=['fri-am','fri-pm','fri-late','fri-gate']
+BEATS=[('8:02 AM','Shacharis is ready'),('1:40 PM','Mincha is next'),('4:04 PM','Eight minutes to candle lighting'),('Candle lighting','is at 4:12 PM'),('4:20 PM','Closed for Shabbos until nightfall')]
+DAYS=[('purim','Purim','14 Adar II','Al HaNissim is in its place. Tachanun is gone.','a megillah on a long table in the morning sun'),
+('av','Tisha B’Av','9 Av','Kinnos, Aneinu and Nachem, each where it belongs.','one low candle in a dim room'),
+('chan','Rosh Chodesh on Chanukah','1 Teves','Hallel, Musaf, Ya’aleh V’yavo and Al HaNissim, all there.','a silver menorah with seven lights and the shamash burning')]
+faq=[('Does it work offline?','Yes: the prayers, the calendar, your bookmarks and core zmanim.'),
+('Do I need an account?','No, only if you want to sync between your own devices.'),
+('Where do the texts come from?','The app names every edition, with its source and license.')]
+def room(k,t,h,line,what,first):
+    s=shot('day-'+k,f'Daven’s Today screen on {t}, beside {what}.',True,'room',(1920,1440),(1000,1240),1,.7)
+    s=s.replace('(max-width: 53.75em), (max-aspect-ratio: 1/1)',TALL)
+    return s.replace('class="shot room"',f'class="shot room{" is-on" if first else ""}" data-room="{k}"')
+body=f'''
+<section class="run" id="friday" data-friday style="--len: 1.9; --wide: 3.8" aria-label="Daven for iPhone and Apple Watch"><div class="act act--open act__stage" data-room=".7">
+  <div class="act__say">
+    <h1>The siddur that knows what today is</h1>
+    <p>Open it and today’s davening is ready in your nusach, with every addition already in its place.</p>
+    <div class="get">{badge()} <span>Free for iPhone <br />and Apple Watch <br /><span class="get__rate">5.0 from 16 US ratings</span></span></div>
+  </div>
+  <div class="act__see">
+    <div class="set">
+      {hero()}
+      <div class="glass" data-desk="{pts(HJ[0]['c'])}" data-port="{pts(HJ[1]['c'])}" aria-hidden="true">{''.join(f'<img data-src="assets/screens/{n}.avif" width="408" height="880" alt="" />' for n in SCREENS)}<span class="sheen"></span><div class="dim"></div><span class="sweep"><i></i></span></div>
+    </div>
+  </div>
+  <div class="act__foot">
+    <p class="hour" data-hour>{''.join(f'<span{" class=is-on" if i==0 else ""}><b>{t}</b> {n}</span>' for i,(t,n) in enumerate(BEATS))}</p>
+  </div>
+</div></section>
+
+<section class="run" id="features" data-days style="--len: 2.4; --wide: 5.4"><div class="act act--days act__stage" data-room=".7" data-full="1.22">
+  <div class="act__say">
+    <h2>The day changes, and the siddur changes with it</h2>
+    <div class="takes" data-stay>
+      {''.join(f'<p data-take="{k}"{" class=is-on" if i==0 else ""}><b>{t}</b> <span class="takes__date">{h}</span> <span>{l}</span></p>' for i,(k,t,h,l,w) in enumerate(DAYS))}
+    </div>
+  </div>
+  <div class="act__see">
+    <p class="daymark" aria-hidden="true">{''.join(f'<b data-mark>{t}</b>' for k,t,h,l,w in DAYS)}</p><div class="table"><div class="table__in">
+      <picture><source media="(prefers-reduced-motion: reduce) and (max-width: 40em), (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1)" srcset="assets/film/day-purim-page-port.avif" type="image/avif" width="880" height="1100" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/film/day-purim-page-desk.avif" type="image/avif" /><source media="{TALL}" srcset="assets/film/day-purim-port.avif" type="image/avif" width="880" height="1100" /><source srcset="assets/film/day-purim-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/day-purim-desk.jpg" width="1600" height="1000" alt="Daven on an iPhone on Purim, beside a megillah on a long table in window light." loading="lazy" decoding="async" /></picture>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="run" data-gold style="--len: 0.8; --wide: 1.5"><div class="act act--gold act__stage" data-plain data-room=".9">
+  <div class="act__say">
+    <h2>Kedusha opens the way your shul says it</h2>
+    <p>Choose your nusach once, and every service follows.</p>
+    <p class="act__note">English is part of Daven Premium.</p>
+  </div>
+  <div class="tooled">
+  <div class="act__see" data-words>
+    <picture class="words"><source media="{TALL}" srcset="assets/film/nusach-port.avif" type="image/avif" width="880" height="1100" /><img src="assets/film/nusach-desk.avif" width="1600" height="720" alt="An iPhone lies on green leather. Pressed into the leather in gold are the first words of Kedusha in nusach Ashkenaz, and Daven’s Amidah on the phone opens with the same words." loading="lazy" decoding="async" /></picture>
+  </div>
+  <p class="nusach" data-nusach data-stay aria-hidden="true"><b class="is-on">Ashkenaz</b><b>Sefard, Edot Mizrach and Chabad</b></p>
+  </div>
+  <p class="both"><span lang="he" dir="rtl">נְקַדֵּשׁ אֶת־שִׁמְךָ בָּעוֹלָם</span> in nusach Ashkenaz, <span lang="he" dir="rtl">נַקְדִּישָׁךְ וְנַעֲרִיצָךְ</span> in Sefard, Edot Mizrach and Chabad.</p>
+</div></section>
+
+{window('<h2>Always know the next zman</h2>'+ZMAN+'<p class="act__later">Wherever you travel, Daven works out the times on your phone, offline, and names the opinion behind each one.</p><p class="act__later"><a href="zmanim-guide.html">See today’s zmanim</a></p>',after='<div class="act__foot" data-late><p>Worked out on your phone, offline, wherever you travel. <a href="zmanim-guide.html">See today’s zmanim</a></p></div>')}
+
+<section class="run" id="compass" data-compass style="--len: 1.4; --wide: 3"><div class="act act--compass act__stage" data-room=".74">
+  <div class="act__say">
+    <h2>Face the right way from anywhere</h2>
+    <p>Hold your iPhone flat and turn with the arrow. The moment you face the Western Wall, the whole screen goes gold.</p>
+    <p class="facing" data-facing aria-hidden="true"><b>The Western Wall is to your left</b><b class="is-on">You are facing the Western Wall</b></p>
+    <p class="act__note">The Prayer Compass is part of Daven Premium.<span class="turns"> Here, your scrolling does the turning.</span></p>
+  </div>
+  <div class="act__see reel">
+    <picture><source media="{TALL}" srcset="assets/film/compass-port.avif" type="image/avif" width="880" height="1320" /><img class="reel__still" src="assets/film/compass-desk.avif" width="1600" height="900" alt="An iPhone lies on Jerusalem stone with Daven’s Prayer Compass open. The arrow points straight ahead, to the Western Wall, and the screen has turned gold: Facing the Western Wall." loading="lazy" decoding="async" /></picture>
+  </div>
+</div></section>
+
+<section class="today" id="today" data-luach-today data-today aria-labelledby="today-title" hidden>
+  <div class="act__see" aria-hidden="true"><div class="day"><img src="assets/num/wall.avif?v={V}" width="2400" height="1500" alt="" loading="lazy" decoding="async" /><img class="day__was" data-day="was" width="1000" height="800" alt="" loading="lazy" decoding="async" /><img class="day__now" data-day="now" width="1000" height="800" alt="" loading="lazy" decoding="async" /><i class="day__night"></i></div></div>
+  <div class="today__say">
+    <h2 id="today-title"><span data-day="when">Today is</span> <b data-day="date"></b></h2>
+    <p data-day="wish" hidden></p>
+    <ul data-day="adds"></ul>
+    <p class="pick"><label for="pick-day">Choose another day</label> <input id="pick-day" type="date" data-day="pick" min="2026-12-01" max="2031-12-31" /> <button type="button" data-day="back" hidden>Back to today</button></p>
+    <p data-day="ready">Open Daven now and all of it is in its place.</p>
+    <div class="get">{badge()}</div>
+  </div>
+</section>
+
+<div class="beside-run" id="watch"><section class="beside" data-watch>
+  <div class="act__see reel"><picture><source media="{TALL}" srcset="assets/film/watch-rest-port.avif" width="1080" height="1000" /><img class="reel__still" src="assets/film/watch-rest.avif" width="1600" height="900" alt="A gold Apple Watch on a sunlit sill of Jerusalem stone, open to Daven’s siddur: Shacharis, Mincha, marked now, and Maariv." loading="lazy" decoding="async" /></picture></div>
+  <div>
+    <h2>Your phone can stay in the other room</h2>
+    <p>Daven on Apple Watch has its own <span data-face>siddur</span>, <span data-face>brachos</span> and <span data-face>zmanim</span>, <span data-face>counts down to the next one</span>, and works offline.</p>
+    <p><a href="siddur-for-apple-watch.html">See what’s on the watch</a></p>
+  </div>
+</section></div>
+
+<section class="shelf-run" id="siddur" data-shelf>
+  <div class="shelf-run__hold">
+  <div class="run shelf-run__stage"><div class="act__stage">
+  <div class="act__see reel">
+    <picture class="reel__first"><source media="{TALLF}" srcset="assets/film/shelf-first-port.avif" width="1080" height="1000" /><img class="reel__still" src="assets/film/shelf-first.avif" width="2000" height="1125" alt="A siddur and Tehillim bound in leather, standing together in window light." loading="lazy" decoding="async" /></picture>
+    <picture class="reel__end"><source media="{TALLF}" srcset="assets/film/shelf-last-port.avif" width="1080" height="1000" /><img class="reel__still reel__last" src="assets/film/shelf-last.avif" width="2000" height="1125" alt="Further along the same shelf: a Machzor, Selichos, Kinnos, Daf Yomi and Perek Shirah, and beside them an iPhone open to Shalom Aleichem, with the English under the Hebrew." loading="lazy" decoding="async" /></picture>
+  </div>
+  </div></div>
+  <div class="act__say shelf-run__free"><div class="shelf-run__in is-on">
+    <h2>The daily siddur is free, and it stays free</h2>
+    <p><span data-leaf>Shacharis</span>, <span data-leaf>Mincha</span> and <span data-leaf>Maariv</span>. <span data-leaf>All 150 Tehillim</span>, <span data-leaf>the megillos</span> and the Pesach Haggadah. Local zmanim, the calendar and the weekly parsha. No account and no ads.</p>
+    <div class="get">{badge()}</div>
+  </div></div>
+  <div class="act__say shelf-run__more" id="premium"><div class="shelf-run__list">
+    <div class="shelf-run__lines"><div>
+    <h2>Premium benefits</h2>
+    <ul>
+      <li>Machzorim for Rosh Hashanah and Yom Kippur</li>
+      <li>Selichos</li>
+      <li>Kinnos, as a volume of their own</li>
+      <li>Daf Yomi, in beta, with English line by line</li>
+      <li>English with the Hebrew, and full transliteration</li>
+      <li>Yahrzeits by their Hebrew date, and a cholim list</li>
+    </ul>
+    </div></div>
+    <p>Also Perek Shirah, the Yizkor and personal prayer collections, the Prayer Compass, six zmanim opinions side by side, Tehillim cycles, printing, and sync between devices.</p>
+  </div></div>
+  </div>
+  <div class="act__say shelf-run__cost plan">
+    <h2>What Premium costs</h2>
+    <dl>
+      <div><dt>Lifetime</dt><dd><b>$79.99</b> <span>once, with no renewals</span></dd></div>
+      <div><dt>Yearly</dt><dd><b>$29.99</b> <span>a year, after 7 days free</span></dd></div>
+      <div><dt>Monthly</dt><dd><b>$3.99</b> <span>a month, after 7 days free</span></dd></div>
+    </dl>
+    <p class="fine">US prices; the app shows your local price and trial eligibility before you buy. Trials are for eligible new subscribers. Subscriptions renew automatically unless you cancel in your Apple Account settings at least 24 hours before the trial or billing period ends.</p>
+  </div>
+</section>
+
+<section class="plans"><div class="wrap">
+  <div class="ask" id="faq">
+    <h2>Before you download</h2>
+    <div class="ask__all">{''.join(f'<div><h3>{q}</h3><p>{a}</p></div>' for q,a in faq)}</div>
+    <p><a href="faq.html">All questions and answers</a></p>
+    <p class="fine">Calendar and zmanim calculations vary by method and community custom. Apple, iPhone, Apple Watch and the App Store are trademarks of Apple Inc.</p>
+  </div>
+</div>
+<nav class="onward onward--home" id="guides" aria-labelledby="guide-title"><div class="wrap">
+  <h2 id="guide-title">Guides</h2>
+  <ul>{''.join(tile(k,u,n) for k,u,n in TILES)}{tile('hebrew','siddur-he.html','מדריך בעברית',' lang="he" dir="rtl"')}</ul></div>
+</nav></section>
+
+<section class="run" id="start" data-dawn style="--len: 1.15; --wide: 2.2"><div class="act act--last act__stage" data-room=".8">
+  <div class="act__say">
+    <h2>Ready for the next tefillah</h2>
+    <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch</span>
+    <div class="scan"><img src="assets/daven-app-store-qr.png" width="116" height="116" alt="QR code for Daven on the App Store" loading="lazy" /> <span>Or scan with<br />your iPhone</span></div></div>
+    <p class="rated"><i aria-hidden="true"></i><span>Rated 5.0 on the US App Store, from 16 ratings</span></p>
+    <p class="act__note">English is part of Daven Premium.</p>
+  </div>
+  <div class="act__see reel">
+    <picture><source media="{TALL}" srcset="assets/film/dawn-port.avif" type="image/avif" width="800" height="1000" /><source srcset="assets/film/dawn-desk.avif" type="image/avif" /><img class="reel__still" src="assets/film/dawn-desk.jpg" width="1600" height="900" alt="Daybreak over the rooftops of New York, seen from a window sill. A siddur lies beside an iPhone that has just woken to Daven: Good morning, Shacharis, and sunrise at 7:17. One tap opens Shacharis at Modeh Ani." loading="lazy" decoding="async" /></picture>
+    <div class="sunup" aria-hidden="true"></div>
+    <div class="wake" aria-hidden="true"><img data-src="assets/app/page-morning.avif" width="402" height="874" alt="" /><i></i><img data-src="assets/app/page-modeh.avif" width="402" height="874" alt="" /></div>
+  </div>
+</div></section>
+<script src="scenes.js?v={V}" defer></script>
+<script src="scroll.js?v={V}" defer></script>
+<script src="film.js?v={V}" defer></script>
+<script src="luach-data.js?v={V}" defer></script>
+<script src="luach.js?v={V}" defer></script>
+'''
+head=f'''  <link rel="stylesheet" href="film.css?v={V}" />
+  <script type="application/ld+json">{{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Daven: Siddur & Zmanim", "operatingSystem": "iOS 16.4 or later", "applicationCategory": "ReferenceApplication", "url": "https://davenapp.com/", "downloadUrl": "https://apps.apple.com/app/id6791022012", "offers": {{"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download with optional in-app purchases"}}, "image": "https://davenapp.com/assets/icon-512.png"}}</script>
+'''
+page('index.html','Daven: Free Siddur, Tehillim &amp; Zmanim for iPhone','A free daily siddur and all 150 Tehillim for iPhone. Four nusachim, offline prayer, zmanim and the Hebrew calendar. Optional Premium has a 7-day trial.',body,head=head,cls='over reels" data-tall="'+TALL,theme='#0f0c08')
