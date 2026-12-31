@@ -1412,3 +1412,13 @@ Smaller: Kol Nidrei's letters double while moving (desktop 83.7, 85.5 to 86.7, p
 Keep: the closing for Shabbos, Al HaNissim in the text, the tooled letters, compass, Watch to shelf, turning pages, the dawn, native scroll, honest wording, the date tool, reduced motion.
 
 In v152 (work in progress, not live): 1 list never left half changed at rest, list that leaves is the one named, "1 Teves, the seventh day" (the menorah was right: seven lights, the shamash and one empty cup). 2 no gap beside the picture at seven window sizes, camera back before the phone meets the words, whole ring at every stop on the way to the compass. 3 names first, then the day, then the date question; prices directly under their heading. "Premium benefits" stays twice: the owner asked for that wording. Small phone: nearer camera in the hours, larger names of the days. Zmanim guide: phone clear of the words, dark behind the bar. To come: the phone held over the open siddur (answers the 12 s hold).
+
+## BB, blind, 31 December 2026 (UTC): v153 second state, overall 8.5
+
+New reviewer, same brief, no earlier scores. Visual wow 9.0, 3D craft 9.0, motion and handovers 8.6, scroll control 8.5, information per screen 8.2, clarity and conversion 8.6, Android 8.8, iPhone moving 8.0, iPhone still 7.4, small phone 6.0, typography 8.4, faithfulness 9.3, accessibility 8.0.
+
+1. The iPhone still gets the weakest version: still page long (14,392), moving page without the gold letter and the crane; hard edge Kedusha to zmanim (12.4-14 s), nearly empty black zmanim to compass (17-18.6 s), Kedusha phone shows only its top.
+2. The hand rests on screens that say little (laptop 37.2-38.7 gold, 48.9-50.1 bare stone, 71-85 same words over three books), names scene dark (96.5-104), calculator to guides one static run (104.5-113.5). Missed: every text names its source.
+3. 320x427: the first scene has no picture (4.2-10 s). A regression of this candidate.
+
+Smaller: same place, other picture down and up (1440x900 y=1500, 22500); Watch heading blinks and leaves a smudge (62.2, 193); leftover line above the Watch; Android 22.1 words over gold, 26-27.5 New York note on the phone, 52.5-54 Daf Yomi without an edge; reduced motion desktop y 2550 hard edge; "Rosh Chodesh on Chanukah" in four lines at 320.
