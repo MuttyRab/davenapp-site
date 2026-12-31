@@ -67,3 +67,9 @@ The iPhone's default page is still by design (0% moves); the moving one is `?mot
 The root of the branch is v154 plus `next/` with the version number 156, and nothing of v155 (that is in `_source/next54`, and must be merged onto this: `scroll.js`, `film.css`, the line for `old.js` after the stylesheets in `build54/home.py`). Gate: `tools/rounds56.sh`, then `tools/ended56.sh`. New: `tools/android.cjs` (four ordinary phones, limit 8); v154 fails it, v156 is clean. Rollback of the release: main `b0658e1338bb622cfe23ccea94ca9bf9d49f3e13` (v154 with the hidden preview). The tests of the turned iPhone are those v154 was released with (`*-54.cjs`): the stricter ones belong to v155.
 
 First full gate of v156 (15:04 UTC): clean. After it the cure was limited to phones (`few` in `scroll.js`): on a computer all surfaces open at the start, as in v154. Whole gate again on the final file, then `v/tmp/ship56.sh` (copy: `_source/tools/ship56.sh`), which refuses anything not clean. `feel/back.cjs` at 1440x900 upwards: v154 twice 1 and 3 small steps (watch 1.7%, shelf 0.9%), v156 1 to 2: old, not new.
+
+## v156 IS LIVE (31 December 2026, about 18:20 UTC)
+
+Main `6dc6da659e7b3b9c282e72dfe7f3b3cff440a596`, pull request 80. Rollback `b0658e1338bb622cfe23ccea94ca9bf9d49f3e13`. Whole gate clean on the released files. Not confirmed on a physical phone. Lesson of the gate: a bare `wait` also waits for a server started in the same script (94 minutes lost); the servers stand outside now.
+
+Next: (1) the owner's own phones; (2) merge v155 (`_source/next54`) onto v156, also in `build54/home.py` (the `old.js` line) and `lib.py` (V); (3) the wide redesign the owner asked for: length (29 screens against 24), the names, the yahrzeit, the iPhone's default page, which stands still by design; (4) small steps against the hand on a computer when a scene is entered from below (watch 1.7%, shelf 0.9%); (5) take the preview files away; (6) blind review BE of the released version.
