@@ -15,9 +15,12 @@
     tall.forEach(function (one) { one[0].mediaText = one[1].replace(/\((min|max)-height:\s*([\d.]+)(px|em)\)/g, function (_, way, n, unit) { var limit = n * (unit === 'em' ? 16 : 1); return (way === 'min' ? high >= limit : high <= limit) ? '(min-width: 0px)' : '(max-width: 0px)'; }); });
   };
   var steady = function () { sheets(function (media) { if (/(min|max)-height/.test(media.mediaText)) tall.push([media, media.mediaText]); }); stand(); addEventListener('resize', stand); window.stand_ = stand; /* scroll.js asks for it before it measures: when a phone is turned, Safari may tell of its media queries before it tells of the new window */ };
-  // the moving page made for the iPhone (scroll.js, lean) is shown to whoever asks for it with ?motion=1, until it has been seen to run well on real phones; ?motion=0 is the still one again
+  // an iPhone gets the moving page that is made for it (scroll.js, lean): one surface, few pictures open. ?motion=0 is the still one, ?motion=1 the moving one again.
+  // If Safari ever stops the page for want of memory it loads it anew without having said goodbye (pagehide). Then this visit goes on with the still page: it cannot happen twice
   var wish = /[?&]motion=([01])/.exec(location.search); try { if (wish) sessionStorage.setItem('motion', wish[1]); wish = sessionStorage.getItem('motion'); } catch (e) { wish = wish && wish[1]; }
-  if (wish === '1' && /iP(hone|od)/.test(it.userAgent) && !matchMedia('(prefers-reduced-motion: reduce)').matches) { root.dataset.lean = ''; steady(); return; }
+  var fell = false; var note = function (v) { try { if (v) sessionStorage.setItem('going', '1'); else sessionStorage.removeItem('going'); } catch (e) { /* no storage: nothing is known, and nothing is kept */ } };
+  try { fell = sessionStorage.getItem('going') === '1'; if (fell) { sessionStorage.setItem('motion', '0'); wish = '0'; } } catch (e) { /* as above */ }
+  if (wish !== '0' && /iP(hone|od)/.test(it.userAgent) && !matchMedia('(prefers-reduced-motion: reduce)').matches) { root.dataset.lean = ''; note(1); addEventListener('pagehide', function () { note(0); }); addEventListener('pageshow', function (e) { if (e.persisted) note(1); }); steady(); return; }
   root.dataset.nogl = ''; root.classList.add('is-still');
   var said = function (q) { return q.replace(/\(prefers-reduced-motion:\s*reduce\)/g, '(min-width: 0px)').replace(/\(prefers-reduced-motion:\s*no-preference\)/g, '(max-width: 0px)'); };
   var ask = window.matchMedia.bind(window); window.matchMedia = function (q) { return ask(said(String(q))); };

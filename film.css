@@ -900,5 +900,15 @@ html:not(.is-droid) .get .get__send { display: none; } .is-droid .get .get__send
 .near { display: none; }
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-pinned > .act--gold .far, .is-pinned > .act--gold .act__say > .act__note { display: none; } .is-pinned > .act--gold .near { display: inline; } }
 /* on an iPhone every wording and every hour has its own hand's width of the scroll */
-html[data-lean] #features { --len: 3 !important; } html[data-lean] [data-gold] { --len: 1.25 !important; } html[data-lean] #zmanim { --len: 3 !important; }
+html[data-lean] #features { --len: 2.25 !important; } html[data-lean] [data-gold] { --len: 1.1 !important; } html[data-lean] #zmanim { --len: 2.6 !important; }
 html[data-lean] .is-hush .sheen { visibility: hidden; } /* the light has gone over that phone already: the glare on its glass is seen by nobody and would still cost its 12 MB */
+/* On a phone one swipe is more than half a window. A scene is as long as its moments need and no longer: each has a good half window of the way, and no swipe goes by without something new to see (26 December was 24 windows long, and right) */
+@media (max-width: 40em) and (orientation: portrait) {
+  .is-live #friday { --len: 1.5 !important; } html:not([data-lean]) #features { --len: 2.1 !important; } html:not([data-lean]) #zmanim { --len: 1.65 !important; }
+  .is-live .shelf-run.is-taken .shelf-run__free { min-height: calc(172svh + var(--lines, 280px) + var(--early, 0px)); }
+  .is-live .shelf-run.is-taken.is-dimmed .shelf-run__lines { min-height: calc(262svh + var(--lines, 280px) + var(--early, 0px) + var(--dark, 0px)); }
+  .is-live { --turns: 118svh; }
+  /* what is free has just been shown, one thing after the other: beside the prices it is only said */
+  html:not(.is-still) .shelf-run--cost .gift .also { display: none; } html:not(.is-still) .shelf-run__cost.plan { padding-block: 96px 84px; } html:not(.is-still) .shelf-run--cost .extra { margin-top: 34px; }
+  html:not(.is-still) .shelf-run--cost .extra .also { display: block; } html:not(.is-still) .shelf-run--cost .extra .also li { display: inline; border: 0; padding: 0; } html:not(.is-still) .shelf-run--cost .extra .also li:not(:last-child)::after { content: "; "; }
+}
