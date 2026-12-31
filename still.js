@@ -3,7 +3,8 @@
 (function () {
   // for trying it on a phone: ?meter=1 puts a small meter on the screen (meter.js). It sends nothing anywhere
   var mine = document.currentScript; if (/[?&]meter=1/.test(location.search)) document.addEventListener('DOMContentLoaded', function () { var m = document.createElement('script'); m.src = mine.src.replace('still.js', 'meter.js'); document.body.append(m); });
-  var it = navigator; if (!(/iP(hone|ad|od)/.test(it.userAgent) || (it.platform === 'MacIntel' && it.maxTouchPoints > 1))) return;
+  var it = navigator; if (/Android/.test(it.userAgent)) document.documentElement.classList.add('is-droid'); /* Daven is an iPhone app: here the page offers to send it to one */
+  if (!(/iP(hone|ad|od)/.test(it.userAgent) || (it.platform === 'MacIntel' && it.maxTouchPoints > 1))) return;
   var root = document.documentElement;
   // Safari's bar comes and goes while the page is scrolled, and the window is then 80 or 90 px higher or lower. A rule that asks for the height of the window would lay the page out anew in the middle of a movement.
   // So these rules are answered once, by the smallest window there is (100svh), and again only when the phone is turned

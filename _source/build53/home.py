@@ -29,7 +29,7 @@ body=f'''
   <div class="act__say">
     <h1>The siddur that knows what today is</h1>
     <p>Open it and today’s davening is ready in your nusach, with every addition in its place. No account, no ads.</p>
-    <div class="get">{badge()} <span>Free for iPhone <br />and Apple Watch <br /><span class="get__rate">5.0 from 19 US ratings</span></span></div>
+    <div class="get">{badge()} <span>Free for iPhone <br />and Apple Watch <br /><span class="get__rate">5.0 from 19 US ratings</span><a class="get__send" href="share.html">Send it to an iPhone</a></span></div>
   </div>
   <div class="act__see">
     <div class="set">
@@ -94,7 +94,7 @@ body=f'''
     <p data-day="wish" hidden></p>
     <ul data-day="adds"></ul>
     <p class="pick"><label for="pick-day">Choose another day</label> <input id="pick-day" type="date" data-day="pick" min="2026-12-01" max="2031-12-31" /> <button type="button" data-day="back" hidden>Back to today</button></p>
-    <p class="pick pick--next">Or go to <button type="button" data-next="Rosh Chodesh">Rosh Chodesh</button> <button type="button" data-next="Purim">Purim</button> <button type="button" data-next="Chol HaMoed Pesach">Chol HaMoed</button></p>
+    <p class="pick pick--next"><span>Or go to</span> <button type="button" data-next="Rosh Chodesh">Rosh Chodesh</button> <button type="button" data-next="Purim">Purim</button> <button type="button" data-next="Chol HaMoed Pesach">Chol HaMoed</button></p>
     <p data-day="ready">Open Daven now and all of it is in its place.</p>
     <div class="get">{badge()}</div>
   </div>
@@ -209,7 +209,7 @@ body=f'''
 <section class="run" id="start" data-dawn style="--len: 0.8; --wide: 1.2"><div class="act act--last act__stage" data-room=".74">
   <div class="act__say">
     <h2>Ready for the next tefillah</h2>
-    <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch</span>
+    <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch <a class="get__send" href="share.html">Send it to an iPhone</a></span>
     <div class="scan"><img src="assets/daven-app-store-qr.png" width="116" height="116" alt="QR code for Daven on the App Store" loading="lazy" /> <span>Or scan with<br />your iPhone</span></div></div>
     <p class="rated"><i aria-hidden="true"></i><span>Rated 5.0 on the US App Store, from 19 ratings</span></p>
     <p class="act__note">The Hebrew siddur is free. The English shown with it is part of Daven Premium.</p>
