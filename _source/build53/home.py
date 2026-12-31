@@ -29,7 +29,7 @@ body=f'''
   <div class="act__say">
     <h1>The siddur that knows what today is</h1>
     <p>Open it and today’s davening is ready in your nusach, with every addition in its place. No account, no ads.</p>
-    <div class="get">{badge()} <span>Free for iPhone <br />and Apple Watch <br /><span class="get__rate">5.0 from 19 US ratings</span><a class="get__send" href="share.html">Send it to an iPhone</a></span></div>
+    <div class="get">{badge()} <span>Free for iPhone <br />and Apple Watch <br /><span class="get__rate">5.0 from 19 US ratings</span><a class="get__send" href="share.html">Send to an iPhone</a></span></div>
   </div>
   <div class="act__see">
     <div class="set">
@@ -209,7 +209,7 @@ body=f'''
 <section class="run" id="start" data-dawn style="--len: 0.8; --wide: 1.2"><div class="act act--last act__stage" data-room=".74">
   <div class="act__say">
     <h2>Ready for the next tefillah</h2>
-    <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch <a class="get__send" href="share.html">Send it to an iPhone</a></span>
+    <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch <a class="get__send" href="share.html">Send to an iPhone</a></span>
     <div class="scan"><img src="assets/daven-app-store-qr.png" width="116" height="116" alt="QR code for Daven on the App Store" loading="lazy" /> <span>Or scan with<br />your iPhone</span></div></div>
     <p class="rated"><i aria-hidden="true"></i><span>Rated 5.0 on the US App Store, from 19 ratings</span></p>
     <p class="act__note">The Hebrew siddur is free. The English shown with it is part of Daven Premium.</p>

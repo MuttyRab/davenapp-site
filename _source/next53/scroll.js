@@ -205,8 +205,8 @@
         film.x = to; way = Math.sign(to - film.drawn) || way; work(); if (Math.abs(to - film.drawn) < 2 || performance.now() - film.leapt > 4000) film.leapt = 0; else if (nearest(to, 4) < 0) return true; else film.leapt = 0;
       } else { if (film.on || !film.seen) film.leapt = 0; /* one that is not there yet jumps as soon as it is */ if (gap) way = Math.sign(gap); work(); }
       const a = Math.floor(film.x); const f = film.x - a;
-      let i = a; let mix = 0; const whole = film.whole?.some(([x, y]) => film.when(film.x) > x && film.when(film.x) < y); /* where something crosses so quickly that between two pictures there is only a ghost of it */
-      if (!whole && clear.has(a) && (f < 0.004 || clear.has(a + 1))) mix = f < 0.004 ? 0 : f; else i = nearest(Math.round(film.x), 10); if (lean) { i = nearest(Math.round(film.x), 40); mix = 0; } // one whole picture, the nearest there is
+      let i = a; let mix = 0; const entire = film.whole?.some(([x, y]) => film.when(film.x) > x && film.when(film.x) < y); /* where something crosses so quickly that between two pictures there is only a ghost of it */
+      if (!entire && clear.has(a) && (f < 0.004 || clear.has(a + 1))) mix = f < 0.004 ? 0 : f; else i = nearest(Math.round(film.x), 10); if (lean) { i = nearest(Math.round(film.x), 40); mix = 0; } // one whole picture, the nearest there is
       if (mix && heavy && film.on && film.x !== to && Math.abs(film.x - film.drawn) > 0.9) { i = Math.round(film.x); mix = 0; } // where drawing is dear and the film runs, one picture whole and not two for the moment between them
       const faint = heavy && film.on && film.x !== to && Math.abs(i + mix - film.drawn) < 0.2; // where drawing is dear, a step nobody can see is not drawn
       if (i >= 0 && i + mix !== film.drawn && !faint) {

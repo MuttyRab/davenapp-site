@@ -424,11 +424,13 @@ html:not(.js) .takes { display: block; } html:not(.js) .takes p { opacity: 1; } 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .guide-page > header.run:not(.is-pinned, .is-flow, .is-plain) { animation: held 1.5s step-end; } }
 
 /* the page is first drawn with the opening scene already in the place it will keep, so nothing hops when the scene comes to life */
+@media (max-width: 40em) and (scripting: enabled) and (prefers-reduced-motion: no-preference) { html:not(.is-live) .run > .act--open .set { bottom: calc(var(--w) * -0.36); } } /* where it will simply go by */
 /* the least height at which the scene holds its place goes with the width */
 @media (min-width: 21em) and (max-width: 23.5em) and (min-height: 39.6em) and (scripting: enabled) and (prefers-reduced-motion: no-preference), (min-width: 23.51em) and (max-width: 24.9em) and (min-height: 41.1em) and (scripting: enabled) and (prefers-reduced-motion: no-preference), (min-width: 24.91em) and (max-width: 26em) and (min-height: 42.2em) and (scripting: enabled) and (prefers-reduced-motion: no-preference), (min-width: 26.01em) and (max-width: 40em) and (min-height: 42.9em) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   html:not(.is-live) .run > .act--open { min-height: 100svh; height: 100svh; }
-  html:not(.is-live) .run > .act--open .act__say { padding-top: 78px; }
+  html:not(.is-live) .run > .act--open .act__say { padding-top: 78px; margin-bottom: -12px; } /* once it lives the words are moved down by as much, and take no room for it */
   html:not(.is-live) .run > .act--open .act__see { min-height: 0; margin: clamp(8px, 2svh, 24px) 0 30px; }
+  html:not(.is-live) .run > .act--open .set { bottom: min(clamp(var(--w) * -0.36, 100cqh - 30px - var(--w) * 0.97, var(--w) * -0.19), max(var(--w) * -0.52, 100cqh - var(--w) * 1.215 - 10px)); }
   html:not(.is-live) .run > .act--open .act__foot { position: absolute; inset: auto 0 calc(100lvh - 100svh); min-height: 0; margin-block: 2px 10px; }
 }
 @media print { /* on paper the scenes are plain text, one after the other */
@@ -874,5 +876,5 @@ html[data-lean] .keepday__glow { -webkit-mask-image: none; mask-image: none; bac
 /* on phones the camera goes to the phone when the day is over: the line about New York has gone before it comes there */
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-live .is-pinned > .act--window .act__foot { transition: opacity 0.25s; } .is-live .is-pinned > .act--window:has([data-zman-day] > p:last-child.is-on) .act__foot:not(:focus-within) { opacity: 0; transition-duration: 0.12s; } }
 /* on Android the page offers to send Daven to an iPhone, in the place of the rating (which stands at the end of the page as well) */
-.get__send { display: none; } .is-droid .get__send { display: inline-block; padding-block: 6px; margin-block: -6px; color: #f0c676; text-underline-offset: 0.2em; } .is-droid .get:has(.get__send) .get__rate { display: none; } .is-droid .get__free .get__send { display: block; }
+html:not(.is-droid) .get .get__send { display: none; } .is-droid .get .get__send { padding-block: 6px; margin-block: -6px; white-space: nowrap; color: #f0c676; text-underline-offset: 0.2em; } .is-droid .get:has(.get__send) .get__rate { display: none; } .is-droid .get__free .get__send { display: block; }
 @media (max-width: 40em) { .pick--next > span { flex-basis: 100%; } }
