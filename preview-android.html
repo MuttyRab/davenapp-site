@@ -264,7 +264,7 @@
   </div>
 </div></section>
 <script src="scenes.js?v=154" defer></script>
-<script src="scroll-preview.js?v=1" defer></script>
+<script src="scroll-preview.js?v=2" defer></script>
 <script src="film.js?v=154" defer></script>
 <script src="yahrzeit.js?v=154" defer></script>
 <script src="luach-data.js?v=154" defer></script>
@@ -276,6 +276,6 @@
 <script src="site.js?v=154" defer></script>
 <script>/* this preview only: one line that says what this phone tells the page. It is written on the screen and sent nowhere */
 addEventListener('load', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:3px 6px;background:#000c;color:#ffe2a6;font:10px/1.3 sans-serif;pointer-events:none'; document.body.append(b); var seen = []; var c = navigator.connection || {};
-setInterval(function () { document.querySelectorAll('canvas.cine.is-on').forEach(function (x) { if (seen.indexOf(x) < 0) seen.push(x); }); b.textContent = 'Preview 1 | Chrome ' + ((/Chrome\/(\d+)/.exec(navigator.userAgent) || [])[1] || '?') + ' | ' + innerWidth + 'x' + innerHeight + ' | moving scenes so far: ' + seen.length + ' | data saver ' + (c.saveData ? 'ON' : 'off') + ' | animations ' + (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'OFF' : 'on') + ' | line ' + (c.effectiveType || '?') + ' ' + (c.downlink || '?'); }, 500); });</script>
+setInterval(function () { document.querySelectorAll('canvas.cine.is-on').forEach(function (x) { if (seen.indexOf(x) < 0) seen.push(x); }); b.textContent = 'Preview 2 | Chrome ' + ((/Chrome\/(\d+)/.exec(navigator.userAgent) || [])[1] || '?') + ' | ' + innerWidth + 'x' + innerHeight + ' | moving scenes so far: ' + seen.length + ' | data saver ' + (c.saveData ? 'ON' : 'off') + ' | animations ' + (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'OFF' : 'on') + ' | line ' + (c.effectiveType || '?') + ' ' + (c.downlink || '?'); }, 500); });</script>
 </body>
 </html>
