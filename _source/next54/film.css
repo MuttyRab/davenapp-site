@@ -890,3 +890,4 @@ html:not(.is-droid) .get .get__send { display: none; } .is-droid .get .get__send
 @media (max-width: 40em), (max-aspect-ratio: 1/1) { .is-pinned > .act--gold .far, .is-pinned > .act--gold .act__say > .act__note { display: none; } .is-pinned > .act--gold .near { display: inline; } }
 /* on an iPhone every wording and every hour has its own hand's width of the scroll */
 html[data-lean] #features { --len: 3 !important; } html[data-lean] [data-gold] { --len: 1.25 !important; } html[data-lean] #zmanim { --len: 3 !important; }
+html[data-lean] .is-hush .sheen { visibility: hidden; } /* the light has gone over that phone already: the glare on its glass is seen by nobody and would still cost its 12 MB */
