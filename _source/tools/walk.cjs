@@ -1,5 +1,0 @@
-// walk.cjs <port> <phone> <from in windows> <to> <n shots> <out> [query] [back]: scrolls smoothly and takes a picture at even places
-const {open,PHONES}=require('./ios.cjs');(async()=>{const [port,ph,a,z,n,out,q='?motion=1',back]=process.argv.slice(2);const {b,p}=await open(port,PHONES[ph],{query:q});const H=PHONES[ph][1];const errs=[];p.on('pageerror',e=>errs.push(String(e)));let y=0;const go=async(t)=>{const s=Math.sign(t-y)*H/14;while(Math.abs(t-y)>1){y=Math.abs(t-y)<Math.abs(s)?t:y+s;await p.evaluate(v=>scrollTo({top:v,behavior:'instant'}),y);await p.waitForTimeout(32)}};
-if(back){await go(H*z+900)}
-for(let i=0;i<n;i++){const k=back?n-1-i:i;await go(H*(+a+(z-a)*k/(n-1)));await p.waitForTimeout(+(process.env.REST||420));await p.screenshot({path:`v/tmp/walk/${out}-${String(k).padStart(2,'0')}.png`,scale:'css'})}
-console.log(out,'height',await p.evaluate(()=>document.documentElement.scrollHeight),'errors',errs.length,errs[0]||'');await b.close()})().catch(e=>console.log(String(e).slice(0,300)))

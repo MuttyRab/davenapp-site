@@ -1,2 +1,0 @@
-const day='2026-12-23T08:10:00-05:00';
-module.exports=[{name:'q-find',url:'/prayers',at:day,act:async g=>{const e=g.getByPlaceholder(/search/i).first();if(await e.count()){await e.fill('haggadah');await g.clock.runFor(1500);await g.waitForTimeout(800)}const h=g.getByText('Pesach Haggadah').first();console.log('found',await h.count(),g.url());if(await h.count()){await h.click({force:true});await g.clock.runFor(1500);await g.waitForTimeout(1200);console.log('URL',g.url())}}}];
