@@ -26,7 +26,7 @@ body=f'''
   <div class="act__say">
     <h1>The siddur that knows what today is</h1>
     <p>Open it and today’s davening is ready in your nusach, with every addition in its place. No account, no ads.</p>
-    <div class="get">{badge()} <span>Free for iPhone <br />and Apple Watch <br /><span class="get__rate">5.0 from 18 US ratings</span></span></div>
+    <div class="get">{badge()} <span>Free for iPhone <br />and Apple Watch <br /><span class="get__rate">5.0 from 19 US ratings</span></span></div>
   </div>
   <div class="act__see">
     <div class="set">
@@ -200,7 +200,7 @@ body=f'''
     <h2>Ready for the next tefillah</h2>
     <div class="get">{badge()} <span class="get__free">Free for iPhone <br />and Apple Watch</span>
     <div class="scan"><img src="assets/daven-app-store-qr.png" width="116" height="116" alt="QR code for Daven on the App Store" loading="lazy" /> <span>Or scan with<br />your iPhone</span></div></div>
-    <p class="rated"><i aria-hidden="true"></i><span>Rated 5.0 on the US App Store, from 18 ratings</span></p>
+    <p class="rated"><i aria-hidden="true"></i><span>Rated 5.0 on the US App Store, from 19 ratings</span></p>
     <p class="act__note">The Hebrew siddur is free. The English shown with it is part of Daven Premium.</p>
   </div>
   <div class="act__see reel">
@@ -217,6 +217,6 @@ body=f'''
 <script src="luach.js?v={V}" defer></script>
 '''
 head=f'''  <link rel="stylesheet" href="film.css?v={V}" />
-  <script type="application/ld+json">{{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Daven: Siddur & Zmanim", "operatingSystem": "iOS 16.4 or later", "applicationCategory": "ReferenceApplication", "url": "https://davenapp.com/", "downloadUrl": "https://apps.apple.com/app/id6791022012", "offers": {{"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download with optional in-app purchases"}}, "image": "https://davenapp.com/assets/icon-512.png"}}</script>
+  <script type="application/ld+json">{{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Daven: Siddur & Zmanim", "operatingSystem": ["iOS 16.4 or later", "watchOS 10 or later"], "applicationCategory": "ReferenceApplication", "url": "https://davenapp.com/", "downloadUrl": "https://apps.apple.com/app/id6791022012", "offers": {{"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download with optional in-app purchases"}}, "image": "https://davenapp.com/assets/icon-512.png"}}</script>
 '''
-page('index.html','Daven: Free Siddur, Tehillim &amp; Zmanim for iPhone','A free daily siddur and all 150 Tehillim for iPhone. Four nusachim, offline prayer, zmanim and the Hebrew calendar. Optional Premium has a 7-day trial.',body,head=head,cls='over reels" data-tall="'+TALL,theme='#0f0c08')
+page('index.html','Daven: Free Siddur App for iPhone and Apple Watch','Daven prepares today’s prayers in your nusach. Read offline on iPhone or Apple Watch, check local zmanim and get all 150 Tehillim on iPhone. Premium is optional.',body,head=head,cls='over reels" data-tall="'+TALL,theme='#0f0c08')
